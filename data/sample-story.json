@@ -1,0 +1,195 @@
+{
+ "movie": "Jaws",
+ "year": 1975,
+ "hook": "Jaws was terrifying because the shark was BROKEN.",
+ "scenes": [
+  {
+   "narration": "Jaws terrified millions, but the mechanical shark barely appears in the entire film.",
+   "caption": "WHERE'S THE SHARK?",
+   "setting": "ocean",
+   "cast": [
+    {
+     "who": "tim",
+     "role": "Steven Spielberg",
+     "hat": "beret",
+     "action": "talk"
+    },
+    {
+     "who": "bruno",
+     "role": "studio executive",
+     "hat": "tophat",
+     "action": "idle"
+    }
+   ],
+   "props": [
+    {
+     "kind": "shark",
+     "label": "Bruce",
+     "action": "appear",
+     "place": "water",
+     "cue": "shark"
+    }
+   ]
+  },
+  {
+   "narration": "On day one of filming in the open ocean, the heavy shark sank straight to the bottom.",
+   "caption": "IT SANK TO THE BOTTOM!",
+   "setting": "ocean",
+   "cast": [
+    {
+     "who": "tim",
+     "role": "director",
+     "hat": "beret",
+     "action": "shocked"
+    },
+    {
+     "who": "pip",
+     "role": "camera technician",
+     "hat": "none",
+     "action": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "kind": "shark",
+     "label": "Bruce",
+     "action": "sink",
+     "place": "water",
+     "cue": "sank"
+    }
+   ]
+  },
+  {
+   "narration": "The production fell months behind schedule while mechanics desperately tried fixing it.",
+   "caption": "MONTHS DELAYED",
+   "setting": "ocean",
+   "cast": [
+    {
+     "who": "bruno",
+     "role": "producer",
+     "hat": "crown",
+     "action": "point"
+    },
+    {
+     "who": "tim",
+     "role": "director",
+     "hat": "beret",
+     "action": "idle"
+    }
+   ],
+   "props": [
+    {
+     "kind": "calendar",
+     "label": "calendar",
+     "action": "tear_off",
+     "place": "hand",
+     "holder": "bruno",
+     "cue": "months"
+    }
+   ]
+  },
+  {
+   "narration": "Spielberg had to improvise, so he tied yellow barrels to track the hidden predator.",
+   "caption": "YELLOW BARRELS",
+   "setting": "ocean",
+   "cast": [
+    {
+     "who": "tim",
+     "role": "director",
+     "hat": "beret",
+     "action": "point"
+    },
+    {
+     "who": "pip",
+     "role": "prop master",
+     "hat": "none",
+     "action": "talk"
+    }
+   ],
+   "props": [
+    {
+     "kind": "shark",
+     "label": "yellow barrels",
+     "action": "attach_barrels",
+     "place": "water",
+     "cue": "barrels"
+    }
+   ]
+  },
+  {
+   "narration": "He added ominous cello music and point-of-view shots to scare audiences without teeth.",
+   "caption": "DUN-DUN... DUN-DUN",
+   "setting": "ocean",
+   "cast": [
+    {
+     "who": "tim",
+     "role": "director",
+     "hat": "beret",
+     "action": "talk"
+    },
+    {
+     "who": "pip",
+     "role": "sound technician",
+     "hat": "none",
+     "action": "idle"
+    }
+   ],
+   "props": [
+    {
+     "kind": "music",
+     "label": "theme music",
+     "action": "appear",
+     "place": "air",
+     "cue": "music"
+    }
+   ]
+  },
+  {
+   "narration": "Hiding the broken prop made it far scarier and turned Jaws into a massive record-breaker.",
+   "caption": "$100 MILLION HIT",
+   "setting": "studio",
+   "cast": [
+    {
+     "who": "tim",
+     "role": "director",
+     "hat": "beret",
+     "action": "celebrate"
+    },
+    {
+     "who": "bruno",
+     "role": "studio head",
+     "hat": "tophat",
+     "action": "celebrate"
+    }
+   ],
+   "props": [
+    {
+     "kind": "trophy",
+     "label": "box office trophy",
+     "action": "appear",
+     "place": "hand",
+     "holder": "tim",
+     "cue": "record-breaker"
+    }
+   ]
+  }
+ ],
+ "outro": "Which classic movie secret should I cover next?",
+ "sources": [
+  "The Jaws Log by Carl Gottlieb (Newmarket Press, 1975)",
+  "Steven Spielberg: A Biography by Joseph McBride (Simon & Schuster, 1997)"
+ ],
+ "youtube": {
+  "title": "Why Spielberg HID the Shark in Jaws! #shorts",
+  "description": "The mechanical shark in Jaws broke on day one in saltwater. Forced to hide the monster, Steven Spielberg created suspense cinema history. Characters are cartoon dramatizations.",
+  "tags": [
+   "jaws",
+   "stevenspielberg",
+   "behindthescenes",
+   "moviefacts",
+   "filmmaking",
+   "cinema",
+   "movietrivia"
+  ]
+ }
+}

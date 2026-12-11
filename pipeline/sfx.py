@@ -1,0 +1,530 @@
+"""Soundeffekte und Musik selbst erzeugt (Synthese mit numpy): keine Lizenzfragen, 0 €, kein Download.
+
+Aufruf: .venv-tts/Scripts/python pipeline/sfx.py   -> public/sfx/*.wav und public/music/<adventure|christmas>-<full|bed>.wav
+"""
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+SR = 44100
+rng = np.random.default_rng(7)  # fester Seed: gleiche Dateien bei jedem Lauf
+
+
+def t_(sec: float) -> np.ndarray:
+    return np.arange(int(sec * SR)) / SR
+
+
+def env(n: int, attack: float = 0.005, decay: float = 8.0) -> np.ndarray:
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(attack, 1e-4)) * np.exp(-t * decay)
+
+
+def lowpass(x: np.ndarray, cutoff) -> np.ndarray:
+    """Einpoliger Tiefpass; cutoff (Hz) darf ein Array sein (Filter-Sweep)."""
+    c = np.broadcast_to(np.asarray(cutoff, dtype=float), x.shape)
+    a = 1 - np.exp(-2 * np.pi * c / SR)
+    y = np.zeros_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc += a[i] * (x[i] - acc)
+        y[i] = acc
+    return y
+
+
+def sweep(f0: float, f1: float, sec: float, curve: float = 1.0) -> np.ndarray:
+    """Sinus mit Tonhöhen-Verlauf f0 -> f1"""
+    t = t_(sec)
+    f = f0 + (f1 - f0) * (t / sec) ** curve
+    return np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+
+def norm(x: np.ndarray, peak: float = 0.89) -> np.ndarray:
+    x = x - np.mean(x)
+    return (x / (np.max(np.abs(x)) + 1e-9) * peak).astype(np.float32)
+
+
+def fade_edges(x: np.ndarray, ms: float = 4) -> np.ndarray:
+    n = int(SR * ms / 1000)
+    x[:n] *= np.linspace(0, 1, n)
+    x[-n:] *= np.linspace(1, 0, n)
+    return x
+
+
+# ---------- Effekte ----------
+def whoosh():
+    sec = 0.42
+    t = t_(sec)
+    shape = np.sin(np.pi * (t / sec) ** 0.7) ** 2
+    cut = 300 + 3500 * shape
+    return lowpass(rng.standard_normal(len(t)), cut) * shape
+
+
+def pop():
+    s = sweep(1100, 260, 0.09, 0.4) * env(int(0.09 * SR), 0.001, 35)
+    return np.concatenate([s, np.zeros(int(0.02 * SR))])
+
+
+def boing():
+    sec = 0.6
+    t = t_(sec)
+    f = 180 + 160 * (1 - np.exp(-t * 9)) + 40 * np.sin(2 * np.pi * 14 * t) * np.exp(-t * 3)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.004, 4.5)
+
+
+def thump():
+    sec = 0.35
+    body = sweep(140, 45, sec, 0.5) * env(int(sec * SR), 0.002, 11)
+    click = lowpass(rng.standard_normal(int(sec * SR)), 1800) * env(int(sec * SR), 0.001, 60)
+    return body + 0.35 * click
+
+
+def boom():
+    sec = 1.3
+    n = int(sec * SR)
+    body = sweep(90, 32, sec, 0.4) * env(n, 0.003, 3.2)
+    noise = lowpass(rng.standard_normal(n), 900) * env(n, 0.002, 5)
+    return body + 0.6 * noise
+
+
+def bubbles():
+    out = np.zeros(int(0.9 * SR))
+    for k in range(9):
+        start = int(rng.uniform(0, 0.7) * SR)
+        f0 = rng.uniform(300, 700)
+        b = sweep(f0, f0 * 2.2, 0.07, 2) * env(int(0.07 * SR), 0.002, 30)
+        out[start:start + len(b)] += b * rng.uniform(0.5, 1)
+    return out
+
+
+def rattle():
+    out = np.zeros(int(0.5 * SR))
+    for k in range(22):
+        s = int(k * 0.021 * SR)
+        c = lowpass(rng.standard_normal(int(0.012 * SR)), 4000) * env(int(0.012 * SR), 0.0005, 300)
+        out[s:s + len(c)] += c * (1 - k / 26)
+    return out
+
+
+def swirl():
+    sec = 0.55
+    t = t_(sec)
+    f = 400 + 500 * np.sin(np.pi * t / sec)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t)) * np.sin(np.pi * t / sec)
+
+
+def bell(freq: float, sec: float) -> np.ndarray:
+    t = t_(sec)
+    tone = sum(a * np.sin(2 * np.pi * freq * m * t) for m, a in [(1, 1), (2, 0.4), (3, 0.2), (4.2, 0.1)])
+    return tone * env(len(t), 0.003, 3.5)
+
+
+def tada():
+    out = np.zeros(int(1.4 * SR))
+    for i, f in enumerate([523.25, 659.25, 783.99, 1046.5]):  # C-Dur Arpeggio
+        b = bell(f, 1.4 - i * 0.07)
+        s = int(i * 0.07 * SR)
+        out[s:s + len(b)] += b[: len(out) - s]
+    return out
+
+
+def sting():
+    """dun-dun-DUN: drei tiefe Blech-Töne, Comic-Schreck"""
+    out = np.zeros(int(1.3 * SR))
+    for start, f, d in [(0.0, 147, 0.18), (0.22, 139, 0.18), (0.45, 110, 0.8)]:
+        t = t_(d)
+        saw = 2 * ((f * t) % 1) - 1
+        tone = lowpass(saw, 900) * env(len(t), 0.01, 3 / d)
+        s = int(start * SR)
+        out[s:s + len(tone)] += tone
+    return out
+
+
+# Requisiten-Effekte (Home Alone, 10.12.): weich und kurz, damit sie unter der Stimme nicht stechen
+def stamp():
+    """Stempel: dumpfer Knall (tiefer Sinus-Fall + kurzer gedämpfter Holz-Anschlag)"""
+    sec = 0.35
+    body = sweep(140, 55, sec, 0.4) * env(int(sec * SR), 0.002, 16)
+    knock = lowpass(rng.standard_normal(int(sec * SR)), 900) * env(int(sec * SR), 0.001, 60)
+    return body + 0.6 * knock
+
+
+def tear_off():
+    """Papier reißen: knisterndes Rauschen (zufällige Fasern), wird zum Ende hin heller und reißt ab"""
+    sec = 0.5
+    t = t_(sec)
+    crackle = (rng.random(len(t)) < 0.06) * rng.standard_normal(len(t))  # einzelne Faser-Knackser
+    noise = rng.standard_normal(len(t)) * 0.4 + crackle * 3
+    bright = noise - lowpass(noise, 900)  # Hochpass: Papier hat keine Tiefen
+    shape = np.minimum(1, t / 0.05) * (0.6 + 0.4 * t / sec) * np.minimum(1, (sec - t) / 0.03)
+    return lowpass(bright, 2500 + 4000 * t / sec) * shape
+
+
+def swing():
+    """Schwung am Seil: tiefes, breites Wusch hin und zurück (zwei Bögen, der zweite leiser)"""
+    sec = 0.8
+    t = t_(sec)
+    arc = np.abs(np.sin(2 * np.pi * t / (2 * sec) * 2)) ** 2 * np.where(t < sec / 2, 1.0, 0.55)
+    return lowpass(rng.standard_normal(len(t)), 150 + 1300 * arc) * arc
+
+
+def fly():
+    """Papier fliegt: schneller Whoosh mit Flattern (Blatt schlägt in der Luft)"""
+    sec = 0.55
+    t = t_(sec)
+    shape = np.sin(np.pi * t / sec) ** 2
+    flutter = 0.55 + 0.45 * np.sin(2 * np.pi * 22 * t) ** 2
+    n = rng.standard_normal(len(t))
+    return lowpass(n - lowpass(n, 500), 1200 + 3500 * shape) * shape * flutter
+
+
+# Requisiten-Effekte (Toy Story 2, 10.12.): digital, aber weich
+def delete():
+    """Datei gelöscht: digitales Verpuffen, Ton fällt in Stufen (wie ein kleiner Computer) plus kurzer Luftstoß"""
+    sec = 0.4
+    t = t_(sec)
+    f = 900 * (150 / 900) ** (np.floor(t / sec * 8) / 8)  # 8 Stufen abwärts
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * soft_env(len(t), 0.004, 5, 0.06)
+    puff = lowpass(rng.standard_normal(len(t)), 1800) * env(len(t), 0.01, 14)
+    return lowpass(tone, 3000) + 0.35 * puff
+
+
+def vanish():
+    """Zerfällt in Pixel: viele winzige Blips, werden seltener und tiefer"""
+    sec = 0.8
+    out = np.zeros(int(sec * SR))
+    g = t_(0.012)
+    for k in range(70):
+        at = sec * (rng.random() ** 1.6) * 0.92  # dicht am Anfang, dünn am Ende
+        f = rng.uniform(1500, 4200) * (1 - 0.5 * at / sec)
+        blip = np.sin(2 * np.pi * f * g) * np.hanning(len(g)) * (1 - at / sec)
+        i = int(at * SR)
+        out[i:i + len(blip)] += blip
+    return lowpass(out, 6000)
+
+
+def wrap():
+    """in eine Decke gewickelt: weiches Stoffrascheln, langsam an- und abschwellend"""
+    sec = 0.8
+    t = t_(sec)
+    n = rng.standard_normal(len(t))
+    am = lowpass(rng.random(len(t)), 25) * 2.2  # unruhiges Rascheln
+    shape = np.sin(np.pi * t / sec) ** 1.5
+    return lowpass(n - lowpass(n, 400), 2800) * am * shape
+
+
+def drive():
+    """Auto fährt vorsichtig: leises, tiefes Motorbrummen, schwillt an und ab (vorbeifahren)"""
+    sec = 2.0
+    t = t_(sec)
+    f = 52 * (1 + 0.03 * np.sin(2 * np.pi * 0.7 * t)) * (1 + 0.08 * t / sec)
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    shape = np.sin(np.pi * t / sec) ** 2
+    return lowpass(saw * (1 + 0.2 * np.sin(2 * np.pi * 9 * t)), 260) * shape
+
+
+# ---------- Musik (Brief: agents/music-brief.md): "Soft Secret", 90 BPM, d-Moll mit Septimen, 16 Takte, nahtlos ----------
+# ofix 09.12.: Musik "nicht so eckig" -> keine gezupften/harten Anschläge mehr, nur runde Klänge (E-Piano, Fläche, Sinus-Bass, Mallet).
+# Zwei Spuren gleicher Länge: "full" (mit Mallet-Motiv) und "bed" (ohne Motiv, läuft im Video).
+BPM = 90
+BEAT = 60 / BPM
+midi = lambda m: 440 * 2 ** ((m - 69) / 12)
+
+
+def soft_env(n: int, attack: float, decay: float, release: float = 0.08) -> np.ndarray:
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / attack) * np.exp(-t * decay)
+    r = int(release * SR)
+    e[-r:] *= np.linspace(1, 0, r) ** 2  # weiches Ende, kein Abriss
+    return e
+
+
+def epiano(freq: float, sec: float = 1.6) -> np.ndarray:
+    """E-Piano (Rhodes-artig): Sinus mit kurzem Glanz-Oberton und leichtem Tremolo, weicher Anschlag"""
+    t = t_(sec)
+    x = np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t * 4) + 0.06 * np.sin(2 * np.pi * 7 * freq * t) * np.exp(-t * 20)
+    return lowpass(x * (1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)), 2600) * soft_env(len(t), 0.012, 1.4)
+
+
+def mallet(freq: float, sec: float = 1.4) -> np.ndarray:
+    """weiches Marimba-/Vibrafon-Mallet für das Motiv: runder Grundton, Oberton klingt schnell weg"""
+    t = t_(sec)
+    x = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * 4 * freq * t) * np.exp(-t * 14)
+    return x * (1 + 0.08 * np.sin(2 * np.pi * 5 * t)) * soft_env(len(t), 0.008, 2.2)
+
+
+def bass(freq: float, sec: float) -> np.ndarray:
+    """runder Sinus-Bass, gebunden (kein Zupfen)"""
+    t = t_(sec)
+    return (np.sin(2 * np.pi * freq * t) + 0.15 * np.sin(2 * np.pi * 2 * freq * t)) * soft_env(len(t), 0.03, 0.25, 0.15)
+
+
+def pad(freqs: list[float], sec: float) -> np.ndarray:
+    """warme Fläche: verstimmte Sägezähne, stark gefiltert, langsamer Einsatz und Ausklang"""
+    t = t_(sec)
+    out = np.zeros(len(t))
+    for f in freqs:
+        for d in (0.996, 1.0, 1.004):
+            out += 2 * ((np.cumsum(np.full(len(t), f * d)) / SR) % 1) - 1
+    shape = np.minimum(1, t / 0.9) * np.minimum(1, (sec - t) / 0.6)
+    return lowpass(out, 700) * shape / len(freqs)
+
+
+def reverb_ir(sec: float = 2.4, seed: int = 0) -> np.ndarray:
+    r = np.random.default_rng(seed)
+    t = t_(sec)
+    ir = r.standard_normal(len(t)) * np.exp(-t / 0.6)
+    ir[: int(0.02 * SR)] = 0  # Vorverzögerung
+    return lowpass(ir, 3500) / np.sqrt(np.sum(ir ** 2))
+
+
+def loop_reverb(x: np.ndarray, wet: float) -> np.ndarray:
+    """Hall mit Faltung im Kreis: die Hallfahne am Loop-Ende klingt am Anfang weiter, kein Knacks beim Wiederholen"""
+    out = np.empty_like(x)
+    for ch in range(2):
+        ir = np.zeros(len(x))
+        h = reverb_ir(seed=ch)
+        ir[: len(h)] = h
+        out[:, ch] = x[:, ch] + wet * np.real(np.fft.ifft(np.fft.fft(x[:, ch]) * np.fft.fft(ir)))
+    return out
+
+
+# Akkorde mit Septimen (MIDI, Grundton zuerst): A-Teil Dm7 Bbmaj7 Gm7 A7, B-Teil Bbmaj7 Fmaj7 Gm7 A7
+PROG = [[50, 53, 57, 60], [46, 50, 53, 57], [43, 46, 50, 53], [45, 49, 52, 55]] * 2 + [[46, 50, 53, 57], [41, 45, 48, 52], [43, 46, 50, 53], [45, 49, 52, 55]] * 2
+# Motiv in Achteln (None = Pause), ruhiger als vorher: lange Töne statt Achtel-Ketten
+MOTIF = [
+    [69, None, 74, None, 77, None, 76, None], [74, None, None, None, None, None, 69, None],
+    [70, None, 74, None, 72, None, 70, None], [69, None, None, None, None, None, None, None],
+    [69, None, 74, None, 77, None, 79, None], [77, None, None, None, 74, None, None, None],
+    [74, None, 70, None, 74, None, 76, None], [73, None, None, None, None, None, None, None],
+    [77, None, None, 74, 81, None, None, None], [79, None, 77, None, 76, None, None, None],
+    [74, None, None, 70, 77, None, None, None], [76, None, None, None, 73, None, None, None],
+    [77, None, None, 74, 81, None, None, None], [79, None, 77, None, 76, None, None, None],
+    [74, None, 77, None, 76, None, 74, None], [73, None, None, None, None, None, None, None],
+]
+
+
+def music():
+    bars = len(PROG)
+    n = int(bars * 4 * BEAT * SR)
+    bed = np.zeros((n, 2))
+    lead = np.zeros((n, 2))
+    hum = np.random.default_rng(11)
+
+    def add(buf, sig, at, pan=0.0, gain=1.0):
+        s = int(at * SR) % n
+        e = s + len(sig)
+        for a, b2, off in ((s, min(e, n), 0), (0, max(0, e - n), n - s)):  # Überhang an den Anfang (nahtloser Loop)
+            if b2 > a:
+                buf[a:b2, 0] += sig[off:off + b2 - a] * gain * (1 - pan) / 2
+                buf[a:b2, 1] += sig[off:off + b2 - a] * gain * (1 + pan) / 2
+
+    for bar, ch in enumerate(PROG):
+        B = bar >= 8
+        t0 = bar * 4 * BEAT
+        v = lambda: hum.uniform(0.8, 1.0)  # leichte Anschlags-Unterschiede
+        # Bass: halbe Noten, Grundton und Quinte, gebunden
+        root = ch[0] - 12
+        for k, m in enumerate([root, root + 7]):
+            add(bed, bass(midi(m), 2 * BEAT + 0.1) * 0.55, t0 + k * 2 * BEAT)
+        # E-Piano: gebrochener Akkord in Achteln, aufwärts und zurück, Töne klingen ineinander
+        arp = [ch[0], ch[1], ch[2], ch[3], ch[2], ch[1], ch[2], ch[3]]
+        for k, m in enumerate(arp):
+            add(bed, epiano(midi(m + 12)) * (0.22 if k % 2 == 0 else 0.15) * v(), t0 + k * BEAT / 2, pan=-0.3 + 0.6 * (k % 4) / 3)
+        # Fläche: A-Teil leise, B-Teil etwas voller (Steigerung ohne Härte)
+        add(bed, pad([midi(m) for m in ch], 4 * BEAT + 0.6), t0, gain=0.16 if B else 0.09)
+        # Puls: nur ein sehr weicher, tiefer Kick auf 1 und 3, keine Becken, kein Shaker
+        for b in (0, 2):
+            add(bed, sweep(70, 42, 0.35, 0.5) * soft_env(int(0.35 * SR), 0.006, 9) * (0.5 if B else 0.35), t0 + b * BEAT)
+        # Motiv (nur Spur "full"): Mallet
+        for k, m in enumerate(MOTIF[bar]):
+            if m is not None:
+                add(lead, mallet(midi(m)) * 0.3 * v(), t0 + k * BEAT / 2, pan=0.15)
+    bed, lead = loop_reverb(bed, 0.3), loop_reverb(lead, 0.4)
+    return bed + lead, bed
+
+
+def button():
+    """Schlussakkord d-Moll (passt zur Musik): E-Piano-Akkord, Sinus-Bass, Mallet obendrauf, mit Hall, kein harter Anschlag"""
+    sec = 3.0
+    out = np.zeros(int(sec * SR))
+    b = bass(midi(38), sec) * 0.9
+    out[: len(b)] += b
+    for i, m in enumerate((62, 65, 69, 72)):
+        p = epiano(midi(m), sec - i * 0.03) * 0.35
+        out[int(i * 0.03 * SR): int(i * 0.03 * SR) + len(p)] += p
+    ml = mallet(midi(74), sec - 0.12) * 0.4
+    out[int(0.12 * SR): int(0.12 * SR) + len(ml)] += ml
+    wet = np.convolve(out, reverb_ir())[: len(out)]
+    return (out + 0.35 * wet) * np.minimum(1, (sec - t_(sec)) / 0.5)
+
+
+# ---------- Musik 2: "Tiptoe Christmas" (Home Alone, 10.12.): weihnachtlich-leicht, verschmitzt, C-Dur, 112 BPM, geswingt ----------
+# Eigene Komposition, gleiche Bausteine wie oben (rund, nicht eckig): weiche Zupftöne statt hartem Pizzicato, Celesta-Motiv, leise Schellen.
+X_BPM = 112
+X_BEAT = 60 / X_BPM
+# A-Teil: C A7 Dm7 G7 (klassische Weihnachts-Kadenz), B-Teil: F Fm6 C G7 (Moll-Subdominante = "verschneit")
+X_PROG = [[48, 52, 55, 60], [45, 49, 52, 55], [50, 53, 57, 60], [43, 47, 50, 53]] * 2 + [[41, 45, 48, 53], [41, 44, 48, 50], [48, 52, 55, 60], [43, 47, 50, 53]] * 2
+# Motiv: auf Zehenspitzen (kurze Töne, chromatische Nachbarn = verschmitzt)
+X_MOTIF = [
+    [72, None, 76, None, 79, None, 78, 79], [81, None, 79, None, 76, None, None, None],
+    [74, None, 77, None, 81, None, 80, 81], [79, None, None, None, None, None, None, None],
+    [72, None, 76, None, 79, None, 78, 79], [84, None, 81, None, 79, None, 76, None],
+    [77, None, 76, None, 74, None, 71, None], [72, None, None, None, None, None, None, None],
+    [77, None, 81, None, 84, None, None, None], [80, None, None, None, 77, None, None, None],
+    [76, None, 79, None, 84, None, 83, 84], [86, None, None, None, 79, None, None, None],
+    [77, None, 81, None, 84, None, None, None], [80, None, None, None, 77, None, None, None],
+    [76, None, 79, None, 84, None, 83, 84], [74, None, 77, None, 79, None, None, None],
+]
+
+
+def soft_pluck(freq: float, sec: float = 0.5) -> np.ndarray:
+    """weicher Zupfton (wie gedämpftes Pizzicato, aber ohne Kratzen): Sinus + Oberton, 4 ms Anschlag"""
+    t = t_(sec)
+    x = np.sin(2 * np.pi * freq * t) + 0.35 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t * 12)
+    return x * soft_env(len(t), 0.004, 6, 0.05)
+
+
+def jingle(sec: float = 0.14) -> np.ndarray:
+    """eine Schelle: mehrere hohe, unharmonische Teiltöne, klingen schnell aus"""
+    t = t_(sec)
+    x = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) for f in rng.uniform(5200, 9800, 6))
+    return x * soft_env(len(t), 0.002, 30, 0.03) / 6
+
+
+def music_christmas():
+    bars = len(X_PROG)
+    n = int(bars * 4 * X_BEAT * SR)
+    bed = np.zeros((n, 2))
+    lead = np.zeros((n, 2))
+    hum = np.random.default_rng(12)
+    sw = lambda k: k * X_BEAT / 2 + (k % 2) * X_BEAT * 0.16  # Swing: Achtel auf "und" etwas später
+
+    def add(buf, sig, at, pan=0.0, gain=1.0):
+        s0 = int(at * SR) % n
+        e = s0 + len(sig)
+        for a, b2, off in ((s0, min(e, n), 0), (0, max(0, e - n), n - s0)):  # nahtloser Loop
+            if b2 > a:
+                buf[a:b2, 0] += sig[off:off + b2 - a] * gain * (1 - pan) / 2
+                buf[a:b2, 1] += sig[off:off + b2 - a] * gain * (1 + pan) / 2
+
+    for bar, ch in enumerate(X_PROG):
+        B = bar >= 8
+        t0 = bar * 4 * X_BEAT
+        v = lambda: hum.uniform(0.8, 1.0)
+        # Bass: Viertel, Grundton - Terz - Quinte - chromatisch zum nächsten Grundton ("Zehenspitzen")
+        nxt = X_PROG[(bar + 1) % bars][0] - 12
+        root = ch[0] - 12
+        for k, m in enumerate([root, ch[1] - 12, ch[2] - 12, nxt + (1 if nxt < ch[2] - 12 else -1)]):
+            add(bed, soft_pluck(midi(m), 0.6) * 0.6 * v(), t0 + k * X_BEAT)
+        # Nachschläge auf 2 und 4: weicher Zupf-Akkord
+        for b in (1, 3):
+            for j, m in enumerate(ch[1:]):
+                add(bed, soft_pluck(midi(m + 12), 0.3) * 0.12 * v(), t0 + b * X_BEAT + j * 0.006, pan=-0.35 + 0.35 * j)
+        # Schellen: Achtel geswingt, leise, Betonung auf 2 und 4; im B-Teil etwas dichter
+        for k in range(8):
+            if B or k % 2 == 1 or k in (2, 6):
+                add(bed, jingle() * (0.16 if k in (2, 6) else 0.09) * v(), t0 + sw(k), pan=0.4)
+        # warme Fläche nur im B-Teil
+        if B:
+            add(bed, pad([midi(m) for m in ch], 4 * X_BEAT + 0.6), t0, gain=0.1)
+        # Motiv (nur "full"): Celesta = Mallet eine Oktave höher
+        for k, m in enumerate(X_MOTIF[bar]):
+            if m is not None:
+                add(lead, mallet(midi(m + 12), 1.0) * 0.22 * v(), t0 + sw(k), pan=0.15)
+    bed, lead = loop_reverb(bed, 0.28), loop_reverb(lead, 0.4)
+    return bed + lead, bed
+
+
+
+# ---------- Musik 3: "Tick Tock Panic" (Toy Story 2, 10.12.): spannend, aber verschmitzt und leicht, a-Moll -> C-Dur, 120 BPM ----------
+# Kein Loop-Teppich, sondern ein Bogen über 24 Takte (48 s): A ticken + Schleichen, B steigende Panik, C Erleichterung in Dur.
+T_BPM = 120
+T_BEAT = 60 / T_BPM
+T_PROG = ([[45, 48, 52]] * 2 + [[45, 48, 52], [44, 47, 50]]) * 2 +          [[45, 48, 52], [46, 50, 53], [47, 50, 53], [48, 52, 55], [49, 52, 55], [50, 53, 57], [51, 54, 57], [52, 56, 59]] +          [[41, 45, 48], [43, 47, 50], [48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50], [48, 52, 55], [48, 52, 55]]
+# Schleich-Motiv (A-Teil): kurze, chromatische Töne
+T_SNEAK = [[69, None, 72, None, 71, None, 70, None], [69, None, None, None, 64, None, None, None]]
+# Erleichterungs-Motiv (C-Teil): langsamer, steigend
+T_RELIEF = [[72, None, None, None, 77, None, 76, None], [74, None, None, None, 71, None, None, None],
+            [76, None, None, None, 79, None, 84, None], [81, None, None, None, None, None, None, None]]
+
+
+def tick(f: float = 2400, sec: float = 0.05) -> np.ndarray:
+    """weiches Uhr-Ticken: kurzer, gefilterter Holzklick"""
+    t = t_(sec)
+    return lowpass(np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.5 * t), 3500) * env(len(t), 0.0008, 120)
+
+
+def music_tense():
+    bars = len(T_PROG)
+    n = int(bars * 4 * T_BEAT * SR)
+    bed = np.zeros((n, 2))
+    lead = np.zeros((n, 2))
+    hum = np.random.default_rng(13)
+
+    def add(buf, sig, at, pan=0.0, gain=1.0):
+        s0 = int(at * SR) % n
+        e = s0 + len(sig)
+        for a, b2, off in ((s0, min(e, n), 0), (0, max(0, e - n), n - s0)):  # nahtlos, falls das Video länger ist
+            if b2 > a:
+                buf[a:b2, 0] += sig[off:off + b2 - a] * gain * (1 - pan) / 2
+                buf[a:b2, 1] += sig[off:off + b2 - a] * gain * (1 + pan) / 2
+
+    for bar, ch in enumerate(T_PROG):
+        part = "A" if bar < 8 else "B" if bar < 16 else "C"
+        t0 = bar * 4 * T_BEAT
+        v = lambda: hum.uniform(0.8, 1.0)
+        rise = (bar - 8) / 7 if part == "B" else 0  # 0..1 innerhalb der Panik
+        root = ch[0] - 12
+        if part in "AB":
+            # Uhr: Tick-Tack auf Achteln, in der Panik Sechzehntel
+            steps = 8 if part == "A" else 16
+            for k in range(steps):
+                add(bed, tick(2400 if k % 2 == 0 else 1700) * (0.25 + 0.1 * rise) * v(), t0 + k * 4 * T_BEAT / steps, pan=0.3 if k % 2 else -0.3)
+            # Bass-Ostinato: weich gezupft, A Viertel, B Achtel (treibt)
+            pat = [root, root, root + 7, root] if part == "A" else [root, root + 12, root, root + 12] * 2
+            for k, m in enumerate(pat):
+                add(bed, soft_pluck(midi(m), 0.35) * 0.55 * v(), t0 + k * 4 * T_BEAT / len(pat))
+            # Fläche mit Zittern (Tremolo), in der Panik lauter
+            fl = pad([midi(m) for m in ch], 4 * T_BEAT + 0.5)
+            fl *= 1 + (0.5 * rise) * np.sin(2 * np.pi * 7 * t_(len(fl) / SR))
+            add(bed, fl, t0, gain=0.08 + 0.12 * rise)
+            if part == "B":  # weicher Puls auf jedem Schlag
+                for b in range(4):
+                    add(bed, sweep(75, 45, 0.3, 0.5) * soft_env(int(0.3 * SR), 0.005, 10) * (0.25 + 0.25 * rise), t0 + b * T_BEAT)
+            if part == "A":  # Schleich-Motiv auf Zupftönen (nur "full")
+                for k, m in enumerate(T_SNEAK[bar % 2]):
+                    if m is not None:
+                        add(lead, soft_pluck(midi(m), 0.3) * 0.25 * v(), t0 + k * T_BEAT / 2, pan=0.2)
+        else:
+            # Erleichterung: Uhr hört auf, E-Piano breit gebrochen, warmer Bass, Mallet-Motiv
+            add(bed, bass(midi(root), 4 * T_BEAT + 0.1) * 0.5, t0)
+            for k, m in enumerate([ch[0], ch[1], ch[2], ch[1] + 12, ch[2] + 12, ch[1] + 12, ch[2], ch[1]]):
+                add(bed, epiano(midi(m + 12)) * 0.16 * v(), t0 + k * T_BEAT / 2, pan=-0.3 + 0.6 * (k % 4) / 3)
+            add(bed, pad([midi(m) for m in ch], 4 * T_BEAT + 0.5), t0, gain=0.12)
+            for k, m in enumerate(T_RELIEF[(bar - 16) % 4]):
+                if m is not None:
+                    add(lead, mallet(midi(m)) * 0.28 * v(), t0 + k * T_BEAT / 2, pan=0.15)
+    bed, lead = loop_reverb(bed, 0.25), loop_reverb(lead, 0.35)
+    return bed + lead, bed
+
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parent.parent / "public"
+    (root / "sfx").mkdir(parents=True, exist_ok=True)
+    (root / "music").mkdir(parents=True, exist_ok=True)
+    for name, fn in [("whoosh", whoosh), ("pop", pop), ("boing", boing), ("thump", thump), ("boom", boom), ("bubbles", bubbles),
+                     ("rattle", rattle), ("swirl", swirl), ("tada", tada), ("sting", sting), ("button", button),
+                     ("stamp", stamp), ("tear_off", tear_off), ("swing", swing), ("fly", fly),
+                     ("delete", delete), ("vanish", vanish), ("wrap", wrap), ("drive", drive)]:
+        sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
+        print("sfx", name)
+    import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen
+    for cue, fn in (("adventure", music), ("christmas", music_christmas), ("tense", music_tense)):  # Auswahl pro Video: story.music
+        full, bed = fn()
+        g = 10 ** ((-17 - pyloudnorm.Meter(SR).integrated_loudness(bed)) / 20)  # "bed" (läuft im Video) auf −17 LUFS, "full" mit gleichem Faktor
+        for name, m in ((f"{cue}-full", full), (f"{cue}-bed", bed)):
+            m = np.tanh(m * g * 1.1) / 1.1  # Spitzen weich begrenzen
+            sf.write(root / "music" / f"{name}.wav", m.astype(np.float32), SR)
+            print(f"music {name}.wav: {len(m) / SR:.1f} s, {pyloudnorm.Meter(SR).integrated_loudness(m):.1f} LUFS, Spitze {20 * np.log10(np.abs(m).max()):.1f} dBFS")

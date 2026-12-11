@@ -1,0 +1,88 @@
+// Ton-Ebene über dem ganzen Story-Video: Musikbett (unter der Stimme abgesenkt) + Soundeffekte an Schnitten und Aktionen.
+// Regeln (editing-montage): Whoosh kurz VOR dem Schnitt (zieht ins nächste Bild), Treffer auf dem Bild-Ereignis,
+// sparsam (ofix 04.12.2026: "zu viele, zu laut"): leiser Whoosh an Szenenschnitten, Boing höchstens 2x, Fanfare im Outro.
+import React from "react";
+import { Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio } from "@remotion/media";
+import { cueWord, type Story } from "../../pipeline/story-schema";
+
+type Cue = { at: number; sfx: string; vol: number };
+
+// Musik-Brief: agents/music-brief.md. Nur noch die ruhige "bed"-Spur ohne Motiv (−16.8 LUFS), Stimme −19.4 LUFS.
+// Unter der Stimme 0.13 = ca. 15 dB leiser, in Pausen 0.28 = ca. 8 dB leiser (ofix 09.12.: Musik soll unauffällig sein).
+// Das fertige Video wird danach auf −14 LUFS gemastert (pipeline/master.py). DUCK_RAMP = Frames für den Übergang.
+const MUSIC_UP = 0.28, MUSIC_DUCK = 0.13, DUCK_RAMP = 10;
+
+const MAX_BOINGS = 2;
+
+// Musik pro Video: story.music ("adventure" = Standard, "christmas" = Weihnachten, "tense" = Spannung mit Erleichterung), Dateien aus pipeline/sfx.py
+const musicOf = (story: Story) => (story as { music?: string }).music ?? "adventure";
+
+// Requisiten-Aktion -> Soundeffekt, genau auf dem Stichwort (cue) im gesprochenen Satz
+const PROP_SFX: Record<string, { sfx: string; vol: number }> = {
+  stamp: { sfx: "stamp", vol: 0.45 }, tear_off: { sfx: "tear_off", vol: 0.35 }, swing: { sfx: "swing", vol: 0.3 }, fly: { sfx: "fly", vol: 0.3 },
+  delete: { sfx: "delete", vol: 0.35 }, vanish: { sfx: "vanish", vol: 0.35 }, wrap: { sfx: "wrap", vol: 0.3 }, drive: { sfx: "drive", vol: 0.25 },
+};
+
+/** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
+export const planCues = (story: Story, segs: number[], fps: number, lead: number): Cue[] => {
+  const starts = segs.map((_, i) => segs.slice(0, i).reduce((a, b) => a + b, 0));
+  const cues: Cue[] = [];
+  // Hook: ein Treffer auf den Titel
+  cues.push({ at: 2, sfx: "boom", vol: 0.3 });
+  let boings = 0;
+  story.scenes.forEach((sc, i) => {
+    const s = starts[i + 1];
+    cues.push({ at: s - 6, sfx: "whoosh", vol: 0.12 });
+    if (sc.cast.some((c) => c.action === "shocked") && boings < MAX_BOINGS) {
+      boings++;
+      cues.push({ at: s + Math.round(0.3 * fps), sfx: "boing", vol: 0.2 });
+    }
+  });
+  // Requisiten: Effekt auf dem Wort, bei dem die Requisite handelt
+  story.scenes.forEach((sc, i) => {
+    const clip = story.voice?.[i + 1];
+    for (const p of sc.props ?? []) {
+      const fx = PROP_SFX[p.action as string];
+      const w = fx && clip?.words.find((x) => cueWord(x.word) === cueWord(p.cue ?? ""));
+      if (fx && w) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps), ...fx });
+    }
+  });
+  // Outro: Whoosh hinein, Schlussakkord der Musik (Cue M02), wenn alle in der Totale feiern; der Loop blendet davor aus
+  const o = starts[starts.length - 1];
+  const oClip = story.voice?.[segs.length - 1];
+  cues.push({ at: o - 6, sfx: "whoosh", vol: 0.12 }, { at: o + (oClip ? lead + Math.round(oClip.duration * 0.55 * fps) : Math.round(segs[segs.length - 1] / 2)), sfx: "button", vol: 0.6 });
+  return cues.filter((c) => c.at >= 0);
+};
+
+/** Zeiträume (absolute Frames), in denen Tim spricht */
+const voiceSpans = (story: Story, segs: number[], fps: number, lead: number) =>
+  (story.voice ?? []).flatMap((v, i) => {
+    if (!v.words.length) return [];
+    const s = segs.slice(0, i).reduce((a, b) => a + b, 0) + lead;
+    return [[s + v.words[0].start * fps, s + v.words[v.words.length - 1].end * fps] as const];
+  });
+
+const Music: React.FC<{ spans: (readonly [number, number])[]; end: number; cue: string }> = ({ spans, end, cue }) => {
+  const f = useCurrentFrame();
+  // Abstand zum nächsten Sprech-Abschnitt -> weich zwischen "oben" und "abgesenkt"
+  const d = Math.min(...spans.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)), Infinity);
+  const x = Math.min(1, d / DUCK_RAMP); // 0 = Tim spricht, 1 = Pause
+  const level = (MUSIC_DUCK + (MUSIC_UP - MUSIC_DUCK) * x) * interpolate(f, [0, 20, end - 12, end + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <Audio src={staticFile(`music/${cue}-bed.wav`)} loop volume={level} />;
+};
+
+export const SoundLayer: React.FC<{ story: Story; segs: number[]; lead: number }> = ({ story, segs, lead }) => {
+  const { fps, durationInFrames } = useVideoConfig();
+  const cues = planCues(story, segs, fps, lead);
+  return (
+    <>
+      <Music cue={musicOf(story)} spans={voiceSpans(story, segs, fps, lead)} end={cues.find((c) => c.sfx === "button")?.at ?? durationInFrames} />
+      {cues.map((c, i) => (
+        <Sequence key={i} from={c.at} layout="none" name={`SFX ${c.sfx}`}>
+          <Audio src={staticFile(`sfx/${c.sfx}.wav`)} volume={c.vol} />
+        </Sequence>
+      ))}
+    </>
+  );
+};

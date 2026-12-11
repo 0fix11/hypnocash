@@ -1,0 +1,46 @@
+import React from "react";
+import { ActionsSheet, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
+import { Composition } from "remotion";
+import { RankingVideo, totalFrames } from "./RankingVideo";
+import { CastSheet } from "./CastSheet";
+import { Avatar, Banner } from "./Avatar";
+import { CastDemo, castDemoFrames } from "./CastDemo";
+import { VoiceDemo, voiceDemoFrames } from "./VoiceDemo";
+import sample from "../data/sample-ranking.json";
+import sampleStory from "../data/sample-story.json";
+import { StoryVideo, calculateStoryMetadata } from "./story/StoryVideo";
+import type { Story } from "../pipeline/story-schema";
+import type { Ranking } from "../pipeline/schema";
+
+export const Root: React.FC = () => (
+  <>
+    <Composition
+      id="Ranking"
+      component={RankingVideo}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={totalFrames}
+      defaultProps={{ ranking: sample as Ranking }}
+    />
+    <Composition
+      id="Story"
+      component={StoryVideo}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={300}
+      calculateMetadata={calculateStoryMetadata}
+      defaultProps={{ story: sampleStory as Story }}
+    />
+    <Composition id="Banner" component={Banner} width={2560} height={1440} fps={30} durationInFrames={1} />
+    <Composition id="Avatar" component={Avatar} width={800} height={800} fps={30} durationInFrames={1} />
+    <Composition id="Cast" component={CastSheet} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="CastDemo" component={CastDemo} width={1080} height={1920} fps={30} durationInFrames={castDemoFrames} />
+    <Composition id="VoiceDemo" component={VoiceDemo} width={1080} height={1920} fps={30} durationInFrames={voiceDemoFrames} />
+    <Composition id="SetsSheet" component={SetsSheet} width={1080} height={1920} fps={30} durationInFrames={60} />
+    <Composition id="PropsSheet" component={PropsSheet} width={1080} height={1520} fps={30} durationInFrames={60} />
+    <Composition id="ActionsSheet" component={ActionsSheet} width={1080} height={3840} fps={30} durationInFrames={150} />
+    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={1760} fps={30} durationInFrames={1} />
+  </>
+);

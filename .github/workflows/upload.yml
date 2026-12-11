@@ -1,0 +1,44 @@
+# Upload nach ofix' Freigabe: erst das Video aus "Video bauen" ansehen, dann diesen Workflow starten.
+# Start: GitHub > Actions > "Video hochladen" > Run workflow.
+name: Video hochladen
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run-ID des Laufs 'Video bauen' (Zahl aus der Adresse .../actions/runs/<ID>)"
+        required: true
+      publish_at:
+        description: "Veröffentlichung, z. B. 2026-12-12T21:00:00+01:00 (oder private)"
+        required: true
+        default: private
+
+permissions:
+  actions: read   # Artefakt aus einem anderen Lauf holen
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: video
+          path: runs
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: YouTube-Zugang aus den Secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$YT_CLIENT_SECRET" > secrets/client_secret.json
+          printf '%s' "$YT_TOKEN" > secrets/youtube-token.json
+      - name: Hochladen
+        env:
+          PUBLISH_AT: ${{ inputs.publish_at }}
+        run: npm run yt:upload -- "$(ls -d runs/*/ | head -1)" "$PUBLISH_AT"

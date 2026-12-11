@@ -1,0 +1,13 @@
+node_modules/
+.env
+runs/
+inbox/*
+!inbox/.gitkeep
+out/
+*.log
+secrets/
+.venv-tts/
+.venv-chatterbox/
+.venv-cb/
+.venv*/
+.claude/settings.local.json

@@ -1,0 +1,33 @@
+{
+  "name": "hypnocash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "models": "tsx pipeline/list-models.ts",
+    "reel": "tsx pipeline/make-reel.ts",
+    "story": "tsx pipeline/make-story.ts",
+    "studio": "remotion studio video/index.ts",
+    "yt:login": "tsx pipeline/yt-cli.ts login",
+    "yt:whoami": "tsx pipeline/yt-cli.ts whoami",
+    "yt:upload": "tsx pipeline/yt-cli.ts upload"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@googleapis/youtube": "^40.1.0",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "dotenv": "^18.0.10",
+    "google-auth-library": "^11.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

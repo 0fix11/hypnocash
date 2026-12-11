@@ -1,0 +1,101 @@
+{
+  "skills": {
+    "editing-montage": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "5e6f3c8de82eb36e461bf875064d997e40d2eb8ff29ad910f6a58446512811b7",
+      "installMode": "copy",
+      "skillPath": "skills/production/post-production/editing-montage/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "hook-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058",
+      "installMode": "copy",
+      "skillPath": "skills/hook-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "kokoro-tts": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "e04cc0970f4cb4ab9c1474243ca6a5dea89e094a5b977833a2e53e9e33b163c8",
+      "installMode": "copy",
+      "skillPath": "skills/providers/text-to-speech/kokoro-tts/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f",
+      "installMode": "copy",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github"
+    },
+    "music-supervision-scoring": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "105f52016c858f69104ea3a11cd97f3fa5a91afac6736d5ecd816910612ff665",
+      "installMode": "copy",
+      "skillPath": "skills/production/audio-craft/music-supervision-scoring/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "performance-direction": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "adfa5521fed198c52fcf8d9e9048564559b75f3f7ec740447105e9e2620901bc",
+      "installMode": "copy",
+      "skillPath": "skills/production/creative-direction/performance-direction/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "a3fa3a2e4dec900c3d77face87276c75888da901cf65f4c3ce5581ce7880f521",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "resemble-chatterbox": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "2e83a6ac2632f858de0519b46c59a5ba492eff6bda911d340fa7ad6123163873",
+      "installMode": "copy",
+      "skillPath": "skills/providers/text-to-speech/resemble-chatterbox/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "installMode": "copy",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "shot-composition": {
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "computedHash": "a2d2e603a077f879bcaacd696e5cef5a4b62b1f0fc4d21ecf5e446466b7bfdb4",
+      "installMode": "copy",
+      "skillPath": "skills/shot-composition/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "storytelling-and-narrative": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f06207b9ad8c60a9fed1309e39a333b0723c782b8c4c3ffb52252084363cc1b8",
+      "installMode": "copy",
+      "skillPath": "skills/storytelling-and-narrative/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "svg-character-animation": {
+      "commit": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+      "computedHash": "f97194f882d070bb45b0f75730944ed166a885c143883d595e433da81f1ccf69",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/svg-character-animation/SKILL.md",
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

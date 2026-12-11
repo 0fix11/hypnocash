@@ -1,0 +1,56 @@
+# Video bauen in der Cloud (GitHub Actions), ohne Upload.
+# Start: GitHub > Actions > "Video bauen" > Run workflow. Ergebnis: Artefakt "video" (final.mp4, upload.md, story.json).
+name: Video bauen
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Fertige Story aus dem Repo, z. B. stories/toy-story-2.en.json (leer = Gemini schreibt nach Thema)"
+        required: false
+      topic:
+        description: "Thema für Gemini, z. B. 'Die Hard: the role had to be offered to Frank Sinatra first'"
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: "requirements-*.txt" }
+      # Arial Black / Impact wie unter Windows (Schrift der Untertitel). Installiert Microsofts Core-Fonts und nimmt deren EULA an.
+      - name: Schriften
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update && sudo apt-get install -y ttf-mscorefonts-installer && fc-cache -f
+      - name: Python-Umgebungen
+        run: |
+          python -m venv .venv-cb && .venv-cb/bin/pip install -r requirements-cb.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m venv .venv-tts && .venv-tts/bin/pip install -r requirements-tts.txt
+      - name: Modelle aus dem Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/whisper
+          key: models-v1
+      - run: npm ci
+      - name: Video bauen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORY: ${{ inputs.story }}
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npm run story -- "$TOPIC"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            runs/*/final.mp4
+            runs/*/story.json
+            runs/*/ranking.json
+            runs/*/upload.md
+          retention-days: 14

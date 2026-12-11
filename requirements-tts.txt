@@ -1,0 +1,5 @@
+# Mastering (pipeline/master.py) und Ton-Erzeugung (pipeline/sfx.py)
+numpy
+scipy
+soundfile==0.14.0
+pyloudnorm==0.2.0

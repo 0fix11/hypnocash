@@ -1,0 +1,246 @@
+{
+  "lang": "en",
+  "movie": "Toy Story 2",
+  "year": 1999,
+  "music": "tense",
+  "hook": "Someone deleted Toy Story 2.",
+  "scenes": [
+    {
+      "narration": "Pixar is deep into making the sequel. Every character and every shot lives on one shared system.",
+      "caption": "ONE SHARED SYSTEM",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "toy",
+          "label": "toys",
+          "action": "appear",
+          "place": "ground",
+          "cue": "character"
+        }
+      ]
+    },
+    {
+      "narration": "Then someone runs one wrong command, and it starts erasing the files.",
+      "caption": "ONE WRONG COMMAND",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "project files",
+          "action": "delete",
+          "place": "ground",
+          "cue": "erasing"
+        }
+      ]
+    },
+    {
+      "narration": "Characters start vanishing. About 90 percent of the film is gone!",
+      "caption": "90% GONE",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "toy",
+          "label": "toys",
+          "action": "vanish",
+          "place": "ground",
+          "cue": "vanishing"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: the backups are broken too. Months of work could be lost for good!",
+      "caption": "BACKUPS BROKEN",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Then supervising technical director Galyn Susman spoke up. Working from home with her baby, she had a copy.",
+      "caption": "A COPY AT HOME",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "home computer",
+          "action": "appear",
+          "place": "ground",
+          "cue": "copy"
+        }
+      ]
+    },
+    {
+      "narration": "They wrapped her computer in blankets, strapped it in with seatbelts and drove back slowly!",
+      "caption": "HANDLE WITH CARE",
+      "setting": "night_road",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "home computer",
+          "action": "wrap",
+          "place": "ground",
+          "cue": "wrapped"
+        },
+        {
+          "kind": "car",
+          "label": "car",
+          "action": "pickup",
+          "place": "ground",
+          "cue": "strapped"
+        }
+      ]
+    },
+    {
+      "narration": "Most files were saved... then Pixar tossed almost all the animation and redid it in nine months?!",
+      "caption": "REDONE IN 9 MONTHS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Oren Jacob",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Galyn Susman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "story",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "tossed"
+        },
+        {
+          "kind": "clock",
+          "label": "deadline",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "months"
+        }
+      ]
+    }
+  ],
+  "outro": "So it got deleted twice. And the first time?",
+  "sources": [
+    "https://thenextweb.com/news/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good (Matthew Panzarino, The Next Web, 2012, interview with Oren Jacob)",
+    "https://www.huffpost.com/entry/how-toy-story-2-was-delet_b_6607164",
+    "https://www.slashfilm.com/606595/the-massive-mistake-that-nearly-destroyed-toy-story-2",
+    "https://en.wikipedia.org/wiki/Toy_Story_2"
+  ],
+  "youtube": {
+    "title": "How Toy Story 2 Got Deleted Twice #shorts",
+    "description": "During production, a stray delete command wiped about 90 percent of Toy Story 2's files, and the backups had failed. A copy on supervising technical director Galyn Susman's home computer saved most of the work. Then Pixar rewrote the story and redid almost all the animation in about nine months anyway. Would you have trusted the backups? #ToyStory2 #Pixar #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "Toy Story 2",
+      "Pixar",
+      "Galyn Susman",
+      "Oren Jacob",
+      "behind the scenes",
+      "movie facts",
+      "animation history",
+      "data loss"
+    ]
+  }
+}

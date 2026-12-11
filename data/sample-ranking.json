@@ -1,0 +1,14 @@
+{
+  "topic": "Movie stunts that would kill you in real life",
+  "hook": "Hollywood lied to you about these 5 stunts",
+  "items": [
+    {"rank": 5, "name": "Jumping onto a moving train", "fact": "At 60 mph, landing on a train roof hits like falling from 12 metres.", "stat": "60 mph", "emoji": "🚆"},
+    {"rank": 4, "name": "Hiding behind a car door", "fact": "Most bullets go straight through a normal car door.", "stat": "~1 mm steel", "emoji": "🚗"},
+    {"rank": 3, "name": "Holding your breath for minutes", "fact": "Untrained people usually manage about 30 to 90 seconds.", "stat": "30–90 s", "emoji": "🫁"},
+    {"rank": 2, "name": "Jumping out of an explosion", "fact": "The shock wave can injure your lungs before the fire reaches you.", "stat": "Shock wave", "emoji": "💥"},
+    {"rank": 1, "name": "Skyscraper jump into a pool", "fact": "From 100 metres, water feels almost like concrete.", "stat": "~160 km/h", "emoji": "🏙️"}
+  ],
+  "outro": "Which stunt would you survive?",
+  "sources": ["Beispieldaten ohne geprüfte Quellen – nur zum Testen der Vorlage"],
+  "youtube": {"title": "5 Movie Stunts That Would Kill You In Real Life #shorts", "description": "Test video.", "tags": ["movies", "stunts", "shorts"]}
+}

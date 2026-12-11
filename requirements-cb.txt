@@ -1,0 +1,6 @@
+# Stimme (pipeline/tts_cb.py): Chatterbox + Whisper-Prüfung. Torch als CPU-Version: --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0
+torchaudio==2.6.0
+chatterbox-tts==0.1.7
+openai-whisper==20250625
+num2words==0.5.14

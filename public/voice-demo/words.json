@@ -1,0 +1,119 @@
+{
+ "voice": "am_fenrir:0.5+am_puck:0.5",
+ "speed": 1.15,
+ "pitch": 2.0,
+ "emotion": 0.8,
+ "duration": 10.277,
+ "words": [
+  {
+   "word": "Wait",
+   "start": 0.187,
+   "end": 0.723
+  },
+  {
+   "word": "what",
+   "start": 1.275,
+   "end": 1.682
+  },
+  {
+   "word": "Jaws",
+   "start": 2.116,
+   "end": 2.291
+  },
+  {
+   "word": "almost",
+   "start": 2.291,
+   "end": 2.526
+  },
+  {
+   "word": "never",
+   "start": 2.526,
+   "end": 2.69
+  },
+  {
+   "word": "happened",
+   "start": 2.69,
+   "end": 3.305
+  },
+  {
+   "word": "The",
+   "start": 3.664,
+   "end": 3.731
+  },
+  {
+   "word": "giant",
+   "start": 3.731,
+   "end": 3.987
+  },
+  {
+   "word": "mechanical",
+   "start": 3.987,
+   "end": 4.499
+  },
+  {
+   "word": "shark",
+   "start": 4.499,
+   "end": 4.8
+  },
+  {
+   "word": "nicknamed",
+   "start": 4.867,
+   "end": 5.29
+  },
+  {
+   "word": "Bruce",
+   "start": 5.29,
+   "end": 5.58
+  },
+  {
+   "word": "sank",
+   "start": 5.635,
+   "end": 6.225
+  },
+  {
+   "word": "On",
+   "start": 6.626,
+   "end": 6.782
+  },
+  {
+   "word": "day",
+   "start": 6.782,
+   "end": 6.96
+  },
+  {
+   "word": "one",
+   "start": 6.96,
+   "end": 7.473
+  },
+  {
+   "word": "Can",
+   "start": 7.881,
+   "end": 7.991
+  },
+  {
+   "word": "you",
+   "start": 7.991,
+   "end": 8.062
+  },
+  {
+   "word": "believe",
+   "start": 8.062,
+   "end": 8.344
+  },
+  {
+   "word": "that",
+   "start": 8.344,
+   "end": 8.806
+  },
+  {
+   "word": "Classic",
+   "start": 9.191,
+   "end": 9.499
+  },
+  {
+   "word": "Bruce",
+   "start": 9.499,
+   "end": 10.032
+  }
+ ]
+}
