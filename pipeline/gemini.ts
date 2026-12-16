@@ -56,9 +56,9 @@ export async function withRetry<T>(call: (model: string) => Promise<T>): Promise
 }
 
 export async function writeStory(topic: string): Promise<import("./story-schema.ts").Story> {
-  const { storyJsonSchema } = await import("./story-schema.ts");
+  const { storyJsonSchema, genPropPrompt } = await import("./story-schema.ts");
   const ai = geminiClient();
-  const system = readFileSync(new URL("../agents/story-autor.md", import.meta.url), "utf8");
+  const system = readFileSync(new URL("../agents/story-autor.md", import.meta.url), "utf8") + genPropPrompt();
   const res = await withRetry((m) => ai.models.generateContent({
     model: m,
     contents: `Movie story: ${topic}`,

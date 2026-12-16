@@ -1,16 +1,17 @@
 // Datenformat für "The true stories behind famous movies": Gemini liefert Geschichte + Storyboard.
+import { GEN } from "../video/story/gen/index.ts"; // KI-Requisiten (pipeline/build-prop.ts)
 import { PROP_RULES } from "../video/story/Props.tsx"; // erlaubte Aktion/Ort je Requisite (Szenerie pflegt die Liste)
 export const WHO = ["tim", "bruno", "pip"] as const;
-export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa"] as const;
+export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa", "fedora"] as const;
 /** Kostüm pro Figur und Szene (video/characters/Cast.tsx): winter = Mütze + Schal, suit = Anzug + Krawatte, santa = Weihnachtsmann */
-export const OUTFITS = ["default", "winter", "suit", "santa", "cardigan"] as const;
+export const OUTFITS = ["default", "winter", "suit", "santa", "cardigan", "artist"] as const;
 export const ACTIONS = ["talk", "point", "shocked", "celebrate", "idle"] as const;
-export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "clock", "calendar", "trophy", "robot", "popcorn", "explosion", "script", "question", "music", "stamp", "paint_can", "bill", "computer", "car", "toy"] as const;
+export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "clock", "calendar", "trophy", "robot", "popcorn", "explosion", "script", "question", "music", "stamp", "paint_can", "bill", "computer", "car", "toy", "air_cushion", "tv", "storyboard_book", "stopwatch", "armor", "cereal_box", "snow_machine"] as const;
 /** Was die Requisite tut: startet, wenn Tim das Stichwort (cue) sagt. Zeichnung in video/story/Props.tsx (Szenerie). */
-export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup"] as const;
+export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup", "drop", "switch_on", "slam", "count", "deny", "assemble", "spray"] as const;
 /** Wo die Requisite ist: im Wasser, auf dem Boden, in der Hand einer Figur (holder) oder frei (nur explosion/question/music) */
 export const PLACES = ["water", "ground", "hand", "air"] as const;
-export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road"] as const;
+export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema"] as const;
 
 export type CastInScene = {
   who: (typeof WHO)[number];
@@ -32,7 +33,7 @@ export type Scene = { narration: string; caption: string; setting: (typeof SETTI
 /** Erzählstimme eines Abschnitts (aus pipeline/tts.py): Datei relativ zum Run-Ordner, Wort-Zeiten in Sekunden */
 export type VoiceClip = { file: string; duration: number; words: { word: string; start: number; end: number }[] };
 export const LANGS = ["en", "de"] as const;
-export const MUSIC = ["adventure", "christmas", "tense"] as const;
+export const MUSIC = ["adventure", "christmas", "tense", "epic"] as const;
 /** Pflicht-Hinweis am Ende der YouTube-Beschreibung, je Sprache */
 export const DISCLAIMER = { en: "Characters are cartoon dramatizations.", de: "Die Figuren sind gezeichnete Nachstellungen." } as const;
 export type Story = {
@@ -87,9 +88,9 @@ export const storyJsonSchema = {
             items: {
               type: "object",
               properties: {
-                kind: { type: "string", enum: PROPS },
+                kind: { type: "string", enum: [...PROPS, ...Object.keys(GEN)] },
                 label: str(14),
-                action: { type: "string", enum: PROP_ACTIONS },
+                action: { type: "string", enum: [...new Set([...PROP_ACTIONS, ...Object.values(GEN).flatMap((g) => Object.keys(g.actions))])] },
                 place: { type: "string", enum: PLACES },
                 holder: { type: "string", enum: WHO },
                 cue: str(20),
@@ -154,3 +155,9 @@ export function validateStory(s: Story): string[] {
 
 /** Sekunden pro Szene: Lesetempo ohne Ton ca. 2,1 Wörter/s plus Zeit zum Hinschauen */
 export const sceneSeconds = (sc: Scene) => Math.max(4.5, sc.narration.split(/\s+/).length / 2.1 + 1.5);
+
+/** Zeilen fürs Story-Prompt: KI-Requisiten im selben Format wie die Liste in agents/story-autor.md */
+export const genPropPrompt = () => {
+  const g = Object.values(GEN);
+  return g.length ? `\n\nMore props you may use (same rules):\n${g.map((x) => `  - ${x.kind}: ${Object.keys(x.actions).join(", ")} | ${x.places.join(", ")} (${x.desc})`).join("\n")}\n` : "";
+};

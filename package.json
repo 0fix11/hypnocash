@@ -6,6 +6,7 @@
     "models": "tsx pipeline/list-models.ts",
     "reel": "tsx pipeline/make-reel.ts",
     "story": "tsx pipeline/make-story.ts",
+    "prop": "tsx pipeline/build-prop.ts",
     "studio": "remotion studio video/index.ts",
     "yt:login": "tsx pipeline/yt-cli.ts login",
     "yt:whoami": "tsx pipeline/yt-cli.ts whoami",

@@ -1,0 +1,220 @@
+{
+  "lang": "en",
+  "movie": "It's a Wonderful Life",
+  "year": 1946,
+  "music": "christmas",
+  "hook": "It's a Wonderful Life lost money.",
+  "scenes": [
+    {
+      "narration": "Old movie snow was often cornflakes, so loud underfoot that dialogue had to be re-recorded!",
+      "caption": "CRUNCHY SNOW",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Russell Shearman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "cornflakes",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "cornflakes"
+        }
+      ]
+    },
+    {
+      "narration": "So the effects team invented quiet snow from foam, soap, sugar and water. It even won a technical award!",
+      "caption": "NEW FAKE SNOW",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Russell Shearman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "new snow",
+          "action": "spray",
+          "place": "ground",
+          "cue": "snow"
+        },
+        {
+          "kind": "trophy",
+          "label": "Tech award",
+          "action": "appear",
+          "place": "ground",
+          "cue": "award"
+        }
+      ]
+    },
+    {
+      "narration": "Then the film came out. Despite five Oscar nominations, it lost $525,000 for its distributor, RKO!",
+      "caption": "LOST $525,000",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "RKO boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "box office",
+          "action": "fall",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "$525"
+        }
+      ]
+    },
+    {
+      "narration": "Years later came the twist... in 1974 its copyright was not renewed, so it fell into the public domain?!",
+      "caption": "PUBLIC DOMAIN",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "RKO boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "idle"
+        },
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "1974",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "1974"
+        }
+      ]
+    },
+    {
+      "narration": "Suddenly TV stations could show it without licensing fees, and they played it every holiday season!",
+      "caption": "EVERY CHRISTMAS",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "TV viewer",
+          "hat": "none",
+          "outfit": "santa",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "TV",
+          "action": "switch_on",
+          "place": "ground",
+          "cue": "TV"
+        }
+      ]
+    },
+    {
+      "narration": "That's how a money-losing flop became one of the most-loved Christmas movies of all time.",
+      "caption": "CHRISTMAS CLASSIC",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "TV viewer",
+          "hat": "none",
+          "outfit": "santa",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Frank Capra",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "classic",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Christmas"
+        }
+      ]
+    }
+  ],
+  "outro": "Hard to believe, because when it came out,",
+  "sources": [
+    "https://blogs.loc.gov/copyright/2017/12/its-a-wonderful-life/",
+    "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life",
+    "https://en.wikipedia.org/wiki/Russell_Shearman",
+    "https://www.mentalfloss.com/article/90135/how-its-wonderful-life-went-box-office-dud-accidental-christmas-tradition"
+  ],
+  "youtube": {
+    "title": "How a Box Office Flop Became a Christmas Classic #shorts",
+    "description": "It's a Wonderful Life was nominated for five Oscars but lost $525,000 for its distributor RKO. RKO's effects team even invented a new, quiet fake snow that won a technical award. In 1974 its copyright was not renewed, TV stations could air it without licensing fees and played it every holiday season, and it became a classic. Since 1993 the rights are enforced again. What's your must-watch Christmas movie? #ItsAWonderfulLife #ChristmasMovie #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "It's a Wonderful Life",
+      "Frank Capra",
+      "James Stewart",
+      "Christmas movie",
+      "classic movies",
+      "behind the scenes",
+      "movie facts",
+      "public domain"
+    ]
+  }
+}

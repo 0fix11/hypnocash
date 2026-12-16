@@ -1,0 +1,205 @@
+{
+  "lang": "en",
+  "movie": "Iron Man",
+  "year": 2008,
+  "music": "adventure",
+  "hook": "Marvel said no to Robert Downey Jr. Several times.",
+  "scenes": [
+    {
+      "narration": "Marvel is making its very first self-financed movie, starring a lesser-known hero: Iron Man.",
+      "caption": "MARVEL'S FIRST",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Marvel executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "movie"
+        }
+      ]
+    },
+    {
+      "narration": "Director Jon Favreau wants Robert Downey Jr. But after his past drug problems, many saw him as uninsurable.",
+      "caption": "TOO RISKY?",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "DENIED",
+          "action": "deny",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "uninsurable"
+        }
+      ]
+    },
+    {
+      "narration": "Favreau later said he was told no several times. He kept pushing, and Marvel finally said yes!",
+      "caption": "FINALLY: YES",
+      "setting": "workshop",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Robert Downey Jr.",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "YES",
+          "action": "stamp",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "yes"
+        }
+      ]
+    },
+    {
+      "narration": "Then filming began without a finished script... so many scenes were worked out and improvised on set?!",
+      "caption": "NO FINISHED SCRIPT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Downey Jr.",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "script",
+          "action": "fall",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "script"
+        }
+      ]
+    },
+    {
+      "narration": "Iron Man made over $585 million and kicked off the whole Marvel Cinematic Universe!",
+      "caption": "OVER $585 MILLION",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Downey Jr.",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "box office",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "$585"
+        },
+        {
+          "kind": "armor",
+          "label": "armor",
+          "action": "assemble",
+          "place": "ground",
+          "cue": "Iron"
+        }
+      ]
+    }
+  ],
+  "outro": "Not bad, considering that at first,",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+    "https://www.gamesradar.com/kevin-feige-says-casting-robert-downey-jr-for-iron-man-was-the-biggest-risk-and-the-most-important-thing",
+    "https://www.slashfilm.com/557281/iron-man-revisited",
+    "https://www.boxofficemojo.com/title/tt0371746/"
+  ],
+  "youtube": {
+    "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
+    "description": "Jon Favreau wanted Robert Downey Jr. for Marvel's first self-financed film, but after his past drug problems many saw him as uninsurable, and Favreau said he was told no several times. Filming began without a finished script, so many scenes were improvised. Iron Man made over $585 million and launched the Marvel Cinematic Universe. Who else could have played Tony Stark? #IronMan #Marvel #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "Iron Man",
+      "Robert Downey Jr.",
+      "Jon Favreau",
+      "Marvel",
+      "MCU",
+      "Kevin Feige",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}

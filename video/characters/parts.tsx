@@ -6,9 +6,9 @@ export const OUT = "#161616";
 export const SW = 7;
 
 export type Expr = "smug" | "happy" | "shocked";
-export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa";
+export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora";
 /** Kostüm über der Grundkleidung (eigene Rig-Teile "costume" und "scarf") */
-export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan";
+export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist";
 
 const line = { stroke: OUT, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 export const outlined = (fill: string) => ({ fill, ...line });
@@ -155,6 +155,15 @@ export const HatShape: React.FC<{ hat: Hat }> = ({ hat }) => {
           <path d="M-30 -60 Q0 -90 40 -88" stroke="#E0574F" strokeWidth={8} fill="none" strokeLinecap="round" />
           <rect x={-70} y={-30} width={140} height={34} rx={16} {...outlined("#FFFFFF")} />
           <circle cx={92} cy={-36} r={20} {...outlined("#FFFFFF")} />
+        </g>
+      );
+    case "fedora": // Filzhut mit Delle und Band (60er-Star)
+      return (
+        <g>
+          <path d="M-104 -2 Q-60 -26 0 -24 Q60 -26 104 -2 Q60 14 0 12 Q-60 14 -104 -2 Z" {...outlined("#4A4038")} />
+          <path d="M-58 -14 Q-62 -70 -36 -84 Q-10 -74 0 -86 Q12 -74 36 -84 Q62 -70 58 -14 Q0 -4 -58 -14 Z" {...outlined("#5B4F45")} />
+          <path d="M-56 -30 Q0 -18 56 -30 L58 -14 Q0 -4 -58 -14 Z" fill="#1E1A17" />
+          <path d="M-24 -74 Q0 -60 24 -74" stroke="#3B332C" strokeWidth={6} fill="none" strokeLinecap="round" />
         </g>
       );
     default:

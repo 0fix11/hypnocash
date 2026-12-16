@@ -44,9 +44,9 @@ const Paw: React.FC<{ x: number; y: number; fill: string; point?: boolean }> = (
 );
 
 /* ================= Kostüme (eigene Rig-Teile "costume" über dem Körper, "scarf" unter dem Kopf) ================= */
-const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1";
+const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6";
 /** Ärmelfarbe passend zum Kostüm */
-const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : base);
+const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : base);
 /** Hut: ausdrücklicher Hut gewinnt, sonst bringt das Kostüm seine Mütze mit */
 const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : "none");
 
@@ -54,6 +54,25 @@ type Fit = { torso: string; neck: [number, number]; bottom: number; w: number };
 const Costume: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { torso, neck: [nx, ny], bottom, w } }) => {
   const id = useId().replace(/:/g, "");
   const h = bottom - ny;
+  if (pose.outfit === "artist") {
+    // Malerkittel: weit, mit Farbklecksen, Pinsel in der Brusttasche
+    const dots: [number, number, string][] = [[-0.5, 0.25, "#D7263D"], [0.35, 0.4, "#2E86DE"], [-0.2, 0.62, "#F2C230"], [0.5, 0.78, "#4F7A4A"], [-0.55, 0.85, "#8C6BB1"], [0.1, 0.2, "#F28C28"]];
+    return (
+      <g>
+        <Part d={torso} fill={SMOCK} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          {dots.map(([dx, dy, c], i) => <path key={i} d={`M${nx + dx * w} ${ny + dy * h} m-12 0 q4 -12 14 -8 q12 -2 10 10 q4 10 -8 12 q-14 4 -16 -6 Z`} fill={c} opacity={0.9} />)}
+          <path d={`M${nx - w * 0.18} ${ny - 4} L${nx} ${ny + 26} L${nx + w * 0.18} ${ny - 4}`} fill="#fff" stroke={OUT} strokeWidth={3} />
+          <rect x={nx + w * 0.22} y={ny + h * 0.28} width={40} height={34} rx={5} fill={darken(SMOCK, 0.9)} stroke={OUT} strokeWidth={3} />
+          <path d={`M${nx + w * 0.22 + 12} ${ny + h * 0.28 + 6} l10 -40`} stroke="#8B5A2B" strokeWidth={7} strokeLinecap="round" />
+          <path d={`M${nx + w * 0.22 + 22} ${ny + h * 0.28 - 34} l4 -12`} stroke="#D7263D" strokeWidth={9} strokeLinecap="round" />
+          <path d={`M${nx - w} ${bottom - 14} H${nx + w}`} stroke={darken(SMOCK, 0.8)} strokeWidth={5} />
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+      </g>
+    );
+  }
   if (pose.outfit === "cardigan") {
     return (
       <g>

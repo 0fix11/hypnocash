@@ -15,13 +15,20 @@ const MUSIC_UP = 0.28, MUSIC_DUCK = 0.13, DUCK_RAMP = 10;
 
 const MAX_BOINGS = 2;
 
-// Musik pro Video: story.music ("adventure" = Standard, "christmas" = Weihnachten, "tense" = Spannung mit Erleichterung), Dateien aus pipeline/sfx.py
+// Musik pro Video: story.music ("adventure" = Standard, "christmas" = Weihnachten, "tense" = Spannung mit Erleichterung, "epic" = Weltraum), Dateien aus pipeline/sfx.py
 const musicOf = (story: Story) => (story as { music?: string }).music ?? "adventure";
 
 // Requisiten-Aktion -> Soundeffekt, genau auf dem Stichwort (cue) im gesprochenen Satz
-const PROP_SFX: Record<string, { sfx: string; vol: number }> = {
+// off = Frames nach dem Stichwort, an denen das Ereignis passiert (Werte von der Szenerie-Sitzung, 16.12.)
+const PROP_SFX: Record<string, { sfx: string; vol: number; off?: number }> = {
   stamp: { sfx: "stamp", vol: 0.45 }, tear_off: { sfx: "tear_off", vol: 0.35 }, swing: { sfx: "swing", vol: 0.3 }, fly: { sfx: "fly", vol: 0.3 },
   delete: { sfx: "delete", vol: 0.35 }, vanish: { sfx: "vanish", vol: 0.35 }, wrap: { sfx: "wrap", vol: 0.3 }, drive: { sfx: "drive", vol: 0.25 },
+  pickup: { sfx: "drive", vol: 0.25, off: -30 }, // Auto fährt 30 Frames vor dem Stichwort vor
+  drop: { sfx: "drop", vol: 0.45, off: 16 }, switch_on: { sfx: "switch_on", vol: 0.35 }, slam: { sfx: "slam", vol: 0.45, off: 10 },
+  count: { sfx: "count", vol: 0.35 }, deny: { sfx: "stamp", vol: 0.45, off: 6 }, assemble: { sfx: "assemble", vol: 0.4 },
+  spray: { sfx: "spray", vol: 0.3 },
+  // Requisite:Aktion geht vor reiner Aktion (spill: Flocken knirschen, Geld klimpert, Rest bleibt still)
+  "cereal_box:spill": { sfx: "spill", vol: 0.35 }, "money_bag:spill": { sfx: "coins", vol: 0.25 },
 };
 
 /** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
@@ -43,9 +50,9 @@ export const planCues = (story: Story, segs: number[], fps: number, lead: number
   story.scenes.forEach((sc, i) => {
     const clip = story.voice?.[i + 1];
     for (const p of sc.props ?? []) {
-      const fx = PROP_SFX[p.action as string];
+      const fx = PROP_SFX[`${p.kind}:${p.action}`] ?? PROP_SFX[p.action as string];
       const w = fx && clip?.words.find((x) => cueWord(x.word) === cueWord(p.cue ?? ""));
-      if (fx && w) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps), ...fx });
+      if (fx && w) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps) + (fx.off ?? 0), sfx: fx.sfx, vol: fx.vol });
     }
   });
   // Outro: Whoosh hinein, Schlussakkord der Musik (Cue M02), wenn alle in der Totale feiern; der Loop blendet davor aus

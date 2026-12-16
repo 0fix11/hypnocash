@@ -217,7 +217,8 @@ const SceneTag: React.FC<{ text: string; n: number; total: number }> = ({ text, 
   const exit = interpolate(f, [IN + HOLD, IN + HOLD + 7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
   if (f < IN || exit >= 1) return null;
   const m = text.match(/^(.*?)(\$?)(\d[\d,]*)(.*)$/);
-  const num = m ? Number(m[3].replace(/,/g, "")) : NaN;
+  // Jahreszahlen (1970s, 2013) nicht hochzählen und nie mit Tausenderkomma schreiben
+  const num = m && !(!m[2] && /^(19|20)\d\d$/.test(m[3])) ? Number(m[3].replace(/,/g, "")) : NaN;
   const count = Math.round(num * interpolate(f, [IN + 4, IN + 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }));
   const wobble = Math.sin(f / 14) * 0.6; // Ambient: Band "atmet" leicht
   return (
@@ -239,7 +240,7 @@ const SceneTag: React.FC<{ text: string; n: number; total: number }> = ({ text, 
         {m && !Number.isNaN(num) ? (
           <>
             {m[1]}
-            <span style={{ color: "#FFD23F", fontSize: 76 }}>{m[2]}{count.toLocaleString("en-US")}</span>
+            <span style={{ color: "#FFD23F", fontSize: 76 }}>{m[2]}{m[2] || m[3].includes(",") ? count.toLocaleString("en-US") : count}</span>
             {m[4]}
           </>
         ) : (
@@ -275,7 +276,10 @@ const FilmStrip: React.FC<{ story: Story }> = ({ story }) => {
 /* ---------- Requisiten: Ort, Stichwort, Handlung ---------- */
 const placeOf = (p: PropInScene) => p.place ?? "air"; // alte Storys ohne Ort
 /** Steht die Haupt-Requisite am Boden oder im Wasser, rücken die Figuren zur Seite, sonst verdecken sie sie in der Totale */
-const hasGap = (scene: Scene) => ["ground", "water"].includes(placeOf((scene.props ?? [])[0] ?? ({} as PropInScene)));
+/** Höhepunkt-Requisiten am Boden: volle Größe, frei in der Lücke zwischen den Figuren (nie dahinter) */
+const isHero = (p: PropInScene) => placeOf(p) === "ground" && ((p.kind === "car" && p.action === "pickup") || (p.kind === "armor" && p.action === "assemble"));
+const hasGap = (scene: Scene) =>
+  ["ground", "water"].includes(placeOf((scene.props ?? [])[0] ?? ({} as PropInScene))) || (scene.props ?? []).slice(0, 2).some(isHero);
 
 /** Frame der Szene, an dem Tim das Stichwort sagt (Wort-Zeiten der Stimme; ohne Stimme geschätzt) */
 const cueFrame = (scene: Scene, p: PropInScene, clip: VoiceClip | undefined, fps: number) => {
@@ -306,7 +310,7 @@ const anchorOf = (scene: Scene, p: PropInScene, slot: number): [number, number] 
   switch (placeOf(p)) {
     case "water": return [slot ? (g.spot > 540 ? 260 : 820) : g.spot, waterY(scene.setting) ?? 960];
     case "ground":
-      if (p.kind === "car" && p.action === "pickup") return [g.spot, FLOOR_Y + 6]; // Auto hält genau beim Computer
+      if (isHero(p)) return [g.spot, FLOOR_Y + 6]; // Höhepunkt (Auto beim Computer, Rüstung) steht in der Lücke
       return slot ? [g.spot > 540 ? 300 : 800, FLOOR_Y + 120] : [g.spot, FLOOR_Y + 6]; // Unterkante steht auf der Bodenkante
     case "hand": {
       const [x, y] = handPoint(scene, p.holder ?? scene.cast[0].who);
@@ -324,7 +328,7 @@ const anchorOf = (scene: Scene, p: PropInScene, slot: number): [number, number] 
 };
 
 /** Größe der Requisite: das abholende Auto ist Hauptrequisite (volle Größe), sonst Slot 1 = kleines Extra */
-const slotOf = (p: PropInScene, i: number): 0 | 1 => (p.kind === "car" && p.action === "pickup" ? 0 : (i as 0 | 1));
+const slotOf = (p: PropInScene, i: number): 0 | 1 => (isHero(p) ? 0 : (i as 0 | 1));
 
 /** Auto holt den Computer ab (pickup): der Computer-Prop verschwindet genau, wenn das Auto ihn selbst zeichnet,
  *  und das Auto bekommt seinen Startpunkt (to), damit der Hüpfer nahtlos dort beginnt. */
@@ -364,7 +368,7 @@ const beatsOf = (scene: Scene, clip: VoiceClip | undefined, fps: number): Beat[]
     const view: Beat["view"] = p.action === "swing" || p.action === "fly" || p.action === "pickup" ? "wide" : placeOf(p) === "hand" && p.action === "appear" ? "medium" : "insert";
     // pickup: Auto fährt schon PICKUP_ARRIVE Frames vor dem Stichwort vor, also Totale ab dann (sonst fährt es durch die Nahaufnahme)
     const early = p.action === "pickup" ? PICKUP_ARRIVE : 0;
-    return { frame: cueFrame(scene, p, clip, fps) - early, len: (ACTION_LEN[p.action] ?? 30) + early, at: [c.x, c.y] as [number, number], prop: i, view, holder: placeOf(p) === "hand" ? p.holder : undefined, show };
+    return { frame: cueFrame(scene, p, clip, fps) - early, len: (ACTION_LEN[p.action] ?? 30) + early, at: [isHero(p) && p.action === "assemble" ? x : c.x, c.y] as [number, number], prop: i, view, holder: placeOf(p) === "hand" ? p.holder : undefined, show, hero: isHero(p) };
   }).sort((a, b) => a.frame - b.frame);
 
 /** Wann hält eine Figur etwas in der erhobenen Pfote? [von, bis, Stichwort-Frame]
@@ -386,7 +390,7 @@ const followAt = (scene: Scene, shot: Shot, f: number, clip: VoiceClip | undefin
   if (!p) return undefined;
   const [x, y] = anchorOf(scene, p, shot.beat);
   const c = actionFocus(p, { x, y }, f - cueFrame(scene, p, clip, fps), slotOf(p, shot.beat), fps, flyTo(scene, p));
-  return [c.x, c.y];
+  return [isHero(p) && p.action === "assemble" ? x : c.x, c.y]; // Rüstung: Kamera bleibt mittig drauf, fährt nur mit nach oben
 };
 
 /** Requisiten einer Ebene: Wasser gehört zur Hintergrund-Ebene (Parallaxe passt zum Meer), Hand vor den Figuren, Rest dahinter */

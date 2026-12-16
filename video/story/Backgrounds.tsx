@@ -952,6 +952,188 @@ const DEFS: Record<Scene["setting"], Def> = {
       </g>
     ),
   },
+
+  // Generisches Bürohochhaus bei Nacht (eigenes Design: blaues Glas, Kran, Weihnachtsdeko); kein echtes Gebäude
+  highrise: {
+    sky: ["#0C1230", "#3A2E5E"],
+    ground: "#3A3D48",
+    far: (t) => (
+      <g>
+        {stars(t, 30, 600)}
+        {[[60, 820, 140], [930, 760, 160], [260, 900, 110], [760, 880, 120]].map(([x, y, w], i) => (
+          <g key={i}>
+            <rect x={x - w / 2} y={y} width={w} height={1300 - y} fill="#1E2550" stroke="#141A3A" strokeWidth={4} />
+            {Array.from({ length: 12 }, (_, j) => <rect key={j} x={x - w / 2 + 14 + (j % 3) * (w / 3)} y={y + 20 + Math.floor(j / 3) * 60} width={w / 5} height={20} fill="#FFD27A" opacity={(i + j) % 4 ? 0.15 : 0.55} />)}
+          </g>
+        ))}
+        {/* das Hochhaus: schlanker Turm mit Glasfassade, oben Hubschrauberlandeplatz */}
+        <g>
+          <path d="M370 1300 V300 L420 250 H660 L710 300 V1300 Z" fill="#2B4C7E" stroke={OUT} strokeWidth={8} />
+          <path d="M540 250 V1300" stroke="#22406B" strokeWidth={10} />
+          {Array.from({ length: 16 }, (_, r) => Array.from({ length: 6 }, (_, c) => {
+            const lit = Math.sin(r * 7.3 + c * 3.1) > -0.2;
+            const party = r === 9; // eine Etage feiert: bunte Lichter
+            return <rect key={`${r}-${c}`} x={390 + c * 52} y={320 + r * 60} width={38} height={38} fill={party ? ["#FF6B6B", "#FFD23F", "#5FD35F", "#4DD0FF"][(c + Math.floor(t / 8)) % 4] : lit ? "#FFE7A0" : "#3A5C92"} opacity={party ? 0.95 : lit ? 0.75 : 1} />;
+          }))}
+          <path d="M380 860 Q540 880 700 860" stroke="#fff" strokeWidth={0} />
+          <Lights x1={376} y1={872} x2={704} y2={872} n={14} t={t} sag={10} />
+          <ellipse cx={540} cy={250} rx={130} ry={14} fill="#4A5670" stroke={OUT} strokeWidth={6} />
+          <text x={540} y={258} textAnchor="middle" fontFamily="Arial Black" fontSize={22} fill="#FFD23F">H</text>
+          <circle cx={430} cy={240} r={6} fill={Math.sin(t / 6) > 0 ? "#FF4D4D" : "#5A2020"} />
+          <circle cx={650} cy={240} r={6} fill={Math.sin(t / 6 + 3) > 0 ? "#FF4D4D" : "#5A2020"} />
+          {/* Kranz über dem Eingang */}
+          <circle cx={540} cy={1160} r={34} fill="none" stroke="#2E7D32" strokeWidth={16} />
+          <path d="M530 1190 l10 -8 l10 8" fill="#D7263D" />
+        </g>
+        {/* Baukran rechts */}
+        <g stroke="#F2C230" strokeWidth={8} fill="none">
+          <path d="M880 1300 V380 M910 1300 V380" />
+          {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M880 ${1300 - i * 70} L910 ${1230 - i * 70}`} />)}
+          <path d="M700 380 H1080 M880 380 L895 330 L910 380" />
+          <path d={`M760 380 V${560 + Math.sin(t / 20) * 10}`} stroke="#8A8F99" strokeWidth={4} />
+        </g>
+        <circle cx={895} cy={330} r={7} fill={Math.sin(t / 5) > 0 ? "#FF4D4D" : "#5A2020"} />
+      </g>
+    ),
+    mid: (t) => (
+      <g>
+        <rect x={0} y={1180} width={1080} height={120} fill="#2A2E3A" />
+        {[120, 960].map((x, i) => (
+          <g key={x}>
+            <path d={`M${x} 1300 V940`} stroke={OUT} strokeWidth={14} />
+            <path d={`M${x} 1300 V940`} stroke="#4A4F5C" strokeWidth={6} />
+            <circle cx={x} cy={930} r={22} fill="#FFE7A0" stroke={OUT} strokeWidth={5} />
+            <path d={`M${x - 20} 950 L${x - 120} 1300 H${x + 120} L${x + 20} 950 Z`} fill="#FFE7A0" opacity={0.12 + 0.02 * Math.sin(t / 7 + i)} />
+          </g>
+        ))}
+        <Pine x={250} y={1300} s={0.9} snow />
+        <Pine x={830} y={1300} s={0.9} snow />
+      </g>
+    ),
+    floor: () => (
+      <g>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M-20 ${1340 + i * 100} H1100`} stroke="#33363F" strokeWidth={5} />)}
+        {Array.from({ length: 8 }, (_, i) => <path key={`v${i}`} d={`M${i * 160} 1300 L${i * 160 - 200 + i * 50} 1940`} stroke="#33363F" strokeWidth={5} />)}
+      </g>
+    ),
+  },
+
+  // Garagen-Werkstatt: Werkzeugwand, Werkbank mit Funken, Hängelampe, Rolltor (generisch)
+  workshop: {
+    sky: ["#4A4F5C", "#3A3E4A"],
+    ground: "#5C5F66",
+    far: (t) => (
+      <g>
+        {/* Rolltor links */}
+        <rect x={30} y={300} width={300} height={1000} fill="#6E737D" stroke={OUT} strokeWidth={8} />
+        {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M30 ${360 + i * 60} H330`} stroke="#5A5F69" strokeWidth={6} />)}
+        <path d="M30 300 H330" stroke="#F2C230" strokeWidth={14} strokeDasharray="30 20" />
+        {/* Werkzeugwand (Lochplatte) */}
+        <rect x={420} y={340} width={600} height={420} fill="#C9A86B" stroke={OUT} strokeWidth={8} />
+        {Array.from({ length: 60 }, (_, i) => <circle key={i} cx={450 + (i % 12) * 48} cy={370 + Math.floor(i / 12) * 80} r={5} fill="#8B6B3A" />)}
+        <g stroke={OUT} strokeWidth={5} strokeLinecap="round" fill="none">
+          <path d="M480 420 V560" /><path d="M462 400 h36 v24 h-36 Z" fill="#D7263D" />
+          <path d="M570 410 V570" /><path d="M556 560 l14 30 l14 -30" fill="#B9C0C8" />
+          <path d="M660 420 q20 -20 40 0 v120" /><circle cx={680} cy={560} r={20} fill="#B9C0C8" />
+          <path d="M770 410 V580" /><rect x={752} y={400} width={36} height={60} rx={8} fill="#2E86DE" />
+          <path d="M860 420 l40 120" /><path d="M880 410 l40 20" stroke="#F28C28" strokeWidth={14} />
+          <circle cx={960} cy={470} r={40} fill="none" stroke="#5FD35F" strokeWidth={10} />
+        </g>
+        <rect x={440} y={640} width={560} height={90} fill="#7A4E33" stroke={OUT} strokeWidth={5} />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={460 + i * 135} y={656} width={115} height={58} rx={6} fill="#D9D2C2" stroke={OUT} strokeWidth={3} />)}
+        {/* Hängelampe */}
+        <path d="M720 0 V170" stroke={OUT} strokeWidth={5} />
+        <path d={`M660 170 H780 L750 130 H690 Z`} fill="#2B5C3A" stroke={OUT} strokeWidth={6} />
+        <path d="M670 180 L520 760 H920 L770 180 Z" fill="#FFE7A0" opacity={0.12 + 0.02 * Math.sin(t / 9)} />
+      </g>
+    ),
+    mid: (t) => (
+      <g>
+        {/* Werkbank mit Schraubstock, Funken vom Schweißen */}
+        <rect x={560} y={1040} width={500} height={34} fill="#8A6B4A" stroke={OUT} strokeWidth={6} />
+        <path d="M590 1074 V1300 M1030 1074 V1300" stroke={OUT} strokeWidth={14} />
+        <rect x={620} y={1170} width={380} height={20} fill="#6B4E33" stroke={OUT} strokeWidth={4} />
+        <rect x={900} y={990} width={90} height={50} fill="#5E6470" stroke={OUT} strokeWidth={5} />
+        <path d="M900 1010 H860" stroke={OUT} strokeWidth={10} />
+        <g transform="translate(700 1030)">
+          {Array.from({ length: 10 }, (_, i) => {
+            const life = (t * 3 + i * 17) % 30;
+            const a = -Math.PI / 2 + (((i * 37) % 10) / 10 - 0.5) * 2.2;
+            return <path key={i} d={`M${Math.cos(a) * life * 3} ${Math.sin(a) * life * 3 + life * life * 0.08} l${Math.cos(a) * 12} ${Math.sin(a) * 12}`} stroke="#FFD23F" strokeWidth={4} strokeLinecap="round" opacity={1 - life / 30} />;
+          })}
+          <circle r={10 + Math.abs(Math.sin(t)) * 6} fill="#FFF6D0" opacity={0.9} />
+        </g>
+        {/* Werkzeugwagen und Reifenstapel */}
+        <g transform="translate(140 1300)">
+          <rect x={-90} y={-200} width={180} height={190} rx={8} fill="#D7263D" stroke={OUT} strokeWidth={6} />
+          {[0, 1, 2].map((i) => <path key={i} d={`M-80 ${-150 + i * 55} H80`} stroke="#8B1E2B" strokeWidth={6} />)}
+          {[-60, 60].map((x) => <circle key={x} cx={x} cy={-6} r={12} fill={OUT} />)}
+        </g>
+        {[0, 1, 2].map((i) => <ellipse key={i} cx={420} cy={1290 - i * 44} rx={70} ry={24} fill="#2B2B33" stroke={OUT} strokeWidth={5} />)}
+      </g>
+    ),
+    floor: () => (
+      <g>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M-20 ${1360 + i * 100} H1100`} stroke="#4E5158" strokeWidth={5} />)}
+        <ellipse cx={300} cy={1520} rx={120} ry={30} fill="#3A3D44" opacity={0.6} />
+        <path d="M-20 1310 H1100" stroke="#F2C230" strokeWidth={10} strokeDasharray="40 30" />
+      </g>
+    ),
+  },
+
+  // Altes Kino (40er, generisch): Leinwand mit flackerndem Licht, Vorhang, Wandlampen, fast leere rote Reihen
+  cinema: {
+    sky: ["#2A1418", "#3E1C22"],
+    ground: "#4A2A22",
+    far: (t) => (
+      <g>
+        {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${i * 120 + 40} 0 V1300`} stroke="#34181D" strokeWidth={30} opacity={0.6} />)}
+        {/* Leinwand mit Lichtflackern (kein Filmbild), Projektorstrahl */}
+        <rect x={190} y={250} width={700} height={420} fill="#F4F1EA" stroke={OUT} strokeWidth={8} opacity={0.85 + 0.1 * Math.sin(t * 1.7)} />
+        <rect x={190} y={250} width={700} height={420} fill="#C9D6E3" opacity={0.15 + 0.1 * Math.abs(Math.sin(t / 3))} />
+        <path d="M60 170 L190 250 L190 670 L60 170 Z" fill="#7A0F1E" stroke={OUT} strokeWidth={6} />
+        <path d="M1020 170 L890 250 L890 670 L1020 170 Z" fill="#7A0F1E" stroke={OUT} strokeWidth={6} />
+        <path d="M40 160 Q540 120 1040 160 V220 Q540 180 40 220 Z" fill="#9A1B2B" stroke={OUT} strokeWidth={6} />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${80 + i * 80} 160 Q${100 + i * 80} 200 ${120 + i * 80} 165`} stroke="#F2C230" strokeWidth={4} fill="none" />)}
+        <path d="M540 1300 L480 640 H600 Z" fill="#FFF6D0" opacity={0.08} />
+        {[[110, 820], [970, 820]].map(([x, y], i) => (
+          <g key={i}>
+            <path d={`M${x - 26} ${y} h52 l-12 40 h-28 Z`} fill="#F2C230" stroke={OUT} strokeWidth={4} />
+            <circle cx={x} cy={y + 20} r={60} fill="#FFE7A0" opacity={0.12} />
+          </g>
+        ))}
+      </g>
+    ),
+    mid: (t) => (
+      <g>
+        {/* drei Sitzreihen, fast leer; nur zwei einsame Zuschauer-Silhouetten */}
+        {[0, 1, 2].map((r) => (
+          <g key={r}>
+            {Array.from({ length: 11 }, (_, i) => {
+              const x = 20 + i * 100 - r * 30, y = 1000 + r * 100;
+              const guest = (r === 1 && i === 7) || (r === 2 && i === 2);
+              return (
+                <g key={i}>
+                  {guest && <g><circle cx={x + 40} cy={y - 40 + Math.sin(t / 20 + i) * 2} r={26} fill="#1E1013" /><path d={`M${x + 8} ${y + 10} Q${x + 40} ${y - 24} ${x + 72} ${y + 10} Z`} fill="#1E1013" /></g>}
+                  <path d={`M${x} ${y} Q${x} ${y - 50} ${x + 40} ${y - 50} Q${x + 80} ${y - 50} ${x + 80} ${y} V${y + 50} H${x} Z`} fill={r === 0 ? "#B01E30" : r === 1 ? "#9A1B2B" : "#861725"} stroke={OUT} strokeWidth={5} />
+                  <path d={`M${x + 10} ${y - 30} Q${x + 40} ${y - 40} ${x + 70} ${y - 30}`} stroke="#D7263D" strokeWidth={5} fill="none" />
+                </g>
+              );
+            })}
+          </g>
+        ))}
+      </g>
+    ),
+    floor: () => (
+      <g>
+        <rect x={-20} y={1300} width={1120} height={640} fill="#5A2E24" />
+        <path d="M-20 1300 H1100" stroke="#2A1418" strokeWidth={10} />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${i * 100} 1300 L${i * 100 - 300 + i * 50} 1940`} stroke="#4A241C" strokeWidth={5} />)}
+        <path d="M380 1940 L470 1300 H610 L700 1940 Z" fill="#8B1E2B" opacity={0.7} />
+        {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${470 - i * 15} ${1340 + i * 100} H${610 + i * 15}`} stroke="#F2C230" strokeWidth={4} opacity={0.6} />)}
+      </g>
+    ),
+  },
 };
 
 export const Background: React.FC<{ setting: Scene["setting"] }> = ({ setting }) => {

@@ -49,17 +49,17 @@ Shorts replay automatically. Write the outro so it flows straight back into the 
 - **tim**: meerkat in a red blazer, the narrator and usually the hero / main actor / director.
 - **bruno**: big capybara in a green sweater, plays bosses, studio executives, villains, grumpy producers.
 - **pip**: small fennec fox in a yellow hoodie, plays assistants, crew members, sidekicks, extras.
-Each scene: 1–3 of them, each with a role (not shown on screen, so the narration must say who is who), a hat (none, beret = director, cowboy, crown = king/boss, tophat = rich/fancy, police, beanie = winter, santa = Christmas), an optional outfit (see below) and one action: talk, point, shocked, celebrate, idle. Vary actions so something happens in every scene. Tim appears in the first scene.
+Each scene: 1–3 of them, each with a role (not shown on screen, so the narration must say who is who), a hat (none, beret = director, cowboy, crown = king/boss, tophat = rich/fancy, police, beanie = winter, santa = Christmas, fedora = 1950s/60s star or singer), an optional outfit (see below) and one action: talk, point, shocked, celebrate, idle. Vary actions so something happens in every scene. Tim appears in the first scene.
 
 ## Each video gets its own look (setting + costumes)
 Every video should have its own charm, not always the studio or the office. Pick settings and costumes that fit THIS movie's world, then keep them consistent.
-- setting: choose per scene from film_set, office, desert, city_night, space, ocean, courtroom, studio, jungle, snow, snowy_street (suburb in winter at dusk, houses with Christmas lights), living_room_xmas (living room with Christmas tree, fireplace, presents), animation_studio (workstations, screens, storyboards), home_office (cozy home with a desk), night_road (country road at night, street lamps). Use the movie's world for the scenes that tell its story (a Christmas movie → snowy_street, living_room_xmas; a shark movie → ocean) and office/courtroom/film_set only where the fact happens there (a studio meeting, a lawsuit, the shoot). At least 2 different settings per video, never the same setting in more than 3 scenes.
-- outfit per cast member: default, winter (beanie + scarf), suit (dark suit + tie: studio bosses, executives, lawyers), santa (Santa coat + hat: Christmas movies), cardigan (knitted cardigan: office workers, artists, a mum/dad at home). Add "glasses": true for technical people, scientists, editors; works with every outfit. Dress the cast like the movie's world (Christmas movie: winter or santa in the story scenes) and bosses in suit for business scenes. Keep one character's outfit the same while they play the same role.
+- setting: choose per scene from film_set, office, desert, city_night, space, ocean, courtroom, studio, jungle, snow, snowy_street (suburb in winter at dusk, houses with Christmas lights), living_room_xmas (living room with Christmas tree, fireplace, presents), animation_studio (workstations, screens, storyboards), home_office (cozy home with a desk), night_road (country road at night, street lamps), highrise (generic office tower at night, lit windows, crane), workshop (garage workshop: workbench, tools, sparks), cinema (old 1940s cinema, almost empty red seats = box office flop). Use the movie's world for the scenes that tell its story (a Christmas movie → snowy_street, living_room_xmas; a shark movie → ocean) and office/courtroom/film_set only where the fact happens there (a studio meeting, a lawsuit, the shoot). At least 2 different settings per video, never the same setting in more than 3 scenes.
+- outfit per cast member: default, winter (beanie + scarf), suit (dark suit + tie: studio bosses, executives, lawyers), santa (Santa coat + hat: Christmas movies), cardigan (knitted cardigan: office workers, a mum/dad at home), artist (paint-splattered smock: painters, artists; pairs well with hat beret). Add "glasses": true for technical people, scientists, editors; works with every outfit. Dress the cast like the movie's world (Christmas movie: winter or santa in the story scenes) and bosses in suit for business scenes. Keep one character's outfit the same while they play the same role.
 - winter/santa bring their own hat; set hat "none" then. An explicit hat (e.g. crown) is drawn instead.
 - Never recreate real movie characters, actors, famous film sets or the real house/building from the movie. Generic places and small nods (a paint can, a toy) are fine.
 
 ## Props: they must DO what the sentence says
-Each scene gets 0–2 props from this list: shark, boat, barrel, film_camera, money_bag, clock, calendar, trophy, robot, popcorn, explosion, script, question, music, stamp, paint_can, bill, computer, car, toy.
+Each scene gets 0–2 props from this list: shark, boat, barrel, film_camera, money_bag, clock, calendar, trophy, robot, popcorn, explosion, script, question, music, stamp, paint_can, bill, computer, car, toy, air_cushion, tv, storyboard_book, stopwatch, armor, cereal_box, snow_machine.
 A prop never just floats in the air. It sits somewhere and does one action exactly when Tim says the cue word.
 - props[0] is the hero object, props[1] a small extra. The main object of the story (e.g. the shark in Jaws) should appear in most scenes.
 - label: short name for the prop (NOT shown on screen; names and numbers go into narration and caption).
@@ -94,12 +94,19 @@ A prop never just floats in the air. It sits somewhere and does one action exact
   - script: appear, tear_off, spill, fall, fly | ground, hand (fly: thrown from the holder to the other character, who catches it)
   - question: appear | air (with holder: floats above that character's head)
   - music: appear | air
-  - stamp: appear, stamp, fall | ground, hand (stamp: slams down, a red "YES" stays on the paper = approval)
+  - stamp: appear, stamp, deny, fall | ground, hand (stamp: slams down, a red "YES" stays on the paper = approval; deny: same, but "DENIED" = refused)
   - paint_can: appear, swing | air (hangs on a rope from above and swings through the picture, a trap)
   - bill: appear, grow, tear_off | hand, ground (a long bill/budget: grow = unrolls to the floor = costs explode)
   - computer: appear, delete, wrap, fall | ground (delete: files vanish, bar runs backwards, "DELETED"; wrap: wrapped in a blanket to keep it safe)
   - car: appear, drive, pickup | ground (drive: drives in carefully and stops; pickup: stops next to the computer in the same scene, the wrapped computer hops onto the seat, a seatbelt goes over it, the car drives off slowly)
   - toy: appear, vanish, fall | ground, hand (generic toys: wooden horse, block, wind-up robot; vanish: dissolves into pixels)
+  - air_cushion: appear, drop | ground (stunt air bag; drop: a sandbag falls onto it earlier than expected, it squashes and puffs)
+  - storyboard_book: appear, slam, fly | ground, hand (thick book of drawings; slam: shuts with a dust puff = rejected; fly: handed to the next character/studio)
+  - stopwatch: appear, count | hand, ground (count: hand races, a $ counter runs up = money per minute)
+  - armor: appear, assemble | ground (generic robot suit on a stand; assemble: parts fly in one by one and snap on, chest light turns on)
+  - cereal_box: appear, spill, fall | ground, hand (generic flakes box; spill: flakes pour out with "CRUNCH!" = old fake snow)
+  - snow_machine: appear, spray | ground (fake-snow machine; spray: rattles and blows soft snow up that drifts down)
+  - tv: appear, switch_on, fall | ground (old TV set; switch_on: screen flickers on with a laughing show = TV comedy, TV broadcast)
 - Prefer a character holding the prop (place hand) when the sentence is about what that person did with it ("the studio boss saw the costs" → bruno holds money_bag, spill).
 - Example: narration "The mechanical shark sank on its first day in the ocean." → {"kind":"shark","label":"Bruce","place":"water","action":"sink","cue":"sank"}.
 - Example: narration "So Spielberg used yellow barrels instead of the shark." → {"kind":"shark","label":"Bruce","place":"water","action":"attach_barrels","cue":"barrels"} (attach_barrels is done TO the shark).

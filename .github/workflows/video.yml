@@ -8,7 +8,7 @@ on:
         description: "Fertige Story aus dem Repo, z. B. stories/toy-story-2.en.json (leer = Gemini schreibt nach Thema)"
         required: false
       topic:
-        description: "Thema für Gemini, z. B. 'Die Hard: the role had to be offered to Frank Sinatra first'"
+        description: "Thema (leer = nächste Ideenkarte aus docs/IDEEN.md, mit Requisiten-Bau)"
         required: false
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
           STORY: ${{ inputs.story }}
           TOPIC: ${{ inputs.topic }}
         run: |
-          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npm run story -- "$TOPIC"; fi
+          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: video
@@ -53,4 +53,7 @@ jobs:
             runs/*/story.json
             runs/*/ranking.json
             runs/*/upload.md
+            runs/*/factcheck.json
+            video/story/gen/*.tsx
+            out/gen-*.png
           retention-days: 14

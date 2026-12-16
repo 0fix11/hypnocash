@@ -1,0 +1,221 @@
+{
+  "lang": "en",
+  "movie": "Die Hard",
+  "year": 1988,
+  "music": "christmas",
+  "hook": "Die Hard had to be offered to Frank Sinatra first.",
+  "scenes": [
+    {
+      "narration": "The book behind Die Hard was a sequel to The Detective, which Frank Sinatra had filmed in 1968.",
+      "caption": "A SINATRA SEQUEL",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Frank Sinatra",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "the novel",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "book"
+        }
+      ]
+    },
+    {
+      "narration": "His contract reportedly gave him first refusal. So the studio had to offer him the lead. He was in his seventies!",
+      "caption": "SINATRA, 70+",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Frank Sinatra",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "the role",
+          "action": "fly",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "offer"
+        }
+      ]
+    },
+    {
+      "narration": "But Frank Sinatra said no. The role finally went to Bruce Willis, known for the TV comedy Moonlighting.",
+      "caption": "A TV COMEDIAN?",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Bruce Willis",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "the role",
+          "action": "fly",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Willis"
+        },
+        {
+          "kind": "tv",
+          "label": "Moonlighting",
+          "action": "switch_on",
+          "place": "ground",
+          "cue": "TV"
+        }
+      ]
+    },
+    {
+      "narration": "And the studio paid him $5 million?! That was big-star money for a TV actor!",
+      "caption": "$5 MILLION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Bruce Willis",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "the fee",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "$5"
+        }
+      ]
+    },
+    {
+      "narration": "Hollywood was stunned... but Die Hard became a hit and turned Willis into a movie star.",
+      "caption": "ACTION STAR",
+      "setting": "highrise",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Bruce Willis",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "the hit",
+          "action": "appear",
+          "place": "ground",
+          "cue": "hit"
+        }
+      ]
+    },
+    {
+      "narration": "Bonus: Alan Rickman was dropped for his big fall before the count ended. That shocked face is real!",
+      "caption": "BONUS: REAL SHOCK",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Alan Rickman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Bruce Willis",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "air_cushion",
+          "label": "air bag",
+          "action": "drop",
+          "place": "ground",
+          "cue": "dropped"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch it at Christmas, remember:",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Die_Hard",
+    "https://www.denofgeek.com/movies/frank-sinatra-starred-in-the-die-hard-prequel-you-probably-never-saw",
+    "https://www.thedailybeast.com/die-hard-how-bruce-willis-changed-the-movies",
+    "https://brobible.com/culture/article/die-hard-director-willis-roof-jump"
+  ],
+  "youtube": {
+    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
+    "description": "Die Hard is based on a sequel to The Detective, a novel Frank Sinatra had filmed in 1968, and his contract reportedly meant he had to be offered the lead first. The part went to Bruce Willis, then known for the TV comedy Moonlighting, for a much-discussed $5 million. Bonus: director John McTiernan dropped Alan Rickman early for his fall, so the shock is real. Who should have played McClane? #DieHard #ChristmasMovie #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "Die Hard",
+      "Bruce Willis",
+      "Frank Sinatra",
+      "Alan Rickman",
+      "John McTiernan",
+      "Christmas movie",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}

@@ -63,6 +63,14 @@ const DEMOS: Demo[] = [
   { title: "Computer in Decke", setting: "home_office", p: { kind: "computer", action: "wrap", place: "ground" } },
   { title: "Auto fährt", setting: "night_road", p: { kind: "car", action: "drive", place: "ground" } },
   { title: "Auto lädt Computer ein", setting: "night_road", p: { kind: "car", action: "pickup", place: "ground" } },
+  { title: "Sturz aufs Luftkissen", setting: "film_set", p: { kind: "air_cushion", action: "drop", place: "ground" } },
+  { title: "Fernseher geht an", setting: "highrise", p: { kind: "tv", action: "switch_on", place: "ground" } },
+  { title: "Buch klappt zu", setting: "office", p: { kind: "storyboard_book", action: "slam", place: "ground" } },
+  { title: "Stoppuhr zählt $", setting: "desert", p: { kind: "stopwatch", action: "count", place: "ground" } },
+  { title: "Stempel: DENIED", setting: "office", p: { kind: "stamp", action: "deny", place: "ground" } },
+  { title: "Rüstung baut sich", setting: "workshop", p: { kind: "armor", action: "assemble", place: "ground" } },
+  { title: "Flocken: CRUNCH", setting: "film_set", p: { kind: "cereal_box", action: "spill", place: "ground" } },
+  { title: "Kunstschnee", setting: "cinema", p: { kind: "snow_machine", action: "spray", place: "ground" } },
   { title: "Spielzeug zerfällt", setting: "animation_studio", p: { kind: "toy", action: "vanish", place: "ground" } },
   { title: "Skript fliegt", setting: "film_set", p: { kind: "script", action: "fly", place: "hand", holder: "tim" }, cast: ["tim", "bruno"] },
 ];
@@ -106,5 +114,58 @@ export const OutfitSheet: React.FC = () => (
         );
       }),
     )}
+    <div style={{ width: 270, height: 440, position: "relative", border: "3px solid #161616", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", left: 15, top: 10, width: 240 }}><Tim size={240} pose={{ expr: "happy", prop: "none", outfit: "suit", hat: "fedora" }} /></div>
+      <div style={{ position: "absolute", bottom: 4, left: 8, fontFamily: "Arial Black", fontSize: 22, color: "#161616" }}>tim · suit + fedora</div>
+    </div>
+    <div style={{ width: 270, height: 440, position: "relative", border: "3px solid #161616", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", left: 15, top: 10, width: 240 }}><Bruno size={240} pose={{ expr: "happy", prop: "none", outfit: "artist", hat: "beret" }} /></div>
+      <div style={{ position: "absolute", bottom: 4, left: 8, fontFamily: "Arial Black", fontSize: 22, color: "#161616" }}>bruno · artist + beret</div>
+    </div>
   </AbsoluteFill>
 );
+
+/* Testblatt für KI-Requisiten (pipeline/build-prop.ts): 4 Momente der Aktion, Tim daneben als Größenvergleich, plus in Tims Hand */
+import { Freeze } from "remotion";
+import { GEN } from "./gen";
+export type GenTestProps = { kind: string; setting?: Scene["setting"] };
+export const GenPropTest: React.FC<GenTestProps> = ({ kind, setting = "office" }) => {
+  const g = GEN[kind];
+  if (!g) return <AbsoluteFill style={{ background: "#400", color: "#fff", fontSize: 60 }}>unbekannt: {kind}</AbsoluteFill>;
+  const act = Object.keys(g.actions).find((a) => a !== "appear") ?? "appear";
+  const len = g.actions[act];
+  const cast: CastInScene[] = [{ who: "tim", role: "", hat: "none", action: "talk" }];
+  const { x, size } = LAYOUT[1];
+  const h = (size * 680) / 440;
+  const place = (g.places.includes("ground") ? "ground" : g.places[0]) as PropInScene["place"];
+  const tiles: { f: number; label: string; hand?: boolean }[] = [
+    { f: 18, label: "vor der Aktion" }, { f: 20 + len * 0.35, label: `${act} 35%` },
+    { f: 20 + len * 0.7, label: `${act} 70%` }, { f: 20 + len + 15, label: `${act} fertig` },
+    ...(g.places.includes("hand") ? [{ f: 20 + len + 15, label: "in der Hand", hand: true }] : []),
+  ];
+  const scene = (tl: (typeof tiles)[number]) => (
+    <>
+      <Background setting={setting} />
+      <div style={{ position: "absolute", left: (tl.hand ? x[0] : 220) - size / 2, top: FEET_Y - h * 0.92, width: size }}><Tim size={size} pose={{ expr: "happy", prop: "none" }} /></div>
+      <PropActor p={{ kind: kind as PropInScene["kind"], label: "", cue: "", action: act as PropInScene["action"], place: tl.hand ? "hand" : place, holder: tl.hand ? "tim" : undefined }} slot={0} setting={setting} cast={tl.hand ? cast : []} start={20} anchor={tl.hand ? undefined : { x: 700, y: FEET_Y }} />
+    </>
+  );
+  // Reihe 1: ganze Szene (Größe, Boden). Reihe 2: Nahaufnahme der Requisite (Details der Aktion), Ausschnitt 600×600 um die Requisite
+  return (
+    <AbsoluteFill style={{ background: "#222", flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start", width: 1350 }}>
+      {tiles.map((tl) => (
+        <Freeze key={tl.label} frame={Math.round(tl.f)}>
+          <Tile w={270} h={480} s={0.25} label={tl.label}>{scene(tl)}</Tile>
+        </Freeze>
+      ))}
+      {tiles.length < 5 && <div style={{ width: 270, height: 480 }} />}
+      {tiles.map((tl) => (
+        <Freeze key={"z" + tl.label} frame={Math.round(tl.f)}>
+          <Tile w={270} h={270} s={0.36} label={"nah: " + tl.label}>
+            <div style={{ position: "absolute", left: tl.hand ? -(x[0] - 100) : -325, top: tl.hand ? -(FEET_Y - h * 0.95) : -(FEET_Y - 650), width: 1080, height: 1920 }}>{scene(tl)}</div>
+          </Tile>
+        </Freeze>
+      ))}
+    </AbsoluteFill>
+  );
+};

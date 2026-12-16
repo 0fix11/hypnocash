@@ -1,5 +1,5 @@
 import React from "react";
-import { ActionsSheet, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
+import { ActionsSheet, GenPropTest, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
 import { Composition } from "remotion";
 import { RankingVideo, totalFrames } from "./RankingVideo";
 import { CastSheet } from "./CastSheet";
@@ -38,9 +38,10 @@ export const Root: React.FC = () => (
     <Composition id="Cast" component={CastSheet} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="CastDemo" component={CastDemo} width={1080} height={1920} fps={30} durationInFrames={castDemoFrames} />
     <Composition id="VoiceDemo" component={VoiceDemo} width={1080} height={1920} fps={30} durationInFrames={voiceDemoFrames} />
-    <Composition id="SetsSheet" component={SetsSheet} width={1080} height={1920} fps={30} durationInFrames={60} />
+    <Composition id="SetsSheet" component={SetsSheet} width={1080} height={2400} fps={30} durationInFrames={60} />
     <Composition id="PropsSheet" component={PropsSheet} width={1080} height={1520} fps={30} durationInFrames={60} />
-    <Composition id="ActionsSheet" component={ActionsSheet} width={1080} height={3840} fps={30} durationInFrames={150} />
-    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={1760} fps={30} durationInFrames={1} />
+    <Composition id="ActionsSheet" component={ActionsSheet} width={1080} height={5280} fps={30} durationInFrames={150} />
+    <Composition id="GenPropTest" component={GenPropTest} width={1350} height={750} fps={30} durationInFrames={300} defaultProps={{ kind: "", setting: "office" as const }} />
+    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={2200} fps={30} durationInFrames={1} />
   </>
 );

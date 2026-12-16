@@ -224,6 +224,120 @@ def drive():
     return lowpass(saw * (1 + 0.2 * np.sin(2 * np.pi * 9 * t)), 260) * shape
 
 
+# Requisiten-Effekte (Serie Dezember, 16.12.): Datei beginnt jeweils mit dem Ereignis, Versatz zum Stichwort steht in SoundLayer.tsx
+def drop():
+    """Sandsack landet auf dem Luftkissen: dumpfes Plumpsen, das Kissen federt nach, seitlich puffen Luftwolken"""
+    sec = 0.8
+    t = t_(sec)
+    thud = sweep(110, 45, 0.35, 0.5) * env(int(0.35 * SR), 0.003, 9)
+    bounce = np.sin(2 * np.pi * 70 * t) * np.exp(-t * 6) * np.sin(2 * np.pi * 3 * t) ** 2 * 0.5  # Nachfedern
+    puff = lowpass(rng.standard_normal(len(t)), 1400) * np.exp(-((t - 0.12) / 0.12) ** 2) * 0.6
+    out = bounce + puff
+    out[: len(thud)] += thud
+    return out
+
+
+def switch_on():
+    """alter Röhrenfernseher geht an: Klack, Brummen steigt, kurzes Rauschen, dann Ton da"""
+    sec = 0.9
+    t = t_(sec)
+    click = lowpass(rng.standard_normal(len(t)), 2500) * env(len(t), 0.0005, 160)
+    hum = (np.sin(2 * np.pi * 100 * t) + 0.4 * np.sin(2 * np.pi * 200 * t)) * np.minimum(1, t / 0.25) * np.minimum(1, (sec - t) / 0.3) * 0.25
+    static = rng.standard_normal(len(t))
+    static = (static - lowpass(static, 1500)) * np.exp(-((t - 0.3) / 0.12) ** 2) * 0.35
+    return click + hum + static
+
+
+def slam():
+    """dickes Buch klappt zu: Luftzug, harter Holz-/Papier-Schlag, Staub rieselt"""
+    sec = 0.9
+    t = t_(sec)
+    hit = sweep(150, 60, 0.25, 0.4) * env(int(0.25 * SR), 0.001, 18)
+    slap = lowpass(rng.standard_normal(int(0.08 * SR)), 2200) * env(int(0.08 * SR), 0.0005, 70)
+    dust = rng.standard_normal(len(t))
+    dust = lowpass(dust - lowpass(dust, 800), 3500) * np.exp(-t * 4) * np.minimum(1, t / 0.06) * 0.15
+    out = dust
+    out[: len(hit)] += hit
+    out[: len(slap)] += slap * 0.8
+    return out
+
+
+def count():
+    """Stoppuhr rast: Ticken wird immer schneller, nach 2 s (Frame 60) klingelt sie"""
+    sec = 3.0
+    out = np.zeros(int(sec * SR))
+    tt = 0.0
+    while tt < 2.0:
+        tk = tick(2600, 0.04) * (0.5 + 0.3 * tt / 2)
+        i = int(tt * SR)
+        out[i:i + len(tk)] += tk
+        tt += 0.25 * (1 - tt / 2.25)  # Abstand schrumpft
+    ring = np.zeros(int(1.0 * SR))
+    for k in range(10):  # Klingel: schnelle Schläge auf einer Glocke
+        b = bell(2100, 0.25) * (1 - k / 12)
+        j = int(k * 0.07 * SR)
+        ring[j:j + len(b)] += b[: len(ring) - j]
+    out[int(2.0 * SR):] += ring * 0.5
+    return out
+
+
+def clink(f: float) -> np.ndarray:
+    """Metallteil rastet ein: kurzer, unharmonischer Klang mit Klick"""
+    t = t_(0.18)
+    x = sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, d in ((1, 30), (2.76, 45), (5.4, 70)))
+    return lowpass(x, 5000) * env(len(t), 0.0008, 25) + lowpass(rng.standard_normal(len(t)), 3000) * env(len(t), 0.0005, 200) * 0.4
+
+
+def assemble():
+    """6 Rüstungsteile fliegen heran und rasten ein, dann geht das Brustlicht an (Aufladen + heller Ton)"""
+    sec = 2.6
+    out = np.zeros(int(sec * SR))
+    for k in range(6):  # alle ~8 Frames ein Teil
+        at = 0.18 + k * 0.27  # Datei startet 0.18 s vor dem ersten Einrasten (Anflug)
+        w = whoosh()[-int(0.15 * SR):] * 0.25  # kurzer Anflug
+        c = clink(900 + 120 * k)
+        i = int(at * SR)
+        out[i - len(w):i] += w
+        out[i:i + len(c)] += c
+    t = t_(0.7)
+    power = sweep(300, 1200, 0.7, 0.7) * np.minimum(1, t / 0.4) * np.exp(-np.maximum(0, t - 0.5) * 8) * 0.35
+    i = int(1.85 * SR)
+    out[i:i + len(power)] += power
+    return out
+
+
+def spray():
+    """Kunstschnee-Maschine: rattert an, dann weiches Zischen, das ausklingt"""
+    sec = 2.0
+    t = t_(sec)
+    rattle_ = lowpass(rng.standard_normal(len(t)), 900) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t))) * np.exp(-t * 2.5)
+    hiss = rng.standard_normal(len(t))
+    hiss = lowpass(hiss - lowpass(hiss, 1200), 6000) * np.minimum(1, t / 0.3) * np.minimum(1, (sec - t) / 0.8)
+    return 0.6 * rattle_ + 0.4 * hiss
+
+
+def spill():
+    """Flocken rieseln aus der Packung und knirschen: viele kleine Knackser, dichter in der Mitte"""
+    sec = 1.0
+    t = t_(sec)
+    dens = 0.02 + 0.08 * np.sin(np.pi * t / sec) ** 2
+    crackle = (rng.random(len(t)) < dens) * rng.standard_normal(len(t))
+    x = lowpass(crackle - lowpass(crackle, 700), 5000)
+    return x * 2.5 + lowpass(rng.standard_normal(len(t)), 2500) * np.sin(np.pi * t / sec) ** 2 * 0.08
+
+def coins():
+    """Münzen klimpern aus dem Geldsack: 9 helle, kurze Metallklänge, unregelmäßig"""
+    sec = 1.0
+    out = np.zeros(int(sec * SR))
+    t = t_(0.25)
+    for k in range(9):
+        f = rng.uniform(2800, 4200)
+        c = sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, d in ((1, 18), (1.47, 25), (2.09, 35))) * (1 - k / 12) / 3
+        i = int((k * 0.08 + rng.uniform(0, 0.04)) * SR)
+        out[i:i + len(c)] += c[: len(out) - i]
+    return lowpass(out, 7000)
+
+
 # ---------- Musik (Brief: agents/music-brief.md): "Soft Secret", 90 BPM, d-Moll mit Septimen, 16 Takte, nahtlos ----------
 # ofix 09.12.: Musik "nicht so eckig" -> keine gezupften/harten Anschläge mehr, nur runde Klänge (E-Piano, Fläche, Sinus-Bass, Mallet).
 # Zwei Spuren gleicher Länge: "full" (mit Mallet-Motiv) und "bed" (ohne Motiv, läuft im Video).
@@ -510,6 +624,80 @@ def music_tense():
     return bed + lead, bed
 
 
+
+# ---------- Musik 4: "Star Canvas" (Jodorowsky's Dune, 17.12.): Weltraum, groß, aber leise unter der Stimme, d-Moll, 80 BPM ----------
+# Breite Flächen, tiefer Bordun, Glitzer-Arpeggio wie Sterne, weiche Pauken-Schwellungen; B-Teil mit warmem "Horn"-Chor. Eigene Synthese.
+E_BPM = 80
+E_BEAT = 60 / E_BPM
+# A: Dm Bb F C (zweimal), B: Gm Bb Dm A (zweimal)
+E_PROG = [[50, 57, 62, 65], [46, 53, 58, 62], [41, 53, 57, 60], [48, 55, 60, 64]] * 2 + [[43, 55, 58, 62], [46, 53, 58, 62], [50, 57, 62, 65], [45, 57, 61, 64]] * 2
+# Hornmelodie (nur "full"), eine Note pro halbem Takt, None = halten/Pause
+E_THEME = [[62, 69], [70, None], [65, 72], [67, None], [62, 69], [70, 74], [72, None], [67, None],
+           [67, 70], [74, None], [69, 77], [76, None], [74, 79], [77, 74], [69, None], [73, None]]
+
+
+def horn(freq: float, sec: float) -> np.ndarray:
+    """warmer Blechbläser-Chor: verstimmte Sägezähne, dunkel gefiltert, langsamer Einsatz"""
+    t = t_(sec)
+    x = sum(2 * ((np.cumsum(np.full(len(t), freq * d)) / SR) % 1) - 1 for d in (0.997, 1.0, 1.003)) / 3
+    shape = np.minimum(1, t / 0.35) * np.minimum(1, (sec - t) / 0.4)
+    return lowpass(x, 650 + 350 * shape) * shape
+
+
+def swell(sec: float = 2.0) -> np.ndarray:
+    """weiche Pauken-Schwellung: tiefer Ton mit Rausch-Wirbel, schwillt an statt zu knallen"""
+    t = t_(sec)
+    shape = np.sin(np.pi * np.minimum(1, t / sec)) ** 2
+    roll = lowpass(rng.standard_normal(len(t)), 220)
+    return (np.sin(2 * np.pi * 55 * t) * 0.6 + roll * 0.8) * shape
+
+
+def music_epic():
+    bars = len(E_PROG)
+    n = int(bars * 4 * E_BEAT * SR)
+    bed = np.zeros((n, 2))
+    lead = np.zeros((n, 2))
+    hum = np.random.default_rng(14)
+
+    def add(buf, sig, at, pan=0.0, gain=1.0):
+        s0 = int(at * SR) % n
+        e = s0 + len(sig)
+        for a, b2, off in ((s0, min(e, n), 0), (0, max(0, e - n), n - s0)):  # nahtloser Loop
+            if b2 > a:
+                buf[a:b2, 0] += sig[off:off + b2 - a] * gain * (1 - pan) / 2
+                buf[a:b2, 1] += sig[off:off + b2 - a] * gain * (1 + pan) / 2
+
+    for bar, ch in enumerate(E_PROG):
+        B = bar >= 8
+        t0 = bar * 4 * E_BEAT
+        v = lambda: hum.uniform(0.75, 1.0)
+        # tiefer Bordun: Grundton zwei Oktaven tief, ganzer Takt
+        add(bed, bass(midi(ch[0] - 12), 4 * E_BEAT + 0.2) * 0.5, t0)
+        # breite Fläche links/rechts leicht versetzt
+        fl = pad([midi(m) for m in ch], 4 * E_BEAT + 0.8)
+        add(bed, fl, t0, pan=-0.5, gain=0.14 if B else 0.11)
+        add(bed, fl, t0 + 0.02, pan=0.5, gain=0.14 if B else 0.11)
+        # Sterne: hohes Arpeggio in Sechzehnteln, sehr leise, wandert durchs Stereobild
+        stars = [ch[1], ch[2], ch[3], ch[2] + 12]
+        for k in range(16):
+            m = stars[k % 4] + 24
+            add(bed, mallet(midi(m), 0.7) * 0.05 * v(), t0 + k * E_BEAT / 4, pan=np.sin(2 * np.pi * (bar * 16 + k) / 23) * 0.8)
+        # Pauken-Schwellung in jeden zweiten Takt hinein (Weite, kein Knall)
+        if bar % 2 == 1:
+            add(bed, swell(2 * E_BEAT) * (0.35 if B else 0.22), t0 + 2 * E_BEAT)
+        # B-Teil: warmer Horn-Chor auf dem Akkord (bleibt dunkel und tief)
+        if B:
+            for j, m in enumerate(ch[:3]):
+                add(bed, horn(midi(m), 4 * E_BEAT + 0.3), t0, pan=-0.3 + 0.3 * j, gain=0.05)
+        # Hornmelodie (nur "full")
+        for k, m in enumerate(E_THEME[bar]):
+            if m is not None:
+                hold = 2 if (k == 0 and E_THEME[bar][1] is not None) else 4
+                add(lead, horn(midi(m), hold * E_BEAT), t0 + k * 2 * E_BEAT, gain=0.16)
+    bed, lead = loop_reverb(bed, 0.45), loop_reverb(lead, 0.5)
+    return bed + lead, bed
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent.parent / "public"
     (root / "sfx").mkdir(parents=True, exist_ok=True)
@@ -517,11 +705,12 @@ if __name__ == "__main__":
     for name, fn in [("whoosh", whoosh), ("pop", pop), ("boing", boing), ("thump", thump), ("boom", boom), ("bubbles", bubbles),
                      ("rattle", rattle), ("swirl", swirl), ("tada", tada), ("sting", sting), ("button", button),
                      ("stamp", stamp), ("tear_off", tear_off), ("swing", swing), ("fly", fly),
-                     ("delete", delete), ("vanish", vanish), ("wrap", wrap), ("drive", drive)]:
+                     ("delete", delete), ("vanish", vanish), ("wrap", wrap), ("drive", drive),
+                     ("drop", drop), ("switch_on", switch_on), ("slam", slam), ("count", count), ("assemble", assemble), ("spray", spray), ("spill", spill), ("coins", coins)]:
         sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
         print("sfx", name)
     import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen
-    for cue, fn in (("adventure", music), ("christmas", music_christmas), ("tense", music_tense)):  # Auswahl pro Video: story.music
+    for cue, fn in (("adventure", music), ("christmas", music_christmas), ("tense", music_tense), ("epic", music_epic)):  # Auswahl pro Video: story.music
         full, bed = fn()
         g = 10 ** ((-17 - pyloudnorm.Meter(SR).integrated_loudness(bed)) / 20)  # "bed" (läuft im Video) auf −17 LUFS, "full" mit gleichem Faktor
         for name, m in ((f"{cue}-full", full), (f"{cue}-bed", bed)):

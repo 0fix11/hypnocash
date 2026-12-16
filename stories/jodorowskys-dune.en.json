@@ -1,0 +1,198 @@
+{
+  "lang": "en",
+  "movie": "Jodorowsky's Dune",
+  "year": 2013,
+  "music": "epic",
+  "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
+  "scenes": [
+    {
+      "narration": "Mid-1970s, Paris. Director Alejandro Jodorowsky starts building a giant film of Dune!",
+      "caption": "DUNE, 1970s",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "film"
+        }
+      ]
+    },
+    {
+      "narration": "His dream cast: Orson Welles, Mick Jagger, Pink Floyd on the music, and Salvador Dalí as the emperor.",
+      "caption": "DREAM CAST",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Salvador Dali",
+          "hat": "tophat",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "music",
+          "label": "Pink Floyd",
+          "action": "appear",
+          "place": "air",
+          "cue": "music"
+        }
+      ]
+    },
+    {
+      "narration": "But Dalí wanted to be the best-paid actor in Hollywood. His price: $100,000 an hour!",
+      "caption": "$100,000 AN HOUR",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Salvador Dali",
+          "hat": "tophat",
+          "outfit": "artist",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "the fee",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "$100"
+        },
+        {
+          "kind": "stopwatch",
+          "label": "$ per hour",
+          "action": "count",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "$100"
+        }
+      ]
+    },
+    {
+      "narration": "Jodorowsky's trick: cut the emperor down to one hour of Dalí, and use a robot lookalike for the rest!",
+      "caption": "ONE HOUR ONLY",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Salvador Dali",
+          "hat": "tophat",
+          "outfit": "artist",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "robot Dali",
+          "action": "appear",
+          "place": "ground",
+          "cue": "robot"
+        }
+      ]
+    },
+    {
+      "narration": "With a 3,000-drawing storyboard book, they pitched Hollywood... and every studio said no?!",
+      "caption": "EVERY STUDIO: NO",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "storyboards",
+          "action": "slam",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "no"
+        }
+      ]
+    },
+    {
+      "narration": "His Dune was never made. But members of his team, like H.R. Giger, went on to work on Alien!",
+      "caption": "ON TO ALIEN",
+      "setting": "space",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Alejandro Jodorowsky",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "Now imagine that bill, because",
+  "sources": [
+    "Jodorowsky's Dune, documentary directed by Frank Pavich (Sony Pictures Classics, 2013)",
+    "https://www.bbc.com/culture/article/20190312-is-jodorowskys-dune-the-greatest-film-never-made",
+    "https://en.wikipedia.org/wiki/Jodorowsky%27s_Dune",
+    "https://en.wikipedia.org/wiki/Dune_(cancelled_film)"
+  ],
+  "youtube": {
+    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
+    "description": "In the mid-1970s, Alejandro Jodorowsky planned Dune with Orson Welles, Mick Jagger, Pink Floyd and Salvador Dalí, who asked for $100,000 an hour. Jodorowsky cut Dalí's part to one hour and planned a robot lookalike, but every studio turned the project down. Members of his team, like H.R. Giger, later worked on Alien. Would you have funded it? #Dune #Jodorowsky #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "Jodorowsky's Dune",
+      "Dune",
+      "Alejandro Jodorowsky",
+      "Salvador Dali",
+      "H.R. Giger",
+      "Alien",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}

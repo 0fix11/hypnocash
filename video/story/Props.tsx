@@ -5,6 +5,7 @@ import { OUT, Part, ell } from "../characters/parts";
 import type { CastInScene, PropInScene, Scene } from "../../pipeline/story-schema";
 import { FLOOR_Y, WaterFront, waterY } from "./Backgrounds";
 import { LAYOUT, actorSpot } from "./Camera";
+import { GEN } from "./gen";
 
 const o = { stroke: OUT, strokeWidth: 8, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
@@ -312,6 +313,24 @@ const ART: Record<PropInScene["kind"], (t: number) => React.ReactNode> = {
   bill: (t) => billArt(t, 270),
   computer: (t) => computerArt(t, 0, 0),
   car: (t) => carArt(t, t * 4),
+  air_cushion: (t) => airArt(t, 0),
+  storyboard_book: (t) => bookArt(t, 1),
+  stopwatch: (t) => watchArt(t, 0, 0),
+  armor: (t) => armorArt(t, 1),
+  cereal_box: () => (
+    // generische Flockenpackung, eigene Aufschrift, keine Marke
+    <g>
+      <Part d="M-90 -180 H90 V150 H-90 Z" fill="#F2C230" />
+      <path d="M-90 -180 L-70 -204 H110 L90 -180 Z M90 -180 L110 -204 V126 L90 150 Z" fill="#D9A81E" {...thin} />
+      <rect x={-74} y={-150} width={148} height={56} rx={8} fill="#D7263D" stroke={OUT} strokeWidth={4} />
+      <text x={0} y={-110} textAnchor="middle" fontFamily="Arial Black" fontSize={34} fill="#FFF6D8">FLAKES</text>
+      <ellipse cx={0} cy={20} rx={66} ry={40} fill="#fff" stroke={OUT} strokeWidth={4} />
+      {[-30, -6, 20, 36, -18, 8].map((x, i) => <path key={i} d={`M${x - 10} ${10 + (i % 3) * 10} q10 -12 22 -2 q-4 12 -22 2 Z`} fill="#E8B05B" stroke={OUT} strokeWidth={2} />)}
+      {hl("M-78 -170 V120", 6)}
+    </g>
+  ),
+  snow_machine: (t) => snowMachineArt(t, 0),
+  tv: (t) => tvArt(t, 1),
   toy: (t) => (
     <g>
       {/* Aufziehroboter hinten (generisch) */}
@@ -470,6 +489,174 @@ function carArt(t: number, wheel: number, cargo?: React.ReactNode) {
   );
 }
 
+/** Dickes Storyboard-Buch (eigene Skizzen). open 1 = aufgeschlagen, 0 = zugeklappt */
+function bookArt(t: number, open: number) {
+  const a = (1 - open) * 180; // rechte Hälfte klappt über die linke
+  const sk = (x: number, i: number) => (
+    <g key={i}>
+      <rect x={x} y={-150 + (i % 3) * 80} width={92} height={66} fill="#FFFDF5" stroke={OUT} strokeWidth={3} />
+      {i % 3 === 0 && <g><circle cx={x + 46} cy={-118} r={18} fill="none" stroke="#6A6A7A" strokeWidth={3} /><path d={`M${x + 10} -94 H${x + 82}`} stroke="#C9A86B" strokeWidth={4} /></g>}
+      {i % 3 === 1 && <path d={`M${x + 14} ${-50} l30 -16 l34 10 l-26 18 Z`} fill="none" stroke="#6A6A7A" strokeWidth={3} />}
+      {i % 3 === 2 && <path d={`M${x + 8} ${48} Q${x + 46} ${18} ${x + 84} ${48}`} stroke="#C9A86B" strokeWidth={4} fill="none" />}
+    </g>
+  );
+  const cosA = Math.cos((a * Math.PI) / 180);
+  return (
+    <g>
+      <path d="M-240 120 L-230 140 H230 L240 120 Z" fill="#6B4E24" {...thin} />
+      {/* Buchrücken-Dicke (viele Seiten) */}
+      {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M-232 ${110 + i * 4} H232`} stroke="#EDE6D6" strokeWidth={3} />)}
+      <path d="M0 -170 L-236 -160 V116 L0 126 Z" fill="#F4F1EA" {...o} strokeWidth={6} />
+      {[-226, -120].map((x, i) => [0, 1, 2].map((j) => sk(x + 6, i * 3 + j)))}
+      <g transform={`scale(${cosA} 1)`}>
+        <path d="M0 -170 L236 -160 V116 L0 126 Z" fill={cosA >= 0 ? "#F4F1EA" : "#8A3B2E"} {...o} strokeWidth={6} />
+        {cosA >= 0 && [12, 118].map((x, i) => [0, 1, 2].map((j) => sk(x + 4, 10 + i * 3 + j)))}
+        {cosA < 0 && <text x={-118} y={-10} textAnchor="middle" fontFamily="Arial Black" fontSize={40} fill="#F2C230" transform="scale(-1 1)">STORY</text>}
+      </g>
+      <path d="M0 -170 V126" stroke={OUT} strokeWidth={6} />
+      {hl("M-220 -150 L-120 -154", 5)}
+    </g>
+  );
+}
+
+/** Generische Roboter-Rüstung auf einem Ständer (eigenes Design: grau-blau, eckiges Visier, grünes Brustlicht).
+ *  built 0..1: Teile fliegen nacheinander heran (Reihenfolge Beine, Rumpf, Arme, Helm), dann geht das Licht an */
+const ARMOR_PARTS: { d: string; fill: string; from: [number, number] }[] = [
+  { d: "M-70 120 H-14 V250 H-76 Z", fill: "#7E95AB", from: [-700, 200] },
+  { d: "M14 120 H70 L76 250 H14 Z", fill: "#7E95AB", from: [700, 200] },
+  { d: "M-90 -80 Q0 -104 90 -80 L74 120 H-74 Z", fill: "#9FB4C8", from: [0, -900] },
+  { d: "M-130 -70 L-92 -82 L-80 60 L-120 70 Z", fill: "#7E95AB", from: [-800, -100] },
+  { d: "M130 -70 L92 -82 L80 60 L120 70 Z", fill: "#7E95AB", from: [800, -100] },
+  { d: "M-52 -210 H52 Q62 -210 62 -196 V-110 Q0 -92 -62 -110 V-196 Q-62 -210 -52 -210 Z", fill: "#9FB4C8", from: [0, -1100] },
+];
+function armorArt(t: number, built: number) {
+  const n = ARMOR_PARTS.length, light = cl((built - 0.9) / 0.1);
+  return (
+    <g>
+      <path d="M-110 300 H110 L90 270 H-90 Z" fill="#4A4F5C" {...thin} />
+      <path d="M0 270 V-100" stroke="#5E6470" strokeWidth={10} />
+      {ARMOR_PARTS.map((pt, i) => {
+        const k = cl(built * (n + 1.5) - i * 1.05); // jedes Teil hat sein eigenes Zeitfenster
+        if (k <= 0) return null;
+        const q = Easing.bezier(0.2, 0.9, 0.3, 1.25)(k); // Einrasten mit kleinem Überschwingen
+        const [fx0, fy0] = pt.from;
+        return (
+          <g key={i} transform={`translate(${fx0 * (1 - q)} ${fy0 * (1 - q)}) rotate(${(1 - q) * (i % 2 ? 40 : -40)})`}>
+            <path d={pt.d} fill={pt.fill} {...o} strokeWidth={6} />
+            {i === 2 && <path d="M-60 -40 H60 M-50 40 H50" stroke="#5E7690" strokeWidth={5} />}
+            {i === 5 && <rect x={-42} y={-172} width={84} height={22} rx={6} fill={light > 0 ? "#BFFFD0" : "#2B3340"} stroke={OUT} strokeWidth={4} />}
+            {k >= 1 && k < 1.01 && null}
+          </g>
+        );
+      })}
+      {built >= 0.55 && (
+        <g>
+          <rect x={-22} y={-22} width={44} height={44} rx={6} fill={light > 0 ? "#7CFFA0" : "#2B3340"} stroke={OUT} strokeWidth={5} />
+          {light > 0 && <rect x={-60} y={-60} width={120} height={120} rx={30} fill="#7CFFA0" opacity={0.25 * light * (0.8 + 0.2 * Math.sin(t / 4))} />}
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** Kunstschnee-Maschine (generisch): Kasten auf Rädern mit Trichter und Rohr. run 0..1 = läuft */
+function snowMachineArt(t: number, run: number) {
+  const shake = run > 0 ? Math.sin(t * 2.2) * 3 * run : 0;
+  return (
+    <g transform={`translate(${shake} 0)`}>
+      {[-80, 80].map((x) => <g key={x}><circle cx={x} cy={128} r={26} fill="#2B2B33" {...thin} /><circle cx={x} cy={128} r={8} fill="#B9C0C8" /></g>)}
+      <Part d="M-140 -40 H140 V110 H-140 Z" fill="#5AA2EA" />
+      <path d="M-100 -40 L-60 -150 H60 L100 -40 Z" fill="#9FB4C8" {...o} />
+      <path d="M60 -110 Q140 -150 170 -220" stroke={OUT} strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d="M60 -110 Q140 -150 170 -220" stroke="#B9C0C8" strokeWidth={18} fill="none" strokeLinecap="round" />
+      <rect x={-110} y={-10} width={110} height={56} rx={8} fill="#fff" stroke={OUT} strokeWidth={4} />
+      <text x={-55} y={28} textAnchor="middle" fontFamily="Arial Black" fontSize={26} fill="#2E86DE">SNOW</text>
+      <circle cx={70} cy={20} r={20} fill="#3B3B45" stroke={OUT} strokeWidth={4} />
+      <path d={`M70 20 l${Math.cos(t / 2) * 14 * run + 14 * (1 - run)} ${Math.sin(t / 2) * 14 * run}`} stroke="#fff" strokeWidth={4} />
+      <circle cx={118} cy={-20} r={8} fill={run > 0 ? "#5FD35F" : "#2E6B2E"} />
+      {hl("M-124 -26 H40", 6)}
+    </g>
+  );
+}
+
+/** Stoppuhr: turns = Umdrehungen des Zeigers, dollars = Zähler darunter */
+function watchArt(t: number, turns: number, dollars: number) {
+  const a = turns * 360;
+  return (
+    <g>
+      <rect x={-22} y={-196} width={44} height={30} rx={6} fill="#B9C0C8" {...thin} />
+      <rect x={-34} y={-210} width={68} height={18} rx={8} fill="#D7263D" {...thin} />
+      <path d="M86 -120 l22 -22" {...o} strokeWidth={12} />
+      <circle r={150} cy={-10} fill="#D9DEE4" {...o} />
+      <circle r={124} cy={-10} fill="#FFFDF5" {...thin} />
+      {Array.from({ length: 12 }, (_, i) => {
+        const r = (i * 30 * Math.PI) / 180;
+        return <path key={i} d={`M${Math.sin(r) * 106} ${-10 - Math.cos(r) * 106} L${Math.sin(r) * 120} ${-10 - Math.cos(r) * 120}`} stroke={OUT} strokeWidth={i % 3 ? 3 : 6} />;
+      })}
+      {/* Bewegungsspur, wenn der Zeiger rast */}
+      {turns > 0.05 && <path d={`M0 -10 L${Math.sin(((a - 40) * Math.PI) / 180) * 100} ${-10 - Math.cos(((a - 40) * Math.PI) / 180) * 100} A100 100 0 0 1 ${Math.sin((a * Math.PI) / 180) * 100} ${-10 - Math.cos((a * Math.PI) / 180) * 100} Z`} fill="#D7263D" opacity={0.18} />}
+      <path d={`M0 -10 L${Math.sin((a * Math.PI) / 180) * 104} ${-10 - Math.cos((a * Math.PI) / 180) * 104}`} stroke="#D7263D" strokeWidth={7} strokeLinecap="round" />
+      <circle cy={-10} r={10} fill={OUT} />
+      {dollars > 0 && (
+        <g>
+          <rect x={-150} y={150} width={300} height={70} rx={14} fill="#1E3A2A" {...thin} />
+          <text x={0} y={200} textAnchor="middle" fontFamily="Arial Black" fontSize={44} fill="#5FD35F">${Math.round(dollars).toLocaleString("en-US")}</text>
+        </g>
+      )}
+      {hl("M-90 -100 Q-60 -130 -20 -136", 7)}
+    </g>
+  );
+}
+
+/** Stunt-Luftkissen (generisch). squash 0..1 = eingedrückt */
+function airArt(t: number, squash: number) {
+  const h = 120 * (1 - 0.35 * squash), w = 250 * (1 + 0.12 * squash), top = 100 - h;
+  return (
+    <g>
+      <ellipse cx={0} cy={104} rx={w + 10} ry={16} fill="#000" opacity={0.18} />
+      <path d={`M${-w} 100 V${top + 26} Q${-w} ${top} ${-w + 30} ${top} H${w - 30} Q${w} ${top} ${w} ${top + 26} V100 Z`} fill="#F28C28" {...o} />
+      <path d={`M${-w + 20} ${top + 10} H${w - 20}`} stroke="#FFC46B" strokeWidth={10} strokeLinecap="round" />
+      {[-0.5, 0, 0.5].map((k) => <path key={k} d={`M${k * w} ${top + 6} V96`} stroke="#C96A12" strokeWidth={5} />)}
+      <path d={`M${-w + 6} ${(top + 100) / 2 + 6} H${w - 6}`} stroke="#C96A12" strokeWidth={5} />
+      <rect x={-60} y={top + 30} width={120} height={34} rx={6} fill="#fff" stroke={OUT} strokeWidth={4} transform={`rotate(${Math.sin(t / 30) * 0.5})`} />
+      <text x={0} y={top + 56} textAnchor="middle" fontFamily="Arial Black" fontSize={24} fill="#D7263D">STUNT</text>
+    </g>
+  );
+}
+
+/** Alter Röhrenfernseher (generisch). on 0..1: aus → Strich → Bild mit Lach-Symbolen */
+function tvArt(t: number, on: number) {
+  const line = cl(on * 2), full = cl(on * 2 - 1);
+  return (
+    <g>
+      <path d="M-40 -170 L-90 -250 M40 -170 L96 -244" {...o} strokeWidth={6} />
+      <circle cx={-90} cy={-250} r={8} fill={OUT} /><circle cx={96} cy={-244} r={8} fill={OUT} />
+      <path d="M-130 150 l-20 30 M130 150 l20 30" {...o} strokeWidth={10} />
+      <Part d="M-190 -170 H190 Q206 -170 206 -150 V136 Q206 154 186 154 H-186 Q-206 154 -206 136 V-150 Q-206 -170 -190 -170 Z" fill="#9A6B3E" />
+      <path d="M-180 -150 H170" stroke="#B9895A" strokeWidth={6} opacity={0.6} />
+      <rect x={-176} y={-144} width={256} height={262} rx={40} fill="#1C2424" {...thin} />
+      {line > 0 && full <= 0 && <rect x={-48 - 100 * line} y={-16} width={96 + 200 * line} height={8} fill="#EFFFFF" />}
+      {full > 0 && (
+        <g opacity={full}>
+          <rect x={-170} y={-138} width={244} height={250} rx={34} fill="#CFE8E4" />
+          <circle cx={-48} cy={-14} r={62} fill="#FFD23F" stroke={OUT} strokeWidth={5} transform={`rotate(${Math.sin(t / 3) * 8} -48 -14)`} />
+          <path d="M-80 -30 q10 -12 20 0 M-36 -30 q10 -12 20 0" stroke={OUT} strokeWidth={5} fill="none" />
+          <path d="M-84 0 Q-48 50 -12 0 Z" fill="#8B1E2B" stroke={OUT} strokeWidth={5} />
+          <text x={30 + Math.sin(t / 4) * 4} y={-80} fontFamily="Arial Black" fontSize={34} fill="#D7263D" stroke={OUT} strokeWidth={3} paintOrder="stroke fill">HA</text>
+          <text x={-150} y={92 + Math.cos(t / 4) * 4} fontFamily="Arial Black" fontSize={30} fill="#2E86DE" stroke={OUT} strokeWidth={3} paintOrder="stroke fill">HA HA</text>
+          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M-170 ${-130 + i * 21} H74`} stroke="#000" strokeWidth={2} opacity={0.08} />)}
+        </g>
+      )}
+      {hl("M-160 -120 Q-150 -136 -120 -138", 6)}
+      <circle cx={146} cy={-90} r={20} fill="#3B3B45" {...thin} strokeWidth={4} />
+      <path d={`M146 -90 L${146 + 14 * Math.cos(on * 3)} ${-90 + 14 * Math.sin(on * 3)}`} stroke="#fff" strokeWidth={4} />
+      <circle cx={146} cy={-30} r={16} fill="#3B3B45" {...thin} strokeWidth={4} />
+      {Array.from({ length: 4 }, (_, i) => <path key={i} d={`M120 ${30 + i * 16} H172`} stroke="#5C3A1E" strokeWidth={6} />)}
+      <circle cx={170} cy={120} r={6} fill={on > 0.1 ? "#FF4D4D" : "#5A2020"} />
+    </g>
+  );
+}
+
 /** Pixel, in die ein Spielzeug zerfällt (steigen auf und verblassen) */
 const Pixels: React.FC<{ e: number; k: number }> = ({ e, k }) => (
   <g>
@@ -552,26 +739,39 @@ export const PROP_RULES: Record<Kind, { actions: PropAction[]; places: Place[] }
   script: { actions: ["appear", "tear_off", "spill", "fall", "fly"], places: ["ground", "hand"] },
   question: { actions: ["appear"], places: ["air"] },
   music: { actions: ["appear"], places: ["air"] },
-  stamp: { actions: ["appear", "stamp", "fall"], places: ["ground", "hand"] },
+  stamp: { actions: ["appear", "stamp", "deny", "fall"], places: ["ground", "hand"] },
+  armor: { actions: ["appear", "assemble"], places: ["ground"] },
+  cereal_box: { actions: ["appear", "spill", "fall"], places: ["ground", "hand"] },
+  snow_machine: { actions: ["appear", "spray"], places: ["ground"] },
   paint_can: { actions: ["appear", "swing"], places: ["air"] },
   bill: { actions: ["appear", "grow", "tear_off"], places: ["hand", "ground"] },
   computer: { actions: ["appear", "delete", "wrap", "fall"], places: ["ground"] },
   car: { actions: ["appear", "drive", "pickup"], places: ["ground"] },
   toy: { actions: ["appear", "vanish", "fall"], places: ["ground", "hand"] },
+  air_cushion: { actions: ["appear", "drop"], places: ["ground"] },
+  storyboard_book: { actions: ["appear", "slam", "fly"], places: ["ground", "hand"] },
+  stopwatch: { actions: ["appear", "count"], places: ["hand", "ground"] },
+  tv: { actions: ["appear", "switch_on", "fall"], places: ["ground"] },
 };
+
+// KI-Requisiten (video/story/gen) in die Regeln mischen
+for (const g of Object.values(GEN)) (PROP_RULES as Record<string, unknown>)[g.kind] = { actions: Object.keys(g.actions), places: g.places };
 
 /** Frames (30 fps) ab dem Stichwort, bis die Aktion fertig ist. Detail-Einstellung so lange halten. */
 export const ACTION_LEN: Record<PropAction, number> = {
   appear: 12, sink: 75, surface: 40, swim: 120, attach_barrels: 75, break: 45, roll: 90, explode: 30, spill: 45, spin_fast: 75, tear_off: 60, fall: 22,
-  stamp: 18, swing: 75, grow: 45, fly: 26, delete: 75, wrap: 40, drive: 90, vanish: 40, pickup: 75,
+  stamp: 18, swing: 75, grow: 45, fly: 26, delete: 75, wrap: 40, drive: 90, vanish: 40, pickup: 75, drop: 40, switch_on: 24, slam: 14, count: 60, deny: 18, assemble: 60, spray: 50,
 };
 
 /** Unterkante der Zeichnung (lokal) und Wasserlinie (lokal) je Requisite */
-const BOTTOM: Record<Kind, number> = { shark: 90, boat: 100, barrel: 116, film_camera: 260, money_bag: 150, clock: 160, calendar: 146, trophy: 150, robot: 96, popcorn: 146, explosion: 150, script: 156, question: 110, music: 100, stamp: 170, paint_can: 110, bill: 140, computer: 150, car: 92, toy: 102 };
+const BOTTOM: Record<Kind, number> = { shark: 90, boat: 100, barrel: 116, film_camera: 260, money_bag: 150, clock: 160, calendar: 146, trophy: 150, robot: 96, popcorn: 146, explosion: 150, script: 156, question: 110, music: 100, stamp: 170, paint_can: 110, bill: 140, computer: 150, car: 92, toy: 102, air_cushion: 104, tv: 176, storyboard_book: 140, stopwatch: 220, armor: 300, cereal_box: 150, snow_machine: 154 };
+const bot = (k: string) => BOTTOM[k as Kind] ?? GEN[k]?.bottom ?? 120; // KI-Requisiten bringen ihre Unterkante mit
 const FLOAT: Partial<Record<Kind, number>> = { shark: -24, boat: 70, barrel: 30 };
 
 type Spot = { x: number; y: number; s: number; front: boolean };
 /** Weltposition (Spielebene 1080×1920) der Requisite. front = nach den Figuren rendern (in der Hand). */
+for (const g of Object.values(GEN)) for (const [a, n] of Object.entries(g.actions)) (ACTION_LEN as Record<string, number>)[a] ??= n;
+
 export const propSpot = (p: PropInScene, slot: 0 | 1, setting: Scene["setting"], cast: CastInScene[]): Spot => {
   const holder = p.holder && cast.some((c) => c.who === p.holder) ? p.holder : undefined;
   const size = (LAYOUT[cast.length] ?? LAYOUT[3]).size;
@@ -589,7 +789,7 @@ export const propSpot = (p: PropInScene, slot: 0 | 1, setting: Scene["setting"],
     return { x: slot ? 820 : 540, y: (waterY(setting) ?? 960) - (FLOAT[p.kind] ?? 0) * s, s, front: false };
   }
   const s = GROUND_S[p.kind] ?? (slot ? 0.5 : 0.75); // ground
-  return { x: slot ? 860 : 540, y: FLOOR_Y - 8 - BOTTOM[p.kind] * s, s, front: false };
+  return { x: slot ? 860 : 540, y: FLOOR_Y - 8 - bot(p.kind) * s, s, front: false };
 };
 
 /** Wie propSpot, aber mit einem von Schnitt berechneten Ankerpunkt:
@@ -600,7 +800,7 @@ const GROUND_S: Partial<Record<Kind, number>> = { car: 1.75, computer: 0.55 };
 
 export const spotAt = (p: PropInScene, slot: 0 | 1, a: { x: number; y: number }): Spot => {
   const s = p.place === "hand" ? (p.kind === "bill" || p.kind === "stamp" ? 0.52 : 0.36) : p.place === "water" ? (slot ? 0.5 : 0.8) : p.place === "air" ? (slot ? 0.55 : 1) : GROUND_S[p.kind] ?? (slot ? 0.5 : 0.75);
-  const y = p.place === "water" ? a.y - (FLOAT[p.kind] ?? 0) * s : p.place === "ground" ? a.y - BOTTOM[p.kind] * s : a.y;
+  const y = p.place === "water" ? a.y - (FLOAT[p.kind] ?? 0) * s : p.place === "ground" ? a.y - bot(p.kind) * s : a.y;
   return { x: a.x, y, s, front: p.place === "hand" };
 };
 
@@ -613,7 +813,7 @@ export const actionFocus = (p: PropInScene, anchor: { x: number; y: number }, e:
   if (p.action === "swim") x = -Math.cos(Math.max(0, e) / (2.4 * fps)) * 280;
   if (p.action === "attach_barrels") y = -60;
   if (p.action === "fall") y = -((sp.y + 300) / sp.s) * (1 - k * k) * (e < 0 ? 0 : 1);
-  if (p.action === "stamp") y = 120; // Papier mit Abdruck
+  if (p.action === "stamp" || p.action === "deny") y = 120; // Papier mit Abdruck
   if (p.action === "grow") y = 300 * k;
   if (p.action === "swing") {
     const L = (sp.y + 160) / sp.s, a = (swingAngle(e) * Math.PI) / 180;
@@ -740,6 +940,8 @@ const Spill: React.FC<{ kind: Kind; e: number; floor: number }> = ({ kind, e, fl
         <g key={i} transform={`translate(${px} ${py}) rotate(${r})`}>
           {kind === "money_bag" ? (
             <><ellipse rx={30} ry={12} fill="#B8860B" {...thin} strokeWidth={4} /><ellipse cy={-6} rx={30} ry={12} fill="#F2C230" {...thin} strokeWidth={4} /></>
+          ) : kind === "cereal_box" ? (
+            <path d="M-20 0 q18 -22 40 -4 q-8 22 -40 4 Z" fill="#E8B05B" {...thin} strokeWidth={3} />
           ) : kind === "popcorn" ? (
             <path d="M-22 4 Q-28 -14 -10 -18 Q0 -30 14 -20 Q28 -16 22 2 Q26 14 10 18 Q-4 26 -14 16 Q-26 14 -22 4 Z" fill="#FFF6D8" {...thin} strokeWidth={4} />
           ) : (
@@ -779,7 +981,8 @@ type PropActorProps = { p: PropInScene & { motion?: string }; slot: 0 | 1; setti
 // hideAt außerhalb der Hooks prüfen (sonst React-Fehler #300 beim Wechsel)
 export const PropActor: React.FC<PropActorProps> = (props) => {
   const t = useCurrentFrame();
-  return props.hideAt !== undefined && t >= props.hideAt ? null : <PropActorInner {...props} />; // z. B. Computer, sobald das Auto ihn einlädt (pickup)
+  if (props.hideAt !== undefined && t >= props.hideAt) return null;
+  return GEN[props.p.kind] ? <GenActor {...props} /> : <PropActorInner {...props} />; // z. B. Computer, sobald das Auto ihn einlädt (pickup)
 };
 const PropActorInner: React.FC<PropActorProps> = ({
   p, slot, setting = "studio", cast = [], start = 0, anchor, to,
@@ -873,6 +1076,8 @@ const PropActorInner: React.FC<PropActorProps> = ({
       if (e >= 0) {
         rot += 38 * Easing.out(Easing.back(1.6))(cl(e / 12));
         fxFlat.push(<Spill key="sp" kind={p.kind} e={e} floor={bottom} />);
+        if (p.kind === "cereal_box" && e > 10 && e < 34) // Flocken knirschen beim Aufkommen
+          fxFlat.push(<text key="cr" x={170} y={bottom - 40 - (e - 10)} fontFamily="Arial Black" fontSize={46} fill="#E8B05B" stroke={OUT} strokeWidth={5} paintOrder="stroke fill" opacity={1 - cl((e - 24) / 10)} transform={`rotate(-8 170 ${bottom})`}>CRUNCH!</text>);
       }
       break;
     }
@@ -897,7 +1102,8 @@ const PropActorInner: React.FC<PropActorProps> = ({
       if (p.place === "ground") fxFlat.push(<Dust key="du" e={tau} y={bottom} />);
       break;
     }
-    case "stamp": {
+    case "stamp":
+    case "deny": {
       // Ausholen über dem Papier, Ease-in runter, Squash beim Aufprall, mit Überschwingen wieder hoch
       const UP = -190, HIT = 26;
       if (e < 0) lift = UP + Math.sin(t / 10) * 6;
@@ -987,6 +1193,80 @@ const PropActorInner: React.FC<PropActorProps> = ({
       art = <g>{back}{carArt(tArt, (dx / 46) * 57.3, cargo)}</g>;
       break;
     }
+    case "drop": {
+      // Sandsack fällt (ease-in), Kissen wird eingedrückt und federt nach, Luft pufft seitlich raus
+      const FALL = 16, top = -(sp.y + 160) / sp.s;
+      const f = e < 0 ? 0 : Easing.in(Easing.quad)(cl(e / FALL));
+      const hit = e - FALL;
+      const sq = hit < 0 ? 0 : Math.exp(-hit / 6) * Math.abs(Math.cos(hit / 2.2));
+      art = airArt(tArt, Math.min(1, sq));
+      if (e >= 0) {
+        const by = top + (-40 - 30 * Math.min(1, sq) - top) * f - (hit > 0 ? Math.abs(Math.sin(hit / 3)) * 30 * Math.exp(-hit / 8) : 0);
+        fx.push(
+          <g key="bag" transform={`translate(0 ${by}) rotate(${hit > 0 ? 0 : -20 + 20 * f})`}>
+            <path d="M-60 -70 Q-70 0 -56 20 H56 Q70 0 60 -70 Q0 -86 -60 -70 Z" fill="#C9A86B" {...o} />
+            <path d="M-40 -74 Q0 -96 40 -74" stroke="#8B6B3A" strokeWidth={10} fill="none" strokeLinecap="round" />
+            <text x={0} y={-12} textAnchor="middle" fontFamily="Arial Black" fontSize={30} fill="#6B4E24">50 kg</text>
+          </g>,
+        );
+        if (hit >= 0 && hit < 18) {
+          const k2 = hit / 18;
+          fxFlat.push(
+            <g key="puff" opacity={1 - k2}>
+              {[-1, 1].map((d) => [0, 1, 2].map((i) => <circle key={`${d}${i}`} cx={d * (270 + k2 * 120 + i * 40)} cy={70 - i * 26 - k2 * 30} r={18 + i * 8 + k2 * 20} fill="#fff" stroke={OUT} strokeWidth={3} />))}
+            </g>,
+          );
+        }
+      }
+      break;
+    }
+    case "slam": {
+      // zuklappen mit Beschleunigung, Aufprall-Squash, Staubwolke
+      const c = e < 0 ? 0 : Easing.in(Easing.cubic)(cl(e / 10));
+      art = bookArt(tArt, 1 - c);
+      const hit = e - 10;
+      if (hit >= 0 && hit < 10) { const q = Math.sin((hit / 10) * Math.PI) * 0.1; sx = 1 + q; sy = 1 - q; }
+      if (hit >= 0 && hit < 22) {
+        const k2 = hit / 22;
+        fxFlat.push(<g key="dust" opacity={1 - k2}>{Array.from({ length: 7 }, (_, i) => <circle key={i} cx={(i - 3) * 70 * (1 + k2)} cy={110 - k2 * 50 - (i % 2) * 20} r={20 + k2 * 26} fill="#E8DCC4" stroke={OUT} strokeWidth={3} />)}</g>);
+      }
+      break;
+    }
+    case "spray": {
+      // Maschine rattert an, aus dem Rohr steigt weicher Schnee auf und rieselt herab
+      const run = e < 0 ? 0 : cl(e / 8);
+      art = snowMachineArt(tArt, run);
+      if (e >= 0) fxFlat.push(
+        <g key="snow">
+          {Array.from({ length: 40 }, (_, i) => {
+            const born = i * 1.2;
+            if (e < born) return null;
+            const tt = e - born, dir = rnd(i) - 0.3;
+            const px = 170 + dir * tt * 9 + Math.sin(tt / 4 + i) * 14;
+            const py = -230 - tt * 16 + tt * tt * 0.34;
+            return <circle key={i} cx={px} cy={Math.min(py, bottom - 6)} r={7 + (i % 3) * 4} fill="#fff" stroke="#C9D6E3" strokeWidth={2} opacity={0.95} />;
+          })}
+        </g>,
+      );
+      break;
+    }
+    case "assemble": {
+      art = armorArt(tArt, e < 0 ? 0 : k);
+      if (e >= len && e < len + 10) { const q = Math.sin(((e - len) / 10) * Math.PI) * 0.05; sx = 1 + q; sy = 1 - q; }
+      break;
+    }
+    case "count": {
+      // Zeiger beschleunigt (ease-in), Zähler läuft mit: 100.000 $ pro Minute
+      const turns = e < 0 ? 0 : Easing.in(Easing.quad)(k) * 6;
+      art = watchArt(tArt, turns, e < 0 ? 0 : 100000 * Easing.in(Easing.quad)(k));
+      if (e > len && e < len + 10) x += Math.sin(t * 2.6) * 6; // klingelt
+      break;
+    }
+    case "switch_on": {
+      art = tvArt(tArt, e < 0 ? 0 : Easing.out(Easing.quad)(k));
+      if (e >= 0 && e < 8) { const q = Math.sin((e / 8) * Math.PI) * 0.04; sx = 1 + q; sy = 1 - q; }
+      break;
+    }
     case "vanish": {
       const v = e < 0 ? 0 : k;
       alpha = 1 - Easing.in(Easing.quad)(v);
@@ -1018,12 +1298,13 @@ const PropActorInner: React.FC<PropActorProps> = ({
         <path d="M-120 120 H-40 M60 156 H150" stroke="#C9C9C9" strokeWidth={6} strokeLinecap="round" />
       </g>,
     );
-    if (act === "stamp" && e >= 6) {
+    if ((act === "stamp" || act === "deny") && e >= 6) {
+      const deny = act === "deny";
       const ink = interpolate(e, [6, 10], [1.12, 1], { extrapolateRight: "clamp" });
       under.push(
         <g key="ink" transform={`translate(0 138) scale(${ink} ${ink * 0.5}) rotate(-6)`} opacity={0.92}>
-          <rect x={-104} y={-46} width={208} height={92} rx={12} fill="none" stroke="#D7263D" strokeWidth={9} />
-          <text x={0} y={30} textAnchor="middle" fontFamily="Arial Black" fontSize={84} fill="#D7263D">YES</text>
+          <rect x={deny ? -150 : -104} y={-46} width={deny ? 300 : 208} height={92} rx={12} fill="none" stroke="#D7263D" strokeWidth={9} />
+          <text x={0} y={deny ? 26 : 30} textAnchor="middle" fontFamily="Arial Black" fontSize={deny ? 64 : 84} fill="#D7263D">{deny ? "DENIED" : "YES"}</text>
         </g>,
       );
       if (e < 16) fxFlat.push(
@@ -1067,6 +1348,25 @@ const PropActorInner: React.FC<PropActorProps> = ({
         {water && <WaterFront y={wy} t={t} />}
         <g transform={`translate(${sp.x} ${sp.y}) scale(${S}) translate(${x} ${y})`}>{fxFlat}</g>
       </g>
+    </svg>
+  );
+};
+
+/** KI-Requisite: Einsprung beim Stichwort (appear) oder kurz nach Szenenbeginn, Ruhebewegung je Ort, Zeichnung aus gen/<kind>.tsx */
+const GenActor: React.FC<PropActorProps> = ({ p, slot, setting = "studio", cast = [], start = 0, anchor }) => {
+  const t = useCurrentFrame();
+  const g = GEN[p.kind];
+  const sp = anchor ? spotAt(p, slot, anchor) : propSpot(p, slot, setting, cast);
+  const act = g.actions[p.action] ? p.action : "appear";
+  const k = cl((t - start) / g.actions[act]);
+  const popAt = act === "appear" ? start : 4 + slot * 6;
+  const pop = interpolate(t, [popAt, popAt + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP });
+  const y = p.place === "hand" ? Math.sin(t / 10) * 4 : p.place === "air" ? Math.sin(t / 14) * 14 : 0;
+  const S = sp.s * pop;
+  return (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      {p.place === "ground" && <ellipse cx={sp.x} cy={FLOOR_Y - 6} rx={150 * S} ry={20 * S} fill="#000" opacity={0.22 * pop} />}
+      <g transform={`translate(${sp.x} ${sp.y}) scale(${S}) translate(0 ${y})`}>{g.art(t, act, t < start ? 0 : k)}</g>
     </svg>
   );
 };

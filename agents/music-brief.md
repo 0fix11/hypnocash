@@ -27,6 +27,8 @@
 - `adventure` (Standard): Soft Secret, siehe oben.
 - `christmas` (Home Alone, 10.12.2026): „Tiptoe Christmas“, C-Dur, 112 BPM geswingt, A-Teil C A7 Dm7 G7, B-Teil F Fm6 C G7. Weiche Zupftöne (Bass läuft chromatisch auf Zehenspitzen), Nachschläge auf 2 und 4, leise Schellen, Fläche im B-Teil, Celesta-Motiv nur in `full`. Eigene Komposition, keine Weihnachtslieder, keine Filmmusik.
 - `tense` (Toy Story 2, 10.12.2026): „Tick Tock Panic“, 48-s-Bogen statt Teppich, a-Moll → C-Dur, 120 BPM: ticken und schleichen (0–16 s), Panik steigt (16–32 s), Erleichterung in Dur (32–48 s). Bogen hängt an der Zeit, Schnitt sollte die Panik-Szene grob dorthin legen.
+- `epic` (Jodorowsky's Dune, 17.12.2026): „Star Canvas“, d-Moll, 80 BPM, 48-s-Loop: tiefer Bordun, breite Flächen, leises Sternen-Arpeggio, weiche Pauken-Schwellungen, B-Teil mit dunklem Horn-Chor; Melodie (Horn) nur in `full`.
+- Requisiten-Effekte Serie Dezember: `drop`, `switch_on`, `slam`, `count` (Ticken + Klingel bei 2 s), `deny` (= stamp), `assemble` (6x Einrasten + Brustlicht bei ~55 Frames), `spray`, `spill` (Flocken-Knirschen); `pickup` nutzt drive.wav 30 Frames vor dem Stichwort. Versatz pro Aktion in SoundLayer.tsx (PROP_SFX.off).
 - Requisiten-Effekte `delete`, `vanish`, `wrap`, `drive` (Toy Story 2) wie unten.
 - Requisiten-Effekte `stamp`, `tear_off`, `swing`, `fly` spielt `SoundLayer.tsx` automatisch auf dem Stichwort.
 

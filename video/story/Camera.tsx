@@ -8,14 +8,14 @@ export const W = 1080, H = 1920;
 export const FEET_Y = 1330;
 export const LAYOUT: Record<number, { x: number[]; size: number }> = { 1: { x: [540], size: 480 }, 2: { x: [300, 760], size: 420 }, 3: { x: [190, 530, 870], size: 340 } };
 /** Steht eine Requisite auf dem Boden, rücken die Figuren zur Seite und lassen ihr eine Lücke (spot = x der Requisite) */
-export const GAP: Record<number, { x: number[]; size: number; spot: number }> = { 1: { x: [330], size: 460, spot: 800 }, 2: { x: [210, 870], size: 360, spot: 540 }, 3: { x: [150, 390, 930], size: 290, spot: 670 } };
+export const GAP: Record<number, { x: number[]; size: number; spot: number }> = { 1: { x: [330], size: 460, spot: 800 }, 2: { x: [210, 870], size: 360, spot: 540 }, 3: { x: [140, 350, 950], size: 290, spot: 640 } };
 export const stage = (n: number, gap: boolean) => (gap ? GAP[n] ?? GAP[3] : LAYOUT[n] ?? LAYOUT[3]);
 
 export type ShotKind = "wide" | "medium" | "close" | "reaction" | "insert" | "ots";
 /** beat = Index der Requisite, deren Handlung die Kamera verfolgt; show = Figuren, die im Detail mit im Bild sind (Halter, Fänger) */
 export type Shot = { kind: ShotKind; from: number; who?: CastInScene["who"]; at?: [number, number]; dutch?: number; snap?: boolean; beat?: number; show?: CastInScene["who"][] };
 /** Requisiten-Handlung: Startframe (Stichwort), Dauer, Weltpunkt, Einstellung dafür, beteiligte Figuren */
-export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][] };
+export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][]; hero?: boolean };
 
 const SET = { wide: 1, medium: 1.55, ots: 1.5, close: 2.4, reaction: 2.7, insert: 1.7 } as const;
 const IO = Easing.bezier(0.65, 0, 0.35, 1); // Kamera: ease-in-out
@@ -92,6 +92,22 @@ export const planShots = (scene: Scene, idx: number, speaker: CastInScene["who"]
   if (open === "ots" && !other) open = "medium";
 
   const shots: Shot[] = [];
+  /** Kein Bild länger als ~3,5 s (editing-montage): lange Einstellungen in der Mitte teilen.
+   *  Nach Nah-/Detail-Bild kommt die Totale (Überblick), nach Totale/Halbnah ein Close-up der anderen Figur. */
+  const fill = (list: Shot[]): Shot[] => {
+    const max = Math.round(3.5 * fps);
+    for (let guard = 0; guard < 12; guard++) {
+      const i = list.findIndex((sh, k) => (list[k + 1]?.from ?? dur) - sh.from > max);
+      if (i < 0) break;
+      const a = list[i], end = list[i + 1]?.from ?? dur;
+      const at = cutAt(clip, ((a.from + end) / 2 - lead) / fps, lead, fps);
+      if (at - a.from < minLen || end - at < minLen) break;
+      const near = a.kind === "close" || a.kind === "reaction" || a.kind === "insert";
+      const who = cast.find((c) => c.who !== a.who)?.who ?? speaker;
+      list.splice(i + 1, 0, near || !who ? { kind: "wide", from: at } : { kind: "close", from: at, who });
+    }
+    return list;
+  };
   const push = (sh: Shot) => {
     const last = shots[shots.length - 1];
     if (!last) return shots.push({ ...sh, from: 0 });
@@ -117,7 +133,12 @@ export const planShots = (scene: Scene, idx: number, speaker: CastInScene["who"]
       const last = shots[shots.length - 1];
       if (at < minLen && shots.length === 1) shots[0] = { ...sh, from: 0 };
       // Zwei Handlungen dicht hintereinander: die spätere bekommt das Bild (eine Totale zeigt meist beide)
-      else if (k > 0 && at - last.from < minLen) shots[shots.length - 1] = { ...sh, from: last.from };
+      // ausser die vorige ist der Höhepunkt: dann deren Handlung ganz zeigen und erst danach schneiden
+      else if (k > 0 && at - last.from < minLen) {
+        const pv = beats[k - 1];
+        if (pv.hero) push({ ...sh, from: pv.frame + pv.len });
+        else shots[shots.length - 1] = { ...sh, from: last.from };
+      }
       else push(sh);
       // Lange Pause bis zur nächsten Handlung: nicht auf der fertigen Requisite kleben, Reaktion dazwischen
       const nx = beats[k + 1];
@@ -131,7 +152,7 @@ export const planShots = (scene: Scene, idx: number, speaker: CastInScene["who"]
     const after = last.frame + Math.max(last.len, Math.round(1.2 * fps));
     if (reactor) push({ kind: "reaction", from: after, who: reactor, snap: !!shocked, dutch: shocked ? 4 : 0 });
     else push({ kind: "wide", from: after });
-    return shots;
+    return fill(shots);
   }
   const late = cutAt(clip, len * 0.62, lead, fps);
   between(late);
@@ -142,7 +163,7 @@ export const planShots = (scene: Scene, idx: number, speaker: CastInScene["who"]
         ? { kind: "wide", from: late }
         : { kind: "close", from: late, who: speaker },
   );
-  return shots;
+  return fill(shots);
 };
 
 /** Over-the-Shoulder: die andere Figur groß, dunkel und unscharf im Vordergrund (Tiefe, Perspektive) */

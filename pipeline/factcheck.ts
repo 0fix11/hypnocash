@@ -2,7 +2,7 @@
 // Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
 import { readFileSync } from "node:fs";
 import { geminiClient, withRetry, writeStory } from "./gemini.ts";
-import { storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
+import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
 export type Check = { verdict: "pass" | "fix"; issues: Issue[] };
@@ -51,7 +51,7 @@ async function reviseStory(topic: string, draft: Story, problems: string[]): Pro
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `A fact-checker and the validator found these problems. Fix every one: use the correct fact, soften with "reportedly", or remove the claim. ` +
       `Keep everything else (story arc, hook strength, loop, props, cast) as it is, but keep all rules, cue words and lengths valid.\n- ${problems.join("\n- ")}`,
-    config: { systemInstruction: prompt("story-autor"), responseMimeType: "application/json", responseJsonSchema: storyJsonSchema },
+    config: { systemInstruction: prompt("story-autor") + genPropPrompt(), responseMimeType: "application/json", responseJsonSchema: storyJsonSchema },
   }));
   if (!res.text) throw new Error("Story-Autor hat bei der Nachbesserung keinen Text geliefert.");
   return JSON.parse(res.text);
