@@ -16,7 +16,8 @@ from pathlib import Path
 
 import sys
 
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
+if not os.environ.get("CI"):  # in GitHub Actions muss das Modell beim ersten Lauf geladen werden
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
 sys.stdout.reconfigure(encoding="utf-8")  # Umlaute und Whisper-Ausgaben in der Windows-Konsole
 import numpy as np
 import soundfile as sf

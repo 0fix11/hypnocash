@@ -44,7 +44,7 @@ if (!args.includes("--no-voice")) {
   writeFileSync(path.join(voiceDir, "segments.json"), JSON.stringify(segs));
   // Stimme 2 (ofix 09.12.2026): Chatterbox mit Tims Kokoro-Klang als Vorlage, Regie nach agents/voice-direction.md
   execFileSync(py("cb"), ["pipeline/tts_cb.py", voiceDir, path.join(voiceDir, "segments.json"), "--ref", `pipeline/voices/tim-ref${lang === "en" ? "" : "-" + lang}.wav`, "--lang", lang, ...(lang === "en" ? [] : ["--boost", "4", "--cfg-x", "0.3"])], // DE: Variante "E+1" (ofix 09.12.), aufgedreht
-    { stdio: ["ignore", "inherit", "ignore"], env: { ...process.env, ...(process.env.CI ? {} : { HF_HUB_OFFLINE: "1" }) } }); // in GitHub Actions Modelle laden
+    { stdio: ["ignore", "inherit", process.env.CI ? "inherit" : "ignore"], env: { ...process.env, ...(process.env.CI ? {} : { HF_HUB_OFFLINE: "1" }) } }); // in GitHub Actions Modelle laden
   story.voice = segs.map((_, i) => {
     const d = JSON.parse(readFileSync(path.join(voiceDir, `seg-${i}.json`), "utf8"));
     return { file: `voice/seg-${i}.wav`, duration: d.duration, words: d.words };
