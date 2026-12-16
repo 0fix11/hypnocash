@@ -11,3 +11,4 @@ secrets/
 .venv-cb/
 .venv*/
 .claude/settings.local.json
+data/ki-log.jsonl

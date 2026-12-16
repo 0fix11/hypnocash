@@ -1,7 +1,8 @@
 // Faktenprüfer: ein zweiter Gemini-Agent prüft jede Behauptung, der Story-Autor bessert nach (max. 2 Runden).
 // Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
 import { readFileSync } from "node:fs";
-import { geminiClient, withRetry, writeStory } from "./gemini.ts";
+import { ask } from "./ai.ts";
+import { writeStory } from "./gemini.ts";
 import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
@@ -33,28 +34,19 @@ const prompt = (name: string) => readFileSync(new URL(`../agents/${name}.md`, im
 
 export async function checkFacts(story: Story): Promise<Check> {
   const { voice: _v, ...text } = story; // Stimme/Zeiten sind für die Prüfung egal
-  const res = await withRetry((m) => geminiClient().models.generateContent({
-    model: m,
-    contents: JSON.stringify(text, null, 1),
-    config: { systemInstruction: prompt("faktenpruefer"), temperature: 0.1, responseMimeType: "application/json", responseJsonSchema: checkSchema },
-  }));
-  if (!res.text) throw new Error("Faktenprüfer hat keinen Text geliefert.");
-  const c = JSON.parse(res.text) as Check;
+  // Andere KI als die Story (config/ai.json), damit zwei unabhängige Meinungen prüfen
+  const c = JSON.parse(await ask("factcheck", JSON.stringify(text, null, 1), { system: prompt("faktenpruefer"), temperature: 0.1, json: true, schema: checkSchema })) as Check;
+  c.issues ??= [];
   if (c.issues.length) c.verdict = "fix";
   return c;
 }
 
 async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
-  const res = await withRetry((m) => geminiClient().models.generateContent({
-    model: m,
-    contents:
+  return JSON.parse(await ask("story",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `A fact-checker and the validator found these problems. Fix every one: use the correct fact, soften with "reportedly", or remove the claim. ` +
       `Keep everything else (story arc, hook strength, loop, props, cast) as it is, but keep all rules, cue words and lengths valid.\n- ${problems.join("\n- ")}`,
-    config: { systemInstruction: prompt("story-autor") + genPropPrompt(), responseMimeType: "application/json", responseJsonSchema: storyJsonSchema },
-  }));
-  if (!res.text) throw new Error("Story-Autor hat bei der Nachbesserung keinen Text geliefert.");
-  return JSON.parse(res.text);
+    { system: prompt("story-autor") + genPropPrompt(), json: true, schema: storyJsonSchema }));
 }
 
 /** Story schreiben, prüfen, nachbessern. Gibt die beste Fassung und das Prüfprotokoll zurück. */
