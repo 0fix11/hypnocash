@@ -1,0 +1,34 @@
+// Wachsendes Wissen: Jede Prüfung (Faktencheck, Requisiten-Prüfung) wird zu allgemeinen Regeln verdichtet,
+// in agents/lessons/<thema>.md gespeichert und beim nächsten Mal in den Prompt gelegt. GitHub-Läufe spielen die Dateien ins Repo zurück.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { ask } from "./ai.ts";
+
+const MAX = 40; // ältere Regeln fallen raus, damit der Prompt klein bleibt
+const file = (topic: string) => `agents/lessons/${topic}.md`;
+const rules = (topic: string) => (existsSync(file(topic)) ? readFileSync(file(topic), "utf8").split("\n").filter((l) => l.startsWith("- ")) : []);
+
+/** Gelernte Regeln als Prompt-Anhang (leer, wenn noch nichts gelernt). */
+export function lessons(topic: string): string {
+  const r = rules(topic);
+  return r.length ? `\n\n## Lessons from earlier videos (follow them)\n${r.join("\n")}\n` : "";
+}
+
+/** Konkrete Probleme dieses Laufs zu höchstens 2 neuen allgemeinen Regeln verdichten und speichern. Fehler sind egal (nur Zusatz). */
+export async function learn(topic: string, what: string, problems: string[]) {
+  if (!problems.length) return;
+  try {
+    const old = rules(topic);
+    const out = JSON.parse(await ask("plan",
+      `These problems were found while checking ${what}:\n- ${problems.slice(0, 12).join("\n- ")}\n\n` +
+      `Existing rules:\n${old.join("\n") || "(none)"}\n\n` +
+      `Write at most 2 NEW general rules (one short sentence each) that would prevent such problems in FUTURE videos about other topics. ` +
+      `No rule that only fits this one case, none that repeats an existing rule. Answer JSON: {"rules": ["...", ...]} (empty list if nothing new).`,
+      { json: true })) as { rules?: string[] };
+    const add = (out.rules ?? []).map((r) => `- ${r.trim().replace(/^- /, "")}`).filter((r) => r.length > 4 && !old.includes(r));
+    if (!add.length) return;
+    mkdirSync("agents/lessons", { recursive: true });
+    const all = [...old, ...add].slice(-MAX);
+    writeFileSync(file(topic), `# Gelernte Regeln: ${topic} (automatisch, pipeline/lessons.ts)\n\n${all.join("\n")}\n`);
+    console.log(`   Gelernt (${topic}): ${add.join(" | ")}`);
+  } catch (e) { console.log(`   Lernen übersprungen: ${String((e as Error).message).slice(0, 100)}`); }
+}

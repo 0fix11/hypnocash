@@ -5,6 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ask as askAi, type Part } from "./ai.ts";
+import { learn, lessons } from "./lessons.ts";
 
 const args = process.argv.slice(2);
 const opt = (n: string, d: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : d);
@@ -23,7 +24,7 @@ if (existsSync(file)) throw new Error(`${kind} gibt es schon (${file}).`);
 // Zwei echte Requisiten als Stilvorlage (direkt aus Props.tsx, damit sie aktuell bleiben)
 const props = readFileSync("video/story/Props.tsx", "utf8");
 const example = (fn: string) => props.slice(props.indexOf(`function ${fn}(`), props.indexOf("\n}\n", props.indexOf(`function ${fn}(`)) + 2);
-const system = readFileSync("agents/prop-builder.md", "utf8") + `\n\n## Two existing props for style reference (other API, same look)\n\`\`\`tsx\n${example("airArt")}\n${example("tvArt")}\n${example("armorArt")}\`\`\``;
+const system = readFileSync("agents/prop-builder.md", "utf8") + `\n\n## Two existing props for style reference (other API, same look)\n\`\`\`tsx\n${example("airArt")}\n${example("tvArt")}\n${example("armorArt")}\`\`\`` + lessons("props");
 
 const writeIndex = () => {
   const ks = readdirSync(GEN).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4)).sort();
@@ -41,6 +42,7 @@ const ask = (task: "prop_code" | "prop_review", parts: string | Part[], json = f
 let code = "", feedback = "";
 let best = { sum: -1, code: "" }; // bester Stand über alle Runden (spätere Runden können schlechter werden)
 let ok = false;
+const seenProblems: string[] = []; // alle Kritikpunkte, daraus wird am Ende gelernt
 try {
 for (let round = 1; round <= ROUNDS && !ok; round++) {
   console.log(`Runde ${round}/${ROUNDS} …`);
@@ -84,9 +86,11 @@ Answer JSON: {"scores": {"recognizable": n, "brief": n, "before": n, "scale": n,
   else if (low.length) { code = best.code; } // auf dem besseren Stand weiterbauen
   const v = { ok: low.length === 0, problems: r.problems };
   console.log(`   Prüfung: ${Object.entries(r.scores).map(([k, n]) => `${k} ${n}`).join(", ")}${v.ok ? " → OK" : ""}`);
+  seenProblems.push(...r.problems);
   ok = v.ok; feedback = v.problems.map((p) => `- ${p}`).join("\n");
 }
 } catch (e) { console.log(`Abbruch: ${String((e as Error).message).slice(0, 300)}`); }
+await learn("props", "cartoon props drawn as React/SVG code", seenProblems);
 
 if (!ok) { rmSync(file, { force: true }); writeIndex(); console.log(`Nicht übernommen: ${kind}. Die Story nimmt eine vorhandene Requisite.`); process.exit(2); }
 console.log(`Fertig: ${file}\nTestbild: ${png}`);

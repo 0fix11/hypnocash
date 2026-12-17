@@ -74,3 +74,11 @@ Eine Datei `pipeline/ai.ts` statt direkter Gemini-Aufrufe. Jede Aufgabe hat eine
 4. Entscheidung Rechenzeit (öffentliches Repo oder PC-Runner), bevor Kanal 2 startet.
 
 Quellen: aistudio.google.com/docs/pricing · openrouter.ai/docs/api-reference/limits · openrouter.ai/terms · inference-docs.cerebras.ai/support/rate-limits · console.groq.com/docs/rate-limits · developers.cloudflare.com/workers-ai/platform/pricing · docs.mistral.ai/deployment/ai-studio/tier · developers.google.com/youtube/v3/determine_quota_cost · docs.github.com/en/billing/concepts/product-billing/github-actions
+
+## Wachsende Bibliothek (ab 17.12.2026)
+
+Jeder GitHub-Lauf spielt am Ende neues Material ins Repo zurück (Schritt „Bibliothek speichern“), auch wenn der Lauf später abbricht:
+- `video/story/gen/` – Requisiten, die die Bildprüfung bestanden haben. Die Story-KI bekommt die Liste und nutzt sie wieder.
+- `agents/lessons/facts.md`, `props.md` – aus jeder Prüfung verdichtete allgemeine Regeln (`pipeline/lessons.ts`, max. 40 je Datei, älteste fallen raus). Sie werden automatisch in die Prompts von Story-Autor und Requisiten-Bauer gelegt.
+- `stories/auto/` – jede fertige Story, als Nachschlagewerk und zum Neu-Rendern.
+Figuren und Hintergründe baut bisher Claude von Hand (`video/characters/`, `video/story/`), sie liegen schon im Repo. Kommt ein KI-Generator dafür dazu, schreibt er in einen eigenen `gen/`-Ordner und kommt in dieselbe Liste.

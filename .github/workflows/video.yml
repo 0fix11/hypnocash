@@ -11,6 +11,9 @@ on:
         description: "Thema (leer = nächste Ideenkarte aus docs/IDEEN.md, mit Requisiten-Bau)"
         required: false
 
+permissions:
+  contents: write # Bibliothek (Requisiten, Lektionen, Storys) ins Repo zurückspeichern
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -50,6 +53,18 @@ jobs:
           TOPIC: ${{ inputs.topic }}
         run: |
           if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC"; fi
+      # Wachsende Bibliothek: bestandene Requisiten, gelernte Regeln und fertige Storys ins Repo, damit jeder spätere Lauf sie kennt
+      - name: Bibliothek speichern
+        if: always()
+        run: |
+          mkdir -p stories/auto
+          for f in runs/*/story.json; do [ -f "$f" ] && cp "$f" "stories/auto/$(basename "$(dirname "$f")").json"; done
+          git config user.name "library-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in video/story/gen agents/lessons stories/auto; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Bibliothek: neues Material aus Lauf ${{ github.run_id }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

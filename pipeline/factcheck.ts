@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { writeStory } from "./gemini.ts";
+import { learn, lessons } from "./lessons.ts";
 import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
@@ -46,7 +47,7 @@ async function reviseStory(topic: string, draft: Story, problems: string[]): Pro
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `A fact-checker and the validator found these problems. Fix every one: use the correct fact, soften with "reportedly", or remove the claim. ` +
       `Keep everything else (story arc, hook strength, loop, props, cast) as it is, but keep all rules, cue words and lengths valid.\n- ${problems.join("\n- ")}`,
-    { system: prompt("story-autor") + genPropPrompt(), json: true, schema: storyJsonSchema }));
+    { system: prompt("story-autor") + genPropPrompt() + lessons("facts"), json: true, schema: storyJsonSchema }));
 }
 
 /** Story schreiben, prüfen, nachbessern. Gibt die beste Fassung und das Prüfprotokoll zurück. */
@@ -59,6 +60,8 @@ export async function writeCheckedStory(topic: string, maxRounds = 2): Promise<{
     log.push({ round, check, validation });
     const problems = [...check.issues.map((i) => `${i.where}: "${i.claim}" is ${i.verdict}. Fix: ${i.fix}`), ...validation];
     console.log(`   Faktenprüfung Runde ${round}: ${check.issues.length} Faktenprobleme, ${validation.length} Formfehler`);
+    const done = !problems.length || round > maxRounds;
+    if (done) await learn("facts", "a short true-movie-story script", log.flatMap((l) => l.check.issues.map((i) => `"${i.claim}" was ${i.verdict}: ${i.fix}`)));
     if (!problems.length) return { story, log, passed: true };
     if (round > maxRounds) return { story, log, passed: false };
     story = await reviseStory(topic, story, problems);
