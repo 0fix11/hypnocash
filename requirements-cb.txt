@@ -4,3 +4,4 @@ torchaudio==2.6.0
 chatterbox-tts==0.1.7
 openai-whisper==20250625
 num2words==0.5.14
+setuptools==78.1.0  # perth (Wasserzeichen) braucht pkg_resources, ab setuptools 81 entfernt
