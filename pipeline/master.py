@@ -48,14 +48,14 @@ if __name__ == "__main__":
 
     mp4 = Path(sys.argv[1]).resolve()
     raw, done, tmp = mp4.with_name("audio-raw.wav"), mp4.with_name("audio-master.wav"), mp4.with_name("final-master.mp4")
-    subprocess.run(FFMPEG + ["-y", "-loglevel", "error", "-i", str(mp4), "-vn", "-c:a", "pcm_s24le", str(raw)], check=True, shell=True)
+    subprocess.run(FFMPEG + ["-y", "-loglevel", "error", "-i", str(mp4), "-vn", "-c:a", "pcm_s24le", str(raw)], check=True, shell=sys.platform == "win32")  # unter Linux nimmt shell=True nur das erste Listenelement
     y, sr = sf.read(raw)
     print("vorher :", stats(y, sr))
     y = master(y, sr)
     print("nachher:", stats(y, sr))
     sf.write(done, y, sr, subtype="PCM_24")
     subprocess.run(FFMPEG + ["-y", "-loglevel", "error", "-i", str(mp4), "-i", str(done), "-map", "0:v", "-map", "1:a",
-                             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", str(tmp)], check=True, shell=True)
+                             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", str(tmp)], check=True, shell=sys.platform == "win32")  # unter Linux nimmt shell=True nur das erste Listenelement
     tmp.replace(mp4)
     raw.unlink()
     print("gemastert:", mp4)

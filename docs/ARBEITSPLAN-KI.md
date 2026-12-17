@@ -71,4 +71,5 @@ Was Claude baut, Phase für Phase. Jede Phase endet mit einem prüfbaren „Fert
 - [ ] K5.3 **Langvideos** (8–10 min): Skript-Agent mit Kapiteln und Spannungsbogen, Agent für Thumbnail und Titel, Remotion-Vorlage 16:9. Die passenden Shorts verlinken auf das Langvideo.
 - [ ] K5.4 **KI-Video-Clips** für Schlüsselszenen (Kosten pro brauchbarem Clip messen).
 - [ ] K5.5 **Server oder Cloud** statt ofix' PC.
+- [ ] K5.7 **Eigene Hintergründe und Figuren pro Video** (ofix 17.12.2026, fix geplant): Generatoren nach dem Muster von `pipeline/build-prop.ts` (Code schreiben → Testbild → Bild-KI prüft gegen von Hand gebaute Vorlage → verbessern). Hintergrund: passende Kulisse zum Film (z. B. Studio-Set, Wüste, Raumschiff) als Ebenen für Parallaxe. Figuren: Nebenrollen der Geschichte (Regisseur, Schauspieler als Cartoon-Typ, nie echte Personen nachgezeichnet) mit dem Rig-Aufbau von Tim/Bruno/Pip. Ergebnis landet in eigenen `gen/`-Ordnern und über „Bibliothek speichern“ im Repo, damit spätere Videos es wiederverwenden.
 - [ ] K5.6 **Antwort-Entwürfe** für Kommentare und **Monetarisierungs-Bausteine** (Link in der Bio, Affiliate, Produktseite).
