@@ -9,15 +9,15 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { Diorama, dioramaFor } from "./Dioramas";
 import type { Story } from "../../pipeline/story-schema";
 
-export const ROULETTE_F = 84;
-const SPIN = 62; // Frames bis zum Stillstand
+export const ROULETTE_F = 150;
+const SPIN = 120; // Frames bis zum Stillstand (ofix: länger, gleichmäßig langsamer werden)
 const SP = 1.9; // Abstand der Kabinen (m)
-const TARGET = 7; // so viele Kabinen laufen am Zeiger vorbei
+const TARGET = 9; // so viele Kabinen laufen am Zeiger vorbei
 // Andere Filme, jeweils mit eigener Miniatur
 const OTHERS: [string, string][] = [["Jaws", "shark"], ["Titanic", "liner"], ["Jurassic Park", "jungle"], ["Back to the Future", "clock_tower"], ["Rocky", "ring"],
   ["Home Alone", "snow_house"], ["The Matrix", "code_room"], ["Die Hard", "tower"], ["Toy Story", "toy_room"], ["Star Wars", "desert"], ["Psycho", "hill_house"]];
 
-const ease = (f: number) => { const t = Math.min(1, Math.max(0, f / SPIN)); return 1 - Math.pow(1 - t, 4); };
+const ease = (f: number) => { const t = Math.min(1, Math.max(0, f / SPIN)); return 1 - Math.pow(1 - t, 2); }; // gleichmäßig bremsen
 
 /** Text als Textur (Titelschild) */
 const plateTexture = (title: string, hero: boolean) => {
@@ -176,14 +176,17 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
         <mesh position={[0, 3.45, -0.3]}><boxGeometry args={[60, 0.1, 1.6]} /><meshStandardMaterial color="#0C080E" /></mesh>
         {films.map(([t, id], i) => {
           const x = i * SP - off;
-          return Math.abs(x) < 3.2 ? <Booth key={t} x={x} id={id} plate={plates[i]} lit={i === TARGET ? lit : 0} hero={i === TARGET} f={f} seed={i} /> : null;
+          return Math.abs(x) < 3.2 ? <Booth key={t} x={x} id={id} plate={plates[i]} lit={i === TARGET && lit > 0 ? lit : Math.abs(x) < SP / 2 ? 0.4 : 0} hero={i === TARGET} f={f} seed={i} /> : null;
         })}
-        {/* Zeiger: Goldpfeil unten */}
-        <group position={[0, 0, 0.95]}>
-          <mesh position={[0, 0.08, 0]}><coneGeometry args={[0.09, 0.17, 3]} /><meshStandardMaterial color="#FFD23F" emissive="#FFB000" emissiveIntensity={2} metalness={0.6} roughness={0.3} /></mesh>
-        </group>
-      </ThreeCanvas>
+              </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, transparent 46%, rgba(0,0,0,0.65) 100%)" }} />
+      {/* Zeiger: leuchtender roter Strich durch die Mitte, Pfeile oben und unten */}
+      <div style={{ position: "absolute", left: 537, top: 470, width: 6, height: 1290, background: "#FF2A3A", borderRadius: 3,
+        boxShadow: `0 0 12px 3px rgba(255,40,60,${0.7 + 0.3 * lit}), 0 0 40px 8px rgba(255,40,60,0.35)` }} />
+      {[470, 1760].map((y, i) => (
+        <div key={y} style={{ position: "absolute", left: 540 - 26, top: i ? y - 2 : y - 40, width: 0, height: 0, borderLeft: "26px solid transparent", borderRight: "26px solid transparent",
+          [i ? "borderBottom" : "borderTop"]: "40px solid #FF2A3A", filter: "drop-shadow(0 0 10px rgba(255,40,60,0.8))" }} />
+      ))}
       {/* Titel: Gold mit Kante und Tiefe */}
       <div style={{ position: "absolute", top: 130, width: "100%", textAlign: "center", fontFamily: "Arial Black, sans-serif", lineHeight: 0.95,
         transform: `scale(${titlePop * (1 + 0.06 * lit * Math.max(0, Math.sin((f - SPIN) / 3)))})` }}>
