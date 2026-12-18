@@ -55,7 +55,7 @@ const useLip = (clip: VoiceClip | undefined, speaking: boolean): MouthShape | un
 };
 export const calculateStoryMetadata: CalculateMetadataFunction<{ story: Story }> = ({ props }) => {
   const f = frames(props.story, 30);
-  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) + (props.story.roulette ? ROULETTE_F : 0) };
+  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) + (props.story.roulette !== false ? ROULETTE_F : 0) };
 };
 
 /* ---------- Figuren ---------- */
@@ -532,10 +532,10 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
   const [hookF, ...rest] = segs;
   const outroF = rest.pop()!;
   return (
-    <Use3D.Provider value={!!story.three}>
+    <Use3D.Provider value={story.three !== false}>
     <AbsoluteFill style={{ background: "#000" }}>
-      {story.roulette && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D story={story} /></Sequence>}
-      <Sequence from={story.roulette ? ROULETTE_F : 0} name="Story">
+      {story.roulette !== false && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D story={story} /></Sequence>}
+      <Sequence from={story.roulette !== false ? ROULETTE_F : 0} name="Story">
       <Series>
         <Series.Sequence durationInFrames={hookF} name="Hook">
           <HookScene story={story} clip={story.voice?.[0]} />

@@ -38,8 +38,8 @@ export const MUSIC = ["adventure", "christmas", "tense", "epic"] as const;
 export const DISCLAIMER = { en: "Characters are cartoon dramatizations.", de: "Die Figuren sind gezeichnete Nachstellungen." } as const;
 export type Story = {
   lang?: (typeof LANGS)[number]; // fehlt = "en"
-  roulette?: boolean; // Test 18.12.2026: Movie-Roulette als Einstieg vor dem Hook (video/three/Roulette3D.tsx)
-  three?: boolean; // Test 18.12.2026: 3D-Hintergründe (video/three/Sets3D.tsx), wo es sie gibt
+  roulette?: boolean; // Movie-Roulette als Einstieg vor dem Hook (video/three/Roulette3D.tsx); Standard an (ofix 18.12.2026), false = aus
+  three?: boolean; // 3D-Sets (video/three/Sets3D.tsx), wo es sie gibt, sonst 2D; Standard an (ofix 18.12.2026), false = aus
   music?: (typeof MUSIC)[number]; // Musikbett (SoundLayer); fehlt = Standard
   movie: string;
   year: number;
