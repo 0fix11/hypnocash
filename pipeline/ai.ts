@@ -79,6 +79,9 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
   if (!list) throw new Error(`Aufgabe "${task}" fehlt in config/ai.json.`);
   const parts: Part[] = typeof input === "string" ? [{ text: input }] : input;
   const errors: string[] = [];
+  // Zwei Durchgänge: Sind alle kurz überlastet, nach 60 s die ganze Liste nochmal (ofix 18.12.2026: nicht aufgeben, wenn ein Modell ausfällt)
+  for (let round = 1; round <= 2; round++) {
+  if (round === 2) { console.log(`   ${task}: alle Modelle ausgefallen, zweiter Durchgang in 60 s …`); await new Promise((r) => setTimeout(r, 60000)); }
   for (const use of list) {
     const p = use.slice(0, use.indexOf(":")), model = use.slice(use.indexOf(":") + 1);
     if (!hasKey(p)) continue;
@@ -103,6 +106,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
         await new Promise((r) => setTimeout(r, 5000));
       }
     }
+  }
   }
   throw new Error(`Keine KI hat für "${task}" geliefert.\n${errors.join("\n") || "Kein Key eingetragen (.env)."}`);
 }
