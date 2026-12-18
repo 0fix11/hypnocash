@@ -12,11 +12,14 @@ type Cue = { at: number; sfx: string; vol: number };
 // Unter der Stimme 0.13 = ca. 15 dB leiser, in Pausen 0.28 = ca. 8 dB leiser (ofix 09.12.: Musik soll unauffällig sein).
 // Das fertige Video wird danach auf −14 LUFS gemastert (pipeline/master.py). DUCK_RAMP = Frames für den Übergang.
 const MUSIC_UP = 0.28, MUSIC_DUCK = 0.13, DUCK_RAMP = 10;
+// Kanal-Loop "quirky" (ofix 18.12.2026): lauter, wie in der freigegebenen Hörprobe: ca. 12 dB unter Tim, in Pausen ca. 6 dB
+const LEVELS: Record<string, readonly [number, number]> = { quirky: [0.37, 0.19] };
 
 const MAX_BOINGS = 2;
 
 // Musik pro Video: story.music ("adventure" = Standard, "christmas" = Weihnachten, "tense" = Spannung mit Erleichterung, "epic" = Weltraum), Dateien aus pipeline/sfx.py
-const musicOf = (story: Story) => (story as { music?: string }).music ?? "adventure";
+// Seit 18.12.2026 läuft in jedem Video der Kanal-Loop "quirky" (pipeline/music_loop.py); story.music wird nicht mehr beachtet
+const musicOf = (_story: Story) => "quirky";
 
 // Requisiten-Aktion -> Soundeffekt, genau auf dem Stichwort (cue) im gesprochenen Satz
 // off = Frames nach dem Stichwort, an denen das Ereignis passiert (Werte von der Szenerie-Sitzung, 16.12.)
@@ -75,7 +78,8 @@ const Music: React.FC<{ spans: (readonly [number, number])[]; end: number; cue: 
   // Abstand zum nächsten Sprech-Abschnitt -> weich zwischen "oben" und "abgesenkt"
   const d = Math.min(...spans.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)), Infinity);
   const x = Math.min(1, d / DUCK_RAMP); // 0 = Tim spricht, 1 = Pause
-  const level = (MUSIC_DUCK + (MUSIC_UP - MUSIC_DUCK) * x) * interpolate(f, [0, 20, end - 12, end + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const [up, duck] = LEVELS[cue] ?? [MUSIC_UP, MUSIC_DUCK];
+  const level = (duck + (up - duck) * x) * interpolate(f, [0, 20, end - 12, end + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Audio src={staticFile(`music/${cue}-bed.wav`)} loop volume={level} />;
 };
 

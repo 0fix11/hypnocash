@@ -190,12 +190,17 @@ def main():
     else:
         jobs = [("voice", data if isinstance(data, list) else auto_direct(data))]
 
-    for name, beats in jobs:
+    texts = data if isinstance(data, list) and data and isinstance(data[0], str) else [None] * len(jobs)
+    for (name, beats), text in zip(jobs, texts):
+        meta_p = out / ("words.json" if name == "voice" else f"{name}.json")
+        # Zwischenstand: fertiger Satz mit gleichem Text bleibt (Fehlerbehebung spricht nur Neues/Geändertes)
+        if text and meta_p.exists() and (out / f"{name}.wav").exists() and json.loads(meta_p.read_text(encoding="utf-8")).get("text") == text:
+            print(name, "schon gesprochen, bleibt"); continue
         wav, words = render(model, asr, beats, a.ref, a.lang, a.boost)
         sf.write(out / f"{name}.wav", wav, model.sr)
         meta = {"file": f"{name}.wav", "voice": "chatterbox" + ("" if a.lang == "en" else "-mtl") + (f":{Path(a.ref).name}" if a.ref else ""),
-                "lang": a.lang, "boost": a.boost, "duration": round(len(wav) / model.sr, 3), "beats": beats, "words": words}
-        (out / ("words.json" if name == "voice" else f"{name}.json")).write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+                "lang": a.lang, "boost": a.boost, "text": text, "duration": round(len(wav) / model.sr, 3), "beats": beats, "words": words}
+        meta_p.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         print(name, f"{meta['duration']:.1f} s", "Treffer", min((b["match"] for b in beats), default=1))
 
 

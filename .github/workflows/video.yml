@@ -10,9 +10,14 @@ on:
       topic:
         description: "Thema (leer = nächste Ideenkarte aus docs/IDEEN.md, mit Requisiten-Bau)"
         required: false
+      neu:
+        description: "Neu anfangen (sonst setzt ein Lauf nach einem abgebrochenen dessen Zwischenstand fort)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # Bibliothek (Requisiten, Lektionen, Storys) ins Repo zurückspeichern
+  actions: read   # Zwischenstand des letzten abgebrochenen Laufs holen
 
 jobs:
   build:
@@ -41,6 +46,14 @@ jobs:
             ~/.cache/whisper
           key: models-v1
       - run: npm ci
+      # Zwischenstände: Ist der letzte Lauf abgebrochen, macht dieser dort weiter (Story, fertige Sätze, Render bleiben)
+      - name: Zwischenstand holen
+        if: ${{ !inputs.neu && !inputs.story }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prev=$(gh run list -R "$GITHUB_REPOSITORY" -w video.yml -L 10 --json databaseId,status,conclusion -q '[.[] | select(.databaseId != ${{ github.run_id }} and .status == "completed")][0] | select(.conclusion != "success") | .databaseId')
+          if [ -n "$prev" ]; then gh run download "$prev" -R "$GITHUB_REPOSITORY" -n zwischenstand -D runs && echo "Zwischenstand von Lauf $prev geholt" || echo "Lauf $prev hat keinen Zwischenstand"; else echo "Letzter Lauf war erfolgreich, neuer Lauf"; fi
       - name: Video bauen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -51,8 +64,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           STORY: ${{ inputs.story }}
           TOPIC: ${{ inputs.topic }}
+          NEU: ${{ inputs.neu }}
         run: |
-          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC"; fi
+          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC" $([ "$NEU" = "true" ] && echo --neu); fi
       # Wachsende Bibliothek: bestandene Requisiten, gelernte Regeln und fertige Storys ins Repo, damit jeder spätere Lauf sie kennt
       - name: Bibliothek speichern
         if: always()
@@ -79,3 +93,14 @@ jobs:
             out/gen-*.png
             data/ki-log.jsonl
           retention-days: 14
+      # Alles Zwischengespeicherte (Story, Faktencheck, Stimme pro Satz, Render), damit ein neuer Lauf nach einem Fehler weitermacht
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zwischenstand
+          path: |
+            runs/
+            !runs/*/music
+            !runs/*/sfx
+          if-no-files-found: ignore
+          retention-days: 7
