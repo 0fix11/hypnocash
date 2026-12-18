@@ -61,14 +61,49 @@ const Bulbs: React.FC<{ w: number; h: number; f: number; hero: boolean; lit: num
   );
 };
 
+/** Samtkordel, durchhängend */
+const Rope: React.FC<{ a: [number, number, number]; b: [number, number, number] }> = ({ a, b }) => {
+  const g = useMemo(() => new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3((a[0] + b[0]) / 2, a[1] - 0.2, a[2]), new THREE.Vector3(...b)), 24, 0.02, 8), [a, b]);
+  return <mesh geometry={g} castShadow><meshStandardMaterial color="#8E1020" roughness={0.7} /></mesh>;
+};
+
+/** Marmorboden (Schachbrett, cremefarben/dunkelrot) */
+const marble = () => {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? "#3A1622" : "#B8A48A"; g.fillRect(x * 64, y * 64, 64, 64); }
+  g.strokeStyle = "rgba(255,255,255,0.08)"; g.lineWidth = 1.5;
+  for (let i = 0; i < 30; i++) { g.beginPath(); const x = (i * 97) % 256, y = (i * 53) % 256; g.moveTo(x, y); g.bezierCurveTo(x + 20, y + 10, x + 30, y + 40, x + 60, y + 50); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 4); t.anisotropy = 8; return t;
+};
+
 const Booth: React.FC<{ x: number; id: string; plate: THREE.Texture; lit: number; hero: boolean; f: number; seed: number }> = ({ x, id, plate, lit, hero, f, seed }) => {
   const W = 1.62, H = 1.72;
   return (
     <group position={[x, 0, 0]}>
-      {/* Wand zwischen den Kabinen: dunkler Lack mit Goldleisten */}
-      <mesh position={[0, 1.7, -0.9]} receiveShadow><boxGeometry args={[SP, 3.4, 0.1]} /><meshStandardMaterial color="#1A1016" roughness={0.6} /></mesh>
-      <mesh position={[SP / 2, 1.7, -0.45]} castShadow receiveShadow><boxGeometry args={[SP - W - 0.02, 3.4, 0.9]} /><meshStandardMaterial color="#241520" roughness={0.45} /></mesh>
-      {[0.25, 3.1].map((y) => <mesh key={y} position={[SP / 2, y, 0.01]}><boxGeometry args={[SP - W, 0.04, 0.04]} /><meshStandardMaterial color="#C9A24A" metalness={0.8} roughness={0.3} /></mesh>)}
+      {/* Foyer-Wand: Art-déco-Pfeiler zwischen den Kabinen mit Goldleisten und Wandleuchte, oben ein Goldfächer */}
+      <mesh position={[0, 2.3, -0.9]} receiveShadow><boxGeometry args={[SP, 4.6, 0.1]} /><meshStandardMaterial color="#2A1420" roughness={0.6} /></mesh>
+      <mesh position={[SP / 2, 2.3, -0.4]} castShadow receiveShadow><boxGeometry args={[SP - W - 0.02, 4.6, 1.0]} /><meshStandardMaterial color="#4A2236" roughness={0.45} /></mesh>
+      {[-0.08, 0, 0.08].map((dx) => <mesh key={dx} position={[SP / 2 + dx, 2.3, 0.105]}><boxGeometry args={[0.018, 4.6, 0.01]} /><meshStandardMaterial color="#D8B04A" metalness={0.8} roughness={0.3} emissive="#7A5A10" emissiveIntensity={0.4} /></mesh>)}
+      {[0.25, 3.1].map((y) => <mesh key={y} position={[SP / 2, y, 0.11]}><boxGeometry args={[SP - W, 0.05, 0.04]} /><meshStandardMaterial color="#C9A24A" metalness={0.8} roughness={0.3} /></mesh>)}
+      <group position={[SP / 2, 1.45, 0.16]}>
+        <mesh><cylinderGeometry args={[0.035, 0.02, 0.12, 10]} /><meshStandardMaterial color="#C9A24A" metalness={0.85} roughness={0.25} /></mesh>
+        <mesh position={[0, 0.14, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.09, 0.2, 12, 1, true]} /><meshStandardMaterial color="#FFE8C0" emissive="#FFC878" emissiveIntensity={1.8} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 0.16, 0]}><sphereGeometry args={[0.32, 16, 12]} /><meshBasicMaterial color="#FFB860" transparent opacity={0.12} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>
+      </group>
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = Math.PI * (0.1 + (i / 8) * 0.8);
+        return <mesh key={i} position={[Math.cos(a) * 0.45, H + 0.62 + Math.sin(a) * 0.45, -0.84]} rotation={[0, 0, a - Math.PI / 2]}><boxGeometry args={[0.03, 0.7, 0.01]} /><meshStandardMaterial color="#D8B04A" metalness={0.8} roughness={0.3} emissive="#7A5A10" emissiveIntensity={0.5} /></mesh>;
+      })}
+      {/* Absperrung mit Samtkordel vor der Kabine */}
+      {[-1, 1].map((sd) => (
+        <group key={sd} position={[sd * SP / 2, 0, 1.15]}>
+          <mesh position={[0, 0.02, 0]} castShadow><cylinderGeometry args={[0.1, 0.12, 0.04, 16]} /><meshStandardMaterial color="#C9A24A" metalness={0.85} roughness={0.25} /></mesh>
+          <mesh position={[0, 0.3, 0]} castShadow><cylinderGeometry args={[0.022, 0.022, 0.56, 10]} /><meshStandardMaterial color="#D8B04A" metalness={0.85} roughness={0.25} /></mesh>
+          <mesh position={[0, 0.6, 0]} castShadow><sphereGeometry args={[0.05, 14, 10]} /><meshStandardMaterial color="#E8C45A" metalness={0.85} roughness={0.2} /></mesh>
+        </group>
+      ))}
+      <Rope a={[-SP / 2, 0.56, 1.15]} b={[SP / 2, 0.56, 1.15]} />
       {/* Samtvorhang hinten */}
       {Array.from({ length: 12 }, (_, i) => (
         <mesh key={i} position={[-W / 2 + 0.07 + i * 0.135, 1.2, -0.8 + Math.sin(i * 1.7 + seed) * 0.03]} receiveShadow>
@@ -106,8 +141,10 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
     return [...o.slice(0, TARGET), [story.movie, hero] as [string, string], ...o.slice(TARGET, TARGET + 2)];
   }, [story.movie, story.scenes]);
   const plates = useMemo(() => films.map(([t], i) => plateTexture(t, i === TARGET)), [films]);
+  const floor = useMemo(marble, []);
   const [spot] = useState(() => { const o = new THREE.Object3D(); o.position.set(0, 0.6, 0); return o; });
   const off = TARGET * SP * ease(f);
+  floor.offset.x = off / 2;
   const lit = Math.max(0, Math.min(1, (f - SPIN + 3) / 6));
   const ticks: number[] = [];
   for (let k = 1, last = 0; k <= SPIN; k++) { const c = Math.floor((TARGET * SP * ease(k)) / SP + 0.5); if (c !== last) { ticks.push(k); last = c; } }
@@ -116,16 +153,25 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
     <AbsoluteFill style={{ background: "#07050A" }}>
       <ThreeCanvas width={1080} height={1920} shadows>
         <Cam f={f} />
-        <color attach="background" args={["#07050A"]} />
-        <fog attach="fog" args={["#120A16", 6, 13]} />
-        <hemisphereLight args={["#C9BCFF", "#1A0E16", 0.75]} />
+        <color attach="background" args={["#1A0A14"]} />
+        <fog attach="fog" args={["#2A1220", 6, 14]} />
+        <hemisphereLight args={["#FFD9C0", "#2A1018", 1.0]} />
         <directionalLight position={[2.5, 5, 5]} intensity={0.55} color="#FFE8D0" />
         {/* ein Spot auf die Kabine am Zeiger (wirft die Schatten der Miniaturen) */}
         <primitive object={spot} />
         <spotLight position={[0.8, 3.3, 2.6]} target={spot} angle={0.42} penumbra={0.6} intensity={38 + lit * 20} distance={9} decay={1.2} color="#FFF0DA" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.002} shadow-normalBias={0.02} />
         {/* polierter Boden mit Fugen */}
-        <mesh position={[0, -0.05, 0]} receiveShadow><boxGeometry args={[60, 0.1, 8]} /><meshStandardMaterial color="#120D14" roughness={0.22} metalness={0.35} /></mesh>
-        {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[0, 0.001, -0.6 + i * 0.5]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[60, 0.01]} /><meshBasicMaterial color="#2A1E2C" /></mesh>)}
+        <mesh position={[-off * 0, -0.05, 0]} receiveShadow><boxGeometry args={[60, 0.1, 8]} /><meshStandardMaterial map={floor} color="#FFFFFF" roughness={0.18} metalness={0.25} /></mesh>
+        {/* roter Teppich mit Goldkanten, läuft mit den Kabinen */}
+        <group position={[-off, 0, 0]}>
+          <mesh position={[20, 0.004, 1.75]} receiveShadow><boxGeometry args={[60, 0.008, 0.9]} /><meshStandardMaterial color="#8E1020" roughness={0.9} /></mesh>
+          {[1.3, 2.2].map((z) => <mesh key={z} position={[20, 0.01, z]}><boxGeometry args={[60, 0.01, 0.04]} /><meshStandardMaterial color="#D8B04A" metalness={0.8} roughness={0.3} /></mesh>)}
+        </group>
+        {/* Glitzer in der Luft */}
+        {Array.from({ length: 40 }, (_, i) => {
+          const r = (k: number) => { const x = Math.sin(i * 91.7 + k * 13.3) * 43758.5; return x - Math.floor(x); };
+          return <mesh key={i} position={[(r(1) - 0.5) * 5, 0.3 + ((r(2) * 3 + f * 0.004 * (0.5 + r(3))) % 3), 1.2 + r(4) * 1.8]}><sphereGeometry args={[0.006 + r(5) * 0.008, 6, 4]} /><meshBasicMaterial color="#FFD890" transparent opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 7 + i))} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>;
+        })}
         {/* Decke */}
         <mesh position={[0, 3.45, -0.3]}><boxGeometry args={[60, 0.1, 1.6]} /><meshStandardMaterial color="#0C080E" /></mesh>
         {films.map(([t, id], i) => {

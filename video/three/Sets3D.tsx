@@ -406,6 +406,12 @@ const Key: React.FC<{ c?: string; i?: number }> = ({ c = "#FFE2C0", i = 1.8 }) =
 const Planks: React.FC<{ cs: string[]; w?: number }> = ({ cs, w = 0.5 }) => (
   <>{Array.from({ length: 20 }, (_, i) => <B key={i} p={[-5 + i * w + w / 2, -0.03, -2]} s={[w - 0.01, 0.06, 18]} c={cs[i % cs.length]} floor={0} />)}</>
 );
+/** Spot mit Ziel in der Szene (target-position allein wirkt nicht, das Ziel muss im Szenengraph hängen) */
+const Spot: React.FC<{ p: V3; to: V3; a: number; i: number; c: string }> = ({ p, to, a, i, c }) => {
+  const [t] = useState(() => new THREE.Object3D());
+  t.position.set(...to);
+  return <><primitive object={t} /><spotLight position={p} target={t} angle={a} penumbra={0.8} intensity={i} distance={9} decay={1.3} color={c} /></>;
+};
 /** Lichtkegel (sichtbarer Strahl), additiv */
 const Beam: React.FC<{ from: V3; to: V3; r: number; c: string; o?: number }> = ({ from, to, r, c, o = 0.12 }) => {
   const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to), len = a.distanceTo(b);
@@ -424,8 +430,8 @@ const StudioStage: React.FC<{ f: number }> = ({ f }) => (
   <>
     <color attach="background" args={["#14040a"]} />
     <fog attach="fog" args={["#14040a", 7, 15]} />
-    <hemisphereLight args={["#ffc9c9", "#2a1010", 0.3]} />
-    <Key c="#FFE6C8" i={1.2} />
+    <hemisphereLight args={["#ffd9d0", "#3a1a14", 0.6]} />
+    <Key c="#FFE6C8" i={1.6} />
     <Planks cs={["#4A3226", "#553A2C", "#44301F", "#4E3628"]} />
     {/* Bühnenkante mit Rampenlichtern */}
     <B p={[0, -0.2, 1.45]} s={[10, 0.4, 0.12]} c="#2A160E" />
@@ -456,10 +462,11 @@ const StudioStage: React.FC<{ f: number }> = ({ f }) => (
       </group>
     ))}
     {/* Spotlicht von oben: Kreis auf Boden und Vorhang, harte Figurenschatten */}
-    <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={70} distance={14} decay={1.3} color="#FFF1D6" />
+    <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={80} distance={14} decay={1.3} color="#FFF1D6" />
 
-    <pointLight position={[-2.6, 2.6, -1.2]} intensity={3} distance={5} color="#FF6A7A" />
-    <pointLight position={[2.6, 2.6, -1.2]} intensity={3} distance={5} color="#FF8A5A" />
+    <pointLight position={[-2.6, 2.6, -1.2]} intensity={7} distance={6} color="#FF6A7A" />
+    <pointLight position={[2.6, 2.6, -1.2]} intensity={7} distance={6} color="#FF8A5A" />
+    <pointLight position={[0, 0.4, 1.8]} intensity={4} distance={5} color="#FFD9A0" />
   </>
 );
 
@@ -471,8 +478,11 @@ const FilmSet: React.FC<{ f: number }> = ({ f }) => (
   <>
     <color attach="background" args={["#120d1c"]} />
     <fog attach="fog" args={["#1a1228", 7, 17]} />
-    <hemisphereLight args={["#b9a5ff", "#1a1020", 0.6]} />
-    <Key c="#FFE9D0" i={1.5} />
+    <hemisphereLight args={["#c9b8ff", "#2a1a24", 1.0]} />
+    <Key c="#FFE9D0" i={2.0} />
+    <Spot p={[-1.5, 3.1, -1.4]} to={[-0.6, 0, 0.3]} a={0.55} i={30} c="#FFE7B8" />
+    <Spot p={[1.5, 3.1, -1.4]} to={[0.6, 0, 0.3]} a={0.55} i={24} c="#D8C8FF" />
+    <Spot p={[0, 3.2, -1.6]} to={[-0.3, 1.4, -3.0]} a={0.7} i={18} c="#FFD0E8" />
     <Planks cs={["#3B2C2A", "#43322E", "#382A28"]} w={0.6} />
     {/* Klebeband-Markierungen */}
     {[[-0.6, 0.5], [0.7, 0.4], [0, 1.0]].map(([x, z], i) => (
