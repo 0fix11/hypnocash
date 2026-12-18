@@ -1,0 +1,735 @@
+{
+  "lang": "en",
+  "movie": "Home Alone",
+  "year": 1990,
+  "music": "christmas",
+  "hook": "Warner Bros. dumped Home Alone. Big mistake.",
+  "scenes": [
+    {
+      "narration": "John Hughes wrote a small family comedy for Warner Bros. Then the bill kept growing!",
+      "caption": "THE BILL GROWS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "John Hughes",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Warner boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "budget",
+          "action": "grow",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "growing"
+        }
+      ]
+    },
+    {
+      "narration": "Warner demanded cuts. The producers said nothing more could go, so Warner shut the movie down!",
+      "caption": "SHUT DOWN!",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Warner boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "John Hughes",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "budget",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "cuts"
+        }
+      ]
+    },
+    {
+      "narration": "But Hughes had a backup plan... his script had secretly reached 20th Century Fox.",
+      "caption": "PLAN B: FOX",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "John Hughes",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Fox boss",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Home Alone",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "script"
+        }
+      ]
+    },
+    {
+      "narration": "Fox said yes, and the movie was quickly back on?! Soon the famous paint can trap was swinging on set.",
+      "caption": "FOX SAYS YES",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Fox boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "John Hughes",
+          "hat": "none",
+          "outfit": "santa",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "YES",
+          "action": "stamp",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "yes"
+        },
+        {
+          "kind": "paint_can",
+          "label": "paint can",
+          "action": "swing",
+          "place": "air",
+          "cue": "swinging"
+        }
+      ]
+    },
+    {
+      "narration": "Home Alone made over $470 million worldwide, the highest-grossing live-action comedy for two decades!",
+      "caption": "OVER $470 MILLION",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Fox boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Warner boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "John Hughes",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "box office",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "$470"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time a studio says it's too expensive, remember:",
+  "sources": [
+    "The Movies That Made Us, season 1, episode \"Home Alone\" (Netflix, 2019)",
+    "https://en.wikipedia.org/wiki/Home_Alone",
+    "https://time.com/4105161/home-alone-1990/",
+    "https://www.boxofficemojo.com/title/tt0099785/",
+    "https://www.hollywoodreporter.com/news/daniel-stern-home-alone-has-914455"
+  ],
+  "youtube": {
+    "title": "Why Warner Bros. Dropped Home Alone #shorts",
+    "description": "Warner Bros. was making Home Alone, but the budget kept rising. When the producers said it could not be cut, Warner shut production down, and John Hughes took the film to 20th Century Fox. It earned over $470 million worldwide. Bonus: the tarantula on Daniel Stern's face was real, as he has confirmed. Which studio mistake hurt the most? Characters are cartoon dramatizations.",
+    "tags": [
+      "Home Alone",
+      "John Hughes",
+      "Macaulay Culkin",
+      "Daniel Stern",
+      "20th Century Fox",
+      "Warner Bros",
+      "behind the scenes",
+      "movie facts",
+      "Christmas movies"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.39,
+      "words": [
+        {
+          "word": "Warner",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "word": "Bros.",
+          "start": 0.28,
+          "end": 0.48
+        },
+        {
+          "word": "dumped",
+          "start": 0.74,
+          "end": 0.94
+        },
+        {
+          "word": "home",
+          "start": 0.94,
+          "end": 1.24
+        },
+        {
+          "word": "alone.",
+          "start": 1.24,
+          "end": 1.54
+        },
+        {
+          "word": "Big",
+          "start": 2.08,
+          "end": 2.36
+        },
+        {
+          "word": "mistake.",
+          "start": 2.36,
+          "end": 2.8
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.627,
+      "words": [
+        {
+          "word": "John",
+          "start": 0,
+          "end": 0.26
+        },
+        {
+          "word": "Hughes",
+          "start": 0.26,
+          "end": 0.7
+        },
+        {
+          "word": "wrote",
+          "start": 0.7,
+          "end": 1.08
+        },
+        {
+          "word": "a",
+          "start": 1.08,
+          "end": 1.22
+        },
+        {
+          "word": "small",
+          "start": 1.22,
+          "end": 1.46
+        },
+        {
+          "word": "family",
+          "start": 1.46,
+          "end": 1.88
+        },
+        {
+          "word": "comedy",
+          "start": 1.88,
+          "end": 2.26
+        },
+        {
+          "word": "for",
+          "start": 2.26,
+          "end": 2.54
+        },
+        {
+          "word": "Warner",
+          "start": 2.54,
+          "end": 2.82
+        },
+        {
+          "word": "Brothers.",
+          "start": 2.82,
+          "end": 3.2
+        },
+        {
+          "word": "Then",
+          "start": 3.798,
+          "end": 3.998
+        },
+        {
+          "word": "the",
+          "start": 3.998,
+          "end": 4.158
+        },
+        {
+          "word": "bill",
+          "start": 4.158,
+          "end": 4.358
+        },
+        {
+          "word": "kept",
+          "start": 4.358,
+          "end": 4.618
+        },
+        {
+          "word": "growing.",
+          "start": 4.618,
+          "end": 5.058
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.637,
+      "words": [
+        {
+          "word": "Warner",
+          "start": 0,
+          "end": 0.32
+        },
+        {
+          "word": "demanded",
+          "start": 0.32,
+          "end": 0.74
+        },
+        {
+          "word": "cuts.",
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "word": "The",
+          "start": 1.66,
+          "end": 1.76
+        },
+        {
+          "word": "producer",
+          "start": 1.76,
+          "end": 2.06
+        },
+        {
+          "word": "said",
+          "start": 2.06,
+          "end": 2.32
+        },
+        {
+          "word": "nothing",
+          "start": 2.32,
+          "end": 2.62
+        },
+        {
+          "word": "more",
+          "start": 2.62,
+          "end": 2.86
+        },
+        {
+          "word": "could",
+          "start": 2.86,
+          "end": 3.02
+        },
+        {
+          "word": "go,",
+          "start": 3.02,
+          "end": 3.24
+        },
+        {
+          "word": "so",
+          "start": 3.66,
+          "end": 3.78
+        },
+        {
+          "word": "Warner",
+          "start": 3.78,
+          "end": 4.1
+        },
+        {
+          "word": "shut",
+          "start": 4.1,
+          "end": 4.38
+        },
+        {
+          "word": "the",
+          "start": 4.38,
+          "end": 4.56
+        },
+        {
+          "word": "movie",
+          "start": 4.56,
+          "end": 4.78
+        },
+        {
+          "word": "down.",
+          "start": 4.78,
+          "end": 5.08
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.155,
+      "words": [
+        {
+          "word": "But",
+          "start": 0,
+          "end": 0.18
+        },
+        {
+          "word": "Hughes",
+          "start": 0.18,
+          "end": 0.52
+        },
+        {
+          "word": "had",
+          "start": 0.52,
+          "end": 0.74
+        },
+        {
+          "word": "a",
+          "start": 0.74,
+          "end": 0.84
+        },
+        {
+          "word": "backup",
+          "start": 0.84,
+          "end": 1.08
+        },
+        {
+          "word": "plan.",
+          "start": 1.08,
+          "end": 1.5
+        },
+        {
+          "word": "His",
+          "start": 2.06,
+          "end": 2.18
+        },
+        {
+          "word": "script",
+          "start": 2.18,
+          "end": 2.46
+        },
+        {
+          "word": "had",
+          "start": 2.46,
+          "end": 2.68
+        },
+        {
+          "word": "secretly",
+          "start": 2.68,
+          "end": 3.08
+        },
+        {
+          "word": "reached",
+          "start": 3.08,
+          "end": 3.42
+        },
+        {
+          "word": "20th",
+          "start": 3.42,
+          "end": 3.86
+        },
+        {
+          "word": "Century",
+          "start": 3.86,
+          "end": 4.2
+        },
+        {
+          "word": "Fox.",
+          "start": 4.2,
+          "end": 4.5
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.123,
+      "words": [
+        {
+          "word": "Fox",
+          "start": 0,
+          "end": 0.2
+        },
+        {
+          "word": "said",
+          "start": 0.2,
+          "end": 0.46
+        },
+        {
+          "word": "yes,",
+          "start": 0.46,
+          "end": 0.64
+        },
+        {
+          "word": "and",
+          "start": 1.06,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.24
+        },
+        {
+          "word": "movie",
+          "start": 1.24,
+          "end": 1.46
+        },
+        {
+          "word": "was",
+          "start": 1.46,
+          "end": 1.6
+        },
+        {
+          "word": "quickly",
+          "start": 1.6,
+          "end": 1.86
+        },
+        {
+          "word": "back",
+          "start": 1.86,
+          "end": 2.04
+        },
+        {
+          "word": "on?",
+          "start": 2.04,
+          "end": 2.32
+        },
+        {
+          "word": "Soon,",
+          "start": 2.811,
+          "end": 3.151
+        },
+        {
+          "word": "the",
+          "start": 3.451,
+          "end": 3.511
+        },
+        {
+          "word": "famous",
+          "start": 3.511,
+          "end": 3.831
+        },
+        {
+          "word": "paint",
+          "start": 3.831,
+          "end": 4.051
+        },
+        {
+          "word": "can",
+          "start": 4.051,
+          "end": 4.251
+        },
+        {
+          "word": "trap",
+          "start": 4.251,
+          "end": 4.511
+        },
+        {
+          "word": "with",
+          "start": 4.511,
+          "end": 4.791
+        },
+        {
+          "word": "swinging",
+          "start": 4.791,
+          "end": 5.131
+        },
+        {
+          "word": "on",
+          "start": 5.131,
+          "end": 5.331
+        },
+        {
+          "word": "set.",
+          "start": 5.331,
+          "end": 5.611
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.33,
+      "words": [
+        {
+          "word": "Home",
+          "start": 0,
+          "end": 0.16
+        },
+        {
+          "word": "Alone",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "made",
+          "start": 0.4,
+          "end": 0.6
+        },
+        {
+          "word": "over",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "$470",
+          "start": 0.78,
+          "end": 1.7
+        },
+        {
+          "word": "million",
+          "start": 1.7,
+          "end": 2.06
+        },
+        {
+          "word": "worldwide,",
+          "start": 2.06,
+          "end": 2.8
+        },
+        {
+          "word": "the",
+          "start": 3.2,
+          "end": 3.3
+        },
+        {
+          "word": "highest",
+          "start": 3.3,
+          "end": 3.56
+        },
+        {
+          "word": "grossing",
+          "start": 3.56,
+          "end": 3.96
+        },
+        {
+          "word": "live",
+          "start": 3.96,
+          "end": 4.16
+        },
+        {
+          "word": "-action",
+          "start": 4.16,
+          "end": 4.48
+        },
+        {
+          "word": "comedy",
+          "start": 4.48,
+          "end": 4.82
+        },
+        {
+          "word": "for",
+          "start": 4.82,
+          "end": 4.96
+        },
+        {
+          "word": "two",
+          "start": 4.96,
+          "end": 5.16
+        },
+        {
+          "word": "decades.",
+          "start": 5.16,
+          "end": 5.6
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 2.972,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.12
+        },
+        {
+          "word": "next",
+          "start": 0.12,
+          "end": 0.32
+        },
+        {
+          "word": "time",
+          "start": 0.32,
+          "end": 0.5
+        },
+        {
+          "word": "a",
+          "start": 0.5,
+          "end": 0.6
+        },
+        {
+          "word": "studio",
+          "start": 0.6,
+          "end": 0.88
+        },
+        {
+          "word": "says",
+          "start": 0.88,
+          "end": 1.1
+        },
+        {
+          "word": "it's",
+          "start": 1.1,
+          "end": 1.34
+        },
+        {
+          "word": "too",
+          "start": 1.34,
+          "end": 1.46
+        },
+        {
+          "word": "expensive.",
+          "start": 1.46,
+          "end": 1.88
+        },
+        {
+          "word": "Remember?",
+          "start": 2.18,
+          "end": 2.44
+        }
+      ]
+    }
+  ]
+}

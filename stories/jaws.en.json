@@ -1,0 +1,171 @@
+{
+  "movie": "Jaws",
+  "year": 1975,
+  "hook": "The scariest monster in Jaws barely worked.",
+  "scenes": [
+    {
+      "narration": "First test in the ocean: the mechanical shark, nicknamed Bruce, sinks straight to the bottom!",
+      "caption": "SANK ON FIRST TEST",
+      "setting": "ocean",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "crew member",
+          "hat": "none",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "shark",
+          "label": "Bruce",
+          "action": "sink",
+          "place": "water",
+          "cue": "sinks"
+        }
+      ]
+    },
+    {
+      "narration": "The salt water destroyed the hoses. A shoot planned for 55 days dragged on for 159!",
+      "caption": "55 DAYS? 159!",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio executive",
+          "hat": "crown",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "schedule",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "dragged"
+        }
+      ]
+    },
+    {
+      "narration": "The budget more than doubled, to $9 million?! And still no working shark.",
+      "caption": "$9 MILLION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "budget",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "$9"
+        }
+      ]
+    },
+    {
+      "narration": "So Spielberg made a bold choice... hide the shark, and show yellow barrels instead.",
+      "caption": "YELLOW BARRELS",
+      "setting": "ocean",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "crew assistant",
+          "hat": "none",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "barrel",
+          "label": "barrels",
+          "action": "appear",
+          "place": "water",
+          "cue": "barrels"
+        }
+      ]
+    },
+    {
+      "narration": "Barrels, a shark's-eye camera and two notes of music did the scaring. Jaws became the biggest hit ever, until Star Wars!",
+      "caption": "#1 UNTIL STAR WARS",
+      "setting": "ocean",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "crew assistant",
+          "hat": "none",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "music",
+          "label": "Jaws theme",
+          "action": "appear",
+          "place": "air",
+          "cue": "notes"
+        }
+      ]
+    }
+  ],
+  "outro": "So whenever you see yellow barrels floating, remember:",
+  "sources": [
+    "Joseph McBride: Steven Spielberg: A Biography (Simon & Schuster, 1997)",
+    "Carl Gottlieb: The Jaws Log (Dell, 1975; expanded edition Newmarket Press, 2005)",
+    "https://en.wikipedia.org/wiki/Jaws_(film)",
+    "https://www.mentalfloss.com/article/31105/how-steven-spielbergs-malfunctioning-sharks-transformed-movie-business"
+  ],
+  "youtube": {
+    "title": "Why Jaws Hid Its Broken Shark #shorts",
+    "description": "Jaws was planned as a 55-day shoot. Salt water kept wrecking the mechanical shark, filming took 159 days and the budget grew to $9 million. So Steven Spielberg hid the shark and let yellow barrels and John Williams' music do the scaring. Would Jaws be better if the shark had worked? Characters are cartoon dramatizations.",
+    "tags": [
+      "Jaws",
+      "Steven Spielberg",
+      "Bruce the shark",
+      "John Williams",
+      "behind the scenes",
+      "movie facts",
+      "Jaws 1975",
+      "film history"
+    ]
+  },
+  "lang": "en"
+}
