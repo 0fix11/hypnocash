@@ -9,15 +9,25 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { Diorama, dioramaFor } from "./Dioramas";
 import type { Story } from "../../pipeline/story-schema";
 
-export const ROULETTE_F = 150;
-const SPIN = 120; // Frames bis zum Stillstand (ofix: länger, gleichmäßig langsamer werden)
+// Ablauf wie im Vorbild (ofix 18.12.): rast los, bremst stark, schleicht bis knapp vor die Kante der Ziel-Kabine,
+// kippt dann hinüber, federt kurz zurück, danach schneller Zoom auf den Gewinner.
+const P1 = 112; // Ende Bremsen: steht knapp vor der Kante
+const P2 = 130; // rübergekippt (leicht zu weit)
+const P3 = 150; // zurückgefedert, steht
+export const ROULETTE_F = 178;
 const SP = 1.9; // Abstand der Kabinen (m)
-const TARGET = 9; // so viele Kabinen laufen am Zeiger vorbei
+const TARGET = 30; // so viele Kabinen laufen am Zeiger vorbei
 // Andere Filme, jeweils mit eigener Miniatur
 const OTHERS: [string, string][] = [["Jaws", "shark"], ["Titanic", "liner"], ["Jurassic Park", "jungle"], ["Back to the Future", "clock_tower"], ["Rocky", "ring"],
   ["Home Alone", "snow_house"], ["The Matrix", "code_room"], ["Die Hard", "tower"], ["Toy Story", "toy_room"], ["Star Wars", "desert"], ["Psycho", "hill_house"]];
 
-const ease = (f: number) => { const t = Math.min(1, Math.max(0, f / SPIN)); return 1 - Math.pow(1 - t, 2); }; // gleichmäßig bremsen
+/** Position der Reihe in Kabinen (TARGET = Ziel genau unter dem Strich) */
+const pos = (f: number) => {
+  if (f <= P1) { const u = Math.max(0, f / P1); return (TARGET - 0.45) * (1 - Math.pow(1 - u, 3)); }
+  if (f <= P2) { const u = (f - P1) / (P2 - P1); return TARGET - 0.45 + 0.57 * u * u * (3 - 2 * u); }
+  const u = Math.min(1, (f - P2) / (P3 - P2));
+  return TARGET + 0.12 * Math.exp(-4 * u) * Math.cos(u * Math.PI * 2) * (1 - u);
+};
 
 /** Text als Textur (Titelschild) */
 const plateTexture = (title: string, hero: boolean) => {
@@ -35,10 +45,10 @@ const plateTexture = (title: string, hero: boolean) => {
 const Cam: React.FC<{ f: number }> = ({ f }) => {
   const { camera, size } = useThree();
   useLayoutEffect(() => {
-    const push = interpolate(f, [SPIN, ROULETTE_F], [0, 0.55], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    const push = interpolate(f, [P3 - 6, ROULETTE_F - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
     const p = camera as THREE.PerspectiveCamera;
     p.fov = 46; p.aspect = size.width / size.height;
-    p.position.set(0, 2.05 - push * 0.1, 5.0 - push * 1.1); p.lookAt(0, 1.2, 0); p.updateProjectionMatrix();
+    p.position.set(0, 2.1 - push * 0.25, 6.0 - push * 1.8); p.lookAt(0, 1.2 - push * 0.1, 0); p.updateProjectionMatrix();
   }, [camera, size, f]);
   return null;
 };
@@ -138,16 +148,18 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
   const films = useMemo(() => {
     const hero = dioramaFor(story.movie, story.scenes.map((s) => s.setting));
     const o = OTHERS.filter(([t, id]) => id !== hero && !story.movie.toLowerCase().includes(t.toLowerCase()));
-    return [...o.slice(0, TARGET), [story.movie, hero] as [string, string], ...o.slice(TARGET, TARGET + 2)];
+    const at = (i: number) => o[i % o.length];
+    return [...Array.from({ length: TARGET }, (_, i) => at(i)), [story.movie, hero] as [string, string], at(TARGET), at(TARGET + 1)];
   }, [story.movie, story.scenes]);
   const plates = useMemo(() => films.map(([t], i) => plateTexture(t, i === TARGET)), [films]);
   const floor = useMemo(marble, []);
   const [spot] = useState(() => { const o = new THREE.Object3D(); o.position.set(0, 0.6, 0); return o; });
-  const off = TARGET * SP * ease(f);
+  const off = SP * pos(f);
   floor.offset.x = off / 2;
-  const lit = Math.max(0, Math.min(1, (f - SPIN + 3) / 6));
+  const lit = Math.max(0, Math.min(1, (f - P2 + 4) / 6));
+  const lineO = interpolate(f, [P3 + 2, P3 + 10], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); // Strich weg, sobald gezoomt wird
   const ticks: number[] = [];
-  for (let k = 1, last = 0; k <= SPIN; k++) { const c = Math.floor((TARGET * SP * ease(k)) / SP + 0.5); if (c !== last) { ticks.push(k); last = c; } }
+  for (let k = 1, last = 0; k <= P2; k++) { const c = Math.floor(pos(k) + 0.5); if (c !== last && k - (ticks[ticks.length - 1] ?? -9) >= 2) { ticks.push(k); last = c; } }
   const titlePop = interpolate(f, [0, 8], [0.6, 1], { extrapolateRight: "clamp", easing: (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2) });
   return (
     <AbsoluteFill style={{ background: "#07050A" }}>
@@ -164,8 +176,8 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
         <mesh position={[-off * 0, -0.05, 0]} receiveShadow><boxGeometry args={[60, 0.1, 8]} /><meshStandardMaterial map={floor} color="#FFFFFF" roughness={0.18} metalness={0.25} /></mesh>
         {/* roter Teppich mit Goldkanten, läuft mit den Kabinen */}
         <group position={[-off, 0, 0]}>
-          <mesh position={[20, 0.004, 1.75]} receiveShadow><boxGeometry args={[60, 0.008, 0.9]} /><meshStandardMaterial color="#8E1020" roughness={0.9} /></mesh>
-          {[1.3, 2.2].map((z) => <mesh key={z} position={[20, 0.01, z]}><boxGeometry args={[60, 0.01, 0.04]} /><meshStandardMaterial color="#D8B04A" metalness={0.8} roughness={0.3} /></mesh>)}
+          <mesh position={[80, 0.004, 1.75]} receiveShadow><boxGeometry args={[200, 0.008, 0.9]} /><meshStandardMaterial color="#8E1020" roughness={0.9} /></mesh>
+          {[1.3, 2.2].map((z) => <mesh key={z} position={[80, 0.01, z]}><boxGeometry args={[200, 0.01, 0.04]} /><meshStandardMaterial color="#D8B04A" metalness={0.8} roughness={0.3} /></mesh>)}
         </group>
         {/* Glitzer in der Luft */}
         {Array.from({ length: 40 }, (_, i) => {
@@ -176,27 +188,27 @@ export const Roulette3D: React.FC<{ story: Story }> = ({ story }) => {
         <mesh position={[0, 3.45, -0.3]}><boxGeometry args={[60, 0.1, 1.6]} /><meshStandardMaterial color="#0C080E" /></mesh>
         {films.map(([t, id], i) => {
           const x = i * SP - off;
-          return Math.abs(x) < 3.2 ? <Booth key={t} x={x} id={id} plate={plates[i]} lit={i === TARGET && lit > 0 ? lit : Math.abs(x) < SP / 2 ? 0.4 : 0} hero={i === TARGET} f={f} seed={i} /> : null;
+          return Math.abs(x) < 3.6 ? <Booth key={i} x={x} id={id} plate={plates[i]} lit={i === TARGET && lit > 0 ? lit : Math.abs(x) < SP / 2 ? 0.4 : 0} hero={i === TARGET} f={f} seed={i} /> : null;
         })}
               </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, transparent 46%, rgba(0,0,0,0.65) 100%)" }} />
       {/* Zeiger: leuchtender roter Strich durch die Mitte, Pfeile oben und unten */}
-      <div style={{ position: "absolute", left: 537, top: 470, width: 6, height: 1290, background: "#FF2A3A", borderRadius: 3,
+      <div style={{ opacity: lineO, position: "absolute", left: 537, top: 470, width: 6, height: 1290, background: "#FF2A3A", borderRadius: 3,
         boxShadow: `0 0 12px 3px rgba(255,40,60,${0.7 + 0.3 * lit}), 0 0 40px 8px rgba(255,40,60,0.35)` }} />
       {[470, 1760].map((y, i) => (
-        <div key={y} style={{ position: "absolute", left: 540 - 26, top: i ? y - 2 : y - 40, width: 0, height: 0, borderLeft: "26px solid transparent", borderRight: "26px solid transparent",
+        <div key={y} style={{ opacity: lineO, position: "absolute", left: 540 - 26, top: i ? y - 2 : y - 40, width: 0, height: 0, borderLeft: "26px solid transparent", borderRight: "26px solid transparent",
           [i ? "borderBottom" : "borderTop"]: "40px solid #FF2A3A", filter: "drop-shadow(0 0 10px rgba(255,40,60,0.8))" }} />
       ))}
       {/* Titel: Gold mit Kante und Tiefe */}
       <div style={{ position: "absolute", top: 130, width: "100%", textAlign: "center", fontFamily: "Arial Black, sans-serif", lineHeight: 0.95,
-        transform: `scale(${titlePop * (1 + 0.06 * lit * Math.max(0, Math.sin((f - SPIN) / 3)))})` }}>
+        transform: `scale(${titlePop * (1 + 0.06 * lit * Math.max(0, Math.sin((f - P2) / 3)))})` }}>
         <div style={{ fontSize: 76, color: "#F4EEDF", letterSpacing: 14, textShadow: "0 6px 0 #161616, 0 0 24px rgba(255,200,120,0.35)" }}>MOVIE</div>
         <div style={{ fontSize: 132, letterSpacing: 3, background: "linear-gradient(#FFF1A8, #FFD23F 45%, #C98A12)", WebkitBackgroundClip: "text", color: "transparent",
           filter: "drop-shadow(0 8px 0 #3A2406) drop-shadow(0 0 28px rgba(255,190,60,0.45))" }}>ROULETTE</div>
       </div>
       <Audio src={staticFile("sfx/whoosh.wav")} volume={0.5} />
       {ticks.map((k) => <Sequence key={k} from={k} durationInFrames={5}><Audio src={staticFile("sfx/switch_on.wav")} volume={0.3} /></Sequence>)}
-      <Sequence from={SPIN}><Audio src={staticFile("sfx/tada.wav")} volume={0.5} /></Sequence>
+      <Sequence from={P2 - 2}><Audio src={staticFile("sfx/tada.wav")} volume={0.5} /></Sequence>
     </AbsoluteFill>
   );
 };
