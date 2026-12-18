@@ -1,6 +1,7 @@
 // Virtuelle 2D-Kamera und Einstellungs-Planung (Skills: editing-montage, shot-composition).
 // Jede Szene wird in 2–3 Einstellungen geschnitten, Schnitte liegen auf Wortgrenzen der Stimme.
-import React from "react";
+import React, { useContext } from "react";
+import { has3D, Stage3D, Use3D } from "../three/Sets3D";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { CastInScene, Scene, VoiceClip } from "../../pipeline/story-schema";
 
@@ -45,8 +46,9 @@ const place = (z: number, fx: number, fy: number, tx: number, ty: number) => {
 };
 
 /** Kamera über Hintergrund (Parallaxe 0.5) und Spielebene. Eine Bewegung pro Einstellung: langsames Ranfahren. */
-export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; gap?: boolean; bg: React.ReactNode; fg?: React.ReactNode; children: React.ReactNode }> = ({ shot, next, cast, gap = false, bg, fg, children }) => {
+export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; gap?: boolean; bg: React.ReactNode; fg?: React.ReactNode; children: React.ReactNode; setting?: Scene["setting"] }> = ({ shot, next, cast, gap = false, bg, fg, children, setting }) => {
   const f = useCurrentFrame();
+  const three = useContext(Use3D) && !!setting && has3D(setting);
   const { z: z0, fx, fy } = target(shot, cast, gap);
   const p = interpolate(f, [shot.from, next], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: IO });
   const snap = shot.snap ? interpolate(f, [shot.from, shot.from + 6], [0.78, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP }) : 1;
@@ -62,6 +64,16 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
   const layer = (x: number, y: number, s: number): React.CSSProperties => ({
     position: "absolute", left: 0, top: 0, width: W, height: H, transformOrigin: "0 0", transform: `translate(${x}px, ${y}px) scale(${s})`,
   });
+  if (three) {
+    // 3D: dieselbe Einstellung, aber die 3D-Kamera fährt; Bildmitte = Stage-Punkt, den die 2D-Kamera in die Mitte legen würde
+    const look: [number, number] = [(W / 2 - m.x) / z, (H / 2 - m.y) / z];
+    return (
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} play={<>{bg}{children}</>} />
+        {fg && <div style={layer(...Object.values(place(zf, fx, fy, tx, ty)) as [number, number], zf)}>{fg}</div>}
+      </div>
+    );
+  }
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", transform: rot ? `rotate(${rot}deg) scale(${1 + Math.abs(rot) * 0.03})` : undefined }}>
       <div style={layer(b.x, b.y, zb)}>{bg}</div>

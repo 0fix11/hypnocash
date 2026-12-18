@@ -1,15 +1,22 @@
-// 3D-Hintergründe (Test ofix 18.12.2026): detailreiche Low-Poly-Sets mit echtem Licht, Schatten, Nebel und Tiefe.
-// Die 2D-Figuren stehen davor auf der Ebene z=0; die Kamera ist so gesetzt, dass dort der Boden bei y=1330 liegt (FEET_Y)
-// und eine 1,5 m große Figur so hoch ist wie in der 2D-Totale. Kamera kreist langsam um diese Ebene: Figuren bleiben stehen,
-// der Raum dahinter verschiebt sich (echte Parallaxe).
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+// 3D-Sets (ofix 18.12.2026): detailreiche Low-Poly-Räume mit echtem Licht, Schatten, Nebel und Tiefe.
+// Die 2D-Spielebene (Figuren + Requisiten) wird jedes Bild als Textur auf eine Fläche bei z=0 gelegt: Sie wirft Schatten,
+// wird vom Raumlicht getroffen, Vordergrund-Objekte verdecken sie, und die 3D-Kamera übernimmt die Einstellungen
+// (Totale, Close-up, Ranfahren) mit echter Parallaxe. Maßstab: 1,5 m Figur = Höhe in der 2D-Totale, Boden z=0 = FEET_Y.
+import React, { createContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { useCurrentFrame } from "remotion";
+import { useCurrentFrame, useDelayRender } from "remotion";
 import type { Scene } from "../../pipeline/story-schema";
 
-const H = 0.76, DIST = 3.4; // Augenhöhe Erdmännchen, Abstand zur Figurenebene
+/** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
+export const Use3D = createContext(false);
+
+const DIST = 3.4, FOV = 60, SW = 1080, SH = 1920, FEET = 1330;
+const K = SH / (2 * DIST * Math.tan((FOV / 2) * Math.PI / 180)); // Pixel pro Meter auf der Spielebene in der Totale
+const LIFT = 0.03; // Spielebene knapp über Boden/Teppich
+const TILT = 0.2; // Kamera-Neigung nach unten (rad)
+const S = 2; // Textur in doppelter Auflösung, damit Close-ups scharf bleiben
 
 /* ---------- Bausteine ---------- */
 type V3 = [number, number, number];
@@ -75,23 +82,6 @@ const Snow: React.FC<{ f: number; n: number; box: [number, number, number, numbe
       <meshBasicMaterial color="#ffffff" />
     </instancedMesh>
   );
-};
-
-/** Kamera: langsames Kreisen um die Figurenebene (ease-in-out über ~8 s) */
-const CameraRig: React.FC<{ f: number; swing: number }> = ({ f, swing }) => {
-  const { camera, size } = useThree();
-  useLayoutEffect(() => {
-    const t = Math.min(1, f / 240), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const a = (-0.5 + e) * swing;
-    const p = camera as THREE.PerspectiveCamera;
-    p.fov = 60;
-    p.aspect = size.width / size.height;
-    p.position.set(Math.sin(a) * DIST, H, Math.cos(a) * DIST);
-    p.lookAt(Math.sin(a) * DIST - Math.sin(a) * 10, H, Math.cos(a) * DIST - Math.cos(a) * 10);
-    p.near = 0.1; p.far = 200;
-    p.updateProjectionMatrix();
-  }, [camera, f, size, swing]);
-  return null;
 };
 
 /* ---------- Wohnzimmer zu Weihnachten ---------- */
@@ -191,7 +181,7 @@ const LivingRoom: React.FC<{ f: number }> = ({ f }) => {
     <>
       <color attach="background" args={["#1a0f0b"]} />
       <fog attach="fog" args={["#24140e", 6, 16]} />
-      <hemisphereLight args={["#ffd9b0", "#3a2015", 0.55]} />
+      <hemisphereLight args={["#ffd9b0", "#3a2015", 0.3]} />
       {/* Boden: Dielen + Teppich */}
       {Array.from({ length: 16 }, (_, i) => <B key={i} p={[-4 + i * 0.5 + 0.25, -0.03, 0]} s={[0.49, 0.06, 14]} c={["#6B4428", "#5E3B22", "#734A2C", "#62402A"][i % 4]} />)}
       <B p={[0, 0.005, -0.4]} s={[3.6, 0.02, 2.4]} c="#7A1E1E" />
@@ -237,6 +227,9 @@ const LivingRoom: React.FC<{ f: number }> = ({ f }) => {
         {Array.from({ length: 16 }, (_, i) => <Ball key={`w${i}`} p={[-0.75 + i * 0.1, 2.62 - Math.sin((i / 15) * Math.PI) * 0.14, 0.2]} r={0.05} c="#2C6B3F" d={0} />)}
         <Ball p={[0, 2.5, 0.22]} r={0.07} c="#C62828" d={0} />
       </group>
+      {/* Licht von rechts vorn (Kaminseite): Figurenschatten fällt sichtbar nach links hinten auf den Boden */}
+      <directionalLight position={[4.5, 3.4, 2.6]} intensity={1.9} color="#FFD7A8" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005}
+        shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-camera-far={20} />
       {/* Mondlicht durchs Fenster */}
       <directionalLight position={[1.5, 4, -8]} intensity={0.35} color="#8FB0FF" />
       <Tree p={[-1.4, 0, -2.0]} f={f} />
@@ -354,7 +347,7 @@ const SnowyStreet: React.FC<{ f: number }> = ({ f }) => {
       <fog attach="fog" args={["#5A5C90", 9, 55]} />
       <mesh position={[0, 30, -90]}><planeGeometry args={[260, 120]} /><meshBasicMaterial map={sky} fog={false} /></mesh>
       <mesh position={[7, 24, -80]}><icosahedronGeometry args={[2.4, 2]} /><meshBasicMaterial color="#FFF6E0" fog={false} /></mesh>
-      <hemisphereLight args={["#7F8CC8", "#E8EEF8", 0.7]} />
+      <hemisphereLight args={["#7F8CC8", "#E8EEF8", 0.45]} />
       <directionalLight position={[-8, 12, -14]} intensity={0.9} color="#AFC3FF" castShadow shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={60} />
       {/* Boden: Schnee, Straße mit Reifenspuren, Gehsteige */}
@@ -379,6 +372,8 @@ const SnowyStreet: React.FC<{ f: number }> = ({ f }) => {
       {Array.from({ length: 8 }, (_, i) => <Lamp key={i} p={[(i % 2 ? 1 : -1) * 2.05, 0, -1.5 - Math.floor(i / 2) * 8]} light={i < 6} />)}
       {[[-3.6, -6.5, 1.3], [3.7, -11, 1.5], [-3.8, -17.5, 1.6], [3.5, -24, 1.4], [-3.4, -31, 1.7], [3.9, -38, 1.5], [-2.9, 1.2, 1.1]].map(([x, z, s], i) => <Pine key={i} p={[x, 0, z]} s={s} />)}
       <Snowman p={[-1.55, 0.02, -2.6]} ry={0.5} />
+      {/* warmes Laternenlicht von rechts vorn: Figurenschatten fällt nach links hinten auf den Schnee */}
+      <spotLight position={[4.5, 3.6, 3.2]} angle={0.8} penumbra={0.8} intensity={55} distance={20} decay={1.3} color="#FFC27A" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005} />
       {/* Geparktes Auto rechts, eingeschneit */}
       <group position={[1.15, 0, -7.5]}>
         <B p={[0, 0.45, 0]} s={[1.5, 0.55, 3.2]} c="#8E2A2A" />
@@ -400,20 +395,109 @@ const SnowyStreet: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing: number }>> = {
-  living_room_xmas: { C: LivingRoom, swing: 0.1 },
-  snowy_street: { C: SnowyStreet, swing: 0.08 },
+// lean: Neigung des Bodenschattens (negativ = nach links), passend zur Hauptlichtrichtung des Sets
+const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing: number; lean: number }>> = {
+  living_room_xmas: { C: LivingRoom, swing: 0.1, lean: -1.6 },
+  snowy_street: { C: SnowyStreet, swing: 0.08, lean: -1.4 },
 };
 export const has3D = (setting: Scene["setting"]) => !!SETS[setting];
 
-export const Set3D: React.FC<{ setting: Scene["setting"] }> = ({ setting }) => {
+/** Kamera: schaut auf den Stage-Punkt look (px) mit Zoom wie die 2D-Kamera, kreist dabei langsam um diesen Punkt */
+const CameraRig: React.FC<{ f: number; swing: number; look: [number, number]; zoom: number; roll: number }> = ({ f, swing, look, zoom, roll }) => {
+  const { camera, size } = useThree();
+  useLayoutEffect(() => {
+    const t = Math.min(1, f / 240), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const a = (-0.5 + e) * swing, d = DIST / zoom;
+    const X = (look[0] - SW / 2) / K, Y = (FEET - look[1]) / K + LIFT;
+    const p = camera as THREE.PerspectiveCamera;
+    p.fov = FOV; p.aspect = size.width / size.height; p.near = 0.05; p.far = 200;
+    const up = d * Math.tan(TILT); // leicht von oben (wie im TikTok): sieht mehr Boden und Schatten
+    p.position.set(X + Math.sin(a) * d, Math.max(0.12, Y) + up, Math.cos(a) * d);
+    p.lookAt(X, Math.max(0.12, Y), 0);
+    p.rotateZ((roll * Math.PI) / 180);
+    p.updateProjectionMatrix();
+  }, [camera, f, size, swing, look, zoom, roll]);
+  return null;
+};
+
+/** Spielebene im Raum: Textur aus der 2D-Ebene, wirft Schatten in Form der Figuren */
+const PlayPlane: React.FC<{ tex: THREE.CanvasTexture }> = ({ tex }) => {
+  const m = useMemo(() => ({
+    mat: new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, roughness: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: tex, emissiveIntensity: 0.5 }),
+    depth: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }),
+    dist: new THREE.MeshDistanceMaterial({ map: tex, alphaTest: 0.5 }),
+  }), [tex]);
+  return (
+    <mesh position={[0, (FEET - SH / 2) / K + LIFT, 0]} material={m.mat} customDepthMaterial={m.depth} customDistanceMaterial={m.dist} castShadow>
+      <planeGeometry args={[SW / K, SH / K]} />
+    </mesh>
+  );
+};
+
+/** Bodenschatten in Figurenform (wie im TikTok): Silhouette der Spielebene flach auf dem Boden, nach hinten gekippt und zur Seite geneigt */
+const DropShadow: React.FC<{ tex: THREE.CanvasTexture; lean: number }> = ({ tex, lean }) => {
+  const g = useMemo(() => {
+    const geo = new THREE.PlaneGeometry(SW / K, SH / K, 1, 1);
+    geo.translate(0, (FEET - SH / 2) / K, 0); // Fußlinie auf y=0
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + lean * y); p.setY(i, y * 0.4); }
+    geo.rotateX(-Math.PI / 2); // Kopf zeigt nach hinten (-z)
+    return geo;
+  }, [lean]);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, color: "#000", transparent: true, opacity: 0.5, depthWrite: false }), [tex]);
+  return <mesh geometry={g} material={mat} position={[0, 0.036, 0]} renderOrder={1} />;
+};
+
+/** Nach dem Laden der neuen Textur noch einmal rendern, dann erst das Bild freigeben */
+const Refresh: React.FC<{ ver: number; onDone: () => void }> = ({ ver, onDone }) => {
+  const { advance } = useThree();
+  useEffect(() => { if (ver) { advance(performance.now()); onDone(); } }, [ver, advance, onDone]);
+  return null;
+};
+
+/** Ganze Einstellung in 3D: Set + Spielebene (play = Requisiten und Figuren in Stage-Koordinaten) */
+export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, number]; zoom: number; roll: number; play: React.ReactNode }> = ({ setting, look, zoom, roll, play }) => {
   const f = useCurrentFrame();
-  const s = SETS[setting]!;
+  const set = SETS[setting]!;
+  const cap = useRef<HTMLDivElement>(null);
+  const { delayRender, continueRender } = useDelayRender();
+  const [tex] = useState(() => {
+    const c = document.createElement("canvas"); c.width = SW * S; c.height = SH * S;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  });
+  const [ver, setVer] = useState(0);
+  const pending = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const h = delayRender("2D-Spielebene als Textur");
+    let open = true;
+    const done = () => { if (open) { open = false; continueRender(h); } };
+    const xml = new XMLSerializer().serializeToString(cap.current!);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SW * S}" height="${SH * S}" viewBox="0 0 ${SW} ${SH}"><foreignObject x="0" y="0" width="${SW}" height="${SH}">${xml}</foreignObject></svg>`;
+    const img = new Image();
+    img.onload = () => {
+      if (!open) return;
+      const c = tex.image as HTMLCanvasElement, g = c.getContext("2d")!;
+      g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      tex.needsUpdate = true;
+      pending.current = h; open = false;
+      setVer((v) => v + 1);
+    };
+    img.onerror = () => { console.error("Spielebene konnte nicht gezeichnet werden"); done(); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return done;
+  }, [f, tex, delayRender, continueRender]);
+  const onDone = React.useCallback(() => { if (pending.current !== null) { continueRender(pending.current); pending.current = null; } }, [continueRender]);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: true }}>
-        <CameraRig f={f} swing={s.swing} />
-        <s.C f={f} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: SW, height: SH, opacity: 0, pointerEvents: "none" }}>
+        <div ref={cap} style={{ position: "relative", width: SW, height: SH, overflow: "hidden" }}>{play}</div>
+      </div>
+      <ThreeCanvas width={SW} height={SH} shadows gl={{ antialias: true }}>
+        <CameraRig f={f} swing={set.swing} look={look} zoom={zoom} roll={roll} />
+        <set.C f={f} />
+        <PlayPlane tex={tex} />
+        <DropShadow tex={tex} lean={set.lean} />
+        <Refresh ver={ver} onDone={onDone} />
       </ThreeCanvas>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 48%, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />
     </div>

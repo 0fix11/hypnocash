@@ -445,7 +445,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      <Camera shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
+      <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
         {scene.cast.map((c, i) => inShot(shot, c.who) && <Actor key={c.who} c={c} i={i} n={scene.cast.length} clip={clip} speaking={c.who === speaker} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} />)}
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
@@ -477,7 +477,7 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
       <VoiceTrack clip={clip} />
       {f < cut ? (
         <div style={{ position: "absolute", inset: 0, translate: `${shake}px ${shake * 0.6}px` }}>
-          <Camera shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -5, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -5, snap: true }} next={cut} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
+          <Camera setting={ps.setting} shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -5, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -5, snap: true }} next={cut} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
             <SceneProps scene={hookScene} layer="back" start0 />
             {ps.cast.map((c, i) => c.who === holder && <Actor key={c.who} c={c} i={i} n={ps.cast.length} clip={clip} gap={hasGap(ps)} hold={[0, Infinity, 0]} still />)}
             <SceneProps scene={hookScene} layer="front" start0 />
