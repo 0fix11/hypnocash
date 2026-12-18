@@ -3,6 +3,7 @@ import { ActionsSheet, GenPropTest, OutfitSheet, PropsSheet, SetsSheet } from ".
 import { Composition } from "remotion";
 import { Room3D, room3dFrames } from "./three/Room3D";
 import { SetsTest } from "./three/SetsTest";
+import { ROULETTE_F, Roulette3D } from "./three/Roulette3D";
 import { RankingVideo, totalFrames } from "./RankingVideo";
 import { CastSheet } from "./CastSheet";
 import { Avatar, Banner } from "./Avatar";
@@ -36,6 +37,8 @@ export const Root: React.FC = () => (
       defaultProps={{ story: sampleStory as Story }}
     />
     <Composition id="Room3D" component={Room3D} width={1080} height={1920} fps={30} durationInFrames={room3dFrames} />
+    {/* Prüfbild Movie-Roulette: movie = Filmtitel, Bild 83 zeigt dessen Miniatur in der Mitte */}
+    <Composition id="RouletteTest" component={({ movie }: { movie: string }) => <Roulette3D story={{ movie, scenes: [] } as unknown as Story} />} width={1080} height={1920} fps={30} durationInFrames={ROULETTE_F} defaultProps={{ movie: "Jaws" }} />
     <Composition id="SetsTest" component={SetsTest} width={1080} height={1920} fps={30} durationInFrames={240} defaultProps={{ setting: "living_room_xmas" as const }} />
     <Composition id="Banner" component={Banner} width={2560} height={1440} fps={30} durationInFrames={1} />
     <Composition id="Avatar" component={Avatar} width={800} height={800} fps={30} durationInFrames={1} />

@@ -19,38 +19,38 @@ const TILT = 0.2; // Kamera-Neigung nach unten (rad)
 const S = 2; // Textur in doppelter Auflösung, damit Close-ups scharf bleiben
 
 /* ---------- Bausteine ---------- */
-type V3 = [number, number, number];
-const Mat: React.FC<{ c: string; e?: string; ei?: number; r?: number; dw?: boolean }> = ({ c, e, ei = 1, r = 0.85, dw = true }) => (
+export type V3 = [number, number, number];
+export const Mat: React.FC<{ c: string; e?: string; ei?: number; r?: number; dw?: boolean }> = ({ c, e, ei = 1, r = 0.85, dw = true }) => (
   <meshStandardMaterial color={c} roughness={r} flatShading emissive={e ?? "#000"} emissiveIntensity={e ? ei : 0} depthWrite={dw} />
 );
 /** floor = Bodenfläche: wird zuerst gezeichnet und schreibt keine Tiefe, damit nichts aus der 2D-Ebene im Boden versinkt
  *  (was im 2D-Bild unter der Fußlinie steht, steht vorn auf dem Boden) */
-const B: React.FC<{ p: V3; s: V3; c: string; ry?: number; rz?: number; e?: string; ei?: number; shadow?: boolean; floor?: number }> = ({ p, s, c, ry = 0, rz = 0, e, ei, shadow = true, floor }) => (
+export const B: React.FC<{ p: V3; s: V3; c: string; ry?: number; rz?: number; e?: string; ei?: number; shadow?: boolean; floor?: number }> = ({ p, s, c, ry = 0, rz = 0, e, ei, shadow = true, floor }) => (
   <mesh position={p} rotation={[0, ry, rz]} castShadow={shadow && floor === undefined} receiveShadow renderOrder={floor === undefined ? 0 : -10 + floor}>
     <boxGeometry args={s} />
     <Mat c={c} e={e} ei={ei} dw={floor === undefined} />
   </mesh>
 );
-const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; seg?: number; rx?: number; rz?: number; r2?: number; e?: string; ei?: number }> = ({ p, r, h, c, seg = 10, rx = 0, rz = 0, r2, e, ei }) => (
+export const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; seg?: number; rx?: number; rz?: number; r2?: number; e?: string; ei?: number }> = ({ p, r, h, c, seg = 10, rx = 0, rz = 0, r2, e, ei }) => (
   <mesh position={p} rotation={[rx, 0, rz]} castShadow receiveShadow>
     <cylinderGeometry args={[r2 ?? r, r, h, seg]} />
     <Mat c={c} e={e} ei={ei} />
   </mesh>
 );
-const Cone: React.FC<{ p: V3; r: number; h: number; c: string; seg?: number; e?: string; ei?: number; rx?: number; rz?: number }> = ({ p, r, h, c, seg = 9, e, ei, rx = 0, rz = 0 }) => (
+export const Cone: React.FC<{ p: V3; r: number; h: number; c: string; seg?: number; e?: string; ei?: number; rx?: number; rz?: number }> = ({ p, r, h, c, seg = 9, e, ei, rx = 0, rz = 0 }) => (
   <mesh position={p} rotation={[rx, 0, rz]} castShadow receiveShadow>
     <coneGeometry args={[r, h, seg]} />
     <Mat c={c} e={e} ei={ei} />
   </mesh>
 );
-const Ball: React.FC<{ p: V3; r: number; c: string; e?: string; ei?: number; d?: number }> = ({ p, r, c, e, ei, d = 1 }) => (
+export const Ball: React.FC<{ p: V3; r: number; c: string; e?: string; ei?: number; d?: number }> = ({ p, r, c, e, ei, d = 1 }) => (
   <mesh position={p} castShadow>
     <icosahedronGeometry args={[r, d]} />
     <Mat c={c} e={e} ei={ei} r={0.4} />
   </mesh>
 );
 /** Satteldach: dreieckiges Prisma entlang x */
-const Roof: React.FC<{ p: V3; w: number; d: number; h: number; c: string }> = ({ p, w, d, h, c }) => {
+export const Roof: React.FC<{ p: V3; w: number; d: number; h: number; c: string }> = ({ p, w, d, h, c }) => {
   const g = useMemo(() => {
     const s = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, h)]);
     const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
@@ -60,10 +60,10 @@ const Roof: React.FC<{ p: V3; w: number; d: number; h: number; c: string }> = ({
   }, [w, d, h]);
   return <mesh position={p} geometry={g} castShadow receiveShadow><Mat c={c} /></mesh>;
 };
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /** Fallender Schnee als instanzierte Flocken, frame-genau */
-const Snow: React.FC<{ f: number; n: number; box: [number, number, number, number, number, number]; size?: number; speed?: number }> = ({ f, n, box, size = 0.025, speed = 0.012 }) => {
+export const Snow: React.FC<{ f: number; n: number; box: [number, number, number, number, number, number]; size?: number; speed?: number }> = ({ f, n, box, size = 0.025, speed = 0.012 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const [x0, x1, y0, y1, z0, z1] = box;
   useLayoutEffect(() => {
@@ -139,7 +139,7 @@ const Fireplace: React.FC<{ p: V3; f: number }> = ({ p, f }) => {
           <Cone p={[0, 0.16, 0]} r={0.09 - i * 0.01} h={0.36 - i * 0.04} c={c as string} e={c as string} ei={2.5} seg={6} />
         </group>
       ))}
-      <spotLight position={[0, 0.45, 0.5]} target-position={[0, 0, 4]} angle={1.2} penumbra={0.9} intensity={22 * fl(0)} distance={9} decay={1.5} color="#FF9A3C" castShadow shadow-mapSize={[1024, 1024]} />
+      <spotLight position={[0, 0.45, 0.5]} target-position={[0, 0, 4]} angle={1.2} penumbra={0.9} intensity={22 * fl(0)} distance={9} decay={1.5} color="#FF9A3C" />
       <pointLight position={[0, 0.5, 0.7]} intensity={3 * fl(1)} distance={4} decay={1.5} color="#FF8A2A" />
       {/* Girlande mit Lichtern, Strümpfe, Kerzen, Bild */}
       {Array.from({ length: 22 }, (_, i) => <Ball key={i} p={[-0.95 + i * 0.09, 1.28 - Math.sin((i / 21) * Math.PI) * 0.1, 0.37]} r={0.06} c="#2C6B3F" d={0} />)}
@@ -350,7 +350,7 @@ const SnowyStreet: React.FC<{ f: number }> = ({ f }) => {
       <mesh position={[0, 30, -90]}><planeGeometry args={[260, 120]} /><meshBasicMaterial map={sky} fog={false} /></mesh>
       <mesh position={[7, 24, -80]}><icosahedronGeometry args={[2.4, 2]} /><meshBasicMaterial color="#FFF6E0" fog={false} /></mesh>
       <hemisphereLight args={["#7F8CC8", "#E8EEF8", 0.45]} />
-      <directionalLight position={[-8, 12, -14]} intensity={0.9} color="#AFC3FF" castShadow shadow-mapSize={[2048, 2048]}
+      <directionalLight position={[-8, 12, -14]} intensity={0.9} color="#AFC3FF"
         shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-camera-far={60} />
       {/* Boden: Schnee, Straße mit Reifenspuren, Gehsteige */}
       <B p={[0, -0.05, -40]} s={[60, 0.1, 100]} c="#E6ECF5" floor={0} />
@@ -430,7 +430,7 @@ const StudioStage: React.FC<{ f: number }> = ({ f }) => (
     {/* Bühnenkante mit Rampenlichtern */}
     <B p={[0, -0.2, 1.45]} s={[10, 0.4, 0.12]} c="#2A160E" />
     <B p={[0, 0.0, 1.45]} s={[10, 0.04, 0.16]} c="#C9A227" />
-    {Array.from({ length: 11 }, (_, i) => <Ball key={i} p={[-2.5 + i * 0.5, 0.05, 1.32]} r={0.06} c="#FFE7A0" e="#FFD27A" ei={2} d={0} />)}
+    {Array.from({ length: 11 }, (_, i) => <Ball key={i} p={[-2.5 + i * 0.5, 0.04, 1.36]} r={0.03} c="#FFE7A0" e="#FFD27A" ei={2} d={0} />)}
     {/* Hauptvorhang hinten: Falten */}
     {Array.from({ length: 34 }, (_, i) => (
       <Cyl key={i} p={[-5 + i * 0.3, 2.1, -2.6 + Math.sin(i * 1.3) * 0.06]} r={0.17} h={4.4} c={i % 2 ? "#8E1020" : "#A8162A"} seg={8} />
@@ -456,8 +456,8 @@ const StudioStage: React.FC<{ f: number }> = ({ f }) => (
       </group>
     ))}
     {/* Spotlicht von oben: Kreis auf Boden und Vorhang, harte Figurenschatten */}
-    <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={70} distance={14} decay={1.3} color="#FFF1D6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005} />
-    <Beam from={[0.6, 5.2, 2.8]} to={[0, 0, -0.6]} r={1.6} c="#FFE9C0" o={0.05 + 0.01 * Math.sin(f / 9)} />
+    <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={70} distance={14} decay={1.3} color="#FFF1D6" />
+
     <pointLight position={[-2.6, 2.6, -1.2]} intensity={3} distance={5} color="#FF6A7A" />
     <pointLight position={[2.6, 2.6, -1.2]} intensity={3} distance={5} color="#FF8A5A" />
   </>
@@ -506,7 +506,7 @@ const FilmSet: React.FC<{ f: number }> = ({ f }) => (
         <Cyl p={[0, -0.19, 0]} r={0.12} h={0.02} c="#FFF2C8" e="#FFE7A0" ei={3} />
       </group>
     ))}
-    {[-2.2, -0.8, 0.8, 2.2].map((x, i) => <Beam key={i} from={[x, 3.0, -1.5]} to={[x * 0.5, 0, 0.6]} r={0.7} c={["#FFE7A0", "#C9B8FF", "#FFE7A0", "#FFB8D0"][i]} o={0.07} />)}
+
     {/* Lichtstativ links mit Flügeltoren */}
     <group position={[-2.0, 0, -0.9]} rotation={[0, 0.6, 0]}>
       <Tripod h={0.7} />
@@ -584,7 +584,7 @@ const Cinema: React.FC<{ f: number }> = ({ f }) => {
       <B p={[0, 0.5, -8.6]} s={[9, 1.0, 1.0]} c="#2A1410" />
       <pointLight position={[0, 2.8, -7.5]} intensity={6 * flick} distance={14} decay={1.2} color="#BFD0FF" />
       {/* Projektorstrahl über die Köpfe */}
-      <Beam from={[0, 3.6, 4]} to={[0, 2.9, -9]} r={2.2} c="#CFE0FF" o={0.05 * flick} />
+      <Beam from={[0, 3.6, 4]} to={[0, 2.9, -9]} r={2.2} c="#CFE0FF" o={0.022 * flick} />
       {/* Wandlampen und Notausgang */}
       {[-1, 1].map((sd) => [-1, -4, -7].map((z, i) => (
         <group key={`${sd}${i}`} position={[sd * 4.4, 2.2, z]}>
@@ -717,18 +717,16 @@ const CameraRig: React.FC<{ f: number; swing: number; look: [number, number]; zo
 const PlayPlane: React.FC<{ tex: THREE.CanvasTexture }> = ({ tex }) => {
   const m = useMemo(() => ({
     mat: new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, roughness: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: tex, emissiveIntensity: 0.5 }),
-    depth: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }),
-    dist: new THREE.MeshDistanceMaterial({ map: tex, alphaTest: 0.5 }),
   }), [tex]);
   return (
-    <mesh position={[0, (FEET - SH / 2) / K + LIFT, 0]} material={m.mat} customDepthMaterial={m.depth} customDistanceMaterial={m.dist} castShadow>
+    <mesh position={[0, (FEET - SH / 2) / K + LIFT, 0]} material={m.mat} >
       <planeGeometry args={[SW / K, SH / K]} />
     </mesh>
   );
 };
 
 /** Bodenschatten in Figurenform (wie im TikTok): Silhouette der Spielebene flach auf dem Boden, nach hinten gekippt und zur Seite geneigt */
-const DropShadow: React.FC<{ tex: THREE.CanvasTexture; lean: number }> = ({ tex, lean }) => {
+const DropShadow: React.FC<{ tex: THREE.Texture; lean: number }> = ({ tex, lean }) => {
   const g = useMemo(() => {
     const geo = new THREE.PlaneGeometry(SW / K, SH / K, 1, 1);
     geo.translate(0, (FEET - SH / 2) / K, 0); // Fußlinie auf y=0
@@ -737,7 +735,7 @@ const DropShadow: React.FC<{ tex: THREE.CanvasTexture; lean: number }> = ({ tex,
     geo.rotateX(-Math.PI / 2); // Kopf zeigt nach hinten (-z)
     return geo;
   }, [lean]);
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, color: "#000", transparent: true, opacity: 0.5, depthWrite: false }), [tex]);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, color: "#000", transparent: true, opacity: 0.55, depthWrite: false }), [tex]);
   return <mesh geometry={g} material={mat} position={[0, 0.036, 0]} renderOrder={1} />;
 };
 
@@ -758,6 +756,10 @@ export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, numbe
     const c = document.createElement("canvas"); c.width = SW * S; c.height = SH * S;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   });
+  const [shadow] = useState(() => {
+    const c = document.createElement("canvas"); c.width = SW / 2; c.height = SH / 2;
+    return new THREE.CanvasTexture(c);
+  });
   const [ver, setVer] = useState(0);
   const pending = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -772,6 +774,9 @@ export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, numbe
       const c = tex.image as HTMLCanvasElement, g = c.getContext("2d")!;
       g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
       tex.needsUpdate = true;
+      const sc = shadow.image as HTMLCanvasElement, sg = sc.getContext("2d")!;
+      sg.clearRect(0, 0, sc.width, sc.height); sg.filter = "brightness(0) blur(5px)"; sg.drawImage(img, 0, 0, sc.width, sc.height); sg.filter = "none";
+      shadow.needsUpdate = true;
       pending.current = h; open = false;
       setVer((v) => v + 1);
     };
@@ -789,7 +794,7 @@ export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, numbe
         <CameraRig f={f} swing={set.swing} look={look} zoom={zoom} roll={roll} />
         <set.C f={f} />
         <PlayPlane tex={tex} />
-        <DropShadow tex={tex} lean={set.lean} />
+        <DropShadow tex={shadow} lean={set.lean} />
         <Refresh ver={ver} onDone={onDone} />
       </ThreeCanvas>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 48%, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />

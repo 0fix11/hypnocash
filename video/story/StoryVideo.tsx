@@ -534,7 +534,7 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
   return (
     <Use3D.Provider value={!!story.three}>
     <AbsoluteFill style={{ background: "#000" }}>
-      {story.roulette && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D movie={story.movie} /></Sequence>}
+      {story.roulette && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D story={story} /></Sequence>}
       <Sequence from={story.roulette ? ROULETTE_F : 0} name="Story">
       <Series>
         <Series.Sequence durationInFrames={hookF} name="Hook">
