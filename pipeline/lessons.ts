@@ -13,6 +13,13 @@ export function lessons(topic: string): string {
   return r.length ? `\n\n## Lessons from earlier videos (follow them)\n${r.join("\n")}\n` : "";
 }
 
+/** Rückmeldung des Analysten aus echten Zuschauerzahlen (agents/audience/<abteilung>.md, pipeline/analyst.ts) als Prompt-Anhang. */
+export function audience(dept: string): string {
+  const f = `agents/audience/${dept}.md`;
+  const r = existsSync(f) ? readFileSync(f, "utf8").split("\n").filter((l) => l.startsWith("- ")) : [];
+  return r.length ? `\n\n## What our viewers responded to (analyst, real YouTube numbers; follow it unless it breaks a rule above)\n${r.join("\n")}\n` : "";
+}
+
 /** Konkrete Probleme dieses Laufs zu höchstens 2 neuen allgemeinen Regeln verdichten und speichern. Fehler sind egal (nur Zusatz). */
 export async function learn(topic: string, what: string, problems: string[]) {
   if (!problems.length) return;

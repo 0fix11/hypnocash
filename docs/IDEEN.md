@@ -3,6 +3,8 @@
 Gepflegt vom Ideengeber (eigene Claude-Sitzung, nur Konzepte und Ideen). Der Hauptchat wählt aus dieser Liste, verteilt die Aufgaben an die anderen Sitzungen und startet die Pipeline (`npm run story -- "<Thema>"`).
 Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er nicht belegen kann, fliegt raus.
 
+**Zuschauer-Rückmeldung:** Vor neuen Ideen `agents/audience/ideas.md` lesen (schreibt der Analyst täglich aus echten YouTube-Zahlen): mehr von dem, was ankommt.
+
 **Auswahlregeln**
 - Film, den Amerikaner kennen (Weltpublikum Englisch), Geschichte mit **einem** starken Rohstoff: Zahl, Unfall, Rettung in letzter Sekunde.
 - Gut belegt (Bücher, Making-of, Interviews der Beteiligten). Keine Legenden, keine Tragödien (Todesfälle, Unfälle mit Verletzten) als Pointe.

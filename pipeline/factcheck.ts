@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { writeStory } from "./gemini.ts";
-import { learn, lessons } from "./lessons.ts";
+import { audience, learn, lessons } from "./lessons.ts";
 import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
@@ -48,7 +48,7 @@ async function reviseStory(topic: string, draft: Story, problems: string[]): Pro
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `The validator found these form problems. Fix only these, change as few words as possible, ` +
       `and keep everything else word for word (facts, story arc, hook, loop, props, cast).\n- ${problems.join("\n- ")}`,
-    { system: prompt("story-autor") + genPropPrompt() + lessons("facts"), json: true, schema: storyJsonSchema, think: "low" }));
+    { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, think: "low" }));
 }
 
 // Felder, die nur Technik sind: dort wird nie ersetzt

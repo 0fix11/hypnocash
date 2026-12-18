@@ -26,6 +26,13 @@ Phase 0, noch nicht begonnen. Die Strategie steht (KONZEPT §5): erst ein Shorts
 - Plattform-APIs und Preise ändern sich oft. Vor dem Einbauen in der offiziellen Doku nachsehen.
 - Erledigte Aufgaben im Arbeitsplan abhaken.
 
+## Analyst (Zuschauer-Rückmeldung)
+`pipeline/analyst.ts` läuft täglich über GitHub, bewertet die Videos mit echten YouTube-Zahlen und schreibt pro Abteilung `agents/audience/<abteilung>.md` (ideas, story, voice, video, music). Der Story-Autor bekommt seine Datei automatisch im Prompt. **Jede Sitzung liest vor der Arbeit die Datei ihrer Abteilung** (Ideengeber → ideas, Stimme → voice, Schnitt/Animation → video, Musik → music) und richtet sich danach, solange es keiner Regel hier widerspricht. Bericht für ofix: Dashboard-Seite „Analyst“.
+
+## Dashboard (Freigabe)
+`npm run dashboard` → http://localhost:4321. ofix sieht neue Videos aus `runs/`, schreibt Änderungswünsche, gibt frei (= geplanter Upload über `yt-cli`) und notiert Wünsche zum Plan. Alles landet in `data/review.json`.
+Sagt ofix „arbeite die Dashboard-Wünsche ab“: Runs mit `status: "changes"` und Plan-Notizen lesen (Notiz-Feld `t` = Sekunde im Video), `runs/<id>/story.json` anpassen, neu rendern (`npm run story -- --story …`, im Hintergrund), danach beim alten Run `status: "replaced"` setzen. Plan-Notizen in `docs/IDEEN.md` umsetzen und die Notiz löschen. Weitere Kanäle: Eintrag in `config/accounts.json`.
+
 ## Skills für Video und Animation (immer verwenden)
 Bei jeder Arbeit an Video, Animation, Figuren (auch Tim, dem Erdmännchen) oder dem Remotion-Projekt in `video/` diese Projekt-Skills aus `.claude/skills/` laden und befolgen, ohne dass ofix sie nennt:
 - `remotion-best-practices`: alles rund um Remotion (Kompositionen, Rendern, Ton, Untertitel, Hochformat 9:16)

@@ -1,0 +1,43 @@
+# Analyst: jeden Tag die YouTube-Zahlen holen, bewerten und den Abteilungen Rückmeldung geben (pipeline/analyst.ts).
+# Ergebnis landet im Repo: data/analyst.json (Dashboard, Seite „Analyst“) und agents/audience/*.md (liest der Story-Autor beim nächsten Video).
+name: Analyst
+on:
+  schedule:
+    - cron: "0 6 * * *" # 07:00 bei uns (Winterzeit), Analytics-Zahlen hängen ohnehin 1–2 Tage nach
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: YouTube-Zugang aus den Secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$YT_CLIENT_SECRET" > secrets/client_secret.json
+          printf '%s' "$YT_TOKEN" > secrets/youtube-token.json
+      - name: Analysieren
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npm run analyst
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "analyst-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analyst.json agents/audience
+          git diff --cached --quiet && exit 0
+          git commit -m "Analyst: Zahlen und Rückmeldung vom $(date +%F)"
+          git pull --rebase && git push

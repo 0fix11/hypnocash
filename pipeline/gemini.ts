@@ -2,7 +2,7 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { GoogleGenAI } from "@google/genai";
 import { ask } from "./ai.ts";
-import { lessons } from "./lessons.ts";
+import { audience, lessons } from "./lessons.ts";
 import { Ranking, rankingJsonSchema } from "./schema.ts";
 
 export function geminiClient() {
@@ -23,6 +23,6 @@ export async function writeRanking(topic: string): Promise<Ranking> {
 
 export async function writeStory(topic: string): Promise<import("./story-schema.ts").Story> {
   const { storyJsonSchema, genPropPrompt } = await import("./story-schema.ts");
-  const system = readFileSync(new URL("../agents/story-autor.md", import.meta.url), "utf8") + genPropPrompt() + lessons("facts");
+  const system = readFileSync(new URL("../agents/story-autor.md", import.meta.url), "utf8") + genPropPrompt() + lessons("facts") + audience("story");
   return JSON.parse(await ask("story", `Movie story: ${topic}`, { system, json: true, schema: storyJsonSchema, think: "low" }));
 }

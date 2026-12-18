@@ -41,6 +41,7 @@ Passwörter und API-Keys gibst du nie in den Chat. Du trägst sie selbst in die 
 
 ## Phase 4 – Lernen (ab Woche 8, ca. 30 min/Woche)
 
+- [ ] **Analyst freischalten (einmalig, ca. 5 min, 18.12.2026):** 1) In der Google Cloud Console im Hypnocash-Projekt die „YouTube Analytics API“ aktivieren. 2) `npm run yt:login` neu ausführen (fragt jetzt zusätzlich nach Analytics-Zugriff). 3) Den Inhalt von `secrets/youtube-token.json` im GitHub-Repo als Secret `YT_TOKEN` neu eintragen. Danach in GitHub > Actions > „Analyst“ einmal „Run workflow“ drücken.
 - [ ] **Wochenbericht lesen** und ein Experiment für die nächste Woche wählen.
 - [ ] **Nach 30 Videos entscheiden:** weitermachen, Format ändern oder stoppen.
 

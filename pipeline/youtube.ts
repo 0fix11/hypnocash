@@ -11,6 +11,7 @@ const SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
   "https://www.googleapis.com/auth/youtube.readonly",
   "https://www.googleapis.com/auth/youtube.force-ssl", // ändern und löschen
+  "https://www.googleapis.com/auth/yt-analytics.readonly", // Analyst: Wiedergabedauer, Zuschauerbindung (neu 18.12.2026, braucht neuen Login)
 ];
 
 function client(redirectUri?: string) {
@@ -41,12 +42,14 @@ export async function login(): Promise<void> {
   console.log("Token gespeichert in " + TOKEN);
 }
 
-export function authed() {
+export function oauth() {
   if (!existsSync(TOKEN)) throw new Error("Noch kein Login: npm run yt:login");
   const auth = client();
   auth.setCredentials(JSON.parse(readFileSync(TOKEN, "utf8")));
-  return youtube({ version: "v3", auth });
+  return auth;
 }
+
+export const authed = () => youtube({ version: "v3", auth: oauth() });
 
 export async function whoami() {
   const yt = authed();
