@@ -9,9 +9,9 @@ import { cueWord, type Story } from "../../pipeline/story-schema";
 type Cue = { at: number; sfx: string; vol: number };
 
 // Musik-Brief: agents/music-brief.md. Nur noch die ruhige "bed"-Spur ohne Motiv (−16.8 LUFS), Stimme −19.4 LUFS.
-// Unter der Stimme 0.13 = ca. 15 dB leiser, in Pausen 0.28 = ca. 8 dB leiser (ofix 09.12.: Musik soll unauffällig sein).
+// Unter der Stimme 0.095 = ca. 18 dB leiser (18.12.: 2,7 dB mehr Ducking, Stimme klar vorn), in Pausen 0.28 = ca. 8 dB leiser (ofix 09.12.: Musik soll unauffällig sein).
 // Das fertige Video wird danach auf −14 LUFS gemastert (pipeline/master.py). DUCK_RAMP = Frames für den Übergang.
-const MUSIC_UP = 0.28, MUSIC_DUCK = 0.13, DUCK_RAMP = 10;
+const MUSIC_UP = 0.28, MUSIC_DUCK = 0.095, DUCK_RAMP = 10;
 // Kanal-Loop "quirky" (ofix 18.12.2026): lauter, wie in der freigegebenen Hörprobe: ca. 12 dB unter Tim, in Pausen ca. 6 dB
 const LEVELS: Record<string, readonly [number, number]> = { quirky: [0.37, 0.19] };
 

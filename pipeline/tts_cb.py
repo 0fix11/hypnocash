@@ -1,6 +1,6 @@
 """Tims Stimme mit Chatterbox (lokal, MIT, Emotionsregler). Gleiche Ausgabe wie tts.py: <name>.wav + Wort-Zeiten.
 
-Aufruf: .venv-cb/Scripts/python pipeline/tts_cb.py <ausgabe-ordner> <regie.json | segmente.json | "Text"> [--ref stimme.wav] [--lang en|de] [--boost 0]
+Aufruf: .venv-cb/Scripts/python pipeline/tts_cb.py <ausgabe-ordner> <regie.json | segmente.json | "Text"> [--ref stimme.wav] [--lang en|de] [--boost 0] [--no-human]
   regie.json    = Liste von Abschnitten {"text", "i" (Intensität 0-5), "pause"}  -> voice.wav + words.json
   segmente.json = Liste von Texten (Pipeline: Hook, Szenen, Outro)                -> seg-N.wav + seg-N.json
   --ref   Hörprobe der Stimme (ohne = Chatterbox-Standardstimme). --lang  en = Chatterbox, sonst Chatterbox Multilingual.
@@ -55,16 +55,49 @@ def spell_numbers(text: str, lang: str) -> str:
     return text
 
 
-def auto_direct(text: str, role: str = "scene") -> list[dict]:
-    """Pipeline-Text ohne Regie: in Sätze teilen, Intensität aus Satzzeichen und Rolle (Hook packt zu, Outro lädt ein)."""
+def norm_words(s: str) -> list[str]:
+    return re.findall(r"[a-zäöüß0-9']+", s.lower())
+
+
+# Stimmung je Satz (ofix 18.12.: "menschlicher"): schlechte Nachrichten tiefer und langsamer, Wendungen mit Schwung
+DOWN = {"lost", "lose", "loses", "flop", "failed", "fail", "fired", "broke", "broken", "bankrupt", "sank", "sunk", "died", "dead", "debt",
+        "denied", "deleted", "worst", "nobody", "cancelled", "canceled", "rejected", "verloren", "pleite", "gefeuert", "kaputt"}
+UP = {"suddenly", "twist", "won", "award", "became", "saved", "hit", "record", "plötzlich", "gewann", "rettete"}
+
+
+def mood(s: str) -> str:
+    w = set(norm_words(s))
+    return "up" if w & UP else "down" if w & DOWN else "plain"  # "Flop wurde zum Hit" ist eine gute Nachricht
+
+
+def auto_direct(text: str, role: str = "scene", human: bool = False) -> list[dict]:
+    """Pipeline-Text ohne Regie: in Sätze teilen, Intensität aus Satzzeichen und Rolle (Hook packt zu, Outro lädt ein).
+    human: Stimmung je Satz statt nur Satzzeichen, längere Pausen, Pause vor der Pointe (performance-direction)."""
     out = []
-    for s in re.split(r"(?<=[.!?…])\s+(?=[A-ZÄÖÜ\"'$\d])", text.strip()):
+    # nach "..." auch vor Kleinbuchstaben trennen (Spannungspause), sonst nur vor Satzanfängen
+    for s in re.split(r"(?<=[.!?…])\s+(?=[A-ZÄÖÜ\"'$\d])|(?<=\.\.\.)\s+|(?<=…)\s+", text.strip()):
         if not s:
             continue
         i = 5 if "?!" in s else 4 if s.endswith("!") else 3 if s.endswith(("?", "...", "…", ":")) else 2
+        pause = 0.45 if s.endswith(("...", "…")) else 0.3 if s.endswith("?") else 0.22
+        m = "plain"
+        if human:
+            m = mood(s)
+            # "!" steht im Skript fast überall: nicht jeder Satz darf gleich aufgedreht klingen
+            i = {"down": 1, "up": 4}.get(m, min(i, 3))
+            pause = {"down": 0.7, "up": 0.45}.get(m, 0.4) if not s.endswith(("...", "…")) else 0.8
         if role == "hook":
-            i = max(i, 4)  # erster Satz muss das Wischen stoppen
-        out.append({"text": s, "i": i, "pause": 0.45 if s.endswith(("...", "…")) else 0.3 if s.endswith("?") else 0.22})
+            i = max(i, 4 if not human or m != "down" else 2)  # erster Satz muss das Wischen stoppen
+        b = {"text": s, "i": i, "pause": pause, "mood": m}
+        # Pointe absetzen: "Despite X, | it lost $525,000" -> kurze Pause vor dem Teil mit der schlechten Nachricht
+        if human and m == "down" and "," in s:
+            parts = s.split(",")
+            k = next((j for j, x in enumerate(parts) if set(norm_words(x)) & DOWN), 0)
+            head, tail = ",".join(parts[:k]), ",".join(parts[k:])
+            if k and len(head.split()) >= 4 and len(tail.split()) >= 4:
+                out.append({"text": head + ",", "i": 2, "pause": 0.3, "mood": "plain"})
+                b["text"] = tail.strip()
+        out.append(b)
     merged = []  # zu kurze Sätze an den vorigen hängen (Chatterbox ist bei Einzelwörtern unzuverlässig)
     for b in out:
         if merged and len(b["text"].split()) < 4:
@@ -86,10 +119,6 @@ def trim(w: np.ndarray, sr: int) -> np.ndarray:
     w[:a] *= np.linspace(0, 1, a)
     w[-z:] *= np.linspace(1, 0, z) ** 2
     return w
-
-
-def norm_words(s: str) -> list[str]:
-    return re.findall(r"[a-zäöüß0-9']+", s.lower())
 
 
 def listen(asr, w: np.ndarray, sr: int, lang: str):
@@ -124,15 +153,82 @@ def cut_tail(w: np.ndarray, sr: int, ws: list, text: str) -> tuple[np.ndarray, l
     return w, ws[: i + 1]
 
 
-def render(model, asr, beats: list[dict], ref, lang: str, boost: int):
+# ---------- "menschlich" (ofix 18.12.): Atem, Nahbesprechung, Schlüsselwörter ----------
+def breath(sr: int, sec: float = 0.42, seed: int = 0) -> np.ndarray:
+    """leises Einatmen, selbst erzeugt: Rauschen durch Mund-/Rachen-Resonanzen, schwillt an und bricht weich ab"""
+    from scipy.signal import butter, sosfilt
+    r = np.random.default_rng(seed)
+    n = int(sec * sr)
+    x = r.standard_normal(n)
+    x = sosfilt(butter(2, [700, 2600], "bandpass", fs=sr, output="sos"), x) + 0.3 * sosfilt(butter(2, [3500, 6000], "bandpass", fs=sr, output="sos"), x)
+    t = np.arange(n) / n
+    return (x * np.sin(np.pi * np.minimum(1, t / 0.85)) ** 1.5 * np.minimum(1, (1 - t) / 0.08)).astype(np.float32)
+
+
+def close_mic(a: np.ndarray, sr: int) -> np.ndarray:
+    """Nahbesprechung nachbilden: +2,5 dB Wärme bei 170 Hz, leichte Sättigung, sanfte Kompression (2,5:1), De-Esser 5-9 kHz"""
+    from scipy.signal import butter, sosfilt, lfilter
+    # Peaking-EQ (RBJ-Kochbuch)
+    f0, g, q = 170, 2.5, 0.8
+    A, w0 = 10 ** (g / 40), 2 * np.pi * f0 / sr
+    al = np.sin(w0) / (2 * q)
+    b = np.array([1 + al * A, -2 * np.cos(w0), 1 - al * A]); aa = np.array([1 + al / A, -2 * np.cos(w0), 1 - al / A])
+    a = lfilter(b / aa[0], aa / aa[0], a)
+    a = 0.85 * a + 0.15 * np.tanh(a * 3) / 3 * (np.abs(a).max() + 1e-9) * 3  # ein Hauch Röhren-Wärme
+    # Kompressor auf geglätteter Hüllkurve
+    def envf(x, att, rel):
+        e = np.empty_like(x); v = 0.0
+        ka, kr = np.exp(-1 / (att * sr)), np.exp(-1 / (rel * sr))
+        for i, s_ in enumerate(np.abs(x)):
+            v = ka * v + (1 - ka) * s_ if s_ > v else kr * v + (1 - kr) * s_
+            e[i] = v
+        return e
+    lvl = 20 * np.log10(envf(a, 0.01, 0.12) + 1e-9)
+    thr = np.percentile(lvl[lvl > -60], 70) if np.any(lvl > -60) else -30
+    gain = np.where(lvl > thr, (thr - lvl) * (1 - 1 / 2.5), 0)
+    a = a * 10 ** (gain / 20)
+    # De-Esser: Zischband nur absenken, wo es im Verhältnis zum Rest zu laut ist (max. 6 dB)
+    sos = butter(2, [5000, 9000], "bandpass", fs=sr, output="sos")
+    band = sosfilt(sos, a)
+    ratio = envf(band, 0.002, 0.05) / (envf(a, 0.002, 0.05) + 1e-9)
+    cut = np.clip((ratio - 0.35) / 0.35, 0, 1) * (1 - 10 ** (-6 / 20))
+    return (a - band * cut).astype(np.float32)
+
+
+def emphasize(a: np.ndarray, sr: int, words: list, keys: set) -> np.ndarray:
+    """Schlüsselwörter (Zahlen, Beträge, schlechte Nachrichten) um 2 dB anheben, weich ein- und ausgeblendet"""
+    g = np.ones(len(a), dtype=np.float32)
+    ramp = int(0.02 * sr)
+    for x in words:
+        if set(norm_words(x["word"])) & keys:
+            s0, e0 = int(x["start"] * sr), int(x["end"] * sr)
+            seg = np.full(max(0, e0 - s0), 10 ** (2 / 20), dtype=np.float32)
+            r = min(ramp, len(seg) // 2)
+            if r:
+                seg[:r] = np.linspace(1, seg[0], r); seg[-r:] = np.linspace(seg[0], 1, r)
+            g[s0:s0 + len(seg)] = np.maximum(g[s0:s0 + len(seg)], seg[: len(g) - s0])
+    return a * g
+
+
+def key_words(text: str, lang: str) -> set:
+    nums = set(norm_words(spell_numbers(" ".join(re.findall(r"\$?[\d][\d.,]*(?:\s+(?:million|billion))?", text)), lang)))
+    return (nums | (set(norm_words(text)) & DOWN)) - {"and", "und"}
+
+
+def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: bool = False):
     sr = model.sr
     audio, words, t = [], [], 0.0
-    for b in beats:
+    for n_b, b in enumerate(beats):
+        if human and (n_b == 0 or b.get("mood") == "down"):  # Atemzug vor dem Satzblock und vor schlechten Nachrichten
+            br = breath(sr, seed=n_b + len(b["text"])) * 10 ** (-30 / 20) / 0.3
+            audio.append(br); t += len(br) / sr
         text = spell_numbers(b["text"], lang)
         # Deutsch (Multilingual) wird ab exaggeration ~0.7 undeutlich und erfindet Wörter: 2 Stufen ruhiger (Test 09.12.2026)
         ex, cfg = KNOBS[max(1, min(6, b.get("i", 2) + boost - (2 if lang != "en" else 0)))]
         if lang != "en" and ref:
             cfg = CFG_X  # englische Vorlage für andere Sprache: cfg 0 = kein englischer Akzent (Chatterbox-README)
+        if human:
+            cfg = max(0.2, cfg - (0.15 if b.get("mood") == "down" else 0.08))  # weniger cfg = ruhigeres, bewussteres Tempo (Chatterbox-Tipp)
         best = None
         for k in range(TRIES):
             torch.manual_seed(7 + k)
@@ -156,6 +252,9 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int):
         b["match"] = round(match, 2)
         t += (len(w) + len(pause)) / sr
     a = np.concatenate(audio)
+    if human:
+        a = close_mic(a, sr)
+        a = emphasize(a, sr, words, set().union(*(key_words(b["text"], lang) for b in beats)))
     a = a / (np.sqrt(np.mean(a ** 2)) + 1e-9) * 10 ** (-19 / 20)  # gleiche Lautheit wie tts.py (RMS -19 dBFS)
     a = np.tanh(a * 1.3) / 1.3
     return a.astype(np.float32), words
@@ -169,6 +268,7 @@ def main():
     ap.add_argument("--lang", default="en")
     ap.add_argument("--boost", type=int, default=0)
     ap.add_argument("--cfg-x", type=float, default=0.0, help="cfg_weight bei fremdsprachiger Vorlage")
+    ap.add_argument("--human", action=argparse.BooleanOptionalAction, default=True, help="menschlicher: Stimmung je Satz, Atem, Nahbesprechung, Betonung (Standard seit 18.12., ofix); --no-human = alte Stimme")
     a = ap.parse_args()
     global CFG_X
     CFG_X = a.cfg_x
@@ -186,9 +286,9 @@ def main():
     src = Path(a.script)
     data = json.loads(src.read_text(encoding="utf-8")) if src.suffix == ".json" and src.exists() else a.script
     if isinstance(data, list) and data and isinstance(data[0], str):  # Pipeline-Segmente: Hook, Szenen, Outro
-        jobs = [(f"seg-{i}", auto_direct(s, "hook" if i == 0 else "outro" if i == len(data) - 1 else "scene")) for i, s in enumerate(data)]
+        jobs = [(f"seg-{i}", auto_direct(s, "hook" if i == 0 else "outro" if i == len(data) - 1 else "scene", a.human)) for i, s in enumerate(data)]
     else:
-        jobs = [("voice", data if isinstance(data, list) else auto_direct(data))]
+        jobs = [("voice", data if isinstance(data, list) else auto_direct(data, human=a.human))]
 
     texts = data if isinstance(data, list) and data and isinstance(data[0], str) else [None] * len(jobs)
     for (name, beats), text in zip(jobs, texts):
@@ -196,14 +296,16 @@ def main():
         # Zwischenstand: fertiger Satz mit gleichem Text bleibt (Fehlerbehebung spricht nur Neues/Geändertes)
         if text and meta_p.exists() and (out / f"{name}.wav").exists() and json.loads(meta_p.read_text(encoding="utf-8")).get("text") == text:
             print(name, "schon gesprochen, bleibt"); continue
-        wav, words = render(model, asr, beats, a.ref, a.lang, a.boost)
+        wav, words = render(model, asr, beats, a.ref, a.lang, a.boost, a.human)
         sf.write(out / f"{name}.wav", wav, model.sr)
         meta = {"file": f"{name}.wav", "voice": "chatterbox" + ("" if a.lang == "en" else "-mtl") + (f":{Path(a.ref).name}" if a.ref else ""),
-                "lang": a.lang, "boost": a.boost, "text": text, "duration": round(len(wav) / model.sr, 3), "beats": beats, "words": words}
+                "lang": a.lang, "boost": a.boost, "human": a.human, "text": text, "duration": round(len(wav) / model.sr, 3), "beats": beats, "words": words}
         meta_p.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         print(name, f"{meta['duration']:.1f} s", "Treffer", min((b["match"] for b in beats), default=1))
 
 
 if __name__ == "__main__":
     assert spell_numbers("$250,000 and $9 million in 1975, 55 days", "en") == "two hundred and fifty thousand dollars and nine million dollars in nineteen seventy-five, fifty-five days", spell_numbers("$250,000 and $9 million in 1975, 55 days", "en")
+    d = auto_direct("Then the film came out. Despite five Oscar nominations, it lost $525,000 for its distributor, RKO!", human=True)
+    assert [b["mood"] for b in d] == ["plain", "plain", "down"] and d[2]["text"].startswith("it lost"), d
     main()

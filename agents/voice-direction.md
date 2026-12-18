@@ -49,3 +49,11 @@ Höhere exaggeration macht schneller, darum sinkt cfg_weight mit (Doku-Tipp).
 
 ## Qualitätsprüfung
 Jeder Satz wird mit Whisper nachgehört (Englisch „base“, Deutsch „small“). Stimmen weniger als 80 % der Wörter, wird der Satz neu erzeugt (bis zu 3 Versuche); bleibt er schlecht, steht eine WARNUNG im Log. Die Wort-Zeiten für Lippensync und Karaoke kommen aus Whisper.
+
+
+## Menschlicher (Standard seit 18.12.2026, ofix: „die neue stimme ist besser“; `--no-human` schaltet ab)
+- Gefühl je Satz statt nur Satzzeichen: schlechte Nachrichten (lost, flop, failed …) Stufe 1 und weniger cfg (langsamer, tiefer); Wendungen (suddenly, won, became …) Stufe 4; sonst höchstens Stufe 3, auch bei „!“.
+- Pointe absetzen: Satz vor dem Teil mit der schlechten Nachricht teilen, 0,3 s Pause.
+- Pausen 0,4–0,8 s, leise selbst erzeugte Atemzüge (−30 dB) vor jedem Abschnitt und vor schlechten Nachrichten.
+- Nahbesprechung: +2,5 dB bei 170 Hz, leichte Sättigung, Kompression 2,5:1, De-Esser 5–9 kHz. Zahlen, Beträge und Schlüsselwörter +2 dB.
+- Folge: Tempo 2,8 → 2,3 Wörter/s, Videos werden ca. 20 % länger. Skripte dafür kürzer halten.
