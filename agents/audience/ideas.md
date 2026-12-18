@@ -1,5 +1,5 @@
 # Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-18)
 
-- WORKED (Home Alone, ganzes Video): The Home Alone topic performed best: a famous movie plus a 'the studio dropped it' angle gave avg 60.9% viewed and the slowest decline (still 50% at 0:20). (Ø 60,9 % vs. Toy Story 2 (45,2 %) und Jaws (35,8 %))
-- LOST VIEWERS (Jaws, ganzes Video): Jaws performed worst: 500 views, avg only 35.8% and not a single rise in the curve – the 'they hid the broken shark' angle created no moment worth rewinding for. (relative Retention 0,31; bei 0:22 nur noch 20 %; 2 Likes auf 500 Views)
-- WORKED (Toy Story 2, ganzes Video): The disaster story 'someone deleted Toy Story 2' got the most views (1205) and the channel's only 2 new subscribers – accident stories around famous movies pull views. (1205 Views, 2 Abos; Jaws und Home Alone: 0 Abos)
+- WORKED (Home Alone (1990), ganzes Video): The combination of a famous Christmas movie, a studio's bad decision and a money payoff performed best of all videos. (60,85 % angesehen bei 1161 Views, Kanal-Median 45,24 %)
+- LOST VIEWERS (Jaws (1975), ganzes Video): Jaws as a behind-the-scenes classic about the broken shark prop drew the least interest – the topic itself attracted fewer viewers from the very first second than Home Alone or Toy Story 2. (Schwächster Hook-Start (1,10 vs. 1,37 bei Home Alone), 35,8 % angesehen, relative Retention 0,31)
+- WORKED (Toy Story 2 (1999), ganzes Video): 'Someone deleted Toy Story 2' was the strongest topic choice: a concrete disaster about an extremely famous film pulled viewers in instantly and earned the channel's only 16 likes. (Hook-Start 1,24 bei 0:01, 1,13 bei 0:04, 16 Likes, 2 neue Abos)
