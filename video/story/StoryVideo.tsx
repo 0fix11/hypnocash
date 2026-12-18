@@ -11,7 +11,7 @@ import { blink, breathe, swing, viseme } from "../characters/animate";
 import { partPoint, type Pose } from "../characters/rig";
 import { OUT, type MouthShape } from "../characters/parts";
 import { mouthAt, wordIndexAt } from "../characters/lipsync";
-import { Background, FLOOR_Y, WeatherFront, waterY } from "./Backgrounds";
+import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
 import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, planShots, stage, type Beat, type Shot } from "./Camera";
 import { SoundLayer } from "./SoundLayer";
@@ -531,6 +531,7 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
   const [hookF, ...rest] = segs;
   const outroF = rest.pop()!;
   return (
+    <Use3D.Provider value={!!story.three}>
     <AbsoluteFill style={{ background: "#000" }}>
       <Series>
         <Series.Sequence durationInFrames={hookF} name="Hook">
@@ -548,5 +549,6 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
       <FilmStrip story={story} />
       <SoundLayer story={story} segs={segs} lead={LEAD} />
     </AbsoluteFill>
+    </Use3D.Provider>
   );
 };

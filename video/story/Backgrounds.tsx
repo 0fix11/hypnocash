@@ -1,7 +1,8 @@
 // Hintergründe im Sticker-Stil der Figuren, in drei Tiefen-Ebenen (shot-composition):
 // far = blass, langsamstes Treiben (Ambient) · mid = Set-Details · floor = Boden passend zum Ort.
 // Die Bildmitte (Requisite ~540/580, Text oben/unten) bleibt bewusst ruhig.
-import React from "react";
+import React, { createContext, useContext } from "react";
+import { has3D, Set3D } from "../three/Sets3D";
 import { useCurrentFrame } from "remotion";
 import { OUT } from "../characters/parts";
 import type { Scene } from "../../pipeline/story-schema";
@@ -1136,8 +1137,13 @@ const DEFS: Record<Scene["setting"], Def> = {
   },
 };
 
+/** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
+export const Use3D = createContext(false);
+
 export const Background: React.FC<{ setting: Scene["setting"] }> = ({ setting }) => {
   const t = useCurrentFrame();
+  const three = useContext(Use3D);
+  if (three && has3D(setting)) return <Set3D setting={setting} />;
   const d = DEFS[setting] ?? DEFS.studio;
   return (
     <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>

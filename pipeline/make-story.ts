@@ -72,9 +72,11 @@ console.log("2/3 Rendere Video …");
 // Musik und Soundeffekte (pipeline/sfx.py) neben die Stimme in den Run-Ordner, der beim Rendern als public/ dient
 for (const d of ["sfx", "music"]) cpSync(path.resolve("public", d), path.join(runDir, d), { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: runDir }); // Stimme liegt im Run-Ordner
-const composition = await selectComposition({ serveUrl, id: "Story", inputProps: { story } });
+// WebGL für 3D-Sets: lokal über die Grafikkarte (angle), auf GitHub ohne GPU per Software (swangle)
+const chromiumOptions = { gl: (process.env.CI ? "swangle" : "angle") as "swangle" | "angle" };
+const composition = await selectComposition({ serveUrl, id: "Story", inputProps: { story }, chromiumOptions });
 await renderMedia({
-  composition, serveUrl, codec: "h264", outputLocation: raw, inputProps: { story },
+  composition, serveUrl, codec: "h264", outputLocation: raw, inputProps: { story }, chromiumOptions,
   onProgress: ({ progress }) => process.stdout.write(`\r   ${Math.round(progress * 100)} %`),
 });
 console.log();

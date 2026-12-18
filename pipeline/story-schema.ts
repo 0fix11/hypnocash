@@ -38,6 +38,7 @@ export const MUSIC = ["adventure", "christmas", "tense", "epic"] as const;
 export const DISCLAIMER = { en: "Characters are cartoon dramatizations.", de: "Die Figuren sind gezeichnete Nachstellungen." } as const;
 export type Story = {
   lang?: (typeof LANGS)[number]; // fehlt = "en"
+  three?: boolean; // Test 18.12.2026: 3D-Hintergründe (video/three/Sets3D.tsx), wo es sie gibt
   music?: (typeof MUSIC)[number]; // Musikbett (SoundLayer); fehlt = Standard
   movie: string;
   year: number;
