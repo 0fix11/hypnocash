@@ -2,3 +2,5 @@
 
 - Do not exaggerate or add false precision for drama—state numbers, durations, and superlatives only as strongly as sources support, preserving ranges when given.
 - Never invent undocumented specifics—paraphrase instead of quoting when exact wording is unknown, and verify attributions and how events actually happened (e.g., deliberate vs. accidental).
+- Verify exact titles and author names of any referenced book, film, or other work against an authoritative source before use—titles cannot be paraphrased or approximated.
+- Never infer a source's subject or scope from the topic at hand—confirm what the work actually covers before citing it.
