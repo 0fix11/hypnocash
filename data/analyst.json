@@ -1,0 +1,320 @@
+{
+ "updated": "2026-12-18T15:43:36.169Z",
+ "subs": 2,
+ "summary": "Der Kanal ist ganz am Anfang: nur 3 bewertbare Videos (Home Alone, Jaws, Toy Story 2) plus 2 frühe – das ist wenig Beweiskraft, alle Aussagen sind vorsichtig zu lesen. Wichtigster Befund: Der Einstieg nach dem Hook (Sekunden 4–8) verliert überall massiv Zuschauer – bei Toy Story 2 von 113 % auf 74 %, bei Jaws von 103 % auf 81 %. Home Alone schlägt derzeit am besten (Ø 61 % gesehen), Jaws am schwächsten (Ø 36 %, stetiger Verlauf ohne Rückholer).",
+ "working": [
+  "Home Alone: bestes Video mit Ø 60,9 % gesehen und 1,29-facher Retention bei 0:04 – der Hook hielt die Leute fast 4 Sekunden vollständig fest.",
+  "Toy Story 2: Hook stark, 113 % noch bei 0:04, und der Kanal bekam hier 2 Abos (alle Videos zusammen: 2).",
+  "Die Hooks aller Videos verlieren in den ersten 3 Sekunden kaum Zuschauer (Toy Story 2: 124 % → 114 %, Jaws: 110 % → 104 %) – das erste Bild funktioniert."
+ ],
+ "notWorking": [
+  "Nach dem Hook bricht es überall ein: Toy Story 2 fällt von 113 % (0:04) auf 74 % (0:07), Jaws von 103 % auf 63 % (0:08). Der erste Satz der Story (Setup) ist die schwächste Stelle.",
+  "Jaws verliert kontinuierlich ohne einen einzigen Anstieg: Ø nur 35,8 %, bei 0:22 nur noch 20 % – keine Stelle lockt zum erneuten Schauen.",
+  "Toy Story 2: trotz 1205 Views nur 483 echte Views (40 % Gap) – viele wischten sofort weg; Ø nur 45,2 % trotz starkem Hook.",
+  "Kaum Interaktion überall: 0 Shares und 0 Kommentare bei allen drei bewerteten Videos, nur 8–16 Likes auf 500–1200 Views."
+ ],
+ "experiment": "Nimm die Home-Alone-Struktur als Vorlage: Nach dem Hook sofort den Kernkonflikt nennen statt erst 5 Sekunden Hintergrund-Setup zu geben. Teste im nächsten Video: Der erste Satz nach dem Hook enthält die schockierende Tatsache, nicht die Vorgeschichte.",
+ "feedback": {
+  "ideas": [
+   {
+    "video": "Home Alone",
+    "at": "ganzes Video",
+    "tone": "good",
+    "de": "Der Home-Alone-Stoff funktionierte am besten: ein berühmter Film plus ein ‚Studio warf ihn weg'-Winkel brachte Ø 60,9 % und die langsamste Abbruch-Kurve (bei 0:20 noch 50 %).",
+    "en": "The Home Alone topic performed best: a famous movie plus a 'the studio dropped it' angle gave avg 60.9% viewed and the slowest decline (still 50% at 0:20).",
+    "evidence": "Ø 60,9 % vs. Toy Story 2 (45,2 %) und Jaws (35,8 %)"
+   },
+   {
+    "video": "Jaws",
+    "at": "ganzes Video",
+    "tone": "bad",
+    "de": "Jaws zog am wenigsten: 500 Views, Ø nur 35,8 % und kein einziger Anstieg in der Kurve – der ‚kaputte Hai wurde versteckt'-Winkel erzeugte keinen Moment, den man sich nochmal ansehen wollte.",
+    "en": "Jaws performed worst: 500 views, avg only 35.8% and not a single rise in the curve – the 'they hid the broken shark' angle created no moment worth rewinding for.",
+    "evidence": "relative Retention 0,31; bei 0:22 nur noch 20 %; 2 Likes auf 500 Views"
+   },
+   {
+    "video": "Toy Story 2",
+    "at": "ganzes Video",
+    "tone": "good",
+    "de": "Die Katastrophen-Story ‚jemand löschte Toy Story 2' brachte die meisten Views (1205) und die einzigen 2 Abos des Kanals – Unglücksgeschichten um berühmte Filme ziehen Klicks.",
+    "en": "The disaster story 'someone deleted Toy Story 2' got the most views (1205) and the channel's only 2 new subscribers – accident stories around famous movies pull views.",
+    "evidence": "1205 Views, 2 Abos; Jaws und Home Alone: 0 Abos"
+   }
+  ],
+  "story": [
+   {
+    "video": "Toy Story 2",
+    "at": "0:05–0:07, Hook",
+    "tone": "bad",
+    "de": "Bei Toy Story 2 verliert der Satz ‚Pixar ist mitten in der Produktion, alles liegt auf einem gemeinsamen System' fast 20 % in 3 Sekunden (113 % → 74 %) – der Hook verspricht eine Katastrophe, dann kommt erst 5 Sekunden trockenes Setup.",
+    "en": "In Toy Story 2 the line 'Pixar is deep into making the sequel... one shared system' loses almost 20% in 3 seconds (113% → 74%) – the hook promises a disaster, then 5 seconds of dry setup follow.",
+    "evidence": "Retention 1,13 (0:04) → 0,90 (0:06) → 0,74 (0:07)"
+   },
+   {
+    "video": "Toy Story 2",
+    "at": "0:15–0:20, Katastrophen-Twist",
+    "tone": "good",
+    "de": "Der Moment ‚90 Prozent des Films sind weg' stabilisierte die Kurve leicht (0:43 → 0:41) und war der flachste Teil nach dem Hook – die konkrete Katastrophe mit Zahl ist der Kernmoment, der sitzt.",
+    "en": "The moment 'about 90 percent of the film is gone' slightly stabilised the curve (0.43 → 0.41) and was the flattest part after the hook – the concrete disaster with a number is the moment that lands.",
+    "evidence": "Kurve fällt von 0,45 (0:14) auf 0,41 (0:18), danach fast eben bis 0:20"
+   },
+   {
+    "video": "Toy Story 2",
+    "at": "0:10–0:15",
+    "tone": "bad",
+    "de": "Zwischen 0:10 und 0:15 fielen weitere 14 % (0,57 → 0,43) – die Erklärung ‚ein falscher Befehl löscht die Dateien' ist für Kenner der Story eine Wiederholung des Hooks, für alle anderen zu technisch.",
+    "en": "Between 0:10 and 0:15 another 14% dropped (0.57 → 0.43) – the 'one wrong command erases files' line is a repeat of the hook for people who know the story and too technical for everyone else.",
+    "evidence": "Retention 0,57 (0:10) → 0,43 (0:15)"
+   }
+  ],
+  "voice": [],
+  "video": [],
+  "music": []
+ },
+ "videos": {
+  "FWSIHOGaJkw": {
+   "id": "FWSIHOGaJkw",
+   "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
+   "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
+   "published": "2026-12-17T17:00:36Z",
+   "ageH": 23,
+   "seconds": 54,
+   "movie": "Jodorowsky's Dune",
+   "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
+   "live": {
+    "views": 60,
+    "likes": 0,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-18T15:43:36.169Z",
+     "ageH": 23,
+     "views": 60,
+     "likes": 0,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Erst 23 Stunden alt, 60 Views – noch nicht bewertbar.",
+    "drop": ""
+   }
+  },
+  "ipBh1jY4WKw": {
+   "id": "ipBh1jY4WKw",
+   "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
+   "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
+   "published": "2026-12-16T20:00:11Z",
+   "ageH": 44,
+   "seconds": 51,
+   "movie": "Die Hard",
+   "hook": "Die Hard had to be offered to Frank Sinatra first.",
+   "live": {
+    "views": 172,
+    "likes": 4,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-18T15:43:36.169Z",
+     "ageH": 44,
+     "views": 172,
+     "likes": 4,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "44 Stunden alt, 172 Views – knapp unter der 48h-Grenze, noch nicht bewertbar.",
+    "drop": ""
+   }
+  },
+  "NEyaS1mSvZc": {
+   "id": "NEyaS1mSvZc",
+   "title": "How Toy Story 2 Got Deleted Twice #shorts",
+   "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
+   "published": "2026-12-12T20:00:34Z",
+   "ageH": 140,
+   "seconds": 49,
+   "movie": "Toy Story 2",
+   "hook": "Someone deleted Toy Story 2.",
+   "live": {
+    "views": 1207,
+    "likes": 16,
+    "comments": 0
+   },
+   "stats": {
+    "views": 1205,
+    "engagedViews": 483,
+    "avgPct": 45.24,
+    "avgSec": 22,
+    "likes": 16,
+    "shares": 0,
+    "comments": 0,
+    "subs": 2
+   },
+   "curve": [
+    1.16,
+    1.08,
+    0.69,
+    0.57,
+    0.48,
+    0.43,
+    0.41,
+    0.39,
+    0.38,
+    0.35,
+    0.34,
+    0.32,
+    0.3,
+    0.3,
+    0.29,
+    0.29,
+    0.28,
+    0.27,
+    0.27,
+    0.26
+   ],
+   "rel": 0.62,
+   "history": [
+    {
+     "at": "2026-12-18T15:43:36.169Z",
+     "ageH": 140,
+     "views": 1207,
+     "likes": 16,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "why": "Ø 45,2 % bei 1205 Views – meiste Views, aber 40 % Gap zu echten Views und nur 26 % am Ende. Der Hook hielt (114 % bei 0:03), aber das Setup ab 0:05 verlor sofort (90 % → 74 % bei 0:07).",
+    "drop": "0:05–0:07 – der Hintergrund-Satz ‚Pixar ist mitten in der Produktion…' verliert fast 20 %; die Leute wollen die Lösch-Katastrophe, nicht das Setup."
+   }
+  },
+  "F_i8q864uE8": {
+   "id": "F_i8q864uE8",
+   "title": "Why Warner Bros. Dropped Home Alone #shorts",
+   "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
+   "published": "2026-12-11T20:00:00Z",
+   "ageH": 164,
+   "seconds": 41,
+   "live": {
+    "views": 1161,
+    "likes": 8,
+    "comments": 0
+   },
+   "stats": {
+    "views": 1161,
+    "engagedViews": 448,
+    "avgPct": 60.85,
+    "avgSec": 24,
+    "likes": 8,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.31,
+    1.27,
+    1.01,
+    0.79,
+    0.7,
+    0.63,
+    0.58,
+    0.53,
+    0.51,
+    0.5,
+    0.48,
+    0.48,
+    0.46,
+    0.45,
+    0.44,
+    0.42,
+    0.41,
+    0.4,
+    0.39,
+    0.37
+   ],
+   "rel": 0.59,
+   "history": [
+    {
+     "at": "2026-12-18T15:43:36.169Z",
+     "ageH": 164,
+     "views": 1161,
+     "likes": 8,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "good",
+    "why": "Bestes bewertetes Video: Ø 60,9 %, 127 % bei 0:04, langsamster Abfall (bei 0:20 noch 50 %). Kein Szenenplan vorhanden, daher nur Zahlenbewertung.",
+    "drop": "0:06–0:08 (94 % → 79 %) – gleiche Muster wie überall: nach dem Hook wird es beim Übergang in die Story dünn."
+   }
+  },
+  "2H4nPplo1ic": {
+   "id": "2H4nPplo1ic",
+   "title": "Why Jaws Hid Its Broken Shark #shorts",
+   "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
+   "published": "2026-12-09T20:00:19Z",
+   "ageH": 212,
+   "seconds": 43,
+   "live": {
+    "views": 500,
+    "likes": 2,
+    "comments": 0
+   },
+   "stats": {
+    "views": 500,
+    "engagedViews": 205,
+    "avgPct": 35.8,
+    "avgSec": 15,
+    "likes": 2,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.06,
+    1.03,
+    0.74,
+    0.59,
+    0.52,
+    0.43,
+    0.34,
+    0.29,
+    0.25,
+    0.2,
+    0.18,
+    0.17,
+    0.16,
+    0.16,
+    0.16,
+    0.15,
+    0.15,
+    0.14,
+    0.12,
+    0.12
+   ],
+   "rel": 0.31,
+   "history": [
+    {
+     "at": "2026-12-18T15:43:36.169Z",
+     "ageH": 212,
+     "views": 500,
+     "likes": 2,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "why": "Ø nur 35,8 % bei 500 Views, Retention 0,12 am Ende, relative Retention 0,31 – kanalweit am schwächsten, stetiger Abfluss ohne Highlights. Kein Szenenplan vorhanden.",
+    "drop": "Ab 0:05 kontinuierlich (103 % → 63 % bei 0:08, 20 % bei 0:22) – keine Stelle im Video erzeugt einen Rückhol-Moment."
+   }
+  }
+ }
+}
