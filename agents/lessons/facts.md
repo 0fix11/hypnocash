@@ -4,3 +4,5 @@
 - Never invent undocumented specifics—paraphrase instead of quoting when exact wording is unknown, and verify attributions and how events actually happened (e.g., deliberate vs. accidental).
 - Verify exact titles and author names of any referenced book, film, or other work against an authoritative source before use—titles cannot be paraphrased or approximated.
 - Never infer a source's subject or scope from the topic at hand—confirm what the work actually covers before citing it.
+- Verify the release or publication year of any referenced work against an authoritative source, not just its title and author.
+- Cite a work's original version and date—never attribute details from later reissues or companion materials to it.

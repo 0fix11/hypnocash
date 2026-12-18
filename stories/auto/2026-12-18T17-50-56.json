@@ -1,0 +1,870 @@
+{
+  "lang": "en",
+  "movie": "Raiders of the Lost Ark",
+  "year": 1981,
+  "hook": "The wildest fight in Raiders is one gunshot.",
+  "scenes": [
+    {
+      "narration": "The script says: a long whip-versus-sword duel. Days of training, days of shooting.",
+      "caption": "WHIP VS SWORD",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "the swordsman",
+          "hat": "none",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "show saber",
+          "action": "appear",
+          "place": "ground",
+          "cue": "duel"
+        }
+      ]
+    },
+    {
+      "narration": "Then, in Tunisia, Ford gets dysentery. He can barely stand, let alone fight for three days!",
+      "caption": "SICK IN TUNISIA",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "now what?",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "dysentery"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: the schedule gives the duel three full days. Ford is spending most of them off set.",
+      "caption": "3 DAYS SHOOTING",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "the director, Spielberg",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "shooting schedule",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "days"
+        }
+      ]
+    },
+    {
+      "narration": "So Ford suggests a fix to Spielberg: I don't fight him. I just shoot him...",
+      "caption": "THE FIX",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "the director, Spielberg",
+          "hat": "beret",
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Spielberg says yes. One take, one gunshot, and the swordsman drops. Three days of work done in a few hours?!",
+      "caption": "10 MINUTES",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "the swordsman",
+          "hat": "none",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Indy's gun",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "gunshot"
+        }
+      ]
+    },
+    {
+      "narration": "The improvised gag got one of the biggest laughs of 1981. The joke Ford made because he was sick became the film's most famous scene!",
+      "caption": "BIGGEST LAUGH",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "moviegoer",
+          "hat": "none",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "popcorn",
+          "label": "cinema popcorn",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "laughs"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time that swordsman whirls, watch Indy reach for his gun:",
+  "sources": [
+    "Empire Online, 'Harrison Ford explains famous Raiders Of The Lost Ark scene', empireonline.com",
+    "The Making of Raiders of the Lost Ark, Laurent Bouzereau, 2021 documentary materials on the film's production"
+  ],
+  "youtube": {
+    "title": "Raiders of the Lost Ark: the sword fight that became one gunshot #shorts",
+    "description": "Harrison Ford was suffering from dysentery during the Tunisia shoot and could not perform the planned three-day sword duel, so he and Steven Spielberg replaced it with a single improvised gunshot. The scene became one of the most famous moments of Raiders of the Lost Ark. Would the full sword duel have been better than the joke? Characters are cartoon dramatizations.",
+    "tags": [
+      "Raiders of the Lost Ark",
+      "Harrison Ford",
+      "Steven Spielberg",
+      "Indiana Jones",
+      "behind the scenes",
+      "movie facts",
+      "sword fight",
+      "movie trivia"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.768,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "wildest",
+          "start": 0.54,
+          "end": 1.14
+        },
+        {
+          "word": "flight",
+          "start": 1.14,
+          "end": 1.34
+        },
+        {
+          "word": "in",
+          "start": 1.34,
+          "end": 1.5
+        },
+        {
+          "word": "Raiders",
+          "start": 1.5,
+          "end": 1.82
+        },
+        {
+          "word": "is",
+          "start": 1.82,
+          "end": 1.98
+        },
+        {
+          "word": "one",
+          "start": 1.98,
+          "end": 2.36
+        },
+        {
+          "word": "gunshot.",
+          "start": 2.36,
+          "end": 3.04
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.476,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "script",
+          "start": 0.54,
+          "end": 0.86
+        },
+        {
+          "word": "says,",
+          "start": 0.86,
+          "end": 1.38
+        },
+        {
+          "word": "along",
+          "start": 1.7,
+          "end": 1.96
+        },
+        {
+          "word": "Whip",
+          "start": 1.96,
+          "end": 2.68
+        },
+        {
+          "word": "vs.",
+          "start": 2.68,
+          "end": 3.1
+        },
+        {
+          "word": "Sword",
+          "start": 3.38,
+          "end": 3.54
+        },
+        {
+          "word": "Dual.",
+          "start": 3.54,
+          "end": 3.86
+        },
+        {
+          "word": "Days",
+          "start": 4.598,
+          "end": 4.838
+        },
+        {
+          "word": "of",
+          "start": 4.838,
+          "end": 5.018
+        },
+        {
+          "word": "training,",
+          "start": 5.018,
+          "end": 5.398
+        },
+        {
+          "word": "days",
+          "start": 6.038,
+          "end": 6.218
+        },
+        {
+          "word": "of",
+          "start": 6.218,
+          "end": 6.458
+        },
+        {
+          "word": "shooting.",
+          "start": 6.458,
+          "end": 6.758
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 8.289,
+      "words": [
+        {
+          "word": "then,",
+          "start": 0.42,
+          "end": 0.82
+        },
+        {
+          "word": "in",
+          "start": 1.08,
+          "end": 1.22
+        },
+        {
+          "word": "Tunisia,",
+          "start": 1.22,
+          "end": 1.76
+        },
+        {
+          "word": "Ford",
+          "start": 2.34,
+          "end": 2.58
+        },
+        {
+          "word": "gets",
+          "start": 2.58,
+          "end": 2.84
+        },
+        {
+          "word": "dysentery.",
+          "start": 2.84,
+          "end": 3.64
+        },
+        {
+          "word": "He",
+          "start": 4.29,
+          "end": 4.41
+        },
+        {
+          "word": "can",
+          "start": 4.41,
+          "end": 4.55
+        },
+        {
+          "word": "barely",
+          "start": 4.55,
+          "end": 4.97
+        },
+        {
+          "word": "stand,",
+          "start": 4.97,
+          "end": 5.49
+        },
+        {
+          "word": "let",
+          "start": 5.85,
+          "end": 5.99
+        },
+        {
+          "word": "alone",
+          "start": 5.99,
+          "end": 6.19
+        },
+        {
+          "word": "fight",
+          "start": 6.19,
+          "end": 6.55
+        },
+        {
+          "word": "for",
+          "start": 6.55,
+          "end": 6.75
+        },
+        {
+          "word": "three",
+          "start": 6.75,
+          "end": 7.13
+        },
+        {
+          "word": "days.",
+          "start": 7.13,
+          "end": 7.47
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 7.314,
+      "words": [
+        {
+          "word": "problem.",
+          "start": 0.42,
+          "end": 0.86
+        },
+        {
+          "word": "The",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "schedule",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "gives",
+          "start": 2.06,
+          "end": 2.4
+        },
+        {
+          "word": "the",
+          "start": 2.4,
+          "end": 2.6
+        },
+        {
+          "word": "duel",
+          "start": 2.6,
+          "end": 2.84
+        },
+        {
+          "word": "three",
+          "start": 2.84,
+          "end": 3.3
+        },
+        {
+          "word": "full",
+          "start": 3.3,
+          "end": 3.64
+        },
+        {
+          "word": "days.",
+          "start": 3.64,
+          "end": 4
+        },
+        {
+          "word": "Forward",
+          "start": 4.767,
+          "end": 5.047
+        },
+        {
+          "word": "is",
+          "start": 5.047,
+          "end": 5.227
+        },
+        {
+          "word": "spending",
+          "start": 5.227,
+          "end": 5.487
+        },
+        {
+          "word": "most",
+          "start": 5.487,
+          "end": 5.787
+        },
+        {
+          "word": "of",
+          "start": 5.787,
+          "end": 5.947
+        },
+        {
+          "word": "them",
+          "start": 5.947,
+          "end": 6.087
+        },
+        {
+          "word": "offset.",
+          "start": 6.087,
+          "end": 6.507
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.587,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "Ford",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "suggests",
+          "start": 0.78,
+          "end": 1.1
+        },
+        {
+          "word": "a",
+          "start": 1.1,
+          "end": 1.38
+        },
+        {
+          "word": "fix",
+          "start": 1.38,
+          "end": 1.64
+        },
+        {
+          "word": "to",
+          "start": 1.64,
+          "end": 1.84
+        },
+        {
+          "word": "Spielberg.",
+          "start": 1.84,
+          "end": 2.22
+        },
+        {
+          "word": "I",
+          "start": 2.72,
+          "end": 2.86
+        },
+        {
+          "word": "don't",
+          "start": 2.86,
+          "end": 3.06
+        },
+        {
+          "word": "fight",
+          "start": 3.06,
+          "end": 3.24
+        },
+        {
+          "word": "him.",
+          "start": 3.24,
+          "end": 3.46
+        },
+        {
+          "word": "Ooh,",
+          "start": 4.014,
+          "end": 4.314
+        },
+        {
+          "word": "I",
+          "start": 4.754,
+          "end": 4.874
+        },
+        {
+          "word": "just",
+          "start": 4.874,
+          "end": 5.034
+        },
+        {
+          "word": "shoot",
+          "start": 5.034,
+          "end": 5.334
+        },
+        {
+          "word": "him.",
+          "start": 5.334,
+          "end": 5.594
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 8.713,
+      "words": [
+        {
+          "word": "Spielberg",
+          "start": 0.42,
+          "end": 0.9
+        },
+        {
+          "word": "says",
+          "start": 0.9,
+          "end": 1.12
+        },
+        {
+          "word": "yes.",
+          "start": 1.12,
+          "end": 1.42
+        },
+        {
+          "word": "one",
+          "start": 2.255,
+          "end": 2.435
+        },
+        {
+          "word": "take,",
+          "start": 2.435,
+          "end": 2.715
+        },
+        {
+          "word": "one",
+          "start": 3.115,
+          "end": 3.295
+        },
+        {
+          "word": "gunshot,",
+          "start": 3.295,
+          "end": 3.775
+        },
+        {
+          "word": "and",
+          "start": 4.055,
+          "end": 4.115
+        },
+        {
+          "word": "the",
+          "start": 4.115,
+          "end": 4.215
+        },
+        {
+          "word": "swordsman",
+          "start": 4.215,
+          "end": 4.635
+        },
+        {
+          "word": "drops.",
+          "start": 4.635,
+          "end": 4.895
+        },
+        {
+          "word": "Three",
+          "start": 5.732,
+          "end": 5.932
+        },
+        {
+          "word": "days",
+          "start": 5.932,
+          "end": 6.192
+        },
+        {
+          "word": "of",
+          "start": 6.192,
+          "end": 6.392
+        },
+        {
+          "word": "work",
+          "start": 6.392,
+          "end": 6.652
+        },
+        {
+          "word": "done",
+          "start": 6.652,
+          "end": 6.932
+        },
+        {
+          "word": "in",
+          "start": 6.932,
+          "end": 7.112
+        },
+        {
+          "word": "a",
+          "start": 7.112,
+          "end": 7.212
+        },
+        {
+          "word": "few",
+          "start": 7.212,
+          "end": 7.432
+        },
+        {
+          "word": "hours?",
+          "start": 7.432,
+          "end": 7.872
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 10.241,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "improvised",
+          "start": 0.54,
+          "end": 1.06
+        },
+        {
+          "word": "gag",
+          "start": 1.06,
+          "end": 1.38
+        },
+        {
+          "word": "caught",
+          "start": 1.38,
+          "end": 1.68
+        },
+        {
+          "word": "one",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "of",
+          "start": 1.86,
+          "end": 1.92
+        },
+        {
+          "word": "the",
+          "start": 1.92,
+          "end": 2.02
+        },
+        {
+          "word": "biggest",
+          "start": 2.02,
+          "end": 2.34
+        },
+        {
+          "word": "laughs",
+          "start": 2.34,
+          "end": 2.7
+        },
+        {
+          "word": "of",
+          "start": 2.7,
+          "end": 2.98
+        },
+        {
+          "word": "1981.",
+          "start": 2.98,
+          "end": 3.72
+        },
+        {
+          "word": "The",
+          "start": 4.597,
+          "end": 4.717
+        },
+        {
+          "word": "joke,",
+          "start": 4.717,
+          "end": 4.997
+        },
+        {
+          "word": "Ford",
+          "start": 5.577,
+          "end": 5.817
+        },
+        {
+          "word": "made",
+          "start": 5.817,
+          "end": 6.037
+        },
+        {
+          "word": "because",
+          "start": 6.037,
+          "end": 6.377
+        },
+        {
+          "word": "he",
+          "start": 6.377,
+          "end": 6.577
+        },
+        {
+          "word": "was",
+          "start": 6.577,
+          "end": 6.697
+        },
+        {
+          "word": "sick,",
+          "start": 6.697,
+          "end": 6.997
+        },
+        {
+          "word": "became",
+          "start": 7.397,
+          "end": 7.617
+        },
+        {
+          "word": "the",
+          "start": 7.617,
+          "end": 7.817
+        },
+        {
+          "word": "film's",
+          "start": 7.817,
+          "end": 8.197
+        },
+        {
+          "word": "most",
+          "start": 8.197,
+          "end": 8.617
+        },
+        {
+          "word": "famous",
+          "start": 8.617,
+          "end": 9.037
+        },
+        {
+          "word": "scene.",
+          "start": 9.037,
+          "end": 9.497
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.332,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "next",
+          "start": 0.6,
+          "end": 0.94
+        },
+        {
+          "word": "time",
+          "start": 0.94,
+          "end": 1.26
+        },
+        {
+          "word": "that",
+          "start": 1.26,
+          "end": 1.48
+        },
+        {
+          "word": "swordsman",
+          "start": 1.48,
+          "end": 1.9
+        },
+        {
+          "word": "whirls,",
+          "start": 1.9,
+          "end": 2.46
+        },
+        {
+          "word": "watch",
+          "start": 2.88,
+          "end": 3.24
+        },
+        {
+          "word": "Indy",
+          "start": 3.24,
+          "end": 3.7
+        },
+        {
+          "word": "reach",
+          "start": 3.7,
+          "end": 3.98
+        },
+        {
+          "word": "for",
+          "start": 3.98,
+          "end": 4.2
+        },
+        {
+          "word": "his",
+          "start": 4.2,
+          "end": 4.4
+        },
+        {
+          "word": "gun.",
+          "start": 4.4,
+          "end": 4.62
+        }
+      ]
+    }
+  ]
+}
