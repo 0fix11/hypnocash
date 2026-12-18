@@ -12,6 +12,7 @@ import { partPoint, type Pose } from "../characters/rig";
 import { OUT, type MouthShape } from "../characters/parts";
 import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
+import { ROULETTE_F, Roulette3D } from "../three/Roulette3D";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
 import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, planShots, stage, type Beat, type Shot } from "./Camera";
 import { SoundLayer } from "./SoundLayer";
@@ -54,7 +55,7 @@ const useLip = (clip: VoiceClip | undefined, speaking: boolean): MouthShape | un
 };
 export const calculateStoryMetadata: CalculateMetadataFunction<{ story: Story }> = ({ props }) => {
   const f = frames(props.story, 30);
-  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) };
+  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) + (props.story.roulette ? ROULETTE_F : 0) };
 };
 
 /* ---------- Figuren ---------- */
@@ -484,7 +485,7 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
           </Camera>
         </div>
       ) : (
-        <Camera shot={{ kind: "close", from: cut, who: "tim", snap: true }} next={cut + 3 * fps} cast={tim} bg={<Background setting="studio" />}>
+        <Camera setting="studio" shot={{ kind: "close", from: cut, who: "tim", snap: true }} next={cut + 3 * fps} cast={tim} bg={<Background setting="studio" />}>
           <Actor c={tim[0]} i={0} n={1} clip={clip} speaking />
         </Camera>
       )}
@@ -517,7 +518,7 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      <Camera shot={shot} next={next} cast={cast} bg={<Background setting="film_set" />}>
+      <Camera setting="film_set" shot={shot} next={next} cast={cast} bg={<Background setting="film_set" />}>
         {cast.map((c, i) => inShot(shot, c.who) && <Actor key={c.who} c={c} i={i} n={3} clip={clip} speaking={c.who === "tim"} />)}
       </Camera>
       <Slam text={story.outro} top={230} size={80} color="#fff" />
@@ -533,6 +534,8 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
   return (
     <Use3D.Provider value={!!story.three}>
     <AbsoluteFill style={{ background: "#000" }}>
+      {story.roulette && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D movie={story.movie} /></Sequence>}
+      <Sequence from={story.roulette ? ROULETTE_F : 0} name="Story">
       <Series>
         <Series.Sequence durationInFrames={hookF} name="Hook">
           <HookScene story={story} clip={story.voice?.[0]} />
@@ -548,6 +551,7 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
       </Series>
       <FilmStrip story={story} />
       <SoundLayer story={story} segs={segs} lead={LEAD} />
+      </Sequence>
     </AbsoluteFill>
     </Use3D.Provider>
   );
