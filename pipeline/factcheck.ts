@@ -1,4 +1,5 @@
-// Faktenprüfer: ein zweiter Gemini-Agent prüft jede Behauptung, der Story-Autor bessert nach (max. 2 Runden).
+// Faktenprüfer (ofix 18.12.2026): Story schreiben, Zahlen und Fakten einmal prüfen (nicht zu streng), Fehler direkt im Text ersetzen.
+// Die Story wird dabei nicht neu geschrieben: alles außer den Fehlerstellen bleibt Wort für Wort.
 // Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
 import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
@@ -8,7 +9,7 @@ import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./sto
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
 export type Check = { verdict: "pass" | "fix"; issues: Issue[] };
-export type CheckLog = { round: number; check: Check; validation: string[] }[];
+export type CheckLog = { round: number; check: Check; validation: string[]; applied?: number; missed?: string[] }[];
 
 const checkSchema = {
   type: "object",
@@ -45,25 +46,54 @@ export async function checkFacts(story: Story): Promise<Check> {
 async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
   return JSON.parse(await ask("story",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
-      `A fact-checker and the validator found these problems. Fix every one: use the correct fact, soften with "reportedly", or remove the claim. ` +
-      `Keep everything else (story arc, hook strength, loop, props, cast) as it is, but keep all rules, cue words and lengths valid.\n- ${problems.join("\n- ")}`,
-    { system: prompt("story-autor") + genPropPrompt() + lessons("facts"), json: true, schema: storyJsonSchema }));
+      `The validator found these form problems. Fix only these, change as few words as possible, ` +
+      `and keep everything else word for word (facts, story arc, hook, loop, props, cast).\n- ${problems.join("\n- ")}`,
+    { system: prompt("story-autor") + genPropPrompt() + lessons("facts"), json: true, schema: storyJsonSchema, think: "low" }));
 }
 
-/** Story schreiben, prüfen, nachbessern. Gibt die beste Fassung und das Prüfprotokoll zurück. */
-export async function writeCheckedStory(topic: string, maxRounds = 2): Promise<{ story: Story; log: CheckLog; passed: boolean }> {
-  let story = await writeStory(topic);
-  const log: CheckLog = [];
-  for (let round = 1; ; round++) {
-    const check = await checkFacts(story);
-    const validation = validateStory(story);
-    log.push({ round, check, validation });
-    const problems = [...check.issues.map((i) => `${i.where}: "${i.claim}" is ${i.verdict}. Fix: ${i.fix}`), ...validation];
-    console.log(`   Faktenprüfung Runde ${round}: ${check.issues.length} Faktenprobleme, ${validation.length} Formfehler`);
-    const done = !problems.length || round > maxRounds;
-    if (done) await learn("facts", "a short true-movie-story script", log.flatMap((l) => l.check.issues.map((i) => `"${i.claim}" was ${i.verdict}: ${i.fix}`)));
-    if (!problems.length) return { story, log, passed: true };
-    if (round > maxRounds) return { story, log, passed: false };
-    story = await reviseStory(topic, story, problems);
+// Felder, die nur Technik sind: dort wird nie ersetzt
+const SKIP = new Set(["kind", "action", "place", "holder", "cue", "cast", "setting", "music", "lang", "voice", "sources"]);
+
+/** Fehler direkt im Text ersetzen: Fundstelle (exakt, sonst ohne Groß/Klein) → Ersatz. Rest bleibt Wort für Wort. */
+export function applyFixes(story: Story, issues: Issue[]): { story: Story; applied: Issue[]; missed: Issue[] } {
+  const applied: Issue[] = [], missed: Issue[] = [];
+  const out = JSON.parse(JSON.stringify(story)) as Story;
+  for (const i of issues) {
+    if (!i.claim?.trim() || i.fix == null || i.claim === i.fix) { missed.push(i); continue; }
+    let hit = false;
+    const walk = (o: Record<string, unknown>) => {
+      for (const [k, v] of Object.entries(o)) {
+        if (SKIP.has(k)) continue;
+        if (typeof v === "string") {
+          const at = v.includes(i.claim) ? v.indexOf(i.claim) : v.toLowerCase().indexOf(i.claim.toLowerCase());
+          if (at < 0) continue;
+          const orig = v.slice(at, at + i.claim.length);
+          const fix = /[A-Z]/.test(orig) && orig === orig.toUpperCase() ? i.fix.toUpperCase() : i.fix; // Bauchbinden sind GROSS geschrieben
+          o[k] = v.slice(0, at) + fix + v.slice(at + i.claim.length); hit = true;
+        } else if (v && typeof v === "object") walk(v as Record<string, unknown>);
+      }
+    };
+    walk(out as unknown as Record<string, unknown>);
+    (hit ? applied : missed).push(i);
   }
+  return { story: out, applied, missed };
+}
+
+/** Story schreiben → Zahlen und Fakten einmal prüfen → nur die Fehler im Text ersetzen. */
+export async function writeCheckedStory(topic: string): Promise<{ story: Story; log: CheckLog; passed: boolean }> {
+  const draft = await writeStory(topic);
+  const check = await checkFacts(draft);
+  const { story: fixed, applied, missed } = applyFixes(draft, check.issues);
+  let story = fixed;
+  let validation = validateStory(story);
+  console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
+  // Nur wenn ein Ersatz eine Form-Regel bricht (z. B. Stichwort weg, zu lang): einmal gezielt nachbessern lassen
+  if (validation.length) {
+    console.log(`   ${validation.length} Formfehler nach dem Ersetzen, Autor bessert nach`);
+    story = await reviseStory(topic, story, validation);
+    validation = validateStory(story);
+  }
+  const log: CheckLog = [{ round: 1, check, validation, applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`) }];
+  await learn("facts", "a short true-movie-story script", check.issues.map((i) => `"${i.claim}" was ${i.verdict}: ${i.fix}`));
+  return { story, log, passed: !missed.length && !validation.length };
 }

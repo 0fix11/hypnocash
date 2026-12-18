@@ -30,7 +30,7 @@ if (from) {
   console.log(`1/3 Story aus Zwischenstand: ${saved}`);
 } else {
   console.log(`1/3 Gemini schreibt die Story: ${topic}`);
-  const r = await writeCheckedStory(topic); // Autor -> Faktenprüfer -> Nachbessern (max. 2 Runden)
+  const r = await writeCheckedStory(topic); // Autor -> Faktenprüfer -> Fehler im Text ersetzen
   story = r.story;
   writeFileSync(path.join(runDir, "factcheck.json"), JSON.stringify(r.log, null, 2));
   if (!r.passed) console.log("   ACHTUNG: Faktenprüfung nicht bestanden, offene Punkte in factcheck.json vor dem Upload prüfen!");

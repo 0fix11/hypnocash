@@ -3,10 +3,11 @@
 // Jeder Aufruf landet in data/ki-log.jsonl (wer, wie lange, ob ok).
 import "dotenv/config";
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 export type Part = { text: string } | { image: string }; // image = PNG als base64
-export type AskOpts = { system?: string; json?: boolean; schema?: object; temperature?: number };
+// think "low": kurz nachdenken (Story schreiben dauerte mit voller Denkzeit 5–9 min)
+export type AskOpts = { system?: string; json?: boolean; schema?: object; temperature?: number; think?: "low" };
 
 const cfg = JSON.parse(readFileSync(new URL("../config/ai.json", import.meta.url), "utf8")) as Record<string, string[]>;
 
@@ -20,20 +21,31 @@ const OPENAI: Record<string, { url: () => string; key: () => string | undefined 
     key: () => (process.env.CLOUDFLARE_ACCOUNT_ID ? process.env.CLOUDFLARE_API_TOKEN : undefined),
   },
 };
+// Hängt ein Modell länger (Gemini brauchte einmal 17 min für eine Antwort), abbrechen und das nächste nehmen
+const TIMEOUT_MS = 180_000;
 const hasKey = (p: string) => (p === "gemini" ? !!process.env.GEMINI_API_KEY : !!OPENAI[p]?.key());
 
-async function gemini(model: string, parts: Part[], o: AskOpts) {
+async function gemini(model: string, parts: Part[], o: AskOpts): Promise<string> {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
   const r = await ai.models.generateContent({
     model,
     contents: [{ role: "user", parts: parts.map((x) => ("text" in x ? { text: x.text } : { inlineData: { mimeType: "image/png", data: x.image } })) }],
     config: {
-      systemInstruction: o.system, temperature: o.temperature,
+      systemInstruction: o.system, temperature: o.temperature, abortSignal: AbortSignal.timeout(TIMEOUT_MS),
+      ...(o.think ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
       ...(o.json ? { responseMimeType: "application/json", ...(o.schema ? { responseJsonSchema: o.schema } : {}) } : {}),
     },
   });
   return r.text ?? "";
 }
+
+// Kennt ein Modell die Denkzeit-Einstellung nicht (400), einmal ohne sie
+const withoutThink = async (f: (o: AskOpts) => Promise<string>, o: AskOpts) => {
+  try { return await f(o); } catch (e: any) {
+    if (o.think && e?.status === 400 && /think|reason/i.test(String(e?.message))) return f({ ...o, think: undefined });
+    throw e;
+  }
+};
 
 async function openai(p: string, model: string, parts: Part[], o: AskOpts) {
   // JSON nur über den Prompt verlangen: nicht jeder Anbieter kennt response_format
@@ -43,9 +55,9 @@ async function openai(p: string, model: string, parts: Part[], o: AskOpts) {
     ? parts.map((x) => ("text" in x ? { type: "text", text: x.text } : { type: "image_url", image_url: { url: `data:image/png;base64,${x.image}` } }))
     : parts.map((x) => ("text" in x ? x.text : "")).join("\n\n");
   const res = await fetch(`${OPENAI[p].url()}/chat/completions`, {
-    method: "POST",
+    method: "POST", signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { Authorization: `Bearer ${OPENAI[p].key()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model, temperature: o.temperature, messages: [...(sys.trim() ? [{ role: "system", content: sys }] : []), { role: "user", content }] }),
+    body: JSON.stringify({ model, temperature: o.temperature, ...(o.think && p === "openrouter" ? { reasoning: { effort: o.think } } : {}), messages: [...(sys.trim() ? [{ role: "system", content: sys }] : []), { role: "user", content }] }),
   });
   if (!res.ok) throw Object.assign(new Error(`${res.status} ${(await res.text()).slice(0, 300)}`), { status: res.status });
   const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
@@ -75,7 +87,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
     for (let attempt = 1; attempt <= 2; attempt++) {
       const t0 = Date.now();
       try {
-        const out = clean(p === "gemini" ? await gemini(model, ps, o) : await openai(p, model, ps, o), o.json);
+        const out = clean(await withoutThink((oo) => (p === "gemini" ? gemini(model, ps, oo) : openai(p, model, ps, oo)), o), o.json);
         if (!out) throw new Error("leere Antwort");
         if (o.json) JSON.parse(out);
         log({ task, use, ok: true, ms: Date.now() - t0 });
@@ -86,7 +98,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
         log({ task, use, ok: false, ms: Date.now() - t0, error: msg });
         // Kurz überlastet → nochmal; Tageskontingent leer → gleich weiter
         const busy = ([429, 500, 502, 503, 529].includes(status) || msg.includes("fetch failed")) && !/quota|per day|daily/i.test(msg);
-        if (!busy || attempt === 2) { errors.push(`${use}: ${msg}`); console.log(`   ${use} geht nicht (${status || msg.slice(0, 60)}), nächster …`); break; }
+        if (!busy || attempt === 2 || /abort|timeout/i.test(msg)) { errors.push(`${use}: ${msg}`); console.log(`   ${use} geht nicht (${status || msg.slice(0, 60)}), nächster …`); break; }
         console.log(`   ${use} überlastet (${status || "Netz"}), neuer Versuch in 5 s …`);
         await new Promise((r) => setTimeout(r, 5000));
       }
