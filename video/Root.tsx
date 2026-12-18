@@ -1,6 +1,7 @@
 import React from "react";
 import { ActionsSheet, GenPropTest, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
 import { Composition } from "remotion";
+import { Room3D, room3dFrames } from "./three/Room3D";
 import { RankingVideo, totalFrames } from "./RankingVideo";
 import { CastSheet } from "./CastSheet";
 import { Avatar, Banner } from "./Avatar";
@@ -33,6 +34,7 @@ export const Root: React.FC = () => (
       calculateMetadata={calculateStoryMetadata}
       defaultProps={{ story: sampleStory as Story }}
     />
+    <Composition id="Room3D" component={Room3D} width={1080} height={1920} fps={30} durationInFrames={room3dFrames} />
     <Composition id="Banner" component={Banner} width={2560} height={1440} fps={30} durationInFrames={1} />
     <Composition id="Avatar" component={Avatar} width={800} height={800} fps={30} durationInFrames={1} />
     <Composition id="Cast" component={CastSheet} width={1080} height={1920} fps={30} durationInFrames={1} />

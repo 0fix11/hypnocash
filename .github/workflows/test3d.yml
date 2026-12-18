@@ -1,0 +1,19 @@
+# 3D-Test (18.12.2026): Wie lange rendert eine 3D-Szene (@remotion/three) auf GitHub ohne Grafikkarte?
+name: 3D-Test
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Rendern (Software-WebGL, 6 s Video)
+        run: |
+          s=$(date +%s)
+          npx remotion render video/index.ts Room3D out/room3d.mp4 --gl=swangle --log=info
+          echo "RENDERZEIT $(( $(date +%s)-s )) s" | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: { name: room3d, path: out/room3d.mp4, retention-days: 7 }

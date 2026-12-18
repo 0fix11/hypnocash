@@ -15,19 +15,23 @@
   "dependencies": {
     "@google/genai": "^3.7.0",
     "@googleapis/youtube": "^40.1.0",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/bundler": "^4.0.548",
     "@remotion/cli": "^4.0.548",
     "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "4.0.548",
     "@remotion/transitions": "^4.0.548",
     "dotenv": "^18.0.10",
     "google-auth-library": "^11.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.548"
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
