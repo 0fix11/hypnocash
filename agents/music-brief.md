@@ -6,7 +6,11 @@
 - **Rechte:** eigene Komposition, mit numpy synthetisiert (`pipeline/sfx.py`). Keine Samples, keine Vorlage eines bekannten Stücks, kein Künstler-Nachahmen. Rechte liegen bei uns.
 - **Vorrang im Mix:** Stimme > Soundeffekte > Musik.
 
-## Klang
+## Kanal-Musik (seit 18.12.2026, ofix)
+- In **jedem** Video läuft der Loop `quirky` (`public/music/quirky-bed.wav`, gebaut mit `pipeline/music_loop.py`): Anfang von „Quirky Dog“ von Kevin MacLeod (incompetech.com), CC BY 4.0, bearbeitet. 177 BPM, 32 Takte (43,4 s), jeder Akkord hält 4 Takte. Pegel in `SoundLayer.tsx` (LEVELS): ca. 12 dB unter Tim, in Pausen ca. 6 dB. `story.music` wird nicht mehr beachtet.
+- Namensnennung ist Pflicht: `make-story.ts` hängt sie an jede Beschreibung. Ohne sie kommt ein Content-ID-Anspruch.
+
+## Klang (frühere eigene Musik, nicht mehr im Einsatz)
 - Seit 09.12. (ofix: „nicht so eckig“): 90 BPM, 4/4, d-Moll mit Septimen. Nur runde Klänge: E-Piano als gebrochener Akkord, warme Fläche (im B-Teil voller), gebundener Sinus-Bass, sehr weicher tiefer Kick. Kein Pizzicato, keine Becken, kein Shaker. Motiv auf einem weichen Mallet. Großer, weicher Hall.
 - Ein festes, komponiertes Motiv (Frage, dann Antwort), keine Zufallsnoten.
 - Seit 09.12. (ofix: „unauffällig“): im Video nur die ruhige Spur ohne Motiv (`adventure-bed.wav`), unter der Stimme ca. 15 dB leiser, in Pausen ca. 8 dB leiser; Spur `bed` auf −17 LUFS normiert, 20 Bilder Einblenden.
