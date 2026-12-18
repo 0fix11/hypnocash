@@ -8,6 +8,7 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useCurrentFrame, useDelayRender } from "remotion";
 import type { Scene } from "../../pipeline/story-schema";
+import { MORE_SETS } from "./Sets3Db";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
 export const Use3D = createContext(false);
@@ -399,15 +400,15 @@ const SnowyStreet: React.FC<{ f: number }> = ({ f }) => {
 
 /* ---------- gemeinsame Teile ---------- */
 /** Hauptlicht von rechts vorn mit Schatten: Figuren werfen ihren Schatten nach links hinten */
-const Key: React.FC<{ c?: string; i?: number }> = ({ c = "#FFE2C0", i = 1.8 }) => (
+export const Key: React.FC<{ c?: string; i?: number }> = ({ c = "#FFE2C0", i = 1.8 }) => (
   <directionalLight position={[4.5, 3.4, 2.6]} intensity={i} color={c} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005}
     shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-far={24} />
 );
-const Planks: React.FC<{ cs: string[]; w?: number }> = ({ cs, w = 0.5 }) => (
+export const Planks: React.FC<{ cs: string[]; w?: number }> = ({ cs, w = 0.5 }) => (
   <>{Array.from({ length: 20 }, (_, i) => <B key={i} p={[-5 + i * w + w / 2, -0.03, -2]} s={[w - 0.01, 0.06, 18]} c={cs[i % cs.length]} floor={0} />)}</>
 );
 /** Spot mit Ziel in der Szene (target-position allein wirkt nicht, das Ziel muss im Szenengraph hängen) */
-const Spot: React.FC<{ p: V3; to: V3; a: number; i: number; c: string }> = ({ p, to, a, i, c }) => {
+export const Spot: React.FC<{ p: V3; to: V3; a: number; i: number; c: string }> = ({ p, to, a, i, c }) => {
   const [t] = useState(() => new THREE.Object3D());
   t.position.set(...to);
   return <><primitive object={t} /><spotLight position={p} target={t} angle={a} penumbra={0.8} intensity={i} distance={9} decay={1.3} color={c} /></>;
@@ -702,6 +703,7 @@ const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing
   film_set: { C: FilmSet, swing: 0.1, lean: -1.4 },
   cinema: { C: Cinema, swing: 0.08, lean: -1.4 },
   office: { C: Office, swing: 0.1, lean: -1.4 },
+  ...MORE_SETS, // alle übrigen Orte (Sets3Db.tsx)
 };
 export const has3D = (setting: Scene["setting"]) => !!SETS[setting];
 

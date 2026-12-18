@@ -11,18 +11,18 @@ import { B, Ball, Cone, Cyl, Mat, Roof, Snow, rnd, type V3 } from "./Sets3D";
 const Ground: React.FC<{ c: string; e?: string; ei?: number }> = ({ c, e, ei }) => (
   <mesh position={[0, -0.02, 0]} receiveShadow><cylinderGeometry args={[0.56, 0.56, 0.04, 56]} /><Mat c={c} e={e} ei={ei} /></mesh>
 );
-const Blob: React.FC<{ p: V3; s: V3; c: string; r?: V3; e?: string; ei?: number; d?: number }> = ({ p, s, c, r = [0, 0, 0], e, ei, d = 1 }) => (
+export const Blob: React.FC<{ p: V3; s: V3; c: string; r?: V3; e?: string; ei?: number; d?: number }> = ({ p, s, c, r = [0, 0, 0], e, ei, d = 1 }) => (
   <mesh position={p} scale={s} rotation={r} castShadow receiveShadow><icosahedronGeometry args={[1, d]} /><Mat c={c} e={e} ei={ei} /></mesh>
 );
-const Glow: React.FC<{ p: V3; r: number; c: string; o?: number }> = ({ p, r, c, o = 0.35 }) => (
+export const Glow: React.FC<{ p: V3; r: number; c: string; o?: number }> = ({ p, r, c, o = 0.35 }) => (
   <mesh position={p}><sphereGeometry args={[r, 16, 12]} /><meshBasicMaterial color={c} transparent opacity={o} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>
 );
 /** Leuchtkugel ohne Schatten (Mond, Sonnen, Sterne) */
-const Orb: React.FC<{ p: V3; r: number; c: string; e: string; ei?: number }> = ({ p, r, c, e, ei = 1.6 }) => (
+export const Orb: React.FC<{ p: V3; r: number; c: string; e: string; ei?: number }> = ({ p, r, c, e, ei = 1.6 }) => (
   <mesh position={p}><icosahedronGeometry args={[r, 2]} /><meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} /></mesh>
 );
 /** Stange von a nach b */
-const Seg: React.FC<{ a: V3; b: V3; r: number; c: string; e?: string; ei?: number }> = ({ a, b, r, c, e, ei }) => {
+export const Seg: React.FC<{ a: V3; b: V3; r: number; c: string; e?: string; ei?: number }> = ({ a, b, r, c, e, ei }) => {
   const { pos, quat, len } = useMemo(() => {
     const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b);
     const d = Bv.clone().sub(A);
@@ -31,7 +31,7 @@ const Seg: React.FC<{ a: V3; b: V3; r: number; c: string; e?: string; ei?: numbe
   return <mesh position={pos} quaternion={quat} castShadow><cylinderGeometry args={[r, r, len, 6]} /><Mat c={c} e={e} ei={ei} /></mesh>;
 };
 /** Gebogene Röhre durch Punkte (Hälse, Stämme, Seile) */
-const Tube: React.FC<{ pts: V3[]; r: number; c: string; e?: string; ei?: number }> = ({ pts, r, c, e, ei }) => {
+export const Tube: React.FC<{ pts: V3[]; r: number; c: string; e?: string; ei?: number }> = ({ pts, r, c, e, ei }) => {
   const g = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 24, r, 8, false), [pts, r]);
   return <mesh geometry={g} castShadow receiveShadow><Mat c={c} e={e} ei={ei} /></mesh>;
 };
@@ -61,7 +61,7 @@ const useCanvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [key]);
 
-const Pine: React.FC<{ p: V3; h: number; snow?: boolean }> = ({ p, h, snow }) => (
+export const Pine: React.FC<{ p: V3; h: number; snow?: boolean }> = ({ p, h, snow }) => (
   <group position={p}>
     <Cyl p={[0, h * 0.08, 0]} r={h * 0.05} h={h * 0.16} c="#5A3B26" seg={6} />
     {[0, 1, 2].map((i) => (
@@ -72,7 +72,7 @@ const Pine: React.FC<{ p: V3; h: number; snow?: boolean }> = ({ p, h, snow }) =>
     ))}
   </group>
 );
-const House: React.FC<{ p: V3; w: number; h: number; d: number; c: string; roof?: string; ry?: number; door?: string; rows?: number; cols?: number; seed?: number; trim?: string }> = ({ p, w, h, d, c, roof = "#F2F6FB", ry = 0, door = "#5E2A1E", rows = 2, cols = 2, seed = 0, trim }) => (
+export const House: React.FC<{ p: V3; w: number; h: number; d: number; c: string; roof?: string; ry?: number; door?: string; rows?: number; cols?: number; seed?: number; trim?: string }> = ({ p, w, h, d, c, roof = "#F2F6FB", ry = 0, door = "#5E2A1E", rows = 2, cols = 2, seed = 0, trim }) => (
   <group position={p} rotation={[0, ry, 0]}>
     <B p={[0, h / 2, 0]} s={[w, h, d]} c={c} />
     <Roof p={[0, h, 0]} w={w + 0.03} d={d + 0.05} h={h * 0.5} c={roof} />
@@ -92,7 +92,7 @@ const House: React.FC<{ p: V3; w: number; h: number; d: number; c: string; roof?
     <B p={[0, h * 0.15, d / 2 + 0.004]} s={[w * 0.16, h * 0.3, 0.008]} c={door} />
   </group>
 );
-const Palm: React.FC<{ p: V3; h: number; lean?: number }> = ({ p, h, lean = 0.12 }) => {
+export const Palm: React.FC<{ p: V3; h: number; lean?: number }> = ({ p, h, lean = 0.12 }) => {
   const top: V3 = [lean * h, h, 0];
   return (
     <group position={p}>
