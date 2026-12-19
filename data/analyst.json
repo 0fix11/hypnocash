@@ -1,114 +1,129 @@
 {
- "updated": "2026-12-18T15:45:57.102Z",
+ "updated": "2026-12-19T11:17:13.249Z",
  "subs": 2,
- "summary": "Der Kanal ist noch ganz am Anfang: 5 Shorts, 2 Abonnenten. Am besten lief Home Alone (60,85 % durchschnittlich angesehen, Kanal-Median 45,24 %), am schwächsten Jaws (35,8 %, relative Retention nur 0,31). Das wichtigste Muster: Die Hooks halten alle gut, aber bei allen Videos brechen die Zuschauer in Szene 1 ab (ca. Sekunde 5–9) – dort wird zu langsam eingerichtet statt die Versprechung des Hooks sofort zu liefern. Mit nur 3 bewerteten Videos ist die Beweislage noch dünn, und die zwei neuesten (Dune, Die Hard) sind noch zu früh für ein Urteil.",
+ "summary": "Der Kanal ist noch klein (2 Abonnenten), aber die Zahlen zeigen ein klares Muster: Videos über sehr bekannte, geliebte Filme (Toy Story 2, Home Alone) bekommen die meisten Views, und Haken, die ein konkretes Desaster in wenigen Worten nennen, halten das Publikum. Wichtigster Befund: Jaws verlor schon in den ersten 5 Sekunden massiv Zuschauer, weil der Hook abstrakt blieb (\"das gruseligste Monster funktionierte kaum\") statt ein konkretes Desaster zu nennen. Achtung: Nur 4 bewertbare Videos, alle Aussagen sind schwach belegt.",
  "working": [
-  "Home Alone ist das beste Video: 60,85 % durchschnittlich angesehen (Median 45,24 %) bei 1161 Views, Hook-Start bei 1,37 – das Promise 'Studio warf den Film weg' funktioniert sofort.",
-  "Die Hook-Momente (Detail-Schuss + Snap-Zoom, 0:00–0:04) funktionieren überall: Toy Story 2 liegt bei 0:04 noch bei 1,13, Home Alone bei 1,27 – in den ersten Sekunden springt fast niemand ab.",
-  "Der Schluss-Payoff mit Geldzahlungen funktioniert: In Home Alone bei 0:30 ('$470 Millionen') und Toy Story 2 bei 0:25–0:32 (Rettungs-Computer) flacht die Kurve ab oder stabilisiert sich, vorher fällt sie steiler."
+  "Bekannte, beliebte Familienklassiker bringen Views: Toy Story 2 (1.205 Views in 7 Tagen, 2 neue Abonnenten) und Home Alone (1.161 Views) sind die beiden stärksten Videos.",
+  "Haken mit konkret benanntem Desaster funktionieren: Home Alone (\"Warner Bros. dumped Home Alone. Big mistake.\") startet bei 1,37 Retention in Sekunde 1 – der beste Start im Kanal.",
+  "Der Iron-Man-Hook (\"Marvel said no to Robert Downey Jr. Several times.\") zieht offenbar Views: 862 Views in nur 18 Stunden, mehr als jedes bewertbare Video in derselben Zeit – noch zu früh für ein Urteil.",
+  "Home Alone hielt das Publikum am längsten: 60,85 % durchschnittlich angesehen, die Kurve fällt gleichmäßig ohne Einbruch – die Story-Auflösung (Plan B: Fox, 0:17–0:23) verliert niemanden."
  ],
  "notWorking": [
-  "Szene 1 verliert überall massiv Zuschauer: Toy Story 2 fällt von 1,08 (0:05) auf 0,61 (0:09), Home Alone von 1,21 (0:05) auf 0,79 (0:08), Jaws von 0,93 (0:05) auf 0,56 (0:09) – die Einleitung nach dem Hook ist zu lang.",
-  "Jaws lief am schwächsten: 35,8 % angesehen, nur 15 Sekunden durchschnittliche Watchtime, Hook-Start nur bei 1,10 (Home Alone: 1,37) und kontinuierlicher Abfall ohne jede Erholung – das ganze Video hat keinen Moment, der hält.",
-  "Kaum Interaktion überall: 0 Shares, 0 Kommentare,Toy Story 2 hat 16 Likes auf 1205 Views (1,3 pro 100) – die Geschichten unterhalten, aber bewegen noch niemanden zum Teilen.",
-  "Toy Story 2 verliert trotz starkem Hook die Hälfte bis Sekunde 11 (1,13 auf 0,52) – die Katastrophe aus dem Hook ('Someone deleted Toy Story 2') wird erst ab 0:10 geliefert."
+  "Jaws verlor fast zwei Drittel der Zuschauer in den ersten 5 Sekunden (1,10 auf 0,93) und blieb dann unter dem Kanal-Niveau: nur 35,8 % durchschnittlich angesehen, relative Retention 0,31 (Median 0,57).",
+  "Der Jaws-Hook ist der schwächste im Kanal: \"The scariest monster in Jaws barely worked\" nennt kein konkretes, greifbares Ereignis – zum Vergleich startet Home Alone bei 1,37, Jaws nur bei 1,10.",
+  "Toy Story 2 verlor viele Zuschauer nach dem Hook: von 1,08 bei 0:05 auf 0,74 bei 0:07 – der Einstieg in die Pixarbüro-Szene 1 (\"jede Figur lebt auf einem gemeinsamen System\") ist Setup ohne neues Ereignis.",
+  "Kein Video wurde bisher geteilt (0 Shares bei allen bewertbaren Videos) und fast nicht kommentiert – die Stories unterhalten, aber bewegen das Publikum noch nicht genug zum Weiterempfehlen."
  ],
- "experiment": "Teste einen direkt auf die Hook-Aussage folgenden ersten Satz: In Toy Story 2 (Hook: 'Someone deleted Toy Story 2') und Home Alone (Hook: 'Warner Bros. dumped Home Alone') sollte Szene 1 die Katastrophe selbst zeigen statt sie erst einzurichten – z. B. 'One command erased 90% of the movie' direkt ab Sekunde 4 statt der Studio-Beschreibung.",
+ "experiment": "Baue den nächsten Hook nach dem Muster \"Namedes Studios/Person + konkrete Katastrophe in Zahlen oder Fakten\" (wie Home Alone) statt einer abstrakten Behauptung (wie Jaws), und starte Szene 1 direkt mit dem Ereignis statt mit Setup.",
  "feedback": {
   "ideas": [
    {
-    "video": "Home Alone (1990)",
+    "video": "Toy Story 2",
     "at": "ganzes Video",
     "tone": "good",
-    "de": "Die Kombination aus berühmtem Weihnachtsfilm, Studio-Entscheidung und Geld-Payoff lief am besten von allen Videos.",
-    "en": "The combination of a famous Christmas movie, a studio's bad decision and a money payoff performed best of all videos.",
-    "evidence": "60,85 % angesehen bei 1161 Views, Kanal-Median 45,24 %"
+    "de": "Der Film war eine sehr gute Wahl: sehr bekannt, geliebt, und die \"Film fast gelöscht\"-Geschichte ist ein echtes Disaster – 1.205 Views und die einzigen 2 Abonnements im Kanal.",
+    "en": "Toy Story 2 was an excellent pick: hugely famous and beloved, and the 'movie almost deleted' story is a real disaster – 1,205 views and the only 2 subscribers on the channel.",
+    "evidence": "1.205 Views, 16 Likes, 2 neue Abonnenten – beides Kanal-Höchstwert"
    },
    {
-    "video": "Jaws (1975)",
+    "video": "Jaws",
     "at": "ganzes Video",
     "tone": "bad",
-    "de": "Jaws als 'wieder entdeckt'-Klassiker mit Insider-Wissen über die kaputte Attrappe zog am wenigsten – das Thema selbst sorgte offenbar schon am Anfang für weniger Interesse als Home Alone oder Toy Story 2.",
-    "en": "Jaws as a behind-the-scenes classic about the broken shark prop drew the least interest – the topic itself attracted fewer viewers from the very first second than Home Alone or Toy Story 2.",
-    "evidence": "Schwächster Hook-Start (1,10 vs. 1,37 bei Home Alone), 35,8 % angesehen, relative Retention 0,31"
+    "de": "Jaws war als Thema risikoreicher: Der Film ist zwar bekannt, aber die Story (kaputter Requisiten-Hai) hat kein starkes Menschelement und der Auflösung fehlte ein Wow-Faktor – das Video blieb durchgehend unter dem Niveau der anderen.",
+    "en": "Jaws was a riskier topic: the film is famous, but the story (broken prop shark) has no strong human stakes and no wow-payoff – the video stayed below the channel's level throughout.",
+    "evidence": "Nur 35,8 % angesehen, relative Retention 0,31, Median 0,57; Kurve fällt ohne Erholung"
    },
    {
-    "video": "Toy Story 2 (1999)",
+    "video": "Iron Man (2008)",
     "at": "ganzes Video",
     "tone": "good",
-    "de": "'Someone deleted Toy Story 2' war die stärkste Themenwahl: Katastrophe bei einem extrem bekannten Film mit konkretem Schaden zog sofort Zuschauer und die einzigen 16 Likes des Kanals.",
-    "en": "'Someone deleted Toy Story 2' was the strongest topic choice: a concrete disaster about an extremely famous film pulled viewers in instantly and earned the channel's only 16 likes.",
-    "evidence": "Hook-Start 1,24 bei 0:01, 1,13 bei 0:04, 16 Likes, 2 neue Abos"
+    "de": "Robert Downey Jr. als riesiger Star plus \"Marvel sagte mehrmals nein\" war offenbar eine sehr reichweitenstarke Themenwahl: 862 Views in 18 Stunden – noch zu früh für ein endgültiges Urteil.",
+    "en": "Robert Downey Jr. as a mega-star plus 'Marvel said no several times' appears to be a very high-reach topic: 862 views in 18 hours – too early for a final verdict.",
+    "evidence": "862 Views in 18 h, mehr als jedes bewertbare Video in derselben Zeit"
    }
   ],
   "story": [
    {
-    "video": "Toy Story 2 (1999)",
-    "at": "0:04–0:09, Hook/Folgesatz",
-    "tone": "bad",
-    "de": "Nach dem Hook 'Someone deleted Toy Story 2' erklärt Szene 1 erst Pixars Arbeitsumgebung statt sofort den Lösch-Vorgang zu zeigen – das versprochene Drama kam erst bei 0:10, bis dahin war die Hälfte weg.",
-    "en": "After the hook 'Someone deleted Toy Story 2', scene 1 explains Pixar's work environment instead of showing the deletion immediately – the promised drama only arrived at 0:10, by which point half the viewers were gone.",
-    "evidence": "Kurve fällt von 1,08 (0:05) auf 0,61 (0:09) und 0,52 (0:11); der eigentliche Vorgang beginnt erst bei 0:10 ('runs one wrong command')"
-   },
-   {
-    "video": "Home Alone (1990)",
-    "at": "0:04–0:08, Hook/Folgesatz",
-    "tone": "bad",
-    "de": "Auch hier liefert der Satz nach dem Hook nur Hintergrund ('John Hughes wrote a small family comedy...') statt die promised 'dumped by Warner'-Geschichte – gleicher Absturz wie bei Toy Story 2.",
-    "en": "Here too, the sentence after the hook gives background ('John Hughes wrote a small family comedy...') instead of delivering the promised 'dumped by Warner' story – the same crash as in Toy Story 2.",
-    "evidence": "Kurve fällt von 1,21 (0:05) auf 0,79 (0:08)"
-   },
-   {
-    "video": "Jaws (1975)",
-    "at": "0:00–0:04, Hook",
-    "tone": "bad",
-    "de": "Der Hook 'The scariest monster in Jaws barely worked' verrät die Pointe und benennt keine konkrete Katastrophe – er erzeugte von allen Hooks den schwächsten Start.",
-    "en": "The hook 'The scariest monster in Jaws barely worked' spoils the punchline and names no concrete disaster – it produced the weakest start of all hooks.",
-    "evidence": "Hook-Start nur 1,10 bei 0:01 (Home Alone: 1,37), bis 0:09 nur noch 0,56"
-   },
-   {
-    "video": "Toy Story 2 (1999)",
-    "at": "0:25–0:32, Rettungs-Wendepunkt",
+    "video": "Home Alone",
+    "at": "0:00, Hook",
     "tone": "good",
-    "de": "Der Wendepunkt mit Galyn Susman und dem Computer zu Hause stabilisierte die Kurve erstmals – die Rettungsgeschichte hielt die verbliebenen Zuschauer.",
-    "en": "The turning point with Galyn Susman and the home computer was the first moment the curve flattened – the rescue story held the remaining viewers.",
-    "evidence": "Kurve fällt von 0:35 (0:25) nur noch auf 0,34 (0:27), während sie vorher pro Sekunde ~0,02 verlor"
+    "de": "Der Hook war sehr gut, da er Studio plus konkrete Katastrophe in fünf Worten nennt (\"Warner Bros. dumped Home Alone. Big mistake.\") – bester Start im Kanal.",
+    "en": "The hook was very strong because it names the studio plus a concrete disaster in five words ('Warner Bros. dumped Home Alone. Big mistake.') – the channel's best start.",
+    "evidence": "1,37 Retention bei 0:01, Kanal-Höchstwert; 60,85 % durchschnittlich angesehen"
    },
    {
-    "video": "Home Alone (1990)",
-    "at": "0:30–0:38, Geld-Payoff",
-    "tone": "good",
-    "de": "Der Payoff '$470 Millionen' mit dem auslaufenden Geldsack war der stabilste Moment des Videos – Zahlen-Pointen mit Prop-Insert halten das Publikum.",
-    "en": "The '$470 million' payoff with the spilling money bag was the most stable moment of the video – number payoffs with a prop insert hold the audience.",
-    "evidence": "Kurve geht von 0,44 (0:30) auf 0,39 (0:39) – flachster Abschnitt nach dem Hook"
+    "video": "Jaws",
+    "at": "0:00, Hook",
+    "tone": "bad",
+    "de": "Der Hook verlor sofort Zuschauer, weil er abstrakt blieb: \"The scariest monster in Jaws barely worked\" nennt kein Ereignis und keine Zahl – die Leute wussten nicht, warum sie bleiben sollten.",
+    "en": "The hook lost viewers immediately because it stayed abstract: 'The scariest monster in Jaws barely worked' names no event and no number – people had no reason to stay.",
+    "evidence": "Retention fällt von 1,10 auf 0,93 in den ersten 5 s; Home Alone startet bei 1,37"
+   },
+   {
+    "video": "Toy Story 2",
+    "at": "0:06–0:10, Szene 1",
+    "tone": "bad",
+    "de": "Nach dem starken Hook verlor Szene 1 Zuschauer, weil sie reines Setup war (\"jede Figur lebt auf einem gemeinsamen System\") – die Katastrophe hätte direkt nach dem Hook kommen sollen.",
+    "en": "After the strong hook, scene 1 lost viewers because it was pure setup ('every character lives on one shared system') – the disaster should have come right after the hook.",
+    "evidence": "Kurve fällt von 0,90 bei 0:06 auf 0,61 bei 0:10, ~30 % Absprung vor dem eigentlichen Ereignis"
+   },
+   {
+    "video": "Die Hard",
+    "at": "0:06–0:08, Szene 1",
+    "tone": "bad",
+    "de": "Der The-Detective-Exkurs am Anfang vertrieb fast ein Drittel der Zuschauer – der interessante Teil (Sinatra lehnt ab, Willis bekommt die Rolle) kam erst ab 0:11.",
+    "en": "The The-Detective backstory at the start drove away almost a third of viewers – the interesting part (Sinatra says no, Willis gets the role) only started at 0:11.",
+    "evidence": "Retention fällt von 1,30 bei 0:05 auf 0,84 bei 0:08; danach stabil bei ~0,61"
    }
   ],
   "voice": [],
-  "video": [
-   {
-    "video": "Toy Story 2 (1999)",
-    "at": "0:04–0:09",
-    "tone": "bad",
-    "de": "Der Schnitt von Tims Hook-Nahaufnahme in die Studio-Weit vista mit ruhiger Eröffnung verlangsamte den Rhythmus genau dort, wo die Spannung aus dem Hook weiterlaufen müsste – der Absturz zwischen 0:05 und 0:09 fällt mit dem Szenenstart zusammen.",
-    "en": "The cut from Tim's hook close-up into the calm wide studio shot slowed the rhythm exactly where the hook's tension needed to carry over – the crash between 0:05 and 0:09 coincides with the scene start.",
-    "evidence": "1,08 (0:05) auf 0,61 (0:09), gleiches Muster bei Home Alone (1,21 auf 0,79) und Jaws (0,93 auf 0,59)"
-   }
-  ],
+  "video": [],
   "music": []
  },
  "videos": {
+  "ZkG8xAU8xx8": {
+   "id": "ZkG8xAU8xx8",
+   "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
+   "thumb": "https://i.ytimg.com/vi/ZkG8xAU8xx8/mqdefault.jpg",
+   "published": "2026-12-18T17:00:21Z",
+   "ageH": 18,
+   "seconds": 44,
+   "movie": "Iron Man",
+   "hook": "Marvel said no to Robert Downey Jr. Several times.",
+   "live": {
+    "views": 862,
+    "likes": 9,
+    "comments": 2
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 18,
+     "views": 862,
+     "likes": 9,
+     "comments": 2
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Erst 18 Stunden online, daher keine Bewertung. 862 Views sind aber bereits mehr als jedes bewertbare Video – der berühmte Film plus konkreter Hook scheint zu ziehen.",
+    "drop": ""
+   }
+  },
   "FWSIHOGaJkw": {
    "id": "FWSIHOGaJkw",
    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
    "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
    "published": "2026-12-17T17:00:36Z",
-   "ageH": 23,
+   "ageH": 42,
    "seconds": 54,
    "movie": "Jodorowsky's Dune",
    "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
    "live": {
-    "views": 60,
-    "likes": 0,
+    "views": 78,
+    "likes": 1,
     "comments": 0
    },
    "stats": {},
@@ -127,11 +142,18 @@
      "views": 60,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 42,
+     "views": 78,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "early",
-    "why": "Erst 23 h online, 60 Views – noch kein Urteil möglich.",
+    "why": "42 Stunden online, noch zu früh für ein Urteil. Nur 78 Views bisher – deutlich weniger als Iron Man im selben Zeitraum.",
     "drop": ""
    }
   },
@@ -140,17 +162,48 @@
    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
    "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
    "published": "2026-12-16T20:00:11Z",
-   "ageH": 44,
+   "ageH": 63,
    "seconds": 51,
    "movie": "Die Hard",
    "hook": "Die Hard had to be offered to Frank Sinatra first.",
    "live": {
-    "views": 172,
+    "views": 177,
     "likes": 4,
     "comments": 0
    },
-   "stats": {},
-   "curve": [],
+   "stats": {
+    "views": 130,
+    "engagedViews": 44,
+    "avgPct": 63.43,
+    "avgSec": 32,
+    "likes": 2,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.32,
+    1.3,
+    0.86,
+    0.77,
+    0.66,
+    0.64,
+    0.64,
+    0.61,
+    0.61,
+    0.59,
+    0.57,
+    0.55,
+    0.5,
+    0.5,
+    0.5,
+    0.43,
+    0.41,
+    0.41,
+    0.39,
+    0.36
+   ],
+   "rel": 0.55,
    "history": [
     {
      "at": "2026-12-18T15:43:36.169Z",
@@ -165,12 +218,19 @@
      "views": 172,
      "likes": 4,
      "comments": 0
+    },
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 63,
+     "views": 177,
+     "likes": 4,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "early",
-    "why": "Erst 44 h online, 172 Views – noch kein Urteil möglich.",
-    "drop": ""
+    "verdict": "good",
+    "why": "63,43 % durchschnittlich angesehen (Median ~57 % relative Retention, hier 0,55) und solider Start (1,34 bei 0:01). Aber nur 130 Views in 3 Tagen – die Reichweite fehlt, obwohl die Retention stimmt.",
+    "drop": "0:06–0:08 (1,30 auf 0,84): Beim Übergang in die Büro-Szene mit dem The-Detective-Exkurs verliert das Video ~35 % – vermutlich zu viel Filmgeschichte-Setup statt neuer Fakten."
    }
   },
   "NEyaS1mSvZc": {
@@ -178,12 +238,12 @@
    "title": "How Toy Story 2 Got Deleted Twice #shorts",
    "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
    "published": "2026-12-12T20:00:34Z",
-   "ageH": 140,
+   "ageH": 159,
    "seconds": 49,
    "movie": "Toy Story 2",
    "hook": "Someone deleted Toy Story 2.",
    "live": {
-    "views": 1207,
+    "views": 1208,
     "likes": 16,
     "comments": 0
    },
@@ -234,12 +294,19 @@
      "views": 1207,
      "likes": 16,
      "comments": 0
+    },
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 159,
+     "views": 1208,
+     "likes": 16,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Stärkster Hook-Start (1,24 bei 0:01) und die einzigen Likes/Subs des Kanals (16 Likes, 2 Subs), aber nur 45,24 % angesehen – nach dem Hook geht die Hälfte bis Sekunde 11 verloren.",
-    "drop": "0:05–0:09: Kurve fällt von 1,08 auf 0,61, während Szene 1 die Pixar-Infrastruktur erklärt statt den versprochenen Lösch-Unfall zu zeigen."
+    "verdict": "hit",
+    "why": "Meiste Views (1.205), einzige 2 neuen Abonnenten, 16 Likes und bester Hook-Start nach Home Alone (1,24 bei 0:01). Der Disaster-Hook \"Someone deleted Toy Story 2.\" funktioniert.",
+    "drop": "0:06–0:10 (0,90 auf 0,61): Szene 1 (\"jede Figur lebt auf einem gemeinsamen System\") ist Setup – die eigentliche Katastrophe (der falsche Befehl) beginnt erst bei 0:10."
    }
   },
   "F_i8q864uE8": {
@@ -247,7 +314,7 @@
    "title": "Why Warner Bros. Dropped Home Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
    "published": "2026-12-11T20:00:00Z",
-   "ageH": 164,
+   "ageH": 183,
    "seconds": 41,
    "movie": "Home Alone",
    "hook": "Warner Bros. dumped Home Alone. Big mistake.",
@@ -303,12 +370,19 @@
      "views": 1161,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 183,
+     "views": 1161,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "good",
-    "why": "Bestes Video: 60,85 % angesehen (Median 45,24 %), Hook-Start 1,37, kürzestes Video (41 s) mit klarem Geld-Payoff.",
-    "drop": "0:05–0:08: Kurve fällt von 1,21 auf 0,79, während Szene 1 ('John Hughes wrote a small family comedy...') nur Kontext liefert statt die Absage zu zeigen."
+    "why": "Beste Start-Retention im Kanal (1,37 bei 0:01) und 60,85 % durchschnittlich angesehen bei 1.161 Views. Der konkrete Hook \"Warner Bros. dumped Home Alone. Big mistake.\" hält.",
+    "drop": "Stetiger Fall ohne klaren Einbruch – kein einzelner Moment verantwortlich, aber 0:26–0:34 (0,46 auf 0,41) verliert während des reinen Box-Office-Abschluss."
    }
   },
   "2H4nPplo1ic": {
@@ -316,7 +390,7 @@
    "title": "Why Jaws Hid Its Broken Shark #shorts",
    "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
    "published": "2026-12-09T20:00:19Z",
-   "ageH": 212,
+   "ageH": 231,
    "seconds": 43,
    "movie": "Jaws",
    "hook": "The scariest monster in Jaws barely worked.",
@@ -372,12 +446,19 @@
      "views": 500,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-19T11:17:13.249Z",
+     "ageH": 231,
+     "views": 500,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Schwächstes Video: 35,8 % angesehen, nur 15 s Watchtime, relative Retention 0,31, schwächster Hook-Start (1,10) und stetiger Abfall – nichts im Video hält die Zuschauer.",
-    "drop": "0:05–0:09: Kurve fällt von 0,93 auf 0,59, der Satz 'First test in the ocean: the mechanical shark... sinks' ist langsam und der Hook 'barely worked' schon vorwegnimmt statt Spannung aufzubauen."
+    "why": "Schwächstes Video: 35,8 % durchschnittlich angesehen, relative Retention 0,31 (Kanal-Median 0,57), 205 von 500 Views nur kurz angeschaut. Der abstrakte Hook verlor sofort Zuschauer (1,10 auf 0,93 in 5 s) und es kam nie zurück.",
+    "drop": "0:04–0:08 (1,03 auf 0,63): Schon beim Hook-Einstieg und dem Beginn von Szene 1 springen ~40 % ab – der Hook \"The scariest monster in Jaws barely worked\" benennt keine konkrete Katastrophe."
    }
   }
  }
