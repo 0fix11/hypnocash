@@ -12,3 +12,5 @@ secrets/
 .venv*/
 .claude/settings.local.json
 data/ki-log.jsonl
+# Fremd-Skills mit eigener Lizenz, lokal installiert (skills-lock.json), nicht im öffentlichen Repo
+.claude/skills/

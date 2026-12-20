@@ -22,7 +22,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350 # GitHub-Höchstwert 360; 3D ohne Grafikkarte braucht bis zu 2,5 h
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
