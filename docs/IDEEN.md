@@ -9,32 +9,27 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - Film, den Amerikaner kennen (Weltpublikum Englisch), Geschichte mit **einem** starken Rohstoff: Zahl, Unfall, Rettung in letzter Sekunde.
 - Gut belegt (Bücher, Making-of, Interviews der Beteiligten). Keine Legenden, keine Tragödien (Todesfälle, Unfälle mit Verletzten) als Pointe.
 - Jede Idee braucht eine **Requisite, die etwas tut** (ofix, 09.12.): sie sinkt, bricht, fällt, wird gelöscht, nicht nur schwebend.
+- **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan (je 21:00 Uhr bei uns, siehe UPLOAD-STRATEGIE.md, Stand 16.12.)
+## Plan 21.12.–27.12. (2 Videos pro Tag, Zeiten vorläufig 16:00 und 21:00; wird von pipeline/weekplan.ts gepflegt)
 
-| Datum | Film | Warum jetzt |
-|---|---|---|
-| 16.12. | Die Hard | Weihnachten („ist das ein Weihnachtsfilm?“ = Kommentare) |
-| 17.12. | Jodorowsky's Dune | Dune: Part Three startet 18.12. |
-| 18.12. | Iron Man | Avengers: Doomsday startet 18.12. |
-| 19.12. | It's a Wonderful Life | Weihnachten |
-| 20.12. | Dune (1984) | Dune 3 im Kino |
-| 21.12. | Raiders of the Lost Ark | Klassiker, sehr belegt |
-| 22.12. | Jurassic Park | Klassiker |
-| 23.12. | E.T. | Klassiker |
-| 24.12. | How the Grinch Stole Christmas | Heiligabend |
-| 25.12. | The Nightmare Before Christmas | Weihnachten |
-| 26.12. | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino (Start 11.12.) |
-| 27.12. | Avengers: Endgame | Avengers: Doomsday im Kino |
-| 28.12. | Titanic | Klassiker, Ferienzeit |
-| 29.12. | Star Wars (1977) | Klassiker |
-| 30.12. | Shrek | Klassiker |
-| 31.12. | Back to the Future | Silvester, Zeitreise ins neue Jahr (Skript schon getestet) |
-| 01.01. | Toy Story | Klassiker |
-| 02.01. | Rocky | Neujahrsvorsätze, Underdog |
-| 03.01. | Psycho | Klassiker |
-| 04.01. | The Lion King | Klassiker (Skript schon getestet) |
+| Datum | Zeit | Film | Warum jetzt |
+|---|---|---|---|
+| 21.12. | 16:00 | Raiders of the Lost Ark | Klassiker, Video schon gebaut |
+| 21.12. | 21:00 | Jurassic Park | Klassiker, jeder kennt ihn |
+| 22.12. | 16:00 | Elf | Weihnachten, Familienklassiker |
+| 22.12. | 21:00 | E.T. | Klassiker, jeder kennt ihn |
+| 23.12. | 16:00 | The Polar Express | Weihnachten, Familienklassiker |
+| 23.12. | 21:00 | A Christmas Story | Weihnachten, US-Kult (24-Stunden-TV-Marathon) |
+| 24.12. | 16:00 | How the Grinch Stole Christmas | Heiligabend |
+| 24.12. | 21:00 | The Nightmare Before Christmas | Heiligabend |
+| 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
+| 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie |
+| 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino |
+| 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
+| 27.12. | 16:00 | Titanic | Klassiker, Ferienzeit |
+| 27.12. | 21:00 | Star Wars | Klassiker |
 
 ## Ideenkarten
 
@@ -157,6 +152,30 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** Um das Ende geheim zu halten, ließ Hitchcock möglichst viele Exemplare des Romans aufkaufen. Das Studio wollte nicht zahlen, er finanzierte den Film selbst mit seinem TV-Team. Im Kino durfte niemand nach Beginn hinein.
 - **Requisite:** Bücherstapel verschwindet in einem Sack, Kinotür knallt zu, Uhr zeigt Beginn.
 - **Thema:** `Psycho: Hitchcock bought up copies of the novel to hide the twist, paid for the film himself and banned late entry`
+
+### 21. Elf (2003): Der berühmte Rülpser ist nicht von Will Ferrell
+- **Hook-Idee:** "Will Ferrell's famous Elf burp isn't his."
+- **Kern:** Der lange Rülpser im Film wurde von einem Synchronsprecher (Maurice LaMarche) eingesprochen. Viele Szenen in New York drehte das Team mit Will Ferrell im Elfenkostüm zwischen echten Passanten, deren Reaktionen sind echt.
+- **Requisite:** Limo-Flasche wird geleert, Mikro hinter einem Vorhang mit zweitem Sprecher, Passanten drehen sich um.
+- **Thema:** `Elf: Will Ferrell's famous 12-second burp was dubbed by a voice actor and many New York street scenes caught real reactions`
+
+### 22. The Polar Express (2004): Tom Hanks spielt fast alle
+- **Hook-Idee:** "Tom Hanks plays six people in The Polar Express."
+- **Kern:** Der Film war einer der ersten Kinofilme komplett mit Performance Capture. Tom Hanks spielte mehrere Rollen, darunter den Schaffner und den Weihnachtsmann. Am Start gab es Kritik an den „toten Augen“, heute läuft er jedes Jahr zu Weihnachten.
+- **Requisite:** Anzug mit Leuchtpunkten, Tim wechselt Hüte (Schaffner, Weihnachtsmann), Zugfahrkarte wird gelocht.
+- **Thema:** `The Polar Express: one of the first full performance capture movies, Tom Hanks played multiple roles including the conductor and Santa`
+
+### 23. A Christmas Story (1983): Flop, dann 24 Stunden im Fernsehen
+- **Hook-Idee:** "A Christmas Story left theaters before Christmas."
+- **Kern:** Im Kino lief der Film nur mäßig und war vor Weihnachten aus vielen Kinos verschwunden. Erst im Fernsehen wurde er zum Kult, ein US-Sender zeigt ihn seit Jahren 24 Stunden am Stück an Weihnachten. Die Bein-Lampe wurde zum Verkaufsschlager.
+- **Requisite:** Bein-Lampe geht an, Kinoplakat wird abgehängt, Uhr dreht 24 Stunden.
+- **Thema:** `A Christmas Story: it left most theaters before Christmas 1983 and only became a classic through TV, now shown in a 24 hour marathon`
+
+### 24. Miracle on 34th Street (1947): Ein Weihnachtsfilm im Mai
+- **Hook-Idee:** "Miracle on 34th Street came out in May."
+- **Kern:** Studiochef Darryl Zanuck brachte den Film im Mai heraus, weil im Sommer mehr Leute ins Kino gingen. Die Werbung verschwieg deshalb, dass es ein Weihnachtsfilm ist. Die Parade-Szenen wurden bei der echten Macy's-Parade gedreht, mit dem Schauspieler als echtem Weihnachtsmann.
+- **Requisite:** Kalenderblatt springt auf Mai, Weihnachtsmütze wird vom Plakat übermalt, Parade-Ballon schwebt vorbei.
+- **Thema:** `Miracle on 34th Street: the studio released the Christmas movie in May and hid that it was about Christmas, parade scenes were shot at the real Macy's parade`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
