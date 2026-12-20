@@ -1,11 +1,14 @@
 // Wochenplan für docs/IDEEN.md, ohne Claude (KI-Aufgabe "plan" in config/ai.json).
-// npx tsx pipeline/weekplan.ts            neuer Plan für die nächste Woche (Mo–So, 2 Videos pro Tag) samt Ideenkarten
-// npx tsx pipeline/weekplan.ts --adjust   laufende Woche nachbessern, wenn agents/audience/ideas.md (Analyst) es nahelegt
-// Gebaute Videos (stories/auto/*.json) und Zeilen vor morgen bleiben immer unverändert. Eine KI-Anfrage pro Lauf (Kontingent).
+// npx tsx pipeline/weekplan.ts            nächste 7 Tage ab dem letzten Plan-Eintrag anlegen (2 Videos pro Tag) samt Ideenkarten
+// npx tsx pipeline/weekplan.ts --adjust   ungebaute Einträge nachbessern, wenn agents/audience/ideas.md (Analyst) es nahelegt;
+//                                         sind weniger als 8 ungebaute übrig, stattdessen die nächste Woche anlegen (max. 21 Tage voraus)
+// Gebaute Videos (stories/auto/*.json) und Zeilen bis einschließlich morgen bleiben immer unverändert. Eine KI-Anfrage pro Lauf (Kontingent).
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 
-const TIMES = ["16:00", "21:00"]; // vorläufig, ofix bestätigt noch
+// Sendezeiten (Wiener Zeit, ofix 20.12.2026); maßgeblich ist config/schedule.json "zeiten", falls vorhanden
+const TIMES: string[] = existsSync("config/schedule.json") ? JSON.parse(readFileSync("config/schedule.json", "utf8")).zeiten ?? ["16:00", "21:00"] : ["16:00", "21:00"];
 const FILE = "docs/IDEEN.md";
 const adjust = process.argv.includes("--adjust");
 const dry = process.argv.includes("--dry");
@@ -43,19 +46,34 @@ const rules = md.slice(md.indexOf("**Auswahlregeln**"), planStart).trim();
 const audience = existsSync("agents/audience/ideas.md") ? readFileSync("agents/audience/ideas.md", "utf8") : "(noch keine)";
 
 // Welche Plätze die KI füllen darf
-const tomorrow = addDays(today, 1);
-const locked = (r: Row) => r.date < tomorrow || made.has(norm(r.film)); // vor morgen oder schon gebaut
+// Der 0-Uhr-Lauf baut die Zeilen von morgen und braucht bis zu 6 h, erst am Ende steht der Film in stories/auto:
+// Zeilen bis einschließlich morgen nie anfassen, erst ab übermorgen.
+const firstFree = addDays(today, 2);
+// Der Nachtlauf baut so viele Einträge wie er schafft und markiert jeden mit einem Tag claim-JJJJ-MM-TT-HHMM (in Arbeit oder gebaut)
+const claims = new Set(execFileSync("git", ["ls-remote", "--tags", "origin", "claim-*"], { encoding: "utf8" })
+  .split("\n").map((l) => l.match(/refs\/tags\/(claim-[\d-]+)/)?.[1]).filter(Boolean) as string[]);
+const claimOf = (r: Row) => `claim-${r.date.getFullYear()}-${String(r.date.getMonth() + 1).padStart(2, "0")}-${String(r.date.getDate()).padStart(2, "0")}-${r.time.replace(":", "")}`;
+const built = (r: Row) => made.has(norm(r.film)) || claims.has(claimOf(r));
+const locked = (r: Row) => r.date < firstFree || built(r); // bis morgen, gebaut oder gerade im Bau
+// Der Nachtlauf baut ca. 4 Einträge pro Nacht, gesendet werden 2 pro Tag. Sind weniger als MIN_OPEN ungebaute übrig
+// (= unter 2 Nächte Arbeit), wird statt Nachbessern die nächste Woche angelegt, auch unter der Woche.
+// Höchstens MAX_AHEAD Tage im Voraus planen, damit Nachbessern und aktuelle Themen noch greifen.
+const MIN_OPEN = 8, MAX_AHEAD = 21;
+const unbuilt = rows.filter((r) => r.date >= today && !built(r)).length;
+const adj = adjust && unbuilt >= MIN_OPEN;
 let slots: { date: Date; time: string }[];
-if (adjust) {
+if (adj) {
   slots = rows.filter((r) => !locked(r)).map(({ date, time }) => ({ date, time }));
 } else {
-  const monday = addDays(today, ((8 - today.getDay()) % 7) || 7); // nächster Montag
-  slots = Array.from({ length: 7 }, (_, i) => addDays(monday, i)).flatMap((date) => TIMES.map((time) => ({ date, time })));
-  if (rows.some((r) => +r.date === +slots[0].date)) { console.log(`Plan für die Woche ab ${fmt(slots[0].date)} steht schon.`); process.exit(0); }
+  const last = rows.reduce((m, r) => (r.date > m ? r.date : m), today);
+  const start = addDays(last > today ? last : today, 1);
+  if (+start - +today > (adjust ? MAX_AHEAD : 7) * 864e5) { console.log(`Plan reicht bis ${fmt(last)}, ${unbuilt} ungebaute Einträge, nichts zu tun.`); process.exit(0); }
+  if (adjust) console.log(`Nur noch ${unbuilt} ungebaute Einträge: lege die nächste Woche an.`);
+  slots = Array.from({ length: 7 }, (_, i) => addDays(start, i)).flatMap((date) => TIMES.map((time) => ({ date, time })));
 }
 if (!slots.length) { console.log("Nichts mehr offen, was nachgebessert werden darf."); process.exit(0); }
 const label = (s: { date: Date; time: string }) => `${fmt(s.date)} ${s.time}`;
-const current = adjust ? rows.filter((r) => !locked(r)).map((r) => `${label(r)}: ${r.film} (${r.why})`).join("\n") : "";
+const current = adj ? rows.filter((r) => !locked(r)).map((r) => `${label(r)}: ${r.film} (${r.why})`).join("\n") : "";
 
 const prompt = `You are the idea strategist of the YouTube Shorts channel "The Movie Meerkat": the true, surprising story behind a famous movie in 45 seconds, acted out by cartoon animals. English, world audience.
 
@@ -67,7 +85,7 @@ ${audience}
 
 ALREADY USED OR PLANNED (never repeat a film): ${used.join(", ")}
 
-${adjust ? `TASK: Check the not-yet-built plan entries below against the audience feedback. Replace an entry ONLY if the feedback clearly says it will perform worse than an alternative (for example a niche film when household classics work). Keep good entries unchanged. Return only entries you change.
+${adj ? `TASK: Check the not-yet-built plan entries below against the audience feedback. Replace an entry ONLY if the feedback clearly says it will perform worse than an alternative (for example a niche film when household classics work). Keep good entries unchanged. Return only entries you change.
 OPEN ENTRIES:
 ${current}` : `TASK: Plan next week: exactly ${slots.length} videos, one per slot: ${slots.map(label).join(", ")}. Mix holidays, current cinema releases and evergreen household classics. Put the strongest stories at 21:00.`}
 
@@ -98,18 +116,18 @@ const schema = {
   required: ["entries"],
 };
 
-console.log(adjust ? `Prüfe ${slots.length} offene Plätze gegen die Zuschauer-Rückmeldung …` : `Plane ${slots.length} Plätze ab ${fmt(slots[0].date)} …`);
+console.log(adj ? `Prüfe ${slots.length} offene Plätze gegen die Zuschauer-Rückmeldung …` : `Plane ${slots.length} Plätze ab ${fmt(slots[0].date)} …`);
 const out = JSON.parse(await ask("plan", prompt, { json: true, schema })) as { entries: (Card & { slot: string; why: string })[] };
 
 // Antwort prüfen: nur erlaubte Plätze, keine Wiederholungen
 const bySlot = new Map(slots.map((s) => [label(s), s]));
-const seen = new Set(used.filter((f) => !adjust || !rows.some((r) => !locked(r) && r.film === f)).map(norm));
+const seen = new Set(used.filter((f) => !adj || !rows.some((r) => !locked(r) && r.film === f)).map(norm));
 const picks = out.entries.filter((e) => {
   const ok = bySlot.has(e.slot.trim()) && !seen.has(norm(e.film));
   if (ok) seen.add(norm(e.film)); else console.log(`   verworfen: ${e.slot} ${e.film}`);
   return ok;
 });
-if (!adjust && picks.length < slots.length) throw new Error(`Nur ${picks.length} von ${slots.length} Plätzen brauchbar, Plan nicht geschrieben.`);
+if (!adj && picks.length < slots.length) throw new Error(`Nur ${picks.length} von ${slots.length} Plätzen brauchbar, Plan nicht geschrieben.`);
 if (!picks.length) { console.log("Keine Änderung nötig."); process.exit(0); }
 
 // Tabelle neu schreiben: alte Zeilen ab heute + neue/ersetzte
@@ -117,7 +135,7 @@ const fresh = new Map(picks.map((e) => [e.slot.trim(), { ...bySlot.get(e.slot.tr
 const keep = rows.filter((r) => r.date >= today && !fresh.has(label(r)));
 const all = [...keep, ...fresh.values()].sort((a, b) => +a.date - +b.date || a.time.localeCompare(b.time));
 const range = `${fmt(all[0].date)}–${fmt(all[all.length - 1].date)}`;
-const table = `## Plan ${range} (2 Videos pro Tag, Zeiten vorläufig ${TIMES.join(" und ")}; wird von pipeline/weekplan.ts gepflegt)
+const table = `## Plan ${range} (2 Videos pro Tag, Sendezeiten ${TIMES.join(" und ")} Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
@@ -140,4 +158,4 @@ md = at >= 0 ? md.slice(0, at) + cards.trimStart() + "\n" + md.slice(at) : md + 
 
 if (dry) console.log(table + cards);
 else writeFileSync(FILE, md);
-console.log(`${adjust ? "Nachgebessert" : "Geplant"}: ${picks.map((e) => `${e.slot} ${e.film}`).join(", ")}`);
+console.log(`${adj ? "Nachgebessert" : "Geplant"}: ${picks.map((e) => `${e.slot} ${e.film}`).join(", ")}`);
