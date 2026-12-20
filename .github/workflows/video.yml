@@ -51,9 +51,10 @@ jobs:
         if: ${{ !inputs.neu && !inputs.story }}
         env:
           GH_TOKEN: ${{ github.token }}
+          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
         run: |
           prev=$(gh run list -R "$GITHUB_REPOSITORY" -w video.yml -L 10 --json databaseId,status,conclusion -q '[.[] | select(.databaseId != ${{ github.run_id }} and .status == "completed")][0] | select(.conclusion != "success") | .databaseId')
-          if [ -n "$prev" ]; then gh run download "$prev" -R "$GITHUB_REPOSITORY" -n zwischenstand -D runs && echo "Zwischenstand von Lauf $prev geholt" || echo "Lauf $prev hat keinen Zwischenstand"; else echo "Letzter Lauf war erfolgreich, neuer Lauf"; fi
+          if [ -n "$prev" ]; then gh run download "$prev" -R "$GITHUB_REPOSITORY" -n zwischenstand -D dl && bash pipeline/unpack.sh dl runs && echo "Zwischenstand von Lauf $prev geholt" || echo "Lauf $prev hat keinen Zwischenstand"; else echo "Letzter Lauf war erfolgreich, neuer Lauf"; fi
       - name: Video bauen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -79,28 +80,35 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Bibliothek: neues Material aus Lauf ${{ github.run_id }}"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
+      # Öffentliches Repo: Artefakte sieht jeder angemeldete GitHub-Nutzer. Darum verschlüsselt (AES-256, Key im Secret VIDEO_KEY).
+      # Entpacken: bash pipeline/unpack.sh <ordner>. Ohne Key nur im privaten Repo unverschlüsselt, im öffentlichen gar nicht.
+      - name: Ergebnis verschlüsseln
+        if: always()
+        env:
+          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          shopt -s nullglob
+          mkdir -p enc
+          pack() { name=$1; shift
+            if [ -n "$VIDEO_KEY" ]; then tar czf - "$@" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:VIDEO_KEY -out "enc/$name.tar.gz.enc"
+            elif [ "$PRIVATE" = "true" ]; then tar czf "enc/$name.tar.gz" "$@"
+            else echo "::error::Secret VIDEO_KEY fehlt, im öffentlichen Repo wird $name nicht hochgeladen"; fi; }
+          files=(runs/*/final.mp4 runs/*/story.json runs/*/ranking.json runs/*/upload.md runs/*/factcheck.json video/story/gen/*.tsx out/gen-*.png data/ki-log.jsonl)
+          [ ${#files[@]} -gt 0 ] && pack video "${files[@]}"
+          [ -d runs ] && pack zwischenstand --exclude='runs/*/music' --exclude='runs/*/sfx' runs
+          ls -la enc
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: video
-          path: |
-            runs/*/final.mp4
-            runs/*/story.json
-            runs/*/ranking.json
-            runs/*/upload.md
-            runs/*/factcheck.json
-            video/story/gen/*.tsx
-            out/gen-*.png
-            data/ki-log.jsonl
+          path: enc/video.tar.gz*
+          if-no-files-found: ignore
           retention-days: 14
-      # Alles Zwischengespeicherte (Story, Faktencheck, Stimme pro Satz, Render), damit ein neuer Lauf nach einem Fehler weitermacht
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: zwischenstand
-          path: |
-            runs/
-            !runs/*/music
-            !runs/*/sfx
+          path: enc/zwischenstand.tar.gz*
           if-no-files-found: ignore
           retention-days: 7
