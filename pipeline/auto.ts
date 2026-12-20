@@ -1,5 +1,6 @@
 // Ganzer Lauf ohne Claude: Idee → (eine neue Requisite) → Story mit Faktencheck → Stimme → Video.
-// npx tsx pipeline/auto.ts ["Thema"] [--neu]   (ohne Thema: nächste Ideenkarte aus docs/IDEEN.md, die noch nicht unter „Erledigt" steht)
+// npx tsx pipeline/auto.ts ["Thema"] [--neu]   (ohne Thema: nächster offene Tag der Plan-Tabelle in docs/IDEEN.md, sonst nächste Ideenkarte)
+// npx tsx pipeline/auto.ts --date 22.12. --slot 2   (Nachtlauf: zweiter Plan-Eintrag dieses Tages; schreibt runs/<id>/slot.json mit Sendezeit)
 // Zwischenstand: Ein unfertiger Lauf (runs/<id>/auto.json ohne final.mp4) wird fortgesetzt, statt neu anzufangen. --neu erzwingt einen neuen.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,8 +10,10 @@ import { GEN } from "../video/story/gen/index.ts";
 
 type State = { topic: string; prop?: { kind: string; brief: string } | null; propDone?: boolean };
 const argv = process.argv.slice(2);
+const opt = (k: string) => { const i = argv.indexOf(k); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
+const slotDate = opt("--date"), slotNo = Number(opt("--slot") ?? 0);
 const want = argv.filter((a) => !a.startsWith("--")).join(" ").trim();
-const open = argv.includes("--neu") || !existsSync("runs") ? undefined : readdirSync("runs").sort().reverse()
+const open = argv.includes("--neu") || slotDate || !existsSync("runs") ? undefined : readdirSync("runs").sort().reverse()
   .filter((d) => existsSync(`runs/${d}/auto.json`) && !existsSync(`runs/${d}/final.mp4`))
   .map((d) => ({ dir: `runs/${d}`, s: JSON.parse(readFileSync(`runs/${d}/auto.json`, "utf8")) as State }))
   .find((o) => !want || o.s.topic === want);
@@ -25,9 +28,32 @@ if (!topic) {
   const md = readFileSync("docs/IDEEN.md", "utf8");
   const done = md.slice(md.indexOf("## Erledigt")).toLowerCase();
   const cards = [...md.matchAll(/^### \d+\. (.+?) \((\d{4})[^\n]*\n[\s\S]*?\*\*Thema:\*\* `([^`]+)`/gm)];
-  const next = cards.find(([, film]) => !done.includes(`: ${film.toLowerCase()}`) && !done.includes(`${film.toLowerCase()} (`));
-  if (!next) throw new Error("Keine offene Ideenkarte in docs/IDEEN.md.");
-  topic = next[3];
+  // Zuerst der Plan (Freigabe-Seite, ofix 18.12.): nächster Tag ab heute, dessen Film noch kein Video hat (stories/auto = schon gebaut)
+  const norm = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
+  const made = new Set(existsSync("stories/auto") ? readdirSync("stories/auto").filter((f) => f.endsWith(".json"))
+    .map((f) => norm(JSON.parse(readFileSync(`stories/auto/${f}`, "utf8")).movie ?? "")) : []);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const day = (d: string) => { const [dd, mm] = d.split(".").map(Number), x = new Date(today.getFullYear(), mm - 1, dd); if (+today - +x > 180 * 864e5) x.setFullYear(x.getFullYear() + 1); return x; };
+  // Zeilen | Datum | Zeit | Film | Warum jetzt | (Spalte Zeit darf fehlen)
+  const rows = md.split(/\r?\n/).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
+    .filter((c) => (c.length === 3 || c.length === 4) && /^\d\d\.\d\d\.$/.test(c[0]))
+    .map((c) => c.length === 4 ? { date: c[0], time: c[1], film: c[2] } : { date: c[0], time: "", film: c[1] });
+  let film: string | undefined;
+  if (slotDate) {
+    // Nachtlauf: Slot n = n-ter Eintrag des Tages (nach Zeit); Sendezeit aus dem Plan, sonst config/schedule.json
+    const cfg = JSON.parse(readFileSync("config/schedule.json", "utf8")) as { zeitzone: string; zeiten: string[] };
+    const row = rows.filter((r) => r.date === slotDate).sort((a, b) => a.time.localeCompare(b.time))[slotNo - 1];
+    if (!row) throw new Error(`Kein Plan-Eintrag Nr. ${slotNo} für den ${slotDate} in docs/IDEEN.md.`);
+    film = row.film;
+    const time = row.time || cfg.zeiten[slotNo - 1], d = day(slotDate), iso = `${d.getFullYear()}-${slotDate.slice(3, 5)}-${slotDate.slice(0, 2)}T${time}:00`;
+    const off = new Intl.DateTimeFormat("en", { timeZone: cfg.zeitzone, timeZoneName: "longOffset" }).formatToParts(new Date(`${iso}Z`)).find((p) => p.type === "timeZoneName")!.value.replace("GMT", "") || "+00:00";
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(`${dir}/slot.json`, JSON.stringify({ date: slotDate, time, slot: slotNo, publishAt: new Date(iso + off).toISOString() }, null, 2));
+  } else film = rows.find((r) => day(r.date) >= today && !made.has(norm(r.film)) && !done.includes(r.film.toLowerCase()))?.film;
+  const card = film ? cards.find(([, f]) => norm(f) === norm(film)) : cards.find(([, f]) => !done.includes(`: ${f.toLowerCase()}`) && !done.includes(`${f.toLowerCase()} (`));
+  if (!film && !card) throw new Error("Kein offener Tag im Plan und keine offene Ideenkarte in docs/IDEEN.md.");
+  topic = card ? card[3] : `${film}: the most surprising true story behind the movie`;
+  if (film) console.log(`   Aus dem Plan: ${film}`);
 }
 st.topic = topic; save();
 console.log(`1/3 Konzept: ${topic}`);

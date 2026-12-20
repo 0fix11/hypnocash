@@ -1,6 +1,9 @@
 # Video bauen in der Cloud (GitHub Actions), ohne Upload.
-# Start: GitHub > Actions > "Video bauen" > Run workflow. Ergebnis: Artefakt "video" (final.mp4, upload.md, story.json).
+# Start: GitHub > Actions > "Video bauen" > Run workflow. Ergebnis: Release review-<lauf> für die Freigabe-Seite (docs/FREIGABE-SEITE.md)
+# und Artefakt "video". Mit "revise" (startet die Freigabe-Seite) setzt Gemini die Notizen in eine fertige Story um und rendert neu.
+# Mit "date" + "slot" (startet der Nachtlauf, nightly.yml) baut er den Plan-Eintrag dieses Tages und gibt die Sendezeit mit.
 name: Video bauen
+run-name: ${{ inputs.revise && format('Überarbeiten {0}', inputs.revise) || inputs.slot && format('Video {0} Slot {1}', inputs.date, inputs.slot) || 'Video bauen' }}
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +17,18 @@ on:
         description: "Neu anfangen (sonst setzt ein Lauf nach einem abgebrochenen dessen Zwischenstand fort)"
         type: boolean
         default: false
+      revise:
+        description: "Nur Freigabe-Seite: Release, das überarbeitet wird (review-<lauf>)"
+        required: false
+      notes:
+        description: "Nur Freigabe-Seite: Notizen als JSON"
+        required: false
+      date:
+        description: "Nur Nachtlauf: Sendetag TT.MM."
+        required: false
+      slot:
+        description: "Nur Nachtlauf: Nummer der Sendezeit (1, 2, …) aus config/schedule.json"
+        required: false
 
 permissions:
   contents: write # Bibliothek (Requisiten, Lektionen, Storys) ins Repo zurückspeichern
@@ -48,7 +63,7 @@ jobs:
       - run: npm ci
       # Zwischenstände: Ist der letzte Lauf abgebrochen, macht dieser dort weiter (Story, fertige Sätze, Render bleiben)
       - name: Zwischenstand holen
-        if: ${{ !inputs.neu && !inputs.story }}
+        if: ${{ !inputs.neu && !inputs.story && !inputs.revise && !inputs.slot }}
         env:
           GH_TOKEN: ${{ github.token }}
           VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
@@ -66,8 +81,47 @@ jobs:
           STORY: ${{ inputs.story }}
           TOPIC: ${{ inputs.topic }}
           NEU: ${{ inputs.neu }}
+          REVISE: ${{ inputs.revise }}
+          NOTES: ${{ inputs.notes }}
+          DATE: ${{ inputs.date }}
+          SLOT: ${{ inputs.slot }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
         run: |
-          if [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC" $([ "$NEU" = "true" ] && echo --neu); fi
+          if [ -n "$REVISE" ]; then
+            d="runs/rev-${{ github.run_id }}"
+            gh release download "$REVISE" -p story.json.enc -D quelle && bash pipeline/seal.sh dec quelle/story.json.enc quelle/story.json
+            npx tsx pipeline/revise.ts quelle/story.json "$d"
+            if [ -f "$d/story.json" ]; then npm run story -- --run "$d"; fi
+          elif [ -n "$SLOT" ]; then npx tsx pipeline/auto.ts --date "$DATE" --slot "$SLOT"
+          elif [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC" $([ "$NEU" = "true" ] && echo --neu); fi
+      # Freigabe-Seite: neues Video als Release (Dateien verschlüsselt, Repo ist öffentlich); bei einer Überarbeitung ersetzt es die alte Fassung.
+      # Sendezeit: aus runs/<id>/slot.json (Nachtlauf), bei einer Überarbeitung von der alten Fassung.
+      - name: Zur Freigabe-Seite
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISE: ${{ inputs.revise }}
+          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
+        run: |
+          tag="review-${{ github.run_id }}"
+          if [ -n "$REVISE" ]; then d="runs/rev-${{ github.run_id }}"; else d=$(dirname "$(ls -t runs/*/final.mp4 | head -1)"); fi
+          x=$(cat "$d/revise.json" 2>/dev/null || echo '{}')
+          if [ -n "$REVISE" ] && [ ! -f "$d/final.mp4" ]; then
+            echo "Nichts über die Story lösbar: alte Fassung bekommt das Schild „braucht Claude“"
+            gh release view "$REVISE" --json body -q .body | jq --argjson x "$x" '. + {needsClaude: $x.needsClaude}' > old.json
+            gh release edit "$REVISE" --notes-file old.json
+            exit 0
+          fi
+          if [ -n "$REVISE" ]; then sl=$(gh release view "$REVISE" --json body -q .body | jq -c '{date, time, slot, publishAt} | with_entries(select(.value != null))'); else sl=$(cat "$d/slot.json" 2>/dev/null || echo '{}'); fi
+          jq -n --slurpfile s "$d/story.json" --slurpfile r "$d/ranking.json" --arg rev "$REVISE" --argjson x "$x" --argjson sl "$sl" \
+            '{movie: $s[0].movie, year: $s[0].year, lang: ($s[0].lang // "en"), title: $r[0].youtube.title, description: $r[0].youtube.description, tags: $r[0].youtube.tags, sources: $r[0].sources}
+             + $sl + (if $rev == "" then {} else {revisionOf: $rev} end) + $x' > body.json
+          mkdir -p rel && for f in final.mp4 story.json ranking.json; do bash pipeline/seal.sh enc "$d/$f" "rel/$f.enc"; done
+          gh release create "$tag" rel/final.mp4.enc rel/story.json.enc rel/ranking.json.enc --prerelease --title "$(jq -r .movie body.json): $(jq -r .title body.json)" --notes-file body.json
+          if [ -n "$REVISE" ]; then
+            gh release view "$REVISE" --json body -q .body | jq --arg n "$tag" '. + {replacedBy: $n}' > old.json
+            gh release edit "$REVISE" --notes-file old.json
+          fi
       # Wachsende Bibliothek: bestandene Requisiten, gelernte Regeln und fertige Storys ins Repo, damit jeder spätere Lauf sie kennt
       - name: Bibliothek speichern
         if: always()
@@ -108,7 +162,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: zwischenstand
+          name: zwischenstand${{ inputs.slot && format('-slot{0}', inputs.slot) || '' }} # Nachtläufe getrennt, damit kein Handlauf sie fortsetzt
           path: enc/zwischenstand.tar.gz*
           if-no-files-found: ignore
           retention-days: 7

@@ -1,0 +1,30 @@
+# Nachtlauf: jede Nacht um 0:00 (Zeitzone aus config/schedule.json) die Videos für morgen bauen, eins pro Sendezeit,
+# Film laut Plan-Tabelle in docs/IDEEN.md. Startet dafür "Video bauen" einmal pro Slot; fertige Videos landen auf der Freigabe-Seite.
+# GitHub-Cron läuft in UTC: 22:00 (Sommerzeit) und 23:00 (Winterzeit), der Lauf prüft, welcher gerade Mitternacht ist.
+name: Nachtlauf
+on:
+  schedule:
+    - cron: "0 22 * * *"
+    - cron: "0 23 * * *"
+  workflow_dispatch: # von Hand: sofort die Videos für morgen starten
+
+permissions:
+  actions: write # "Video bauen" starten
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          export TZ=$(jq -r .zeitzone config/schedule.json)
+          off=$(date +%z)
+          if [ -n "$CRON" ] && [ "$CRON" != "0 $(( (24 - 10#${off:1:2}) % 24 )) * * *" ]; then echo "In $TZ ist gerade nicht Mitternacht"; exit 0; fi
+          d=$(date -d tomorrow +%d.%m.)
+          for s in $(seq 1 "$(jq '.zeiten | length' config/schedule.json)"); do
+            gh workflow run video.yml -f date="$d" -f slot="$s" && echo "Gestartet: $d Slot $s"
+          done

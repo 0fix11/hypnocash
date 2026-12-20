@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Freigabe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2333">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Farben aus Tims Kanalbild: Popcorn-Gelb, Sakko-Rot, Barett-Blau */
+  :root {
+    --stage:#1f2333; --stage-2:#2a2f44; --stage-line:#3a4058;
+    --paper:#ffffff; --canvas:#eceef3; --line:#dfe2ea; --ink:#1f2333; --muted:#666b7d; --faint:#9a9fb0;
+    --pop:#f5b323; --pop-soft:#fff4d9; --red:#b3261e; --red-soft:#fbe9e7; --go:#1e7a4f; --go-soft:#e3f3ea;
+    --display:"Bricolage Grotesque", system-ui, sans-serif; --body:"Figtree", system-ui, sans-serif;
+    --r-s:6px; --r-m:10px; --r-l:16px;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:15px/1.5 var(--body); color:var(--ink); background:var(--canvas); display:grid; grid-template-columns:288px 1fr; overflow:hidden; }
+  button, input, textarea, select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:2px solid var(--pop); outline-offset:2px; }
+  h1, h2, h3 { font-family:var(--display); font-weight:700; letter-spacing:-.01em; margin:0; }
+  a { color:inherit; }
+
+  /* Linke Leiste */
+  .rail { background:var(--paper); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .brand { display:flex; gap:12px; align-items:center; padding:18px 18px 14px; }
+  .brand img { width:44px; height:44px; border-radius:50%; background:var(--pop); flex:none; }
+  .brand strong { display:block; font-family:var(--display); font-size:16px; line-height:1.2; }
+  .brand span { color:var(--muted); font-size:13px; }
+  .brand select { border:0; background:none; padding:0; font-family:var(--display); font-weight:700; font-size:16px; max-width:180px; }
+  .nav { display:flex; flex-direction:column; gap:2px; padding:4px 10px 12px; border-bottom:1px solid var(--line); }
+  .nav button { display:flex; justify-content:space-between; align-items:center; gap:8px; border:0; background:none; padding:9px 10px; border-radius:var(--r-s); text-align:left; font-weight:500; color:var(--muted); }
+  .nav button:hover { background:var(--canvas); color:var(--ink); }
+  .nav button[aria-current="true"] { background:var(--ink); color:#fff; }
+  .count { min-width:22px; padding:0 7px; border-radius:99px; background:var(--pop); color:var(--ink); font-size:12px; font-weight:600; text-align:center; }
+  .runline { display:flex; gap:8px; align-items:center; margin:10px 10px 0; padding:8px 10px; border-radius:var(--r-s); font-size:13px; text-decoration:none; background:var(--pop-soft); color:#7a5300; }
+  .runline.bad { background:var(--red-soft); color:var(--red); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--pop); flex:none; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  .queue { flex:1; overflow:auto; padding:8px 10px 12px; }
+  .qhead { font-size:13px; color:var(--muted); font-weight:600; padding:12px 8px 6px; display:flex; justify-content:space-between; }
+  .qitem { width:100%; display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:start; border:0; background:none; padding:8px; border-radius:var(--r-m); text-align:left; }
+  .qitem:hover { background:var(--canvas); }
+  .qitem[aria-current="true"] { background:var(--pop-soft); box-shadow:inset 3px 0 0 var(--pop); }
+  .qitem video { width:44px; aspect-ratio:9/16; border-radius:var(--r-s); background:var(--stage); object-fit:cover; pointer-events:none; }
+  .qitem b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:600; font-size:14px; line-height:1.3; }
+  .qitem small { color:var(--muted); font-size:12px; display:block; margin-top:3px; }
+  .qitem small em { font-style:normal; font-weight:600; color:var(--red); }
+  .qempty { color:var(--muted); font-size:14px; padding:16px 8px; }
+  .foot { border-top:1px solid var(--line); padding:12px 18px; font-size:12px; color:var(--muted); }
+  .keys { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; margin-bottom:10px; }
+  kbd { font:600 11px var(--body); background:var(--canvas); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; color:var(--ink); justify-self:start; }
+
+  /* Freigabe: Bühne + Inspektor */
+  .review { display:grid; grid-template-columns:1fr 420px; min-height:0; height:100vh; }
+  .stage { background:var(--stage); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:28px; min-height:0; position:relative; }
+  .phone { position:relative; height:min(72vh, 760px); aspect-ratio:9/16; border-radius:28px; padding:8px; background:#0e1019; box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 1px var(--stage-line); }
+  .phone video { width:100%; height:100%; border-radius:21px; display:block; background:#000; object-fit:cover; cursor:pointer; }
+  .bigplay { position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; border:0; background:rgba(245,179,35,.95); display:grid; place-items:center; transition:opacity .15s, transform .15s; }
+  .bigplay svg { margin-left:4px; }
+  .playing .bigplay { opacity:0; transform:scale(.9); pointer-events:none; }
+  .transport { width:min(560px, 100%); display:grid; grid-template-columns:36px auto 1fr auto 36px; gap:12px; align-items:center; color:#cfd3e2; font-size:13px; font-variant-numeric:tabular-nums; }
+  .transport button { width:36px; height:36px; border-radius:50%; border:0; background:var(--stage-2); color:#fff; display:grid; place-items:center; }
+  .transport button:hover { background:var(--stage-line); }
+  .track { position:relative; height:28px; cursor:pointer; touch-action:none; }
+  .track::before { content:""; position:absolute; left:0; right:0; top:12px; height:4px; border-radius:2px; background:var(--stage-line); }
+  .fill { position:absolute; left:0; top:12px; height:4px; border-radius:2px; background:var(--pop); }
+  .knob { position:absolute; top:7px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fff; }
+  .transport .mark { position:absolute; top:0; width:12px; height:12px; margin-left:-6px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--red); border:2px solid var(--stage); padding:0; }
+  .transport .mark:hover { transform:rotate(-45deg) scale(1.3); }
+  .stage-empty { color:#cfd3e2; text-align:center; max-width:380px; }
+  .stage-empty h2 { color:#fff; font-size:28px; margin:16px 0 8px; }
+  .stage-empty img { width:120px; border-radius:50%; }
+
+  .insp { background:var(--paper); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .insp-body { flex:1; overflow:auto; padding:24px 24px 16px; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:2px 9px; border-radius:99px; background:var(--canvas); color:var(--muted); }
+  .pill.pop { background:var(--pop-soft); color:#7a5300; }
+  .pill.go { background:var(--go-soft); color:var(--go); }
+  .pill.red { background:var(--red-soft); color:var(--red); }
+  .pill.ink { background:var(--ink); color:#fff; }
+  .insp h1 { font-size:24px; line-height:1.2; margin-bottom:12px; }
+  .desc { color:var(--muted); font-size:14px; }
+  .desc p { margin:0 0 8px; }
+  details summary { cursor:pointer; color:var(--ink); font-weight:600; font-size:14px; padding:4px 0; }
+  details ul { padding-left:18px; margin:6px 0; font-size:13px; color:var(--muted); word-break:break-word; }
+  .banner { background:var(--pop-soft); border-radius:var(--r-m); padding:12px 14px; font-size:14px; margin:4px 0 16px; }
+  .banner.bad { background:var(--red-soft); color:var(--red); }
+  .banner.done { background:var(--go-soft); color:var(--go); }
+  .banner ul { margin:6px 0 0; padding-left:18px; }
+  .banner a { font-weight:600; }
+  .sec { margin-top:22px; }
+  .sec h2 { font-size:17px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:baseline; }
+  .sec h2 small { font:500 13px var(--body); color:var(--muted); }
+  .note { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:start; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .tc { border:0; background:var(--red-soft); color:var(--red); font-weight:600; font-size:12px; border-radius:var(--r-s); padding:2px 7px; font-variant-numeric:tabular-nums; }
+  .tc.none { background:var(--canvas); color:var(--muted); cursor:default; }
+  .del { border:0; background:none; color:var(--faint); padding:0 4px; font-size:18px; line-height:1; }
+  .del:hover { color:var(--red); }
+  .composer { margin-top:12px; border:1px solid var(--line); border-radius:var(--r-m); background:var(--paper); }
+  .composer:focus-within { border-color:var(--ink); }
+  .composer textarea { display:block; width:100%; border:0; resize:none; min-height:64px; padding:10px 12px 4px; background:none; outline:none; }
+  .composer-bar { display:flex; justify-content:space-between; align-items:center; padding:6px 8px 8px 12px; }
+  .stamp { display:flex; gap:6px; align-items:center; font-size:13px; color:var(--muted); cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { border:1px solid var(--line); background:var(--paper); border-radius:99px; padding:3px 10px; font-size:13px; color:var(--muted); }
+  .chip:hover { border-color:var(--ink); color:var(--ink); }
+
+  .actions { border-top:1px solid var(--line); padding:16px 24px 20px; display:grid; gap:10px; background:var(--paper); }
+  .actions:empty { display:none; }
+  .when { display:flex; gap:8px; }
+  .when label { flex:1; display:grid; gap:4px; font-size:12px; color:var(--muted); font-weight:600; }
+  .when input, .when select { border:1px solid var(--line); border-radius:var(--r-s); padding:8px 10px; background:var(--paper); font-weight:500; min-width:0; }
+  .btn { border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:var(--r-m); padding:10px 14px; font-weight:600; display:inline-flex; gap:8px; align-items:center; justify-content:center; text-decoration:none; }
+  .btn:hover { border-color:var(--ink); }
+  .btn kbd { opacity:.7; }
+  .btn.go { background:var(--go); border-color:var(--go); color:#fff; }
+  .btn.go:hover { background:#17643f; }
+  .btn.go kbd { background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.25); color:#fff; }
+  .btn.ink { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .btn.quiet { border-color:transparent; color:var(--muted); }
+  .btn.quiet:hover { color:var(--red); border-color:transparent; }
+  .btn:disabled { opacity:.55; cursor:not-allowed; }
+  .row2 { display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .confirm { background:var(--go-soft); border-radius:var(--r-m); padding:12px 14px; font-size:14px; display:grid; gap:10px; }
+  .confirm.bad { background:var(--red-soft); }
+  .err { color:var(--red); font-size:13px; }
+  .err:empty { display:none; }
+
+  /* Seiten Statistik, Analyst und Plan */
+  .page { height:100vh; overflow:auto; padding:36px 48px 60px; }
+  .page-inner { max-width:1040px; margin:0 auto; }
+  .page-head { display:flex; gap:18px; align-items:center; margin-bottom:28px; }
+  .page-head img { width:64px; height:64px; border-radius:50%; }
+  .page-head h1 { font-size:32px; line-height:1.1; }
+  .page-head p { margin:4px 0 0; color:var(--muted); }
+  .strip { display:grid; grid-template-columns:repeat(5, 1fr); background:var(--paper); border-radius:var(--r-l); border:1px solid var(--line); margin-bottom:28px; }
+  .strip div { padding:18px 20px; border-left:1px solid var(--line); }
+  .strip div:first-child { border-left:0; }
+  .strip b { display:block; font:700 28px/1.1 var(--display); font-variant-numeric:tabular-nums; }
+  .strip span { font-size:13px; color:var(--muted); }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--r-l); padding:22px 24px; margin-bottom:24px; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; }
+  .panel-head h2 { font-size:20px; }
+  .seg { display:inline-flex; background:var(--canvas); border-radius:var(--r-s); padding:3px; }
+  .seg button { border:0; background:none; padding:5px 12px; border-radius:4px; font-size:13px; font-weight:600; color:var(--muted); }
+  .seg button[aria-pressed="true"] { background:var(--paper); color:var(--ink); box-shadow:0 1px 2px rgba(31,35,51,.12); }
+  .vrow { display:grid; grid-template-columns:28px 54px 1fr 220px; gap:16px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  .vrow:first-of-type { border-top:0; }
+  .rank { font:700 18px var(--display); color:var(--faint); text-align:right; }
+  .vrow img, .soon img { width:54px; aspect-ratio:9/16; object-fit:cover; border-radius:var(--r-s); background:var(--canvas); }
+  .vrow a { font-weight:600; text-decoration:none; }
+  .vrow a:hover { text-decoration:underline; }
+  .sub { font-size:13px; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap; margin-top:2px; }
+  .meter { display:grid; gap:4px; font-size:13px; }
+  .meter b { font:700 18px var(--display); font-variant-numeric:tabular-nums; }
+  .meter .barbg { height:8px; background:var(--canvas); border-radius:4px; overflow:hidden; }
+  .meter .bar { height:100%; background:var(--pop); border-radius:4px; }
+  .meter .bar.low { background:var(--faint); }
+  .soon { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  .soon:first-of-type { border-top:0; }
+  .callout { background:var(--red-soft); color:var(--red); border-radius:var(--r-m); padding:14px 16px; }
+
+  .week { margin-bottom:28px; }
+  .week h2 { font-size:15px; color:var(--muted); font-family:var(--body); font-weight:600; margin:0 0 8px 4px; }
+  .day { display:grid; grid-template-columns:72px 1fr auto; gap:18px; align-items:start; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-m); padding:14px 18px; margin-bottom:8px; }
+  .day.past { opacity:.6; }
+  .day.today { border-color:var(--pop); box-shadow:inset 4px 0 0 var(--pop); }
+  .date b { display:block; font:700 26px/1 var(--display); }
+  .date span { font-size:13px; color:var(--muted); }
+  .day h3 { font-size:18px; }
+  .day .why { color:var(--muted); font-size:14px; }
+  .day .side { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+  .pedit { display:grid; grid-template-columns:96px 80px 1fr; gap:10px 12px; background:var(--paper); border:1px solid var(--ink); border-radius:var(--r-m); padding:14px 18px; margin-bottom:8px; }
+  .pedit label { display:grid; gap:4px; font-size:12px; font-weight:600; color:var(--muted); }
+  .pedit input { border:1px solid var(--line); border-radius:var(--r-s); padding:8px 10px; font-weight:500; color:var(--ink); min-width:0; }
+  .pedit .wide { grid-column:1 / -1; }
+  .pedit .bar { grid-column:1 / -1; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pedit .bar .btn.quiet:last-child { margin-left:auto; }
+  .linkbtn { border:0; background:none; padding:0; color:var(--muted); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .linkbtn:hover { color:var(--ink); }
+
+  /* Analyst */
+  .lead { font:500 17px/1.5 var(--display); margin:0 0 18px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two h3 { font:600 14px var(--body); color:var(--muted); margin:0 0 8px; }
+  .two ul { margin:0; padding-left:18px; } .two li { margin-bottom:6px; }
+  .two .ok li::marker { color:var(--go); } .two .bad li::marker { color:var(--red); }
+  .test { margin-top:18px; background:var(--pop-soft); border-radius:var(--r-m); padding:12px 16px; }
+  .depts { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }
+  .dept { border:1px solid var(--line); border-radius:var(--r-m); padding:14px 16px; }
+  .dept h3 { font:700 16px var(--display); display:flex; justify-content:space-between; align-items:center; margin:0 0 8px; }
+  .fb { padding:8px 0; border-top:1px solid var(--line); } .fb:first-of-type { border-top:0; }
+  .fb p { margin:4px 0 0; } .fb small { color:var(--muted); display:block; margin-top:2px; }
+  .arow { display:grid; grid-template-columns:54px 1fr 300px; gap:16px; align-items:start; padding:14px 0; border-top:1px solid var(--line); }
+  .arow:first-of-type { border-top:0; }
+  .arow img { width:54px; aspect-ratio:9/16; object-fit:cover; border-radius:var(--r-s); background:var(--canvas); }
+  .arow a { font-weight:600; text-decoration:none; } .arow a:hover { text-decoration:underline; }
+  .arow p { margin:6px 0 0; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px 10px; font-size:12px; color:var(--muted); }
+  .kpis b { display:block; font:700 17px var(--display); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .ret { grid-column:1 / -1; } .ret svg { width:100%; height:44px; display:block; }
+
+  .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%, 20px); opacity:0; background:var(--ink); color:#fff; padding:12px 16px; border-radius:var(--r-m); display:flex; gap:16px; align-items:center; box-shadow:0 12px 30px rgba(31,35,51,.3); transition:.2s; pointer-events:none; z-index:10; max-width:90vw; }
+  .toast.show { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+  .toast button { border:0; background:none; color:var(--pop); font-weight:600; }
+  .loading { display:grid; place-items:center; height:100vh; color:var(--muted); padding:24px; text-align:center; }
+
+  @media (max-width:1180px) {
+    .review { grid-template-columns:1fr 360px; } .strip { grid-template-columns:repeat(3, 1fr); } .strip div:nth-child(4) { border-left:0; }
+    .vrow { grid-template-columns:28px 54px 1fr 150px; } .arow { grid-template-columns:54px 1fr 220px; }
+  }
+  /* Handy: alles untereinander, Warteschlange als Streifen zum Wischen */
+  @media (max-width:900px) {
+    body { display:block; overflow:auto; height:auto; }
+    .rail { border-right:0; border-bottom:1px solid var(--line); }
+    .brand { padding:12px 14px 6px; } .brand img { width:36px; height:36px; }
+    .nav { flex-direction:row; overflow-x:auto; padding:4px 10px 10px; border-bottom:0; }
+    .nav button { flex:none; }
+    .runline { margin:0 10px 8px; }
+    .queue { display:flex; gap:8px; overflow-x:auto; padding:0 10px 12px; flex:none; }
+    .qhead, .foot .keys { display:none; }
+    .qitem { flex:0 0 240px; background:var(--canvas); }
+    .qempty { padding:4px 4px 8px; }
+    .foot { display:none; }
+    .review { display:block; height:auto; }
+    .stage { padding:14px 12px 16px; gap:12px; }
+    .phone { height:min(68vh, 640px); border-radius:22px; padding:6px; } .phone video { border-radius:17px; }
+    .transport { width:100%; }
+    .insp { border-left:0; }
+    .insp-body { overflow:visible; padding:18px 16px 8px; }
+    .actions { padding:14px 16px calc(18px + env(safe-area-inset-bottom)); }
+    .page { height:auto; padding:22px 14px 48px; }
+    .page-head img { width:48px; height:48px; } .page-head h1 { font-size:26px; }
+    .strip { grid-template-columns:repeat(2, 1fr); } .strip div { border-left:0; border-top:1px solid var(--line); padding:14px 16px; } .strip div:nth-child(-n+2) { border-top:0; }
+    .panel { padding:16px; }
+    .vrow { grid-template-columns:54px 1fr; } .vrow .rank { display:none; } .vrow .meter { grid-column:1 / -1; }
+    .two { grid-template-columns:1fr; } .arow { grid-template-columns:54px 1fr; } .arow .kpis { grid-column:1 / -1; }
+    .day { grid-template-columns:52px 1fr; gap:12px; padding:12px 14px; } .day .side { grid-column:1 / -1; flex-direction:row; flex-wrap:wrap; align-items:center; }
+    .pedit { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<aside class="rail" id="rail"></aside>
+<main id="main"><div class="loading">Lade Videos …</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const A = { S:null, view:"review", sel:null, acct:null, sort:"views", armed:null, stageId:null, edit:null };
+const ICON = {
+  play:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+  pause:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>',
+  big:'<svg width="28" height="28" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#1f2333"/></svg>',
+  sound:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 010 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
+  mute:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.5"/></svg>',
+};
+const CHIPS = ["Musik zu laut", "Stimme undeutlich", "Hook packt nicht", "Untertitel schwer lesbar", "Schnitt zu langsam", "Requisite kaum zu sehen", "Fakt prüfen"];
+
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+const num = (n) => (n ?? 0).toLocaleString("de-AT");
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const when = (d) => new Date(d).toLocaleString("de-AT", { weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+const clean = (t) => String(t ?? "").replace(/ ?#shorts/i, "");
+const norm = (s) => String(s ?? "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
+const pad = (n) => String(n).padStart(2, "0");
+const local = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function ago(d) {
+  const m = Math.round((Date.now() - new Date(d)) / 6e4);
+  if (m < 60) return `vor ${Math.max(m, 1)} Min.`;
+  if (m < 1440) return `vor ${Math.round(m / 60)} Std.`;
+  const t = Math.round(m / 1440); return t === 1 ? "gestern" : `vor ${t} Tagen`;
+}
+function until(d) {
+  const h = Math.round((new Date(d) - Date.now()) / 36e5);
+  return h < 24 ? `in ${Math.max(h, 1)} Std.` : `in ${Math.round(h / 24)} Tagen`;
+}
+const q = () => `a=${encodeURIComponent(A.acct ?? "")}`;
+const post = (url, data) => fetch(`${url}?${q()}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(data) })
+  .then(async (r) => { if (r.status === 401) location.reload(); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error ?? `Fehler ${r.status}`); return j; });
+
+let toastTimer;
+function toast(msg, action) {
+  const t = document.getElementById("toast");
+  t.replaceChildren($(`<span>${esc(msg)}</span>`));
+  if (action) { const b = $(`<button>${esc(action.label)}</button>`); b.onclick = () => { t.classList.remove("show"); action.run(); }; t.append(b); }
+  t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 6000);
+}
+
+// ---------- Daten ----------
+async function load() {
+  try {
+    const r = await fetch(`/api/state?${q()}`);
+    if (r.status === 401) return location.reload();
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    A.S = j; A.acct ??= j.accounts[0].id;
+    draw();
+  } catch (e) {
+    if (A.S) return toast(`Neu laden ging nicht: ${e.message}`);
+    const m = $(`<div class="loading"><div><p>Die Daten von GitHub kamen nicht an: ${esc(e.message)}</p><button class="btn">Nochmal versuchen</button></div></div>`);
+    m.querySelector("button").onclick = load;
+    document.getElementById("main").replaceChildren(m);
+  }
+}
+const acct = () => A.S.accounts.find((a) => a.id === A.acct) ?? A.S.accounts[0];
+const rv = (it) => it.rv ?? {};
+const src = (it) => `/video/${it.video}?${q()}`;
+
+// Lauf auf GitHub zur letzten Aktion (Namen: "Überarbeiten <tag>", "upload <tag>", "schedule <tag>", "stop <tag>")
+function job(it) {
+  const at = Date.parse(rv(it).statusAt ?? 0);
+  const run = A.S.runs.find((r) => r.name.split(" ").includes(it.tag) && Date.parse(r.created) >= at - 6e4);
+  if (!run) return { state:Date.now() - at < 5 * 6e4 ? "busy" : "done" };
+  return { run, state:run.status !== "completed" ? "busy" : run.conclusion === "success" ? "done" : "failed" };
+}
+function phase(it) {
+  const st = rv(it).status;
+  if (it.replacedBy || st === "rejected") return "gone";
+  if (it.youtube) return Date.parse(it.youtube.publishAt) < Date.now() ? "gone" : "scheduled";
+  if (st === "approving") return { busy:"uploading", failed:"failed", done:"failed" }[job(it).state];
+  if (st === "changes") return { busy:"revising", failed:"failed", done:"claude" }[job(it).state];
+  return "new";
+}
+const GROUPS = [["new", "Neu für dich"], ["claude", "Braucht Claude"], ["busy", "Läuft auf GitHub"], ["scheduled", "Geplant"]];
+const groupOf = (it) => ({ failed:"new", revising:"busy", uploading:"busy" })[phase(it)] ?? phase(it);
+const groups = () => GROUPS.map(([k, label]) => [label, A.S.items.filter((it) => groupOf(it) === k).sort((x, y) => Date.parse(y.created) - Date.parse(x.created))]).filter(([, l]) => l.length);
+const ordered = () => groups().flatMap(([, l]) => l);
+const waiting = () => A.S.items.filter((it) => groupOf(it) === "new");
+
+function planDate(p) {
+  const [d, m] = p.date.split(".").map(Number), now = new Date();
+  const x = new Date(now.getFullYear(), m - 1, d);
+  if (x - now < -180 * 864e5) x.setFullYear(x.getFullYear() + 1);
+  return x;
+}
+const planFor = (it) => it.movie ? A.S.plan.find((p) => norm(p.film) === norm(it.movie)) : null;
+// Termin-Vorschlag: Sendezeit des Nachtlaufs, sonst Plan-Tag mit seiner Zeit, sonst erste Zeit aus config/schedule.json
+function suggest(it) {
+  const p = planFor(it), d = it.publishAt ? new Date(it.publishAt) : p ? planDate(p) : new Date();
+  if (!it.publishAt) { const [h, m] = (p?.time || A.S.schedule?.zeiten?.[0] || "21:00").split(":").map(Number); d.setHours(h, m, 0, 0); }
+  while (d < Date.now() + 15 * 6e4) d.setDate(d.getDate() + 1);
+  return local(d);
+}
+
+// ---------- Zeichnen ----------
+function draw() {
+  if (!A.S) return;
+  const list = ordered(), n = waiting().length;
+  if (A.view === "review" && !list.some((it) => it.tag === A.sel)) A.sel = (waiting()[0] ?? list[0])?.tag ?? null;
+  document.title = n ? `(${n}) Freigabe` : "Freigabe";
+  navigator.setAppBadge?.(n)?.catch(() => {});
+  drawRail(list);
+  if (A.view === "review") drawReview();
+  else { A.stageId = null; document.getElementById("main").replaceChildren(A.view === "stats" ? statsPage() : A.view === "analyst" ? analystPage() : planPage()); }
+}
+
+function runLine() {
+  const r = A.S.runs.find((x) => x.workflow === "Video bauen");
+  if (!r) return "";
+  if (r.status !== "completed") return `<a class="runline" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="dot"></span>${esc(r.name)} läuft, ${ago(r.created).replace("vor ", "seit ")}</a>`;
+  if (r.conclusion === "failure") return `<a class="runline bad" href="${esc(r.url)}" target="_blank" rel="noopener">Letzter Videolauf fehlgeschlagen, ${ago(r.created)}</a>`;
+  return "";
+}
+function itemLine(it) {
+  const ph = phase(it), n = rv(it).notes?.length ?? 0;
+  const st = { failed:"<em>fehlgeschlagen</em>", revising:"wird überarbeitet", uploading:"wird hochgeladen", claude:"wartet auf Claude",
+    scheduled:it.youtube?.publishAt ? `online ${when(it.youtube.publishAt)}` : "angehalten" }[ph];
+  return [st, it.movie, ph === "new" ? ago(it.created) : "", n && ph === "new" ? `${n} Notiz${n > 1 ? "en" : ""}` : ""].filter(Boolean).join(", ");
+}
+
+function drawRail(list) {
+  const rail = document.getElementById("rail"), a = acct(), many = A.S.accounts.length > 1;
+  const keep = rail.querySelector(".queue"), sx = keep?.scrollLeft ?? 0, sy = keep?.scrollTop ?? 0;
+  rail.innerHTML = `
+    <div class="brand"><img src="/icon.png" alt="">
+      <div>${many ? `<select aria-label="Kanal">${A.S.accounts.map((x) => `<option value="${x.id}" ${x.id === a.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : `<strong>${esc(a.name)}</strong>`}
+      <span>${esc(a.handle)}</span></div></div>
+    <nav class="nav">
+      <button data-v="review" aria-current="${A.view === "review"}">Freigabe ${waiting().length ? `<span class="count">${waiting().length}</span>` : ""}</button>
+      <button data-v="stats" aria-current="${A.view === "stats"}">Statistik</button>
+      <button data-v="analyst" aria-current="${A.view === "analyst"}">Analyst</button>
+      <button data-v="plan" aria-current="${A.view === "plan"}">Plan</button>
+    </nav>
+    ${runLine()}
+    <div class="queue"></div>
+    <div class="foot"><div class="keys"><kbd>J</kbd><span>nächstes Video</span><kbd>K</kbd><span>vorheriges Video</span><kbd>Leertaste</kbd><span>abspielen</span><kbd>N</kbd><span>Notiz schreiben</span><kbd>F</kbd><span>freigeben</span></div>
+      <a href="/logout">Abmelden</a></div>`;
+  rail.querySelector("select")?.addEventListener("change", (e) => { A.acct = e.target.value; A.sel = null; load(); });
+  rail.querySelectorAll(".nav button").forEach((b) => (b.onclick = () => { A.view = b.dataset.v; A.armed = null; A.edit = null; draw(); }));
+  const qe = rail.querySelector(".queue");
+  if (A.view !== "review") { qe.remove(); rail.querySelector(".keys").remove(); return; }
+  for (const [label, items] of groups()) {
+    qe.append($(`<div class="qhead"><span>${label}</span><span>${items.length}</span></div>`));
+    for (const it of items) {
+      const b = $(`<button class="qitem" aria-current="${it.tag === A.sel}">
+        <video src="${src(it)}#t=2" preload="metadata" muted playsinline></video>
+        <span><b>${esc(clean(it.title))}</b><small>${itemLine(it)}</small></span></button>`);
+      b.onclick = () => select(it.tag);
+      qe.append(b);
+    }
+  }
+  if (!list.length) qe.append($(`<p class="qempty">Keine Videos zur Freigabe.</p>`));
+  qe.scrollLeft = sx; qe.scrollTop = sy;
+}
+
+function select(tag) { if (tag === A.sel) return; A.sel = tag; A.armed = null; draw(); if (innerWidth <= 900) document.querySelector(".stage")?.scrollIntoView({ behavior:"smooth" }); }
+function step(d) { const l = ordered(), i = l.findIndex((it) => it.tag === A.sel), n = l[i + d]; if (n) { select(n.tag); document.querySelector(".qitem[aria-current=true]")?.scrollIntoView({ block:"nearest", inline:"nearest" }); } }
+
+// ---------- Freigabe ----------
+function drawReview() {
+  const main = document.getElementById("main"), it = A.S.items.find((x) => x.tag === A.sel);
+  if (!it) {
+    A.stageId = null;
+    main.replaceChildren($(`<div class="review"><div class="stage" style="grid-column:1/-1"><div class="stage-empty">
+      <img src="/icon.png" alt=""><h2>Alles gesichtet</h2>
+      <p>Sobald GitHub ein neues Video fertig hat, taucht es hier auf. Bis dahin: Wie laufen die letzten Shorts?</p>
+      <p><button class="btn" id="tostats">Statistik ansehen</button></p></div></div></div>`));
+    main.querySelector("#tostats").onclick = () => { A.view = "stats"; draw(); };
+    return;
+  }
+  if (A.stageId !== it.tag || !main.querySelector(".review .insp")) {
+    main.replaceChildren($(`<div class="review"><section class="stage"></section><section class="insp"></section></div>`));
+    buildStage(it);
+  }
+  drawInspector(it);
+}
+
+function buildStage(it) {
+  A.stageId = it.tag;
+  const st = document.querySelector(".stage");
+  st.innerHTML = `
+    <div class="phone"><video src="${src(it)}" preload="auto" playsinline></video><button class="bigplay" aria-label="Abspielen">${ICON.big}</button></div>
+    <div class="transport">
+      <button class="pp" aria-label="Abspielen">${ICON.play}</button>
+      <span class="cur">0:00</span>
+      <div class="track" role="slider" aria-label="Position im Video" tabindex="0"><div class="fill"></div><div class="knob"></div><div class="marks"></div></div>
+      <span class="dur">0:00</span>
+      <button class="mu" aria-label="Ton aus">${ICON.sound}</button>
+    </div>`;
+  const v = st.querySelector("video"), track = st.querySelector(".track"), phone = st.querySelector(".phone");
+  const sync = () => {
+    const p = v.duration ? v.currentTime / v.duration : 0;
+    st.querySelector(".fill").style.width = `${p * 100}%`; st.querySelector(".knob").style.left = `${p * 100}%`;
+    st.querySelector(".cur").textContent = mmss(v.currentTime);
+    track.setAttribute("aria-valuetext", mmss(v.currentTime));
+    const stamp = document.querySelector(".stamp-time"); if (stamp) stamp.textContent = mmss(v.currentTime);
+  };
+  const toggle = () => (v.paused ? v.play() : v.pause());
+  v.onplay = v.onpause = () => { phone.classList.toggle("playing", !v.paused); st.querySelector(".pp").innerHTML = v.paused ? ICON.play : ICON.pause; };
+  v.ontimeupdate = sync;
+  v.onloadedmetadata = () => { st.querySelector(".dur").textContent = mmss(v.duration); drawMarks(); };
+  v.onclick = toggle; st.querySelector(".bigplay").onclick = toggle; st.querySelector(".pp").onclick = toggle;
+  st.querySelector(".mu").onclick = (e) => { v.muted = !v.muted; e.currentTarget.innerHTML = v.muted ? ICON.mute : ICON.sound; };
+  const seek = (e) => { const r = track.getBoundingClientRect(); v.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (v.duration || 0); sync(); };
+  track.onpointerdown = (e) => { if (e.target.classList.contains("mark")) return; seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; };
+  track.onpointerup = () => (track.onpointermove = null);
+  track.onkeydown = (e) => { if (e.key === "ArrowRight") v.currentTime += 1; if (e.key === "ArrowLeft") v.currentTime -= 1; };
+}
+const video = () => document.querySelector(".stage video");
+function seekTo(t) { const v = video(); if (v) { v.currentTime = t; v.pause(); } }
+function drawMarks() {
+  const v = video(), box = document.querySelector(".marks"), it = A.S.items.find((x) => x.tag === A.sel);
+  if (!v || !box || !v.duration || !it) return;
+  box.replaceChildren(...(rv(it).notes ?? []).filter((n) => Number.isFinite(n.t)).map((n) => {
+    const m = $(`<button class="mark" title="${esc(mmss(n.t) + " " + n.text)}" aria-label="Notiz bei ${mmss(n.t)}"></button>`);
+    m.style.left = `${(n.t / v.duration) * 100}%`; m.onclick = () => seekTo(n.t);
+    return m;
+  }));
+}
+
+function banner(it, ph) {
+  const j = job(it), link = j.run ? ` <a href="${esc(j.run.url)}" target="_blank" rel="noopener">Auf GitHub ansehen</a>` : "";
+  const list = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (ph === "failed") return `<div class="banner bad">${rv(it).status === "approving" ? "Der Upload zu YouTube hat nicht geklappt." : "Die Überarbeitung hat nicht geklappt."}${link}</div>`;
+  if (ph === "revising") return `<div class="banner">Gemini setzt deine Notizen um und rendert neu. Das dauert etwa eine Stunde, das neue Video erscheint dann oben.${link}</div>`;
+  if (ph === "uploading") return `<div class="banner">Wird zu YouTube hochgeladen, geplant für ${when(rv(it).publishAt)}.${link}</div>`;
+  if (ph === "claude") return `<div class="banner">Das geht nicht über die Story, dafür braucht es Claude. Sag im Chat: „Arbeite die Freigabe-Wünsche ab.“${list(it.needsClaude ?? [])}</div>`;
+  if (ph === "scheduled") {
+    const y = it.youtube, busy = ["scheduling", "stopping"].includes(rv(it).status) && j.state === "busy";
+    return `<div class="banner done">${y.publishAt ? `Hochgeladen, geht ${when(y.publishAt)} online (${until(y.publishAt)}).` : "Angehalten: liegt privat auf YouTube."}
+      <a href="${esc(y.url)}" target="_blank" rel="noopener">Auf YouTube öffnen</a>${busy ? "<br>Die Änderung läuft gerade auf GitHub." : ""}</div>`;
+  }
+  if (it.needsClaude?.length) return `<div class="banner">Gemini hat den Rest umgesetzt, das hier braucht noch Claude:${list(it.needsClaude)}</div>`;
+  return "";
+}
+
+function drawInspector(it) {
+  const box = document.querySelector(".insp"), r = rv(it), notes = r.notes ?? [], ph = phase(it), open = ["new", "failed", "claude"].includes(ph);
+  const draft = box.querySelector("textarea")?.value ?? "", stampOn = box.querySelector(".stamp input")?.checked ?? true;
+  const dt = box.querySelector("input[type=datetime-local]"), dateVal = dt?.dataset.tag === it.tag ? dt.value : ph === "scheduled" && it.youtube.publishAt ? local(new Date(it.youtube.publishAt)) : suggest(it);
+  const plan = planFor(it);
+  box.innerHTML = `
+    <div class="insp-body">
+      <div class="facts">
+        ${it.movie ? `<span class="pill">${esc(it.movie)}</span>` : ""}
+        <span class="pill">${it.lang === "de" ? "Deutsch" : "Englisch"}</span>
+        <span class="pill">gerendert ${ago(it.created)}</span>
+        ${it.revisionOf ? `<span class="pill">überarbeitete Fassung</span>` : ""}
+        ${plan ? `<span class="pill pop">im Plan am ${plan.date} ${plan.time}</span>` : ""}
+        ${it.needsClaude?.length ? `<span class="pill ink">braucht Claude</span>` : ""}
+      </div>
+      <h1>${esc(clean(it.title))}</h1>
+      ${banner(it, ph)}
+      <p class="desc">${esc(it.description)}</p>
+      <details class="desc"><summary>Tags und Quellen</summary>
+        <p>${(it.tags ?? []).map((t) => `<span class="pill">${esc(t)}</span>`).join(" ")}</p>
+        <ul>${(it.sources ?? []).map((s) => `<li>${/^https?:/.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : esc(s)}</li>`).join("")}</ul>
+      </details>
+      ${it.applied?.length ? `<details class="desc" open><summary>In dieser Fassung umgesetzt</summary><ul>${it.applied.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+      ${open || notes.length ? `<div class="sec">
+        <h2>Notizen <small>${notes.length ? `${notes.length} gesammelt` : "Was soll anders werden?"}</small></h2>
+        ${notes.map((n, i) => `<div class="note">
+          ${Number.isFinite(n.t) ? `<button class="tc" data-t="${n.t}">${mmss(n.t)}</button>` : `<span class="tc none">ganz</span>`}
+          <span>${esc(n.text)}</span>${open ? `<button class="del" data-i="${i}" aria-label="Notiz löschen" title="Notiz löschen">×</button>` : "<span></span>"}</div>`).join("")}
+        ${open ? `<div class="composer">
+          <textarea rows="2" placeholder="Was fällt dir auf? Enter speichert, Shift+Enter neue Zeile">${esc(draft)}</textarea>
+          <div class="composer-bar">
+            <label class="stamp"><input type="checkbox" ${stampOn ? "checked" : ""}> bei <span class="stamp-time">${mmss(video()?.currentTime ?? 0)}</span></label>
+            <button class="btn ink" data-a="note">Notiz speichern</button>
+          </div>
+        </div>
+        <div class="chips">${CHIPS.map((c) => `<button class="chip">${esc(c)}</button>`).join("")}</div>` : ""}
+      </div>` : ""}
+    </div>
+    <div class="actions"></div>`;
+  drawActions(it, dateVal);
+  drawMarks();
+
+  const ta = box.querySelector("textarea");
+  if (ta) {
+    ta.onfocus = () => video()?.pause();
+    ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addNote(it); } if (e.key === "Escape") ta.blur(); };
+    box.querySelectorAll(".chip").forEach((c) => (c.onclick = () => { ta.value = (ta.value.trim() ? ta.value.trim() + ", " : "") + c.textContent; ta.focus(); }));
+    box.querySelector("[data-a=note]").onclick = () => addNote(it);
+  }
+  box.querySelectorAll(".tc[data-t]").forEach((b) => (b.onclick = () => seekTo(+b.dataset.t)));
+  box.querySelectorAll(".del").forEach((b) => (b.onclick = () => act(it, "unnote", { index:+b.dataset.i })));
+}
+
+function drawActions(it, dateVal) {
+  const box = document.querySelector(".actions"), ph = phase(it), notes = rv(it).notes?.length ?? 0, ar = A.armed?.tag === it.tag ? A.armed : null;
+  if (["revising", "uploading"].includes(ph)) { box.innerHTML = ""; return; }
+  if (ar) {
+    const text = { approve:`Auf <b>${esc(acct().name)}</b> hochladen und <b>${when(ar.when)}</b> veröffentlichen?`, schedule:`Termin auf <b>${when(ar.when)}</b> ändern?`, stop:"Veröffentlichung stoppen? Das Video bleibt privat auf YouTube." }[ar.action];
+    const yes = { approve:"Ja, hochladen", schedule:"Ja, Termin ändern", stop:"Ja, stoppen" }[ar.action];
+    box.innerHTML = `<div class="confirm ${ar.action === "stop" ? "bad" : ""}"><span>${text}</span>
+      <div class="row2"><button class="btn ${ar.action === "stop" ? "ink" : "go"}" data-a="yes">${yes}</button><button class="btn" data-a="no">Abbrechen</button></div><div class="err" role="alert"></div></div>`;
+    box.querySelector("[data-a=yes]").onclick = (e) => fire(it, ar, e.currentTarget);
+    box.querySelector("[data-a=no]").onclick = () => { A.armed = null; drawInspector(it); };
+    box.querySelector("[data-a=yes]").focus();
+    return;
+  }
+  if (ph === "scheduled") {
+    const stopped = !it.youtube.publishAt;
+    box.innerHTML = `
+      <div class="when"><label>${stopped ? "Neuer Termin" : "Termin ändern"}<input type="datetime-local" data-tag="${esc(it.tag)}" value="${dateVal}"></label></div>
+      <div class="row2"><button class="btn go" data-a="schedule">${stopped ? "Wieder planen" : "Neuen Termin setzen"}</button>${stopped ? "<span></span>" : `<button class="btn quiet" data-a="stop">Stoppen</button>`}</div>
+      <div class="err" role="alert"></div>`;
+    box.querySelector("[data-a=schedule]").onclick = () => arm(it, "schedule");
+    box.querySelector("[data-a=stop]")?.addEventListener("click", () => { A.armed = { tag:it.tag, action:"stop" }; drawActions(it); });
+    return;
+  }
+  box.innerHTML = `
+    <div class="when"><label>Veröffentlichen am<input type="datetime-local" data-tag="${esc(it.tag)}" value="${dateVal}"></label></div>
+    <button class="btn go" data-a="approve">Freigeben und planen <kbd>F</kbd></button>
+    <div class="row2">
+      <button class="btn" data-a="changes" ${notes ? "" : "disabled title=\"Erst eine Notiz speichern\""}>${notes ? `${notes} Notiz${notes > 1 ? "en" : ""} umsetzen lassen` : "Notizen umsetzen lassen"}</button>
+      <button class="btn quiet" data-a="reject">Verwerfen</button>
+    </div>
+    <div class="err" role="alert"></div>`;
+  box.querySelector("[data-a=approve]").onclick = () => arm(it, "approve");
+  box.querySelector("[data-a=changes]").onclick = () => act(it, "changes", {}, "Überarbeitung gestartet. Das neue Video erscheint hier in etwa einer Stunde.");
+  box.querySelector("[data-a=reject]").onclick = () => act(it, "reject", {}, "Video verworfen.", true);
+}
+
+function arm(it, action) {
+  const box = document.querySelector(".actions"), dt = box.querySelector("input[type=datetime-local]");
+  if (!dt?.value) return;
+  if (new Date(dt.value) < Date.now() + 15 * 6e4) { box.querySelector(".err").textContent = "Der Termin muss mindestens 15 Minuten in der Zukunft liegen."; return; }
+  A.armed = { tag:it.tag, action, when:dt.value };
+  drawActions(it);
+}
+async function fire(it, ar, btn) {
+  const before = ordered(), i = before.findIndex((x) => x.tag === it.tag);
+  btn.disabled = true;
+  try {
+    await post(`/api/item/${encodeURIComponent(it.tag)}`, { action:ar.action, ...(ar.when ? { publishAt:new Date(ar.when).toISOString() } : {}) });
+    A.armed = null;
+    if (ar.action === "approve") A.sel = before[i + 1]?.tag ?? before[i - 1]?.tag ?? null;
+    await load();
+    toast({ approve:`Upload gestartet, geplant für ${when(ar.when)}.`, schedule:`Neuer Termin ${when(ar.when)} wird eingetragen.`, stop:"Wird gestoppt." }[ar.action]);
+  } catch (e) { btn.disabled = false; document.querySelector(".confirm .err").textContent = e.message; }
+}
+
+async function addNote(it) {
+  const ta = document.querySelector(".composer textarea"), text = ta.value.trim();
+  if (!text) return ta.focus();
+  const t = document.querySelector(".stamp input").checked ? Math.round((video()?.currentTime ?? 0) * 10) / 10 : undefined;
+  ta.value = "";
+  await act(it, "note", { text, t });
+  document.querySelector(".composer textarea")?.focus();
+}
+
+async function act(it, action, extra = {}, msg, advance) {
+  const before = ordered(), i = before.findIndex((x) => x.tag === it.tag);
+  try {
+    await post(`/api/item/${encodeURIComponent(it.tag)}`, { action, ...extra });
+    if (advance) A.sel = before[i + 1]?.tag ?? before[i - 1]?.tag ?? null;
+    await load();
+    if (msg) toast(msg, action === "reject" ? { label:"Rückgängig", run:() => { A.sel = it.tag; act(it, "reopen"); } } : null);
+  } catch (e) { toast(`Hat nicht geklappt: ${e.message}`); }
+}
+
+// ---------- Statistik (aus dem täglichen Analysten-Lauf) ----------
+async function refreshAnalyst(e) {
+  e.target.disabled = true;
+  try { await post("/api/analyst", {}); toast("Analyst gestartet. In etwa 3 Minuten neu laden.", { label:"Neu laden", run:load }); }
+  catch (err) { toast(`Start ging nicht: ${err.message}`); e.target.disabled = false; }
+}
+function statsPage() {
+  const a = acct(), N = A.S.analyst, el = $(`<div class="page"><div class="page-inner"></div></div>`), inner = el.firstElementChild;
+  inner.append($(`<header class="page-head"><img src="/icon.png" alt=""><div><h1>${esc(a.name)}</h1>
+    <p>${N?.updated ? `YouTube-Zahlen vom ${when(N.updated)}` : "Noch keine Zahlen"} <button class="linkbtn" id="refresh">jetzt aktualisieren</button></p></div></header>`));
+  inner.querySelector("#refresh").onclick = refreshAnalyst;
+  const vs = Object.values(N?.videos ?? {});
+  const views = vs.map((v) => v.live.views).sort((x, y) => x - y), median = views.length ? views[Math.floor(views.length / 2)] : 0;
+  const tv = views.reduce((s, x) => s + x, 0), pcts = vs.map((v) => v.stats?.avgPct).filter((x) => x > 0);
+  inner.append($(`<section class="strip">
+    <div><b>${num(N?.subs)}</b><span>Abonnenten</span></div>
+    <div><b>${num(tv)}</b><span>Aufrufe gesamt</span></div>
+    <div><b>${vs.length}</b><span>Shorts online</span></div>
+    <div><b>${pcts.length ? Math.round(pcts.reduce((s, x) => s + x, 0) / pcts.length) + " %" : "–"}</b><span>im Schnitt angesehen</span></div>
+    <div><b>${num(vs.reduce((s, v) => s + (v.stats?.subs ?? 0), 0))}</b><span>neue Abos durch Shorts</span></div>
+  </section>`));
+
+  const sorted = [...vs].sort((x, y) => A.sort === "views" ? y.live.views - x.live.views : new Date(y.published) - new Date(x.published));
+  const max = Math.max(1, ...views);
+  const p = $(`<section class="panel"><div class="panel-head"><h2>Was läuft</h2>
+    <div class="seg" role="group" aria-label="Sortieren"><button data-s="views" aria-pressed="${A.sort === "views"}">Meiste Aufrufe</button><button data-s="new" aria-pressed="${A.sort === "new"}">Neueste</button></div></div></section>`);
+  p.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { A.sort = b.dataset.s; draw(); }));
+  if (!sorted.length) p.append($(`<p class="desc">Noch kein Short öffentlich.</p>`));
+  sorted.forEach((v, i) => {
+    const good = v.live.views >= median, young = Date.now() - new Date(v.published) < 48 * 36e5;
+    p.append($(`<div class="vrow">
+      <span class="rank">${A.sort === "views" ? i + 1 : ""}</span>
+      ${v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : "<span></span>"}
+      <div><a href="https://youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener">${esc(clean(v.title))}</a>
+        <div class="sub"><span>${new Date(v.published).toLocaleDateString("de-AT", { day:"numeric", month:"short" })}, ${ago(v.published)}</span>${v.stats?.avgPct > 0 ? `<span>${Math.round(v.stats.avgPct)} % angesehen</span>` : ""}<span>${num(v.live.likes)} Likes</span><span>${num(v.live.comments)} Kommentare</span></div></div>
+      <div class="meter"><span><b>${num(v.live.views)}</b> Aufrufe ${young ? `<span class="pill pop">erst ${ago(v.published).replace("vor ", "")} online</span>` : vs.length > 2 ? `<span class="pill ${good ? "go" : ""}">${good ? "über Schnitt" : "unter Schnitt"}</span>` : ""}</span>
+        <div class="barbg"><div class="bar ${good ? "" : "low"}" style="width:${(v.live.views / max) * 100}%"></div></div></div>
+    </div>`));
+  });
+  inner.append(p);
+
+  const planned = A.S.items.filter((it) => phase(it) === "scheduled").sort((x, y) => (Date.parse(x.youtube.publishAt) || Infinity) - (Date.parse(y.youtube.publishAt) || Infinity));
+  const s = $(`<section class="panel"><div class="panel-head"><h2>Hochgeladen und geplant</h2></div></section>`);
+  if (!planned.length) s.append($(`<p class="desc">Nichts vorgeplant. Gib in der Freigabe ein Video frei, dann steht es hier.</p>`));
+  for (const it of planned) {
+    const row = $(`<div class="soon"><div><b>${esc(clean(it.title))}</b><div class="desc">${it.youtube.publishAt ? when(it.youtube.publishAt) : "angehalten"}</div></div>
+      <span>${it.youtube.publishAt ? `<span class="pill pop">${until(it.youtube.publishAt)}</span> ` : ""}<button class="linkbtn">Termin ändern</button></span></div>`);
+    row.querySelector("button").onclick = () => { A.view = "review"; A.sel = it.tag; draw(); };
+    s.append(row);
+  }
+  inner.append(s);
+  return el;
+}
+
+// ---------- Analyst ----------
+const VERDICT = { hit:["Hit","go"], good:["gut","go"], ok:["mittel",""], weak:["schwach","red"], early:["zu früh","pop"] };
+const DEPT = { ideas:"Ideenfinder", story:"Story-Autor", voice:"Stimme", video:"Schnitt & Animation", music:"Musik & Ton" };
+const pct = (x) => x == null ? "–" : `${Math.round(x)} %`;
+// Zuschauerbindung: Linie über die Videolänge, gestrichelt = alle sind noch da (100 %)
+function retSvg(c) {
+  if (!c?.length) return `<span class="desc">Bindungskurve kommt nach 1–2 Tagen</span>`;
+  const top = Math.max(1.2, ...c), y = (v) => 40 - (v / top) * 38, x = (i) => (i / (c.length - 1)) * 200;
+  const pts = c.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 200 42" preserveAspectRatio="none" role="img" aria-label="Zuschauerbindung"><line x1="0" x2="200" y1="${y(1)}" y2="${y(1)}" stroke="#dfe2ea" stroke-dasharray="3 3"/>
+    <polygon points="0,40 ${pts} 200,40" fill="#fff4d9"/><polyline points="${pts}" fill="none" stroke="#f5b323" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function analystPage() {
+  const el = $(`<div class="page"><div class="page-inner"></div></div>`), inner = el.firstElementChild, N = A.S.analyst;
+  inner.append($(`<header class="page-head"><div><h1>Analyst</h1>
+    <p>${N?.updated ? `Stand ${when(N.updated)}, läuft jeden Morgen um 7 Uhr` : "Läuft jeden Morgen um 7 Uhr auf GitHub"}
+    <button class="linkbtn" id="run">jetzt analysieren</button></p></div></header>`));
+  inner.querySelector("#run").onclick = refreshAnalyst;
+  if (!N) { inner.append($(`<section class="panel"><p class="lead">Noch keine Analyse.</p><p class="desc">Sobald Shorts öffentlich sind, wertet der Analyst sie jeden Morgen aus und schreibt hier, was gut lief und warum. Seine Tipps gehen auch an Story-Autor, Ideenfinder, Stimme, Schnitt und Musik.</p></section>`)); return el; }
+
+  inner.append($(`<section class="panel"><div class="panel-head"><h2>Bericht</h2></div>
+    <p class="lead">${esc(N.summary ?? "")}</p>
+    <div class="two"><div class="ok"><h3>Läuft gut</h3><ul>${(N.working ?? []).map((x) => `<li>${esc(x)}</li>`).join("") || "<li>noch nichts Belegtes</li>"}</ul></div>
+    <div class="bad"><h3>Läuft nicht</h3><ul>${(N.notWorking ?? []).map((x) => `<li>${esc(x)}</li>`).join("") || "<li>noch nichts Belegtes</li>"}</ul></div></div>
+    ${N.experiment ? `<div class="test"><b>Nächster Test:</b> ${esc(N.experiment)}</div>` : ""}</section>`));
+
+  const d = $(`<section class="panel"><div class="panel-head"><h2>An die Abteilungen</h2><span class="desc">fließt automatisch in ihre Arbeit</span></div><div class="depts"></div></section>`);
+  for (const [k, label] of Object.entries(DEPT)) {
+    const items = N.feedback?.[k] ?? [];
+    d.querySelector(".depts").append($(`<div class="dept"><h3>${label}<span class="pill">${items.length}</span></h3>
+      ${items.map((f) => `<div class="fb"><span class="pill ${f.tone === "bad" ? "red" : "go"}">${esc(f.video)}${f.at ? `, ${esc(f.at)}` : ""}</span><p>${esc(f.de)}</p><small>${esc(f.evidence)}</small></div>`).join("") || `<p class="desc">Noch kein klares Signal aus den Zahlen.</p>`}</div>`));
+  }
+  inner.append(d);
+
+  const vs = Object.values(N.videos ?? {}).sort((x, y) => new Date(y.published) - new Date(x.published));
+  const v = $(`<section class="panel"><div class="panel-head"><h2>Video für Video</h2></div></section>`);
+  if (!vs.length) v.append($(`<p class="desc">Noch kein Short öffentlich.</p>`));
+  for (const x of vs) {
+    const s = x.stats ?? {}, views = s.views ?? x.live.views, [vl, vc] = VERDICT[x.review?.verdict] ?? ["", ""];
+    v.append($(`<div class="arow">${x.thumb ? `<img src="${esc(x.thumb)}" alt="">` : "<span></span>"}
+      <div><a href="https://youtube.com/shorts/${esc(x.id)}" target="_blank" rel="noopener">${esc(clean(x.title))}</a>
+        <div class="sub">${new Date(x.published).toLocaleDateString("de-AT", { day:"numeric", month:"short" })}, ${ago(x.published)} ${vl ? `<span class="pill ${vc}">${vl}</span>` : ""}</div>
+        ${x.review?.why ? `<p>${esc(x.review.why)}</p>` : ""}${x.review?.drop ? `<p class="desc">Absprung: ${esc(x.review.drop)}</p>` : ""}</div>
+      <div class="kpis"><div><b>${num(x.live.views)}</b>Aufrufe</div><div><b>${pct(s.avgPct)}</b>angesehen</div><div><b>${s.avgSec != null ? s.avgSec + " s" : "–"}</b>Ø von ${x.seconds} s</div>
+        <div><b>${views ? (((s.likes ?? x.live.likes) / views) * 100).toLocaleString("de-AT", { maximumFractionDigits:1 }) : "–"}</b>Likes/100</div><div><b>${s.shares ?? "–"}</b>geteilt</div><div><b>${s.subs ?? "–"}</b>neue Abos</div>
+        <div class="ret">${retSvg(x.curve)}</div></div></div>`));
+  }
+  inner.append(v);
+  return el;
+}
+
+// ---------- Plan: direkt bearbeiten, wird als Commit in docs/IDEEN.md gespeichert ----------
+function planPage() {
+  const rows = A.S.plan, el = $(`<div class="page"><div class="page-inner"></div></div>`), inner = el.firstElementChild;
+  inner.append($(`<header class="page-head"><div><h1>Plan</h1><p>Was als Nächstes kommt. Änderungen landen direkt in docs/IDEEN.md. Jede Nacht um 0 Uhr entstehen die Videos für den nächsten Tag.</p></div></header>`));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const kw = (d) => { const t = new Date(d); t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7)); const y = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - y) / 864e5 - 3 + ((y.getDay() + 6) % 7)) / 7); };
+  let week = null, wbox;
+  rows.forEach((p, i) => {
+    const d = planDate(p), w = kw(d);
+    if (w !== week) { week = w; wbox = $(`<section class="week"><h2>Woche ${w}</h2></section>`); inner.append(wbox); }
+    if (A.edit === i) return wbox.append(editRow(i));
+    const it = A.S.items.find((x) => x.movie && norm(x.movie) === norm(p.film) && phase(x) !== "gone"), g = it && groupOf(it);
+    const status = p.done ? `<span class="pill go">online oder geplant</span>` : g === "new" ? `<span class="pill pop">Video wartet auf dich</span>`
+      : g === "busy" ? `<span class="pill">läuft auf GitHub</span>` : g === "scheduled" ? `<span class="pill go">geplant</span>` : `<span class="pill">noch kein Video</span>`;
+    const isToday = +d === +today;
+    const row = $(`<article class="day ${d < today ? "past" : ""} ${isToday ? "today" : ""}">
+      <div class="date"><b>${p.date.slice(0, 2)}</b><span>${isToday ? "heute" : d.toLocaleDateString("de-AT", { weekday:"long" })}</span></div>
+      <div><h3>${esc(p.film)}</h3><div class="why">${p.time ? `${p.time} · ` : ""}${esc(p.why)}</div></div>
+      <div class="side">${status}${it ? `<button class="linkbtn" data-go>Ansehen</button>` : ""}<button class="linkbtn" data-edit>Ändern</button></div>
+    </article>`);
+    row.querySelector("[data-go]")?.addEventListener("click", () => { A.view = "review"; A.sel = it.tag; draw(); });
+    row.querySelector("[data-edit]").onclick = () => { A.edit = i; draw(); document.querySelector(".pedit input")?.focus(); };
+    wbox.append(row);
+  });
+  if (A.edit === "new") inner.append(editRow("new"));
+  else { const b = $(`<button class="btn">Tag hinzufügen</button>`); b.onclick = () => { A.edit = "new"; draw(); document.querySelector(".pedit input")?.focus(); }; inner.append(b); }
+  return el;
+}
+function editRow(i) {
+  const p = i === "new" ? { date:"", time:A.S.schedule?.zeiten?.[0] ?? "", film:"", why:"" } : A.S.plan[i];
+  const f = $(`<form class="pedit">
+    <label>Datum<input name="date" value="${esc(p.date)}" placeholder="24.12." inputmode="decimal" required></label>
+    <label>Zeit<input name="time" value="${esc(p.time)}" placeholder="16:00" inputmode="decimal"></label>
+    <label>Film<input name="film" value="${esc(p.film)}" placeholder="z. B. Shrek" required></label>
+    <label class="wide">Warum jetzt<input name="why" value="${esc(p.why)}" placeholder="z. B. Klassiker, Ferienzeit"></label>
+    <div class="bar"><button class="btn ink">Speichern</button><button type="button" class="btn" data-x>Abbrechen</button>${i === "new" ? "" : `<button type="button" class="btn quiet" data-del>Tag löschen</button>`}</div>
+    <div class="err wide" role="alert"></div></form>`);
+  const rows = A.S.plan.map(({ date, time, film, why }) => ({ date, time, film, why }));
+  const save = async (next, btn) => {
+    btn.disabled = true;
+    try {
+      next.sort((x, y) => planDate(x) - planDate(y) || x.time.localeCompare(y.time));
+      await post("/api/plan", { rows:next }); A.edit = null; await load(); toast("Plan gespeichert.");
+    } catch (e) { btn.disabled = false; f.querySelector(".err").textContent = e.message; }
+  };
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const m = /^(\d{1,2})\.(\d{1,2})\.?$/.exec(f.date.value.trim()), t = /^(\d{1,2})[:.](\d\d)$/.exec(f.time.value.trim()),
+      r = { date:m ? `${pad(m[1])}.${pad(m[2])}.` : f.date.value.trim(), time:t ? `${pad(t[1])}:${t[2]}` : f.time.value.trim(), film:f.film.value, why:f.why.value };
+    if (i === "new") rows.push(r); else rows[i] = r;
+    save(rows, f.querySelector(".btn.ink"));
+  };
+  f.querySelector("[data-x]").onclick = () => { A.edit = null; draw(); };
+  f.querySelector("[data-del]")?.addEventListener("click", (e) => { rows.splice(i, 1); save(rows, e.currentTarget); });
+  f.addEventListener("keydown", (e) => { if (e.key === "Escape") { A.edit = null; draw(); } });
+  return f;
+}
+
+// ---------- Tastatur ----------
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select") || e.ctrlKey || e.metaKey || e.altKey || A.view !== "review" || !A.S) return;
+  const v = video(), it = A.S.items.find((x) => x.tag === A.sel), k = e.key.toLowerCase();
+  if (k === "j" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+  else if (k === "k" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+  else if (e.key === " " && v && !e.target.closest("button")) { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === "n") { e.preventDefault(); document.querySelector(".composer textarea")?.focus(); }
+  else if (k === "f" && it && ["new", "failed", "claude"].includes(phase(it))) { e.preventDefault(); A.armed ? document.querySelector("[data-a=yes]")?.click() : arm(it, "approve"); }
+  else if (e.key === "Escape" && A.armed && it) { A.armed = null; drawInspector(it); }
+});
+
+// Neu laden, wenn die Seite wieder sichtbar wird, und alle 90 s (nicht beim Tippen oder Bestätigen)
+const idle = () => document.visibilityState === "visible" && !A.armed && A.edit === null && !document.activeElement?.matches("input, textarea, select");
+document.addEventListener("visibilitychange", () => idle() && load());
+setInterval(() => idle() && load(), 90e3);
+load();
+</script>
+</body>
+</html>

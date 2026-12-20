@@ -1,0 +1,5 @@
+{
+  "_hinweis": "Sendezeiten pro Tag in dieser Zeitzone. Der Nachtlauf (.github/workflows/nightly.yml) baut so viele Videos wie Zeiten, Slot 1 = erste Zeit. Steht im Plan (docs/IDEEN.md) eine Zeit, gilt die.",
+  "zeitzone": "Europe/Vienna",
+  "zeiten": ["16:00", "21:00"]
+}

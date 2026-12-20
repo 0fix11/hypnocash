@@ -57,6 +57,21 @@ export async function whoami() {
   return r.data.items?.map((c) => `${c.snippet?.title} (${c.id})`) ?? [];
 }
 
+/** Termin eines privaten Videos ändern (ISO-Zeit) oder stoppen (ohne Zeit: bleibt privat). videos.update setzt fehlende Status-Felder zurück, darum alle mitschicken. */
+export async function schedule(id: string, publishAt?: string) {
+  const yt = authed();
+  const s = (await yt.videos.list({ part: ["status"], id: [id] })).data.items?.[0]?.status;
+  if (!s) throw new Error(`Video ${id} nicht gefunden`);
+  if (s.privacyStatus === "public") throw new Error("Das Video ist schon öffentlich.");
+  await yt.videos.update({
+    part: ["status"],
+    requestBody: { id, status: {
+      privacyStatus: "private", ...(publishAt ? { publishAt } : {}), selfDeclaredMadeForKids: s.selfDeclaredMadeForKids ?? false,
+      containsSyntheticMedia: s.containsSyntheticMedia ?? false, license: s.license, embeddable: s.embeddable, publicStatsViewable: s.publicStatsViewable,
+    } },
+  });
+}
+
 export async function upload(opts: {
   file: string; title: string; description: string; tags: string[];
   privacy: "private" | "unlisted" | "public"; synthetic?: boolean; lang?: string; publishAt?: string;

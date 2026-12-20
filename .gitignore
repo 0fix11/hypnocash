@@ -14,3 +14,5 @@ secrets/
 data/ki-log.jsonl
 # Fremd-Skills mit eigener Lizenz, lokal installiert (skills-lock.json), nicht im öffentlichen Repo
 .claude/skills/
+freigabe/.dev.vars
+freigabe/.wrangler/

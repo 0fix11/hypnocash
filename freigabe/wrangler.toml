@@ -1,0 +1,14 @@
+# Nur für lokales Testen (cd freigabe && npx wrangler dev) und falls später per wrangler hochgeladen wird.
+# Secrets GITHUB_TOKEN und PASSWORD stehen im Cloudflare-Dashboard, lokal in .dev.vars (nie ins Git).
+name = "mqa18ry2ho"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "d0dab8c9637f4985be5ab7bc3f629cb1"
+
+[triggers]
+crons = ["0 4 * * *"]

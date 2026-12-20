@@ -1,39 +1,41 @@
-# Upload nach ofix' Freigabe: erst das Video aus "Video bauen" ansehen, dann diesen Workflow starten.
-# Start: GitHub > Actions > "Video hochladen" > Run workflow.
+# Nach der Freigabe: Video aus dem Release (review-<lauf>) zu YouTube hochladen und planen, Termin ändern oder stoppen.
+# Startet die Freigabe-Seite (docs/FREIGABE-SEITE.md). Von Hand: GitHub > Actions > "Video hochladen" > Run workflow.
 name: Video hochladen
+run-name: ${{ inputs.action }} ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "Run-ID des Laufs 'Video bauen' (Zahl aus der Adresse .../actions/runs/<ID>)"
+      tag:
+        description: "Release des Videos, z. B. review-50322698860"
         required: true
+      action:
+        description: "upload = hochladen und planen, schedule = Termin ändern, stop = nicht veröffentlichen"
+        type: choice
+        options: [upload, schedule, stop]
+        default: upload
       publish_at:
-        description: "Veröffentlichung, z. B. 2026-12-12T21:00:00+01:00 (oder private)"
+        description: "Veröffentlichung, z. B. 2026-12-24T20:00:00Z (bei stop: private)"
         required: true
         default: private
 
 permissions:
-  actions: read   # Artefakt aus einem anderen Lauf holen
-  contents: read
+  contents: write # Ergebnis ins Release schreiben, Erledigt-Liste in docs/IDEEN.md
+
+concurrency: upload-${{ inputs.tag }} # nie zwei Läufe für dasselbe Video gleichzeitig
 
 jobs:
   upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      PUBLISH_AT: ${{ inputs.publish_at }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: video
-          path: dl
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ github.token }}
-      - name: Entschlüsseln
-        env:
-          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
-        run: bash pipeline/unpack.sh dl
       - name: YouTube-Zugang aus den Secrets
         env:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -42,7 +44,36 @@ jobs:
           mkdir -p secrets
           printf '%s' "$YT_CLIENT_SECRET" > secrets/client_secret.json
           printf '%s' "$YT_TOKEN" > secrets/youtube-token.json
+      - name: Daten aus dem Release
+        run: gh release view "$TAG" --json body -q .body > body.json && jq . body.json
       - name: Hochladen
+        if: inputs.action == 'upload'
+        shell: bash
         env:
-          PUBLISH_AT: ${{ inputs.publish_at }}
-        run: npm run yt:upload -- "$(ls -d runs/*/ | head -1)" "$PUBLISH_AT"
+          VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
+        run: |
+          if jq -e .youtube body.json > /dev/null; then echo "Schon hochgeladen: $(jq -r .youtube.url body.json)"; exit 1; fi
+          mkdir -p "runs/$TAG" && gh release download "$TAG" -D "runs/$TAG" -p '*.enc'
+          for f in runs/$TAG/*.enc; do bash pipeline/seal.sh dec "$f" "${f%.enc}"; done
+          npx tsx pipeline/yt-cli.ts upload "runs/$TAG" "$PUBLISH_AT" | tee up.log
+          id=$(grep -o 'shorts/[A-Za-z0-9_-]*' up.log | head -1 | cut -d/ -f2)
+          [ -n "$id" ]
+          jq --arg id "$id" --arg at "$PUBLISH_AT" '. + {youtube: {id: $id, url: ("https://youtube.com/shorts/" + $id), publishAt: $at}}' body.json > new.json
+      - name: Termin ändern oder stoppen
+        if: inputs.action != 'upload'
+        run: |
+          id=$(jq -r '.youtube.id // empty' body.json)
+          if [ -z "$id" ]; then echo "Noch nicht hochgeladen"; exit 1; fi
+          npx tsx pipeline/yt-cli.ts schedule "$id" "$PUBLISH_AT"
+          jq --arg at "$PUBLISH_AT" '.youtube.publishAt = (if $at == "private" then null else $at end)' body.json > new.json
+      - name: Ergebnis an die Freigabe-Seite
+        run: gh release edit "$TAG" --notes-file new.json
+      - name: In docs/IDEEN.md unter Erledigt eintragen
+        if: inputs.action == 'upload'
+        run: |
+          movie="$(jq -r .movie body.json) ($(jq -r .year body.json))"
+          echo "- $(TZ=Europe/Vienna date -d "$PUBLISH_AT" '+%d.%m. %H:%M'): $movie → $(jq -r .youtube.url new.json)" >> docs/IDEEN.md
+          git config user.name "upload-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Erledigt: $movie" docs/IDEEN.md
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done

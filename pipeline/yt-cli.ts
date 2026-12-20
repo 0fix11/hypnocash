@@ -1,9 +1,10 @@
 // npm run yt:login            einmaliger Login
 // npm run yt:whoami           zeigt, auf welchen Kanal hochgeladen wird
 // npm run yt:upload -- <run-ordner> [private|unlisted|public|<Zeit, z. B. 2026-12-09T21:00+01:00>]
+// npx tsx pipeline/yt-cli.ts schedule <video-id> <Zeit|private>   Termin ändern oder stoppen (upload.yml)
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { login, upload, whoami } from "./youtube.ts";
+import { login, schedule, upload, whoami } from "./youtube.ts";
 
 const [cmd, runDir, privacy = "private"] = process.argv.slice(2);
 if (cmd === "login") await login();
@@ -22,4 +23,8 @@ else if (cmd === "upload") {
     tags: r.youtube.tags, privacy: privacy as any,
   });
   console.log(`Hochgeladen (${privacy}): https://youtube.com/shorts/${id}`);
-} else console.log("Befehle: login | whoami | upload <run-ordner> [private|unlisted|public]");
+} else if (cmd === "schedule") {
+  const at = /^\d{4}-/.test(privacy) ? new Date(privacy).toISOString() : undefined; // hier: runDir = Video-ID
+  await schedule(runDir, at);
+  console.log(at ? `Neuer Termin: ${at}` : "Gestoppt, bleibt privat.");
+} else console.log("Befehle: login | whoami | upload <run-ordner> [private|unlisted|public] | schedule <video-id> <Zeit|private>");

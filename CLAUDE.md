@@ -27,11 +27,11 @@ Phase 0, noch nicht begonnen. Die Strategie steht (KONZEPT §5): erst ein Shorts
 - Erledigte Aufgaben im Arbeitsplan abhaken.
 
 ## Analyst (Zuschauer-Rückmeldung)
-`pipeline/analyst.ts` läuft täglich über GitHub, bewertet die Videos mit echten YouTube-Zahlen und schreibt pro Abteilung `agents/audience/<abteilung>.md` (ideas, story, voice, video, music). Der Story-Autor bekommt seine Datei automatisch im Prompt. **Jede Sitzung liest vor der Arbeit die Datei ihrer Abteilung** (Ideengeber → ideas, Stimme → voice, Schnitt/Animation → video, Musik → music) und richtet sich danach, solange es keiner Regel hier widerspricht. Bericht für ofix: Dashboard-Seite „Analyst“.
+`pipeline/analyst.ts` läuft täglich über GitHub, bewertet die Videos mit echten YouTube-Zahlen und schreibt pro Abteilung `agents/audience/<abteilung>.md` (ideas, story, voice, video, music). Der Story-Autor bekommt seine Datei automatisch im Prompt. **Jede Sitzung liest vor der Arbeit die Datei ihrer Abteilung** (Ideengeber → ideas, Stimme → voice, Schnitt/Animation → video, Musik → music) und richtet sich danach, solange es keiner Regel hier widerspricht. Bericht für ofix: Freigabe-Seite, „Analyst“.
 
-## Dashboard (Freigabe)
-`npm run dashboard` → http://localhost:4321. ofix sieht neue Videos aus `runs/`, schreibt Änderungswünsche, gibt frei (= geplanter Upload über `yt-cli`) und notiert Wünsche zum Plan. Alles landet in `data/review.json`.
-Sagt ofix „arbeite die Dashboard-Wünsche ab“: Runs mit `status: "changes"` und Plan-Notizen lesen (Notiz-Feld `t` = Sekunde im Video), `runs/<id>/story.json` anpassen, neu rendern (`npm run story -- --story …`, im Hintergrund), danach beim alten Run `status: "replaced"` setzen. Plan-Notizen in `docs/IDEEN.md` umsetzen und die Notiz löschen. Weitere Kanäle: Eintrag in `config/accounts.json`.
+## Freigabe-Seite
+(Adresse im Vault: `Hypnocash/Freigabe-Seite.md`, nicht ins Repo) (Passwort hat ofix, am Handy als App). Jedes fertige Video aus `video.yml` landet dort als Release `review-<lauf>`. ofix schreibt Notizen mit Zeitstempel, lässt sie von Gemini umsetzen (neu rendern) oder gibt mit Termin frei (`upload.yml`), ändert den Plan (Commit auf `docs/IDEEN.md`). Aufbau, Ändern und Testen: `docs/FREIGABE-SEITE.md`.
+Sagt ofix „arbeite die Freigabe-Wünsche ab“: Releases mit `needsClaude` lesen (`gh release view <tag> --json body`), Code reparieren, neu bauen lassen. Siehe FREIGABE-SEITE.md.
 
 ## Skills für Video und Animation (immer verwenden)
 Bei jeder Arbeit an Video, Animation, Figuren (auch Tim, dem Erdmännchen) oder dem Remotion-Projekt in `video/` diese Projekt-Skills aus `.claude/skills/` laden und befolgen, ohne dass ofix sie nennt:

@@ -43,7 +43,7 @@ export async function checkFacts(story: Story): Promise<Check> {
   return c;
 }
 
-async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
+export async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
   return JSON.parse(await ask("story",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `The validator found these form problems. Fix only these, change as few words as possible, ` +

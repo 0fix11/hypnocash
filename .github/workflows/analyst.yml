@@ -1,5 +1,5 @@
 # Analyst: jeden Tag die YouTube-Zahlen holen, bewerten und den Abteilungen Rückmeldung geben (pipeline/analyst.ts).
-# Ergebnis landet im Repo: data/analyst.json (Dashboard, Seite „Analyst“) und agents/audience/*.md (liest der Story-Autor beim nächsten Video).
+# Ergebnis landet im Repo: data/analyst.json (Freigabe-Seite, „Analyst“) und agents/audience/*.md (liest der Story-Autor beim nächsten Video).
 name: Analyst
 on:
   schedule:

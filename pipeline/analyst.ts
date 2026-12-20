@@ -1,6 +1,6 @@
 // Analyst:  npm run analyst   (täglich über GitHub, .github/workflows/analyst.yml)
 // Holt pro öffentlichem Short die Zahlen (Data API + Analytics API inkl. Zuschauerbindung), lässt die KI sie bewerten
-// und gibt jeder Abteilung Rückmeldung. Ergebnis: data/analyst.json (Dashboard, Seite „Analyst“)
+// und gibt jeder Abteilung Rückmeldung. Ergebnis: data/analyst.json (Freigabe-Seite, „Analyst“)
 // und agents/audience/<abteilung>.md (Story-Autor liest es im Prompt, Ideengeber/Stimme/Schnitt/Musik laut CLAUDE.md).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ask } from "./ai.ts";

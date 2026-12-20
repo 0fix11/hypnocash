@@ -39,6 +39,14 @@ Passwörter und API-Keys gibst du nie in den Chat. Du trägst sie selbst in die 
 - [ ] **Gemini-API-Key** in Google AI Studio holen und in `.env` eintragen. Dort siehst du auch, ob die Gratis-Stufe für dich gilt.
 - [ ] **Regeln absegnen:** Uhrzeiten, Tageslimit, und dass nur freigegebene Videos rausgehen.
 
+## Freigabe-Seite einrichten (18.12.2026, Details in `FREIGABE-SEITE.md`)
+
+- [x] **GitHub-Token** anlegen: Fine-grained, nur Repo `0fix11/hypnocash`, Rechte Actions und Contents je „Read and write“. Nicht in den Chat.
+- [x] **Passwort** für die Seite ausdenken.
+- [x] **Secrets eintragen** bei Cloudflare (20.12.).
+- [ ] **VIDEO_KEY auch bei Cloudflare eintragen** (Worker mqa18ry2ho > Einstellungen > Variablen und Secrets, Typ Secret, Name `VIDEO_KEY`, derselbe Wert wie das GitHub-Secret). Ohne ihn spielt die Freigabe-Seite keine Videos ab.
+- [ ] **YouTube neu einloggen** (`npm run yt:login`, das Analytics-Recht ist schon drin), danach GitHub-Secret `YT_TOKEN` erneuern.
+
 ## Phase 4 – Lernen (ab Woche 8, ca. 30 min/Woche)
 
 - [ ] **Analyst freischalten (einmalig, ca. 5 min, 18.12.2026):** 1) In der Google Cloud Console im Hypnocash-Projekt die „YouTube Analytics API“ aktivieren. 2) `npm run yt:login` neu ausführen (fragt jetzt zusätzlich nach Analytics-Zugriff). 3) Den Inhalt von `secrets/youtube-token.json` im GitHub-Repo als Secret `YT_TOKEN` neu eintragen. Danach in GitHub > Actions > „Analyst“ einmal „Run workflow“ drücken.

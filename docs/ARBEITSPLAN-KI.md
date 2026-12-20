@@ -55,9 +55,11 @@ Was Claude baut, Phase für Phase. Jede Phase endet mit einem prüfbaren „Fert
 
 **Fertig, wenn:** 7 Tage lang jedes freigegebene Short in unter 2 Minuten online war (per Paket oder automatisch), ohne einen einzigen Fehlpost.
 
+- [x] K3.9 **Freigabe-Seite** auf Cloudflare (gebaut 20.12.2026): (Adresse im Vault: `Hypnocash/Freigabe-Seite.md`, nicht ins Repo), Aufbau in `docs/FREIGABE-SEITE.md`. Ersetzt das lokale Dashboard.
+
 ## Phase 4 – Analyst und Lernschleife (Woche 8–10)
 
-- [x] K4.0 **Analyst-Agent** (18.12.2026): `npm run analyst` bzw. täglich 07:00 über GitHub (`.github/workflows/analyst.yml`). Holt Zahlen und Bindungskurve, KI bewertet jedes Video (Prompt `agents/analyst.md`), schreibt `data/analyst.json` (Dashboard-Seite „Analyst“) und Rückmeldung pro Abteilung in `agents/audience/<abteilung>.md`. Story-Autor bekommt sie automatisch im Prompt. Wartet auf ofix' neuen Login mit Analytics-Zugriff.
+- [x] K4.0 **Analyst-Agent** (18.12.2026): `npm run analyst` bzw. täglich 07:00 über GitHub (`.github/workflows/analyst.yml`). Holt Zahlen und Bindungskurve, KI bewertet jedes Video (Prompt `agents/analyst.md`), schreibt `data/analyst.json` (Freigabe-Seite „Analyst“) und Rückmeldung pro Abteilung in `agents/audience/<abteilung>.md`. Story-Autor bekommt sie automatisch im Prompt. Wartet auf ofix' neuen Login mit Analytics-Zugriff.
 - [ ] K4.1 **Metriken nach 1 h, 24 h, 72 h und 7 Tagen** (Grundlage steht: täglicher Verlauf pro Video in `data/analyst.json`, Analytics-Kennzahlen und Bindungskurve) über die YouTube Analytics API (OAuth, eigener Kanal): Views, engagierte Views, Wiedergabedauer, angesehener Anteil, Likes, Shares, neue Abos und die Retention-Kurve.
 - [ ] K4.2 **SQLite-Datenbank:** Metriken verknüpft mit den Merkmalen jedes Videos (Hook-Typ, Thema, Länge, Stil, Test-Annahme).
 - [ ] K4.3 **Playbook** (`docs/PLAYBOOK.md`): belegte Regeln, was funktioniert und was nicht. Stratege und Autor lesen es. Neue Regeln kommen nur mit Zahlen dazu.
