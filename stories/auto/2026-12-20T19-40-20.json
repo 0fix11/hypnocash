@@ -1,0 +1,630 @@
+{
+  "lang": "en",
+  "movie": "Raiders of the Lost Ark",
+  "year": 1981,
+  "hook": "An illness created the best scene in Indiana Jones.",
+  "scenes": [
+    {
+      "narration": "Tunisia, 1980. Steven Spielberg planned a three-day sword fight!",
+      "caption": "3-DAY FIGHT",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Spielberg",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "swordsman stuntman",
+          "hat": "none",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "shoot schedule",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "three-day"
+        },
+        {
+          "kind": "sword",
+          "label": "scimitar",
+          "action": "appear",
+          "place": "ground",
+          "cue": "sword"
+        }
+      ]
+    },
+    {
+      "narration": "The swordsman practiced his blade routine for months.",
+      "caption": "MONTHS OF PRACTICE",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman stuntman",
+          "hat": "none",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "scimitar",
+          "action": "swing",
+          "place": "ground",
+          "cue": "practiced"
+        }
+      ]
+    },
+    {
+      "narration": "Then Harrison Ford caught severe dysentery. Running was agony!",
+      "caption": "SEVERE DYSENTERY",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "confusion",
+          "action": "appear",
+          "place": "air",
+          "holder": "pip",
+          "cue": "agony"
+        }
+      ]
+    },
+    {
+      "narration": "He could barely stand for ten minutes... without running to his trailer.",
+      "caption": "10 MINUTES MAX",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "director Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "timer",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "ten"
+        }
+      ]
+    },
+    {
+      "narration": "So Ford asked: why do not we just shoot the guy?!",
+      "caption": "JUST SHOOT HIM?!",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "director Spielberg",
+          "hat": "beret",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "revolver",
+          "action": "fires",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "shoot"
+        }
+      ]
+    },
+    {
+      "narration": "Spielberg agreed, filmed the shot in minutes, and made cinema history.",
+      "caption": "ICONIC SCENE",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Spielberg",
+          "hat": "beret",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "filmed"
+        }
+      ]
+    }
+  ],
+  "outro": "So when Indy pulls his revolver instead, remember:",
+  "sources": [
+    "The Complete Making of Indiana Jones by J.W. Rinzler (Del Rey, 2008)",
+    "Harrison Ford interview, American Film Institute (AFI) Life Achievement Award, 2000"
+  ],
+  "youtube": {
+    "title": "Why Indiana Jones Shot the Swordsman #shorts",
+    "description": "Harrison Ford was suffering from severe dysentery during the filming of Raiders of the Lost Ark in Tunisia. Instead of shooting an elaborate three-day sword fight, Ford suggested simply shooting the attacker. Characters are cartoon dramatizations.",
+    "tags": [
+      "Indiana Jones",
+      "Raiders of the Lost Ark",
+      "Harrison Ford",
+      "Steven Spielberg",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.61,
+      "words": [
+        {
+          "word": "An",
+          "start": 0.42,
+          "end": 0.66
+        },
+        {
+          "word": "illness",
+          "start": 0.66,
+          "end": 1.12
+        },
+        {
+          "word": "created",
+          "start": 1.12,
+          "end": 1.86
+        },
+        {
+          "word": "the",
+          "start": 1.86,
+          "end": 2.1
+        },
+        {
+          "word": "best",
+          "start": 2.1,
+          "end": 2.4
+        },
+        {
+          "word": "scene",
+          "start": 2.4,
+          "end": 2.78
+        },
+        {
+          "word": "in",
+          "start": 2.78,
+          "end": 2.98
+        },
+        {
+          "word": "Indiana",
+          "start": 2.98,
+          "end": 3.36
+        },
+        {
+          "word": "Jones.",
+          "start": 3.36,
+          "end": 3.86
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.431,
+      "words": [
+        {
+          "word": "Tunisia",
+          "start": 0.42,
+          "end": 0.86
+        },
+        {
+          "word": "1980.",
+          "start": 0.86,
+          "end": 1.72
+        },
+        {
+          "word": "Steven",
+          "start": 2.55,
+          "end": 2.83
+        },
+        {
+          "word": "Spielberg",
+          "start": 2.83,
+          "end": 3.37
+        },
+        {
+          "word": "planned",
+          "start": 3.37,
+          "end": 3.67
+        },
+        {
+          "word": "a",
+          "start": 3.67,
+          "end": 3.79
+        },
+        {
+          "word": "three",
+          "start": 3.79,
+          "end": 4.03
+        },
+        {
+          "word": "-day",
+          "start": 4.03,
+          "end": 4.17
+        },
+        {
+          "word": "sword",
+          "start": 4.17,
+          "end": 4.47
+        },
+        {
+          "word": "fight.",
+          "start": 4.47,
+          "end": 4.79
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 3.693,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "swordsman",
+          "start": 0.52,
+          "end": 1.02
+        },
+        {
+          "word": "practiced",
+          "start": 1.02,
+          "end": 1.46
+        },
+        {
+          "word": "his",
+          "start": 1.46,
+          "end": 1.76
+        },
+        {
+          "word": "blade",
+          "start": 1.76,
+          "end": 1.96
+        },
+        {
+          "word": "routine",
+          "start": 1.96,
+          "end": 2.38
+        },
+        {
+          "word": "for",
+          "start": 2.38,
+          "end": 2.64
+        },
+        {
+          "word": "months.",
+          "start": 2.64,
+          "end": 2.9
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.065,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0.42,
+          "end": 0.88
+        },
+        {
+          "word": "Harrison",
+          "start": 0.88,
+          "end": 1.62
+        },
+        {
+          "word": "Ford",
+          "start": 1.62,
+          "end": 2.02
+        },
+        {
+          "word": "caught",
+          "start": 2.02,
+          "end": 2.36
+        },
+        {
+          "word": "severe",
+          "start": 2.36,
+          "end": 2.78
+        },
+        {
+          "word": "dysentery.",
+          "start": 2.78,
+          "end": 3.58
+        },
+        {
+          "word": "Running",
+          "start": 4.3,
+          "end": 4.54
+        },
+        {
+          "word": "was",
+          "start": 4.54,
+          "end": 4.84
+        },
+        {
+          "word": "agony.",
+          "start": 4.84,
+          "end": 5.3
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.332,
+      "words": [
+        {
+          "word": "He",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "could",
+          "start": 0.54,
+          "end": 0.68
+        },
+        {
+          "word": "barely",
+          "start": 0.68,
+          "end": 1
+        },
+        {
+          "word": "stand",
+          "start": 1,
+          "end": 1.46
+        },
+        {
+          "word": "for",
+          "start": 1.46,
+          "end": 1.68
+        },
+        {
+          "word": "10",
+          "start": 1.68,
+          "end": 1.98
+        },
+        {
+          "word": "minutes.",
+          "start": 1.98,
+          "end": 2.26
+        },
+        {
+          "word": "without",
+          "start": 3.421,
+          "end": 3.641
+        },
+        {
+          "word": "running",
+          "start": 3.641,
+          "end": 3.961
+        },
+        {
+          "word": "to",
+          "start": 3.961,
+          "end": 4.161
+        },
+        {
+          "word": "his",
+          "start": 4.161,
+          "end": 4.321
+        },
+        {
+          "word": "trailer.",
+          "start": 4.321,
+          "end": 4.641
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.689,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "Ford",
+          "start": 0.6,
+          "end": 0.9
+        },
+        {
+          "word": "asked,",
+          "start": 0.9,
+          "end": 1.24
+        },
+        {
+          "word": "why",
+          "start": 1.62,
+          "end": 1.82
+        },
+        {
+          "word": "do",
+          "start": 1.82,
+          "end": 1.94
+        },
+        {
+          "word": "not",
+          "start": 1.94,
+          "end": 2.08
+        },
+        {
+          "word": "we",
+          "start": 2.08,
+          "end": 2.26
+        },
+        {
+          "word": "just",
+          "start": 2.26,
+          "end": 2.4
+        },
+        {
+          "word": "shoot",
+          "start": 2.4,
+          "end": 2.64
+        },
+        {
+          "word": "the",
+          "start": 2.64,
+          "end": 2.8
+        },
+        {
+          "word": "guy?",
+          "start": 2.8,
+          "end": 3.02
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.041,
+      "words": [
+        {
+          "word": "Spielberg",
+          "start": 0.42,
+          "end": 0.9
+        },
+        {
+          "word": "agreed,",
+          "start": 0.9,
+          "end": 1.26
+        },
+        {
+          "word": "film",
+          "start": 1.86,
+          "end": 1.98
+        },
+        {
+          "word": "the",
+          "start": 1.98,
+          "end": 2.16
+        },
+        {
+          "word": "shot",
+          "start": 2.16,
+          "end": 2.34
+        },
+        {
+          "word": "in",
+          "start": 2.34,
+          "end": 2.52
+        },
+        {
+          "word": "minutes,",
+          "start": 2.52,
+          "end": 2.8
+        },
+        {
+          "word": "and",
+          "start": 3.12,
+          "end": 3.22
+        },
+        {
+          "word": "made",
+          "start": 3.22,
+          "end": 3.38
+        },
+        {
+          "word": "cinema",
+          "start": 3.38,
+          "end": 3.76
+        },
+        {
+          "word": "history.",
+          "start": 3.76,
+          "end": 4.22
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.363,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "when",
+          "start": 0.58,
+          "end": 0.82
+        },
+        {
+          "word": "Indy",
+          "start": 0.82,
+          "end": 1.22
+        },
+        {
+          "word": "pulls",
+          "start": 1.22,
+          "end": 1.42
+        },
+        {
+          "word": "his",
+          "start": 1.42,
+          "end": 1.66
+        },
+        {
+          "word": "revolver",
+          "start": 1.66,
+          "end": 2.14
+        },
+        {
+          "word": "instead,",
+          "start": 2.14,
+          "end": 2.58
+        },
+        {
+          "word": "remember...",
+          "start": 3.16,
+          "end": 3.94
+        }
+      ]
+    }
+  ]
+}
