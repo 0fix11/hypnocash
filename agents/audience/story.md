@@ -1,6 +1,5 @@
-# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-19)
+# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-20)
 
-- WORKED (Home Alone, 0:00, Hook): The hook was very strong because it names the studio plus a concrete disaster in five words ('Warner Bros. dumped Home Alone. Big mistake.') – the channel's best start. (1,37 Retention bei 0:01, Kanal-Höchstwert; 60,85 % durchschnittlich angesehen)
-- LOST VIEWERS (Jaws, 0:00, Hook): The hook lost viewers immediately because it stayed abstract: 'The scariest monster in Jaws barely worked' names no event and no number – people had no reason to stay. (Retention fällt von 1,10 auf 0,93 in den ersten 5 s; Home Alone startet bei 1,37)
-- LOST VIEWERS (Toy Story 2, 0:06–0:10, Szene 1): After the strong hook, scene 1 lost viewers because it was pure setup ('every character lives on one shared system') – the disaster should have come right after the hook. (Kurve fällt von 0,90 bei 0:06 auf 0,61 bei 0:10, ~30 % Absprung vor dem eigentlichen Ereignis)
-- LOST VIEWERS (Die Hard, 0:06–0:08, Szene 1): The The-Detective backstory at the start drove away almost a third of viewers – the interesting part (Sinatra says no, Willis gets the role) only started at 0:11. (Retention fällt von 1,30 bei 0:05 auf 0,84 bei 0:08; danach stabil bei ~0,61)
+- WORKED (Home Alone, Hook): The hook 'Warner Bros. dumped Home Alone. Big mistake.' worked great by immediately combining conflict with an executive blunder. (121 % Retention nach 5 Sekunden, Spitzenwert des Kanals.)
+- LOST VIEWERS (Jaws, 0:05–0:15): Granular exposition about shooting schedules and salt water damage stalled pacing and lost the audience rapidly. (Retention stürzt von 0,93 bei 0:05 auf 0,35 bei 0:15 ab.)
+- WORKED (Die Hard, 0:27): Introducing the $5 million salary acted as a solid tension anchor, completely flattening the retention curve. (Kurve bleibt von 0:24 bis 0:27 stabil auf 0,56.)

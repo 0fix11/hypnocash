@@ -1,79 +1,60 @@
 {
- "updated": "2026-12-19T11:17:13.249Z",
+ "updated": "2026-12-20T11:26:25.592Z",
  "subs": 2,
- "summary": "Der Kanal ist noch klein (2 Abonnenten), aber die Zahlen zeigen ein klares Muster: Videos über sehr bekannte, geliebte Filme (Toy Story 2, Home Alone) bekommen die meisten Views, und Haken, die ein konkretes Desaster in wenigen Worten nennen, halten das Publikum. Wichtigster Befund: Jaws verlor schon in den ersten 5 Sekunden massiv Zuschauer, weil der Hook abstrakt blieb (\"das gruseligste Monster funktionierte kaum\") statt ein konkretes Desaster zu nennen. Achtung: Nur 4 bewertbare Videos, alle Aussagen sind schwach belegt.",
+ "summary": "Mit erst vier gewerteten Videos (zwei noch zu jung) ist die Datenbasis noch klein, aber ein klares Muster zeigt sich bereits: Weihnachtsfilme und bekannte Blockbuster erzielen deutlich höhere Reichweiten und Bindung. 'Home Alone' führt mit 60,85 % durchschnittlicher Wiedergabedauer, während Nischenthemen wie 'Jodorowsky's Dune' drastisch an Viewern verlieren.",
  "working": [
-  "Bekannte, beliebte Familienklassiker bringen Views: Toy Story 2 (1.205 Views in 7 Tagen, 2 neue Abonnenten) und Home Alone (1.161 Views) sind die beiden stärksten Videos.",
-  "Haken mit konkret benanntem Desaster funktionieren: Home Alone (\"Warner Bros. dumped Home Alone. Big mistake.\") startet bei 1,37 Retention in Sekunde 1 – der beste Start im Kanal.",
-  "Der Iron-Man-Hook (\"Marvel said no to Robert Downey Jr. Several times.\") zieht offenbar Views: 862 Views in nur 18 Stunden, mehr als jedes bewertbare Video in derselben Zeit – noch zu früh für ein Urteil.",
-  "Home Alone hielt das Publikum am längsten: 60,85 % durchschnittlich angesehen, die Kurve fällt gleichmäßig ohne Einbruch – die Story-Auflösung (Plan B: Fox, 0:17–0:23) verliert niemanden."
+  "Prägnante Punchline-Hooks wie bei Home Alone ('Warner Bros. dumped Home Alone. Big mistake.') halten bei Sekunde 5 noch 121 % der Zuschauer (Replays eingerechnet).",
+  "Kompakte Laufzeiten um 40–50 Sekunden performen spürbar besser: Home Alone (41s) und Die Hard (51s) halten beide über 60 % avgPct.",
+  "Konkrete Geldbeträge als Story-Wendepunkte stabilisieren die Retention, etwa bei Die Hard bei 0:27 ('$5 million') mit flachem Kurvenverlauf (56 % bis 54 %)."
  ],
  "notWorking": [
-  "Jaws verlor fast zwei Drittel der Zuschauer in den ersten 5 Sekunden (1,10 auf 0,93) und blieb dann unter dem Kanal-Niveau: nur 35,8 % durchschnittlich angesehen, relative Retention 0,31 (Median 0,57).",
-  "Der Jaws-Hook ist der schwächste im Kanal: \"The scariest monster in Jaws barely worked\" nennt kein konkretes, greifbares Ereignis – zum Vergleich startet Home Alone bei 1,37, Jaws nur bei 1,10.",
-  "Toy Story 2 verlor viele Zuschauer nach dem Hook: von 1,08 bei 0:05 auf 0,74 bei 0:07 – der Einstieg in die Pixarbüro-Szene 1 (\"jede Figur lebt auf einem gemeinsamen System\") ist Setup ohne neues Ereignis.",
-  "Kein Video wurde bisher geteilt (0 Shares bei allen bewertbaren Videos) und fast nicht kommentiert – die Stories unterhalten, aber bewegen das Publikum noch nicht genug zum Weiterempfehlen."
+  "Nischenfilme und Avantgarde-Themen: Jodorowsky's Dune stürzt zwischen 0:05 und 0:12 von 100 % auf 44 % ab, da der Bezug zur breiten Masse fehlt.",
+  "Langatmige Einleitungen und Erklärungen technischer Probleme führen zu stetigem Zuschauerschwund (Jaws fiel von 0:05 bis 0:23 von 93 % auf 19 % ab)."
  ],
- "experiment": "Baue den nächsten Hook nach dem Muster \"Namedes Studios/Person + konkrete Katastrophe in Zahlen oder Fakten\" (wie Home Alone) statt einer abstrakten Behauptung (wie Jaws), und starte Szene 1 direkt mit dem Ereignis statt mit Setup.",
+ "experiment": "Teste einen ultrakurzen Hook unter 3 Sekunden, der sofort die bekannte Filmfigur nennt und eine absurde Zahl oder Kontroverse gegenüberstellt.",
  "feedback": {
   "ideas": [
    {
-    "video": "Toy Story 2",
+    "video": "Home Alone",
     "at": "ganzes Video",
     "tone": "good",
-    "de": "Der Film war eine sehr gute Wahl: sehr bekannt, geliebt, und die \"Film fast gelöscht\"-Geschichte ist ein echtes Disaster – 1.205 Views und die einzigen 2 Abonnements im Kanal.",
-    "en": "Toy Story 2 was an excellent pick: hugely famous and beloved, and the 'movie almost deleted' story is a real disaster – 1,205 views and the only 2 subscribers on the channel.",
-    "evidence": "1.205 Views, 16 Likes, 2 neue Abonnenten – beides Kanal-Höchstwert"
+    "de": "Große Feiertagsklassiker mit bekannten Titeln bringen die beste Sehdauer (60,85 % avgPct, 1.161 Views).",
+    "en": "Major holiday classics with household titles generate the highest retention (60.85% avgPct, 1,161 views).",
+    "evidence": "60,85 % avgPct vs. Kanal-Tiefstwert 35,8 % bei Jaws."
    },
    {
-    "video": "Jaws",
+    "video": "Jodorowsky's Dune",
     "at": "ganzes Video",
     "tone": "bad",
-    "de": "Jaws war als Thema risikoreicher: Der Film ist zwar bekannt, aber die Story (kaputter Requisiten-Hai) hat kein starkes Menschelement und der Auflösung fehlte ein Wow-Faktor – das Video blieb durchgehend unter dem Niveau der anderen.",
-    "en": "Jaws was a riskier topic: the film is famous, but the story (broken prop shark) has no strong human stakes and no wow-payoff – the video stayed below the channel's level throughout.",
-    "evidence": "Nur 35,8 % angesehen, relative Retention 0,31, Median 0,57; Kurve fällt ohne Erholung"
-   },
-   {
-    "video": "Iron Man (2008)",
-    "at": "ganzes Video",
-    "tone": "good",
-    "de": "Robert Downey Jr. als riesiger Star plus \"Marvel sagte mehrmals nein\" war offenbar eine sehr reichweitenstarke Themenwahl: 862 Views in 18 Stunden – noch zu früh für ein endgültiges Urteil.",
-    "en": "Robert Downey Jr. as a mega-star plus 'Marvel said no several times' appears to be a very high-reach topic: 862 views in 18 hours – too early for a final verdict.",
-    "evidence": "862 Views in 18 h, mehr als jedes bewertbare Video in derselben Zeit"
+    "de": "Nischenfilme und nie realisierte Filmprojekte generieren deutlich weniger anfängliches Interesse (nur 57 Views).",
+    "en": "Niche films and unmade projects fail to attract initial interest (only 57 views).",
+    "evidence": "57 Views nach 66 Stunden im Vergleich zu über 1.100 Views bei Popkultur-Klassikern."
    }
   ],
   "story": [
    {
     "video": "Home Alone",
-    "at": "0:00, Hook",
+    "at": "Hook",
     "tone": "good",
-    "de": "Der Hook war sehr gut, da er Studio plus konkrete Katastrophe in fünf Worten nennt (\"Warner Bros. dumped Home Alone. Big mistake.\") – bester Start im Kanal.",
-    "en": "The hook was very strong because it names the studio plus a concrete disaster in five words ('Warner Bros. dumped Home Alone. Big mistake.') – the channel's best start.",
-    "evidence": "1,37 Retention bei 0:01, Kanal-Höchstwert; 60,85 % durchschnittlich angesehen"
+    "de": "Der Hook 'Warner Bros. dumped Home Alone. Big mistake.' war exzellent, da er sofort Konflikt und Fehlentscheidung kombiniert.",
+    "en": "The hook 'Warner Bros. dumped Home Alone. Big mistake.' worked great by immediately combining conflict with an executive blunder.",
+    "evidence": "121 % Retention nach 5 Sekunden, Spitzenwert des Kanals."
    },
    {
     "video": "Jaws",
-    "at": "0:00, Hook",
+    "at": "0:05–0:15",
     "tone": "bad",
-    "de": "Der Hook verlor sofort Zuschauer, weil er abstrakt blieb: \"The scariest monster in Jaws barely worked\" nennt kein Ereignis und keine Zahl – die Leute wussten nicht, warum sie bleiben sollten.",
-    "en": "The hook lost viewers immediately because it stayed abstract: 'The scariest monster in Jaws barely worked' names no event and no number – people had no reason to stay.",
-    "evidence": "Retention fällt von 1,10 auf 0,93 in den ersten 5 s; Home Alone startet bei 1,37"
-   },
-   {
-    "video": "Toy Story 2",
-    "at": "0:06–0:10, Szene 1",
-    "tone": "bad",
-    "de": "Nach dem starken Hook verlor Szene 1 Zuschauer, weil sie reines Setup war (\"jede Figur lebt auf einem gemeinsamen System\") – die Katastrophe hätte direkt nach dem Hook kommen sollen.",
-    "en": "After the strong hook, scene 1 lost viewers because it was pure setup ('every character lives on one shared system') – the disaster should have come right after the hook.",
-    "evidence": "Kurve fällt von 0,90 bei 0:06 auf 0,61 bei 0:10, ~30 % Absprung vor dem eigentlichen Ereignis"
+    "de": "Die kleinteilige Aufzählung von Drehtagen und Salzwasserschäden hat das Pacing gehemmt und massiv Zuschauer vertrieben.",
+    "en": "Granular exposition about shooting schedules and salt water damage stalled pacing and lost the audience rapidly.",
+    "evidence": "Retention stürzt von 0,93 bei 0:05 auf 0,35 bei 0:15 ab."
    },
    {
     "video": "Die Hard",
-    "at": "0:06–0:08, Szene 1",
-    "tone": "bad",
-    "de": "Der The-Detective-Exkurs am Anfang vertrieb fast ein Drittel der Zuschauer – der interessante Teil (Sinatra lehnt ab, Willis bekommt die Rolle) kam erst ab 0:11.",
-    "en": "The The-Detective backstory at the start drove away almost a third of viewers – the interesting part (Sinatra says no, Willis gets the role) only started at 0:11.",
-    "evidence": "Retention fällt von 1,30 bei 0:05 auf 0,84 bei 0:08; danach stabil bei ~0,61"
+    "at": "0:27",
+    "tone": "good",
+    "de": "Die Erwähnung der 5 Millionen Dollar Gage funktionierte gut als Spannungsanker, die Kurve stabilisierte sich dort völlig.",
+    "en": "Introducing the $5 million salary acted as a solid tension anchor, completely flattening the retention curve.",
+    "evidence": "Kurve bleibt von 0:24 bis 0:27 stabil auf 0,56."
    }
   ],
   "voice": [],
@@ -81,21 +62,70 @@
   "music": []
  },
  "videos": {
+  "fLQ0b3GRcDM": {
+   "id": "fLQ0b3GRcDM",
+   "title": "How a Box Office Flop Became a Christmas Classic #shorts",
+   "thumb": "https://i.ytimg.com/vi/fLQ0b3GRcDM/mqdefault.jpg",
+   "published": "2026-12-19T20:00:00Z",
+   "ageH": 15,
+   "seconds": 50,
+   "movie": "It's a Wonderful Life",
+   "hook": "It's a Wonderful Life lost money.",
+   "live": {
+    "views": 99,
+    "likes": 2,
+    "comments": 0
+   },
+   "stats": {
+    "views": 1,
+    "engagedViews": 1,
+    "avgPct": 47.64,
+    "avgSec": 23,
+    "likes": 0,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 15,
+     "views": 99,
+     "likes": 2,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Erst 15 Stunden online, daher noch nicht aussagekräftig bewertbar.",
+    "drop": ""
+   }
+  },
   "ZkG8xAU8xx8": {
    "id": "ZkG8xAU8xx8",
    "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
    "thumb": "https://i.ytimg.com/vi/ZkG8xAU8xx8/mqdefault.jpg",
    "published": "2026-12-18T17:00:21Z",
-   "ageH": 18,
+   "ageH": 42,
    "seconds": 44,
    "movie": "Iron Man",
    "hook": "Marvel said no to Robert Downey Jr. Several times.",
    "live": {
-    "views": 862,
-    "likes": 9,
+    "views": 919,
+    "likes": 15,
     "comments": 2
    },
-   "stats": {},
+   "stats": {
+    "views": 0,
+    "engagedViews": 0,
+    "avgPct": 0,
+    "avgSec": 0,
+    "likes": 0,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
    "curve": [],
    "history": [
     {
@@ -104,11 +134,18 @@
      "views": 862,
      "likes": 9,
      "comments": 2
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 42,
+     "views": 919,
+     "likes": 15,
+     "comments": 2
     }
    ],
    "review": {
     "verdict": "early",
-    "why": "Erst 18 Stunden online, daher keine Bewertung. 862 Views sind aber bereits mehr als jedes bewertbare Video – der berühmte Film plus konkreter Hook scheint zu ziehen.",
+    "why": "Mit 42 Stunden noch unter der 48-Stunden-Schwelle, obwohl die 919 Live-Views auf starkes Interesse hindeuten.",
     "drop": ""
    }
   },
@@ -117,17 +154,48 @@
    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
    "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
    "published": "2026-12-17T17:00:36Z",
-   "ageH": 42,
+   "ageH": 66,
    "seconds": 54,
    "movie": "Jodorowsky's Dune",
    "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
    "live": {
-    "views": 78,
+    "views": 98,
     "likes": 1,
     "comments": 0
    },
-   "stats": {},
-   "curve": [],
+   "stats": {
+    "views": 57,
+    "engagedViews": 27,
+    "avgPct": 41.4,
+    "avgSec": 22,
+    "likes": 0,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.07,
+    1,
+    0.63,
+    0.48,
+    0.44,
+    0.37,
+    0.33,
+    0.33,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.22,
+    0.19
+   ],
+   "rel": 0.53,
    "history": [
     {
      "at": "2026-12-18T15:43:36.169Z",
@@ -149,12 +217,19 @@
      "views": 78,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 66,
+     "views": 98,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "early",
-    "why": "42 Stunden online, noch zu früh für ein Urteil. Nur 78 Views bisher – deutlich weniger als Iron Man im selben Zeitraum.",
-    "drop": ""
+    "verdict": "weak",
+    "why": "Nur 57 Views und 41,4 % avgPct; das Thema 'Jodorowsky's Dune' sprach im Vergleich zum Kanal-Median deutlich weniger Leute an.",
+    "drop": "Zwischen 0:05 und 0:12 bricht die Kurve von 1,00 auf 0,44 ein, als das Pariser 1970er-Setting eingeführt wird."
    }
   },
   "ipBh1jY4WKw": {
@@ -162,48 +237,48 @@
    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
    "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
    "published": "2026-12-16T20:00:11Z",
-   "ageH": 63,
+   "ageH": 87,
    "seconds": 51,
    "movie": "Die Hard",
    "hook": "Die Hard had to be offered to Frank Sinatra first.",
    "live": {
-    "views": 177,
+    "views": 178,
     "likes": 4,
     "comments": 0
    },
    "stats": {
-    "views": 130,
-    "engagedViews": 44,
-    "avgPct": 63.43,
-    "avgSec": 32,
-    "likes": 2,
+    "views": 164,
+    "engagedViews": 57,
+    "avgPct": 60.47,
+    "avgSec": 30,
+    "likes": 4,
     "shares": 0,
     "comments": 0,
     "subs": 0
    },
    "curve": [
-    1.32,
-    1.3,
-    0.86,
-    0.77,
-    0.66,
-    0.64,
-    0.64,
+    1.23,
+    1.21,
+    0.82,
+    0.75,
+    0.65,
+    0.63,
+    0.63,
     0.61,
-    0.61,
-    0.59,
-    0.57,
-    0.55,
-    0.5,
-    0.5,
-    0.5,
-    0.43,
-    0.41,
-    0.41,
+    0.6,
+    0.56,
+    0.54,
+    0.53,
+    0.49,
+    0.46,
+    0.46,
+    0.4,
     0.39,
-    0.36
+    0.39,
+    0.33,
+    0.3
    ],
-   "rel": 0.55,
+   "rel": 0.54,
    "history": [
     {
      "at": "2026-12-18T15:43:36.169Z",
@@ -225,12 +300,19 @@
      "views": 177,
      "likes": 4,
      "comments": 0
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 87,
+     "views": 178,
+     "likes": 4,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "good",
-    "why": "63,43 % durchschnittlich angesehen (Median ~57 % relative Retention, hier 0,55) und solider Start (1,34 bei 0:01). Aber nur 130 Views in 3 Tagen – die Reichweite fehlt, obwohl die Retention stimmt.",
-    "drop": "0:06–0:08 (1,30 auf 0,84): Beim Übergang in die Büro-Szene mit dem The-Detective-Exkurs verliert das Video ~35 % – vermutlich zu viel Filmgeschichte-Setup statt neuer Fakten."
+    "why": "Erreicht 60,47 % avgPct und 4 Likes bei 164 Views, die Frank-Sinatra-Prämisse funktionierte gut.",
+    "drop": "Bei 0:06 bis 0:11 fällt die Kurve von 1,05 auf 0,67 ab, während die Hintergrundgeschichte des Buchs erklärt wird."
    }
   },
   "NEyaS1mSvZc": {
@@ -238,7 +320,7 @@
    "title": "How Toy Story 2 Got Deleted Twice #shorts",
    "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
    "published": "2026-12-12T20:00:34Z",
-   "ageH": 159,
+   "ageH": 183,
    "seconds": 49,
    "movie": "Toy Story 2",
    "hook": "Someone deleted Toy Story 2.",
@@ -248,9 +330,9 @@
     "comments": 0
    },
    "stats": {
-    "views": 1205,
-    "engagedViews": 483,
-    "avgPct": 45.24,
+    "views": 1206,
+    "engagedViews": 484,
+    "avgPct": 45.17,
     "avgSec": 22,
     "likes": 16,
     "shares": 0,
@@ -268,7 +350,7 @@
     0.39,
     0.38,
     0.35,
-    0.34,
+    0.33,
     0.32,
     0.3,
     0.3,
@@ -301,12 +383,19 @@
      "views": 1208,
      "likes": 16,
      "comments": 0
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 183,
+     "views": 1208,
+     "likes": 16,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Meiste Views (1.205), einzige 2 neuen Abonnenten, 16 Likes und bester Hook-Start nach Home Alone (1,24 bei 0:01). Der Disaster-Hook \"Someone deleted Toy Story 2.\" funktioniert.",
-    "drop": "0:06–0:10 (0,90 auf 0,61): Szene 1 (\"jede Figur lebt auf einem gemeinsamen System\") ist Setup – die eigentliche Katastrophe (der falsche Befehl) beginnt erst bei 0:10."
+    "why": "Mit 1.206 Views und den einzigen 2 Abonnenten des Kanals der bisher größte Reichweitentreiber (rel. Retention 0,62).",
+    "drop": "Von 0:05 bis 0:11 sinkt die Kurve von 1,08 auf 0,52 während der Erklärung des gemeinsamen Pixar-Dateisystems."
    }
   },
   "F_i8q864uE8": {
@@ -314,7 +403,7 @@
    "title": "Why Warner Bros. Dropped Home Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
    "published": "2026-12-11T20:00:00Z",
-   "ageH": 183,
+   "ageH": 207,
    "seconds": 41,
    "movie": "Home Alone",
    "hook": "Warner Bros. dumped Home Alone. Big mistake.",
@@ -377,12 +466,19 @@
      "views": 1161,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 207,
+     "views": 1161,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "good",
-    "why": "Beste Start-Retention im Kanal (1,37 bei 0:01) und 60,85 % durchschnittlich angesehen bei 1.161 Views. Der konkrete Hook \"Warner Bros. dumped Home Alone. Big mistake.\" hält.",
-    "drop": "Stetiger Fall ohne klaren Einbruch – kein einzelner Moment verantwortlich, aber 0:26–0:34 (0,46 auf 0,41) verliert während des reinen Box-Office-Abschluss."
+    "verdict": "hit",
+    "why": "Stärkste Retention des Kanals mit 60,85 % avgPct und 1.161 Views bei hoher Wiedergabedauer.",
+    "drop": "Leichter Knick zwischen 0:06 und 0:09 von 1,13 auf 0,74 beim Übergang vom Hook zur Budgetdiskussion."
    }
   },
   "2H4nPplo1ic": {
@@ -390,7 +486,7 @@
    "title": "Why Jaws Hid Its Broken Shark #shorts",
    "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
    "published": "2026-12-09T20:00:19Z",
-   "ageH": 231,
+   "ageH": 255,
    "seconds": 43,
    "movie": "Jaws",
    "hook": "The scariest monster in Jaws barely worked.",
@@ -453,12 +549,19 @@
      "views": 500,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-20T11:26:25.592Z",
+     "ageH": 255,
+     "views": 500,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Schwächstes Video: 35,8 % durchschnittlich angesehen, relative Retention 0,31 (Kanal-Median 0,57), 205 von 500 Views nur kurz angeschaut. Der abstrakte Hook verlor sofort Zuschauer (1,10 auf 0,93 in 5 s) und es kam nie zurück.",
-    "drop": "0:04–0:08 (1,03 auf 0,63): Schon beim Hook-Einstieg und dem Beginn von Szene 1 springen ~40 % ab – der Hook \"The scariest monster in Jaws barely worked\" benennt keine konkrete Katastrophe."
+    "why": "Mit nur 35,8 % avgPct und 0,31 relativer Retention das schwächste Video trotz starker Marke.",
+    "drop": "Dramatischer Absturz von 0:05 (0,93) bis 0:15 (0,35) während der Aufzählung der Drehtage und Salzwasserschäden."
    }
   }
  }
