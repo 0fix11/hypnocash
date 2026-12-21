@@ -1,11 +1,14 @@
 // Nachtlauf: freie Plan-Einträge ab einem Tag, in Plan-Reihenfolge. Ohne Abhängigkeiten, läuft vor npm ci.
 // node pipeline/next-slot.mjs <JJJJ-MM-TT>  →  pro Zeile: "JJJJ-MM-TT TT.MM. <slot> <HH:MM>"
-// Frei = Film noch nicht in stories/auto (gebaut). Ob ein anderer Lauf ihn gerade baut, prüft video.yml über das Tag claim-<datum>-<zeit>.
+// Frei = Film noch nicht gebaut: nicht in stories/auto und kein Release dafür (BUILT = Release-Namen „Film: Titel“, eine pro Zeile). Ob ein anderer Lauf ihn gerade baut, prüft video.yml über das Tag claim-<datum>-<zeit>.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 const from = process.argv[2];
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
 const made = new Set(existsSync("stories/auto") ? readdirSync("stories/auto").filter((f) => f.endsWith(".json"))
   .map((f) => norm(JSON.parse(readFileSync(`stories/auto/${f}`, "utf8")).movie ?? "")) : []);
+for (const l of (process.env.BUILT ?? "").split(/\r?\n/)) if (l.includes(":")) made.add(norm(l.slice(0, l.indexOf(":"))));
+// Gleicher Film, auch wenn der Plan ihn kürzer nennt ("E.T." ↔ "E.T. the Extra-Terrestrial")
+const built = (f) => [...made].some((m) => m && (m === f || (f.length > 1 && m.startsWith(f)) || (m.length > 1 && f.startsWith(m))));
 const cfg = JSON.parse(readFileSync("config/schedule.json", "utf8"));
 const year0 = +from.slice(0, 4);
 const rows = readFileSync("docs/IDEEN.md", "utf8").split(/\r?\n/).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
@@ -19,7 +22,7 @@ for (const [date, rs] of Object.entries(byDate)) {
   rs.sort((a, b) => a.time.localeCompare(b.time)).forEach((r, i) => {
     const d = +date.slice(3, 5) - +from.slice(5, 7), y = year0 + (d < -6 ? 1 : d > 6 ? -1 : 0); // Plan über Neujahr
     const iso = `${y}-${date.slice(3, 5)}-${date.slice(0, 2)}`;
-    if (iso >= from && !made.has(norm(r.film))) out.push(`${iso} ${date} ${i + 1} ${r.time || cfg.zeiten[i] || "21:00"}`);
+    if (iso >= from && !built(norm(r.film))) out.push(`${iso} ${date} ${i + 1} ${r.time || cfg.zeiten[i] || "21:00"}`);
   });
 }
 console.log(out.sort().join("\n"));

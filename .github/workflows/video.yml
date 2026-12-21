@@ -75,7 +75,7 @@ jobs:
               printf 'go=true\ndate=%s\nslot=%s\nclaim=%s\n' "$dm" "$slot" "$tag" >> "$GITHUB_OUTPUT"
               echo "Reserviert: $dm Slot $slot ($time)"; exit 0
             fi
-          done < <(node pipeline/next-slot.mjs "$(date +%F)") # ab heute (Wien): holt gescheiterte Einträge von heute nach, sonst ab morgen
+          done < <(BUILT="$(gh release list -L 200 --json name -q '.[].name')" node pipeline/next-slot.mjs "$(date +%F)") # ab heute (Wien): holt gescheiterte Einträge von heute nach, sonst ab morgen
           echo "Kein freier Plan-Eintrag mehr, die Nacht ist fertig"; echo go=false >> "$GITHUB_OUTPUT"
 
   build:
@@ -192,7 +192,8 @@ jobs:
           for p in video/story/gen agents/lessons stories/auto; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet && exit 0
           git commit -m "Bibliothek: neues Material aus Lauf ${{ github.run_id }}"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
+          # -X theirs: bei Konflikten (z. B. zwei Läufe ergänzen agents/lessons) gewinnt dieser Lauf, damit die Story sicher ins Repo kommt
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
       # Öffentliches Repo: Artefakte sieht jeder angemeldete GitHub-Nutzer. Darum verschlüsselt (AES-256, Key im Secret VIDEO_KEY).
       # Entpacken: bash pipeline/unpack.sh <ordner>. Ohne Key nur im privaten Repo unverschlüsselt, im öffentlichen gar nicht.
       - name: Ergebnis verschlüsseln
