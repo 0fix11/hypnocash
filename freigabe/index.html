@@ -346,7 +346,7 @@ function planDate(p) {
   return x;
 }
 const planFor = (it) => it.movie ? A.S.plan.find((p) => norm(p.film) === norm(it.movie)) : null;
-// Termin-Vorschlag: Sendezeit des Nachtlaufs, sonst Plan-Tag mit seiner Zeit, sonst erste Zeit aus config/schedule.json
+// Termin-Vorschlag: Sendezeit aus dem Bau-Lauf, sonst Plan-Tag mit seiner Zeit, sonst erste Zeit aus config/schedule.json
 function suggest(it) {
   const p = planFor(it), d = it.publishAt ? new Date(it.publishAt) : p ? planDate(p) : new Date();
   if (!it.publishAt) { const [h, m] = (p?.time || A.S.schedule?.zeiten?.[0] || "21:00").split(":").map(Number); d.setHours(h, m, 0, 0); }
@@ -731,7 +731,7 @@ function analystPage() {
 // ---------- Plan: direkt bearbeiten, wird als Commit in docs/IDEEN.md gespeichert ----------
 function planPage() {
   const rows = A.S.plan, el = $(`<div class="page"><div class="page-inner"></div></div>`), inner = el.firstElementChild;
-  inner.append($(`<header class="page-head"><div><h1>Plan</h1><p>Was als Nächstes kommt. Änderungen landen direkt in docs/IDEEN.md. Jede Nacht um 0 Uhr entstehen die Videos für den nächsten Tag.</p></div></header>`));
+  inner.append($(`<header class="page-head"><div><h1>Plan</h1><p>Was als Nächstes kommt. Änderungen landen direkt in docs/IDEEN.md. Die Videos entstehen rund um die Uhr: Jede Stunde startet die Produktion neue, bis der Plan gebaut ist. Ist das KI-Kontingent leer, pausiert sie und macht nach dem Reset (9 Uhr) weiter.</p></div></header>`));
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const kw = (d) => { const t = new Date(d); t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7)); const y = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - y) / 864e5 - 3 + ((y.getDay() + 6) % 7)) / 7); };
   let week = null, wbox;
