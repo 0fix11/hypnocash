@@ -13,7 +13,7 @@ type Cue = { at: number; sfx: string; vol: number };
 // Das fertige Video wird danach auf −14 LUFS gemastert (pipeline/master.py). DUCK_RAMP = Frames für den Übergang.
 const MUSIC_UP = 0.28, MUSIC_DUCK = 0.095, DUCK_RAMP = 10;
 // Kanal-Loop "quirky" (ofix 18.12.2026): lauter, wie in der freigegebenen Hörprobe: ca. 12 dB unter Tim, in Pausen ca. 6 dB
-const LEVELS: Record<string, readonly [number, number]> = { quirky: [0.37, 0.19] };
+const LEVELS: Record<string, readonly [number, number]> = { quirky: [0.74, 0.30] }; // lauter (ofix 21.12., Freigabe-Seite "bei jedem Video"): Pausen +6 dB, unter der Stimme +4 dB (ca. 8 dB unter Tim)
 
 const MAX_BOINGS = 2;
 
