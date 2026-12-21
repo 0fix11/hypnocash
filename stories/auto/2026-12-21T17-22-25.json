@@ -1,0 +1,543 @@
+{
+  "lang": "en",
+  "movie": "Jurassic Park",
+  "year": 1993,
+  "hook": "The T-Rex animatronic soaked up water and came alive!",
+  "scenes": [
+    {
+      "narration": "Day one. The multi million dollar T-Rex robot takes on water and goes wild...",
+      "caption": "ROBOT RUNS WILD",
+      "setting": "jungle",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Rex",
+          "action": "break",
+          "place": "ground",
+          "cue": "wild"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: The foam rubber skin soaked up rain and weighed a ton.",
+      "caption": "WATERLOGGED",
+      "setting": "workshop",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "weight",
+          "action": "grow",
+          "place": "ground",
+          "cue": "soaked"
+        }
+      ]
+    },
+    {
+      "narration": "So technicians had to blow dry the massive beast between takes?!",
+      "caption": "BLOW DRIED!",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Then Spielberg saw a digital test and dropped stop motion entirely.",
+      "caption": "CGI SHOCK",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "test",
+          "action": "appear",
+          "place": "ground",
+          "cue": "test"
+        }
+      ]
+    },
+    {
+      "narration": "That soggy mechanical monster changed cinema forever!",
+      "caption": "CINEMA CHANGED",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "host",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "So next time that giant dinosaur roars, remember:",
+  "sources": [
+    "The Making of Jurassic Park by Don Shay and Jody Duncan",
+    "The Industrial Light & Magic Archives"
+  ],
+  "youtube": {
+    "title": "Why Jurassic Park Had To Blow Dry Its T-Rex! #shorts",
+    "description": "Discover the true story behind the animatronic T-Rex in Jurassic Park and how water nearly ruined the shoot. Would you want a blow-dried dinosaur? Characters are cartoon dramatizations.",
+    "tags": [
+      "Jurassic Park",
+      "Steven Spielberg",
+      "behind the scenes",
+      "movie facts",
+      "CGI history"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.128,
+      "words": [
+        {
+          "word": "the",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "T",
+          "start": 0.52,
+          "end": 0.74
+        },
+        {
+          "word": "-Rex",
+          "start": 0.74,
+          "end": 1
+        },
+        {
+          "word": "animatronic",
+          "start": 1,
+          "end": 1.54
+        },
+        {
+          "word": "soaked",
+          "start": 1.54,
+          "end": 1.88
+        },
+        {
+          "word": "of",
+          "start": 1.88,
+          "end": 2.06
+        },
+        {
+          "word": "water",
+          "start": 2.06,
+          "end": 2.38
+        },
+        {
+          "word": "and",
+          "start": 2.38,
+          "end": 2.54
+        },
+        {
+          "word": "came",
+          "start": 2.54,
+          "end": 2.76
+        },
+        {
+          "word": "alive.",
+          "start": 2.76,
+          "end": 3.22
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.76,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "The",
+          "start": 2.772,
+          "end": 2.872
+        },
+        {
+          "word": "multi",
+          "start": 2.872,
+          "end": 3.192
+        },
+        {
+          "word": "-million",
+          "start": 3.192,
+          "end": 3.532
+        },
+        {
+          "word": "dollar",
+          "start": 3.532,
+          "end": 3.872
+        },
+        {
+          "word": "T",
+          "start": 3.872,
+          "end": 4.132
+        },
+        {
+          "word": "-Rex",
+          "start": 4.132,
+          "end": 4.432
+        },
+        {
+          "word": "robot",
+          "start": 4.432,
+          "end": 4.732
+        },
+        {
+          "word": "takes",
+          "start": 4.732,
+          "end": 5.012
+        },
+        {
+          "word": "on",
+          "start": 5.012,
+          "end": 5.232
+        },
+        {
+          "word": "water",
+          "start": 5.232,
+          "end": 5.572
+        },
+        {
+          "word": "and",
+          "start": 5.572,
+          "end": 5.952
+        },
+        {
+          "word": "goes",
+          "start": 5.952,
+          "end": 6.152
+        },
+        {
+          "word": "wild.",
+          "start": 6.152,
+          "end": 6.612
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.14,
+      "words": [
+        {
+          "word": "problem.",
+          "start": 0.42,
+          "end": 0.88
+        },
+        {
+          "word": "The",
+          "start": 1.54,
+          "end": 1.76
+        },
+        {
+          "word": "foam",
+          "start": 1.76,
+          "end": 2.04
+        },
+        {
+          "word": "rubber",
+          "start": 2.04,
+          "end": 2.22
+        },
+        {
+          "word": "skin",
+          "start": 2.22,
+          "end": 2.56
+        },
+        {
+          "word": "soaked",
+          "start": 2.56,
+          "end": 2.9
+        },
+        {
+          "word": "a",
+          "start": 2.9,
+          "end": 3.02
+        },
+        {
+          "word": "brain",
+          "start": 3.02,
+          "end": 3.32
+        },
+        {
+          "word": "and",
+          "start": 3.32,
+          "end": 3.66
+        },
+        {
+          "word": "weighed",
+          "start": 3.66,
+          "end": 3.86
+        },
+        {
+          "word": "a",
+          "start": 3.86,
+          "end": 4.06
+        },
+        {
+          "word": "ton.",
+          "start": 4.06,
+          "end": 4.36
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.844,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "technicians",
+          "start": 0.62,
+          "end": 1.3
+        },
+        {
+          "word": "had",
+          "start": 1.3,
+          "end": 1.58
+        },
+        {
+          "word": "to",
+          "start": 1.58,
+          "end": 1.68
+        },
+        {
+          "word": "blow",
+          "start": 1.68,
+          "end": 1.88
+        },
+        {
+          "word": "dry",
+          "start": 1.88,
+          "end": 2.22
+        },
+        {
+          "word": "the",
+          "start": 2.22,
+          "end": 2.42
+        },
+        {
+          "word": "massive",
+          "start": 2.42,
+          "end": 2.78
+        },
+        {
+          "word": "beast",
+          "start": 2.78,
+          "end": 3.12
+        },
+        {
+          "word": "between",
+          "start": 3.12,
+          "end": 3.48
+        },
+        {
+          "word": "takes.",
+          "start": 3.48,
+          "end": 4
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.905,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0.42,
+          "end": 0.9
+        },
+        {
+          "word": "Spielberg",
+          "start": 0.9,
+          "end": 1.96
+        },
+        {
+          "word": "saw",
+          "start": 1.96,
+          "end": 2.24
+        },
+        {
+          "word": "a",
+          "start": 2.24,
+          "end": 2.42
+        },
+        {
+          "word": "digital",
+          "start": 2.42,
+          "end": 2.74
+        },
+        {
+          "word": "test",
+          "start": 2.74,
+          "end": 3.24
+        },
+        {
+          "word": "and",
+          "start": 3.24,
+          "end": 3.54
+        },
+        {
+          "word": "dropped",
+          "start": 3.54,
+          "end": 3.78
+        },
+        {
+          "word": "stop",
+          "start": 3.78,
+          "end": 4.16
+        },
+        {
+          "word": "motion",
+          "start": 4.16,
+          "end": 4.6
+        },
+        {
+          "word": "entirely.",
+          "start": 4.6,
+          "end": 5.18
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.688,
+      "words": [
+        {
+          "word": "that",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "soggy",
+          "start": 0.54,
+          "end": 1.02
+        },
+        {
+          "word": "mechanical",
+          "start": 1.02,
+          "end": 1.44
+        },
+        {
+          "word": "monster",
+          "start": 1.44,
+          "end": 1.92
+        },
+        {
+          "word": "changed",
+          "start": 1.92,
+          "end": 2.26
+        },
+        {
+          "word": "cinema",
+          "start": 2.26,
+          "end": 2.6
+        },
+        {
+          "word": "forever.",
+          "start": 2.6,
+          "end": 2.96
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.665,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "next",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "time,",
+          "start": 0.78,
+          "end": 1.04
+        },
+        {
+          "word": "that",
+          "start": 1.14,
+          "end": 1.22
+        },
+        {
+          "word": "giant",
+          "start": 1.22,
+          "end": 1.52
+        },
+        {
+          "word": "dinosaur",
+          "start": 1.52,
+          "end": 1.88
+        },
+        {
+          "word": "roars.",
+          "start": 1.88,
+          "end": 2.42
+        },
+        {
+          "word": "Remember...",
+          "start": 2.7,
+          "end": 3.18
+        }
+      ]
+    }
+  ]
+}
