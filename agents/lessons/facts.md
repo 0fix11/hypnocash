@@ -11,3 +11,4 @@
 - Verify if a movie was actually a 'flop' or just a modest success before labeling it as a failure.
 - Ensure theatricalatrical release performance is accurately represented compared to its long-term legacy.
 - Verify the specific physical and mental techniques used by actors to cope with discomfort during filming.
+- Verify the exact author and title when citing film companion books.

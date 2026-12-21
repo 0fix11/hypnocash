@@ -1,0 +1,720 @@
+{
+  "lang": "en",
+  "movie": "The Nightmare Before Christmas",
+  "year": 1993,
+  "hook": "Disney thought this animated movie was too scary for kids.",
+  "scenes": [
+    {
+      "narration": "Tim Burton pitched Jack Skellington to Disney in 1982!",
+      "caption": "1982",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tim Burton",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney Executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Pitch Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "pitched"
+        }
+      ]
+    },
+    {
+      "narration": "Executives panicked... they said it was too dark and creepy for their main brand.",
+      "caption": "TOO DARK",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Disney Executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Tim Burton",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Storyboard",
+          "action": "slam",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "panicked"
+        }
+      ]
+    },
+    {
+      "narration": "So Disney banished the movie to Touchstone Pictures?!",
+      "caption": "TOUCHSTONE",
+      "setting": "highrise",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Studio Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Producer",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "Banished Stamp",
+          "action": "deny",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "banished"
+        }
+      ]
+    },
+    {
+      "narration": "Then came the real nightmare. Animators spent an entire week filming just one minute of footage.",
+      "caption": "1 WEEK = 1 MIN",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Animator",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "Stopwatch",
+          "action": "count",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "week"
+        }
+      ]
+    },
+    {
+      "narration": "It took three whole years of painful frame-by-frame puppet moves to finish!",
+      "caption": "3 YEARS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Animator",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Production Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "years"
+        }
+      ]
+    },
+    {
+      "narration": "The risky dark musical earned over $76 million and became a classic.",
+      "caption": "$76 MILLION",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tim",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Box Office Trophy",
+          "action": "appear",
+          "place": "ground",
+          "cue": "classic"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch Halloween town, remember:",
+  "sources": [
+    "Burton, Tim and Salisbury, Mark. Burton on Burton. Faber & Faber, 2006.",
+    "Selick, Henry. The Making of The Nightmare Before Christmas. Disney Editions, 1993."
+  ],
+  "youtube": {
+    "title": "Why Disney Hidden The Nightmare Before Christmas #shorts",
+    "description": "Disney deemed Jack Skellington too dark for the main brand and released the film under Touchstone Pictures. Stop-motion animators needed a full week of shooting for every single minute on screen. Should Disney have released it under their main name? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Nightmare Before Christmas",
+      "Tim Burton",
+      "Henry Selick",
+      "Disney facts",
+      "behind the scenes",
+      "movie facts",
+      "animation"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.949,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "thought",
+          "start": 0.68,
+          "end": 0.94
+        },
+        {
+          "word": "this",
+          "start": 0.94,
+          "end": 1.14
+        },
+        {
+          "word": "animated",
+          "start": 1.14,
+          "end": 1.58
+        },
+        {
+          "word": "movie",
+          "start": 1.58,
+          "end": 1.98
+        },
+        {
+          "word": "was",
+          "start": 1.98,
+          "end": 2.18
+        },
+        {
+          "word": "too",
+          "start": 2.18,
+          "end": 2.36
+        },
+        {
+          "word": "scary",
+          "start": 2.36,
+          "end": 2.7
+        },
+        {
+          "word": "for",
+          "start": 2.7,
+          "end": 2.92
+        },
+        {
+          "word": "kids.",
+          "start": 2.92,
+          "end": 3.16
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.17,
+      "words": [
+        {
+          "word": "Tim",
+          "start": 0.42,
+          "end": 0.64
+        },
+        {
+          "word": "Burton,",
+          "start": 0.64,
+          "end": 0.98
+        },
+        {
+          "word": "pitched",
+          "start": 1.52,
+          "end": 1.78
+        },
+        {
+          "word": "Jack",
+          "start": 1.78,
+          "end": 2.16
+        },
+        {
+          "word": "Skellington",
+          "start": 2.16,
+          "end": 2.7
+        },
+        {
+          "word": "to",
+          "start": 2.7,
+          "end": 2.86
+        },
+        {
+          "word": "Disney",
+          "start": 2.86,
+          "end": 3.16
+        },
+        {
+          "word": "in",
+          "start": 3.16,
+          "end": 3.46
+        },
+        {
+          "word": "1982.",
+          "start": 3.46,
+          "end": 4.34
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.407,
+      "words": [
+        {
+          "word": "like",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "executives",
+          "start": 0.6,
+          "end": 1.42
+        },
+        {
+          "word": "panicked.",
+          "start": 1.42,
+          "end": 2.02
+        },
+        {
+          "word": "They",
+          "start": 3.123,
+          "end": 3.263
+        },
+        {
+          "word": "said",
+          "start": 3.263,
+          "end": 3.503
+        },
+        {
+          "word": "it",
+          "start": 3.503,
+          "end": 3.623
+        },
+        {
+          "word": "was",
+          "start": 3.623,
+          "end": 3.763
+        },
+        {
+          "word": "too",
+          "start": 3.763,
+          "end": 3.983
+        },
+        {
+          "word": "dark",
+          "start": 3.983,
+          "end": 4.223
+        },
+        {
+          "word": "and",
+          "start": 4.223,
+          "end": 4.423
+        },
+        {
+          "word": "creepy",
+          "start": 4.423,
+          "end": 4.683
+        },
+        {
+          "word": "for",
+          "start": 4.683,
+          "end": 4.963
+        },
+        {
+          "word": "their",
+          "start": 4.963,
+          "end": 5.103
+        },
+        {
+          "word": "main",
+          "start": 5.103,
+          "end": 5.303
+        },
+        {
+          "word": "brand.",
+          "start": 5.303,
+          "end": 5.643
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.533,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "Disney",
+          "start": 0.74,
+          "end": 1.88
+        },
+        {
+          "word": "banished",
+          "start": 1.88,
+          "end": 2.42
+        },
+        {
+          "word": "the",
+          "start": 2.42,
+          "end": 2.56
+        },
+        {
+          "word": "movie",
+          "start": 2.56,
+          "end": 2.78
+        },
+        {
+          "word": "to",
+          "start": 2.78,
+          "end": 2.98
+        },
+        {
+          "word": "touch",
+          "start": 2.98,
+          "end": 3.22
+        },
+        {
+          "word": "-stone",
+          "start": 3.22,
+          "end": 3.44
+        },
+        {
+          "word": "pictures.",
+          "start": 3.44,
+          "end": 3.74
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.484,
+      "words": [
+        {
+          "word": "then",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "came",
+          "start": 0.62,
+          "end": 0.88
+        },
+        {
+          "word": "the",
+          "start": 0.88,
+          "end": 1.04
+        },
+        {
+          "word": "real",
+          "start": 1.04,
+          "end": 1.28
+        },
+        {
+          "word": "nightmare.",
+          "start": 1.28,
+          "end": 1.64
+        },
+        {
+          "word": "Animators",
+          "start": 2.45,
+          "end": 2.93
+        },
+        {
+          "word": "spent",
+          "start": 2.93,
+          "end": 3.19
+        },
+        {
+          "word": "an",
+          "start": 3.19,
+          "end": 3.37
+        },
+        {
+          "word": "entire",
+          "start": 3.37,
+          "end": 3.69
+        },
+        {
+          "word": "week",
+          "start": 3.69,
+          "end": 3.97
+        },
+        {
+          "word": "filming",
+          "start": 3.97,
+          "end": 4.35
+        },
+        {
+          "word": "just",
+          "start": 4.35,
+          "end": 4.65
+        },
+        {
+          "word": "one",
+          "start": 4.65,
+          "end": 4.97
+        },
+        {
+          "word": "minute",
+          "start": 4.97,
+          "end": 5.27
+        },
+        {
+          "word": "of",
+          "start": 5.27,
+          "end": 5.45
+        },
+        {
+          "word": "footage.",
+          "start": 5.45,
+          "end": 5.71
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.16,
+      "words": [
+        {
+          "word": "It",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "took",
+          "start": 0.54,
+          "end": 0.7
+        },
+        {
+          "word": "three",
+          "start": 0.7,
+          "end": 1.06
+        },
+        {
+          "word": "whole",
+          "start": 1.06,
+          "end": 1.34
+        },
+        {
+          "word": "years",
+          "start": 1.34,
+          "end": 1.7
+        },
+        {
+          "word": "of",
+          "start": 1.7,
+          "end": 1.9
+        },
+        {
+          "word": "painful",
+          "start": 1.9,
+          "end": 2.28
+        },
+        {
+          "word": "frame",
+          "start": 2.28,
+          "end": 2.72
+        },
+        {
+          "word": "by",
+          "start": 2.72,
+          "end": 3.02
+        },
+        {
+          "word": "frame",
+          "start": 3.02,
+          "end": 3.36
+        },
+        {
+          "word": "puppet",
+          "start": 3.36,
+          "end": 3.6
+        },
+        {
+          "word": "moves",
+          "start": 3.6,
+          "end": 3.92
+        },
+        {
+          "word": "to",
+          "start": 3.92,
+          "end": 4.1
+        },
+        {
+          "word": "finish.",
+          "start": 4.1,
+          "end": 4.38
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.79,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "risky",
+          "start": 0.52,
+          "end": 0.8
+        },
+        {
+          "word": "dark",
+          "start": 0.8,
+          "end": 1.04
+        },
+        {
+          "word": "musical",
+          "start": 1.04,
+          "end": 1.34
+        },
+        {
+          "word": "earned",
+          "start": 1.34,
+          "end": 1.72
+        },
+        {
+          "word": "over",
+          "start": 1.72,
+          "end": 1.92
+        },
+        {
+          "word": "$76",
+          "start": 1.92,
+          "end": 2.54
+        },
+        {
+          "word": "million,",
+          "start": 2.54,
+          "end": 2.98
+        },
+        {
+          "word": "and",
+          "start": 3.58,
+          "end": 3.9
+        },
+        {
+          "word": "became",
+          "start": 3.9,
+          "end": 4.16
+        },
+        {
+          "word": "a",
+          "start": 4.16,
+          "end": 4.56
+        },
+        {
+          "word": "classic.",
+          "start": 4.56,
+          "end": 5
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.313,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "next",
+          "start": 0.6,
+          "end": 0.96
+        },
+        {
+          "word": "time",
+          "start": 0.96,
+          "end": 1.22
+        },
+        {
+          "word": "you",
+          "start": 1.22,
+          "end": 1.4
+        },
+        {
+          "word": "watch",
+          "start": 1.4,
+          "end": 1.64
+        },
+        {
+          "word": "Halloween",
+          "start": 1.64,
+          "end": 2.1
+        },
+        {
+          "word": "Town,",
+          "start": 2.1,
+          "end": 2.5
+        },
+        {
+          "word": "remember...",
+          "start": 3.02,
+          "end": 3.88
+        }
+      ]
+    }
+  ]
+}
