@@ -1,0 +1,559 @@
+{
+  "lang": "en",
+  "movie": "How the Grinch Stole Christmas",
+  "year": 2000,
+  "hook": "Jim Carrey's makeup was so painful.",
+  "scenes": [
+    {
+      "narration": "Day one in the green suit. The 8 hour makeup session begins!",
+      "caption": "8 HOURS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "actor",
+          "hat": "none",
+          "outfit": "santa",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "time",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "begins"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: Jim described feeling like he was buried alive every single day.",
+      "caption": "BURIED ALIVE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "So the panicked producers actually called in a specialist...",
+      "caption": "CIA SPECIALIST",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "help",
+          "action": "appear",
+          "place": "air",
+          "holder": "bruno",
+          "cue": "specialist"
+        }
+      ]
+    },
+    {
+      "narration": "They hired a CIA trainer who taught operatives how to survive torture!",
+      "caption": "TORTURE TRAINER",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "manual",
+          "action": "appear",
+          "place": "ground",
+          "cue": "torture"
+        }
+      ]
+    },
+    {
+      "narration": "The trick?! Jim learned to breathe deeply and hit himself to distract his brain.",
+      "caption": "EXTREME TRICKS?!",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "cost",
+          "action": "appear",
+          "place": "ground",
+          "cue": "trick"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch that green fur, remember:",
+  "sources": [
+    "The Making of How the Grinch Stole Christmas production notes",
+    "Interviews with Jim Carrey on makeup torture and CIA consultant"
+  ],
+  "youtube": {
+    "title": "Why Jim Carrey Needed a CIA Trainer For The Grinch #shorts",
+    "description": "How the Grinch Stole Christmas had the most intense makeup session in movie history. Jim Carrey needed CIA torture resistance training to survive it. Would you sit through eight hours of green fur? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Grinch",
+      "Jim Carrey",
+      "behind the scenes",
+      "movie facts",
+      "How the Grinch Stole Christmas"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.532,
+      "words": [
+        {
+          "word": "Jim",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "Carrey's",
+          "start": 0.68,
+          "end": 1.12
+        },
+        {
+          "word": "makeup",
+          "start": 1.12,
+          "end": 1.46
+        },
+        {
+          "word": "was",
+          "start": 1.46,
+          "end": 1.72
+        },
+        {
+          "word": "so",
+          "start": 1.72,
+          "end": 2.1
+        },
+        {
+          "word": "painful.",
+          "start": 2.1,
+          "end": 2.74
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.284,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "1",
+          "start": 0.62,
+          "end": 1.08
+        },
+        {
+          "word": "in",
+          "start": 1.08,
+          "end": 1.42
+        },
+        {
+          "word": "the",
+          "start": 1.42,
+          "end": 1.5
+        },
+        {
+          "word": "green",
+          "start": 1.5,
+          "end": 1.74
+        },
+        {
+          "word": "suit.",
+          "start": 1.74,
+          "end": 2.14
+        },
+        {
+          "word": "The",
+          "start": 2.837,
+          "end": 2.977
+        },
+        {
+          "word": "8",
+          "start": 2.977,
+          "end": 3.137
+        },
+        {
+          "word": "-hour",
+          "start": 3.137,
+          "end": 3.317
+        },
+        {
+          "word": "makeup",
+          "start": 3.317,
+          "end": 3.577
+        },
+        {
+          "word": "session",
+          "start": 3.577,
+          "end": 3.957
+        },
+        {
+          "word": "begins.",
+          "start": 3.957,
+          "end": 4.377
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.135,
+      "words": [
+        {
+          "word": "Worse,",
+          "start": 0.42,
+          "end": 0.9
+        },
+        {
+          "word": "Jim",
+          "start": 1.28,
+          "end": 1.5
+        },
+        {
+          "word": "described",
+          "start": 1.5,
+          "end": 1.82
+        },
+        {
+          "word": "feeling",
+          "start": 1.82,
+          "end": 2.12
+        },
+        {
+          "word": "like",
+          "start": 2.12,
+          "end": 2.36
+        },
+        {
+          "word": "he",
+          "start": 2.36,
+          "end": 2.48
+        },
+        {
+          "word": "was",
+          "start": 2.48,
+          "end": 2.62
+        },
+        {
+          "word": "buried",
+          "start": 2.62,
+          "end": 2.94
+        },
+        {
+          "word": "alive",
+          "start": 2.94,
+          "end": 3.36
+        },
+        {
+          "word": "every",
+          "start": 3.36,
+          "end": 3.76
+        },
+        {
+          "word": "single",
+          "start": 3.76,
+          "end": 4.1
+        },
+        {
+          "word": "day.",
+          "start": 4.1,
+          "end": 4.42
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.204,
+      "words": [
+        {
+          "word": "so",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "the",
+          "start": 0.54,
+          "end": 0.66
+        },
+        {
+          "word": "panicked",
+          "start": 0.66,
+          "end": 1.08
+        },
+        {
+          "word": "producers",
+          "start": 1.08,
+          "end": 1.5
+        },
+        {
+          "word": "actually",
+          "start": 1.5,
+          "end": 2.06
+        },
+        {
+          "word": "called",
+          "start": 2.06,
+          "end": 2.32
+        },
+        {
+          "word": "in",
+          "start": 2.32,
+          "end": 2.52
+        },
+        {
+          "word": "a",
+          "start": 2.52,
+          "end": 2.6
+        },
+        {
+          "word": "specialist.",
+          "start": 2.6,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.282,
+      "words": [
+        {
+          "word": "They",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "hired",
+          "start": 0.52,
+          "end": 0.74
+        },
+        {
+          "word": "a",
+          "start": 0.74,
+          "end": 0.92
+        },
+        {
+          "word": "CIA",
+          "start": 0.92,
+          "end": 1.24
+        },
+        {
+          "word": "trainer",
+          "start": 1.24,
+          "end": 1.68
+        },
+        {
+          "word": "who",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "taught",
+          "start": 1.86,
+          "end": 2.06
+        },
+        {
+          "word": "operatives",
+          "start": 2.06,
+          "end": 2.58
+        },
+        {
+          "word": "how",
+          "start": 2.58,
+          "end": 2.74
+        },
+        {
+          "word": "to",
+          "start": 2.74,
+          "end": 2.84
+        },
+        {
+          "word": "survive",
+          "start": 2.84,
+          "end": 3.18
+        },
+        {
+          "word": "torture.",
+          "start": 3.18,
+          "end": 3.58
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.357,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "trick.",
+          "start": 0.52,
+          "end": 0.78
+        },
+        {
+          "word": "Jim",
+          "start": 1.599,
+          "end": 1.879
+        },
+        {
+          "word": "learned",
+          "start": 1.879,
+          "end": 2.299
+        },
+        {
+          "word": "to",
+          "start": 2.299,
+          "end": 2.419
+        },
+        {
+          "word": "breathe",
+          "start": 2.419,
+          "end": 2.639
+        },
+        {
+          "word": "deeply",
+          "start": 2.639,
+          "end": 3.119
+        },
+        {
+          "word": "and",
+          "start": 3.119,
+          "end": 3.499
+        },
+        {
+          "word": "hit",
+          "start": 3.499,
+          "end": 3.739
+        },
+        {
+          "word": "himself",
+          "start": 3.739,
+          "end": 4.139
+        },
+        {
+          "word": "to",
+          "start": 4.139,
+          "end": 4.459
+        },
+        {
+          "word": "distract",
+          "start": 4.459,
+          "end": 4.839
+        },
+        {
+          "word": "his",
+          "start": 4.839,
+          "end": 5.159
+        },
+        {
+          "word": "brain.",
+          "start": 5.159,
+          "end": 5.519
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.716,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "next",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "time",
+          "start": 0.78,
+          "end": 0.96
+        },
+        {
+          "word": "you",
+          "start": 0.96,
+          "end": 1.08
+        },
+        {
+          "word": "watch",
+          "start": 1.08,
+          "end": 1.24
+        },
+        {
+          "word": "that",
+          "start": 1.24,
+          "end": 1.44
+        },
+        {
+          "word": "green",
+          "start": 1.44,
+          "end": 1.7
+        },
+        {
+          "word": "fur,",
+          "start": 1.7,
+          "end": 1.94
+        },
+        {
+          "word": "remember...",
+          "start": 2.44,
+          "end": 3.24
+        }
+      ]
+    }
+  ]
+}
