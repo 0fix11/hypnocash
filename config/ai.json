@@ -1,10 +1,75 @@
 {
   "_hinweis": "Rangliste pro Aufgabe, 'anbieter:modell'. Anbieter ohne Key in .env werden übersprungen. Modellnamen ändern sich: vor dem Ändern in der Modell-Liste des Anbieters nachsehen.",
-  "story": ["gemini:gemini-3.8-flash", "gemini:gemini-3.7-flash", "openrouter:z-ai/glm-5.3:free", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "gemini:gemini-3.5-flash"],
-  "factcheck": ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter:z-ai/glm-5.3:free", "cerebras:qwen-3.8-27b", "gemini:gemini-3.7-flash", "gemini:gemini-3.8-flash"],
-  "plan": ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "gemini:gemini-3.7-flash"],
-  "prop_code": ["openrouter:z-ai/glm-5.3:free", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "cerebras:qwen-3.8-27b", "gemini:gemini-3.8-flash", "gemini:gemini-3.7-flash", "gemini:gemini-3.5-flash"],
-  "prop_review": ["openrouter:google/gemma-4-31b-it:free", "openrouter:nvidia/nemotron-3.5-super-vl:free", "groq:qwen/qwen3.8-27b", "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct", "gemini:gemini-3.8-flash", "gemini:gemini-3.7-flash", "gemini:gemini-3.5-flash"],
-  "analyst": ["gemini:gemini-3.8-flash", "openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.7-flash", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"],
-  "vision": ["openrouter:google/gemma-4-31b-it:free", "openrouter:nvidia/nemotron-3.5-super-vl:free", "groq:qwen/qwen3.8-27b", "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"]
+  "story": [
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "openrouter:z-ai/glm-5.3:free",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemma-4-31b-it",
+    "gemini:gemini-3.5-flash-lite"
+  ],
+  "factcheck": [
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter:z-ai/glm-5.3:free",
+    "cerebras:qwen-3.8-27b",
+    "gemini:gemini-3.7-flash",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemma-4-31b-it",
+    "gemini:gemini-3.5-flash-lite"
+  ],
+  "plan": [
+    "openrouter:z-ai/glm-5.3:free",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemma-4-31b-it",
+    "gemini:gemini-3.5-flash-lite"
+  ],
+  "prop_code": [
+    "openrouter:z-ai/glm-5.3:free",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "cerebras:qwen-3.8-27b",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemma-4-31b-it",
+    "gemini:gemini-3.5-flash-lite"
+  ],
+  "prop_review": [
+    "openrouter:google/gemma-4-31b-it:free",
+    "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "groq:qwen/qwen3.8-27b",
+    "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemma-4-31b-it"
+  ],
+  "analyst": [
+    "gemini:gemini-3.8-flash",
+    "openrouter:z-ai/glm-5.3:free",
+    "gemini:gemini-3.7-flash",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemma-4-31b-it",
+    "gemini:gemini-3.5-flash-lite"
+  ],
+  "vision": [
+    "openrouter:google/gemma-4-31b-it:free",
+    "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "groq:qwen/qwen3.8-27b",
+    "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemma-4-31b-it"
+  ]
 }
