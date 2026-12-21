@@ -87,7 +87,7 @@ copyFileSync(raw, out);
 execFileSync(py("tts"), ["pipeline/master.py", out], { stdio: "inherit" });
 
 // Namensnennung für die Kanal-Musik (CC BY 4.0) in jede Beschreibung
-const CREDIT = `Music: "Quirky Dog" by Kevin MacLeod (incompetech.com), edited. Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/`;
+const CREDIT = `Music: "Quirky Dog" – Kevin MacLeod (incompetech.com), edited, CC BY 4.0`; // Pflicht-Nennung, kurze Form (ofix 21.12.2026)
 const y = { ...story.youtube, description: story.youtube.description.includes("Kevin MacLeod") ? story.youtube.description : `${story.youtube.description}\n\n${CREDIT}` };
 writeFileSync(path.join(runDir, "upload.md"),
   `# Upload-Paket\n\n**Titel:** ${y.title}\n\n**Beschreibung:**\n${y.description}\n\nSources:\n${story.sources.map((s) => "- " + s).join("\n")}\n\n**Tags:** ${y.tags.join(", ")}\n`);
