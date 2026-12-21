@@ -56,4 +56,4 @@ Jeder Satz wird mit Whisper nachgehört (Englisch „base“, Deutsch „small�
 - Pointe absetzen: Satz vor dem Teil mit der schlechten Nachricht teilen, 0,3 s Pause.
 - Pausen 0,4–0,8 s, leise selbst erzeugte Atemzüge (−30 dB) vor jedem Abschnitt und vor schlechten Nachrichten.
 - Nahbesprechung: +2,5 dB bei 170 Hz, leichte Sättigung, Kompression 2,5:1, De-Esser 5–9 kHz. Zahlen, Beträge und Schlüsselwörter +2 dB.
-- Folge: Tempo 2,8 → 2,3 Wörter/s, Videos werden ca. 20 % länger. Skripte dafür kürzer halten.
+- Folge: Tempo 2,8 → 2,3 Wörter/s, Videos werden ca. 20 % länger (mit Roulette ca. 64–70 s). ofix 18.12.: „Länge ist ok“, Skripte werden nicht gekürzt.
