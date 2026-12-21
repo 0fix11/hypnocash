@@ -1,0 +1,620 @@
+{
+  "lang": "en",
+  "movie": "E.T. the Extra-Terrestrial",
+  "year": 1982,
+  "hook": "Mars rejected E.T. So Reese's stepped in.",
+  "scenes": [
+    {
+      "narration": "Day one. Universal asked M and M's to feature in the film. But executives said no!",
+      "caption": "MARS SAYS NO",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "executive",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "Candy",
+          "action": "spill",
+          "place": "ground",
+          "cue": "no"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: Steven Spielberg needed a sweet trail to lure the alien...",
+      "caption": "THE SWEET TRAIL",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "Idea",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "alien"
+        }
+      ]
+    },
+    {
+      "narration": "Then, Jack Dowd at Hershey got a call about Reese's Pieces.",
+      "caption": "HERSHEY SAYS YES",
+      "setting": "workshop",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "marketer",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Deal",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "Pieces"
+        }
+      ]
+    },
+    {
+      "narration": "They spent $1 million on ads. Reese's sales jumped massively?!",
+      "caption": "SALES JUMPED",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Success",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "massively"
+        }
+      ]
+    },
+    {
+      "narration": "Mars watched the blockbuster hit theaters... and regretted everything.",
+      "caption": "BIG REGRET",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "executive",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Time",
+          "action": "break",
+          "place": "ground",
+          "cue": "regretted"
+        }
+      ]
+    },
+    {
+      "narration": "So next time you eat those peanut butter candies, remember...",
+      "caption": "CANDY TRAIL",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "Mars rejected E.T. So Reese's stepped in.",
+  "sources": [
+    "The Making of E.T. by John Muir, Applause Books",
+    "Hershey corporate archives and marketing history reports on 1982 campaign"
+  ],
+  "youtube": {
+    "title": "Why E.T. Ate Reese's Pieces Instead of M&M's #shorts",
+    "description": "How Mars turned down Steven Spielberg's E.T. and let Hershey take home a massive sales boost in 1982. Would M&M's have worked just as well? Characters are cartoon dramatizations.",
+    "tags": [
+      "ET",
+      "Steven Spielberg",
+      "Reese Pieces",
+      "MandMs",
+      "movie facts",
+      "behind the scenes"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.491,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "rejected",
+          "start": 0.74,
+          "end": 1.22
+        },
+        {
+          "word": "ET.",
+          "start": 1.22,
+          "end": 1.64
+        },
+        {
+          "word": "So,",
+          "start": 2.777,
+          "end": 2.957
+        },
+        {
+          "word": "Reese's",
+          "start": 3.077,
+          "end": 3.437
+        },
+        {
+          "word": "stepped",
+          "start": 3.437,
+          "end": 3.617
+        },
+        {
+          "word": "in.",
+          "start": 3.617,
+          "end": 3.877
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 8.373,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "Universal",
+          "start": 2.772,
+          "end": 3.372
+        },
+        {
+          "word": "asked",
+          "start": 3.372,
+          "end": 3.852
+        },
+        {
+          "word": "M",
+          "start": 3.852,
+          "end": 4.132
+        },
+        {
+          "word": "&Ms",
+          "start": 4.132,
+          "end": 4.432
+        },
+        {
+          "word": "to",
+          "start": 4.432,
+          "end": 4.632
+        },
+        {
+          "word": "feature",
+          "start": 4.632,
+          "end": 4.952
+        },
+        {
+          "word": "in",
+          "start": 4.952,
+          "end": 5.212
+        },
+        {
+          "word": "the",
+          "start": 5.212,
+          "end": 5.332
+        },
+        {
+          "word": "film.",
+          "start": 5.332,
+          "end": 5.652
+        },
+        {
+          "word": "But",
+          "start": 6.295,
+          "end": 6.435
+        },
+        {
+          "word": "executives",
+          "start": 6.435,
+          "end": 6.855
+        },
+        {
+          "word": "said",
+          "start": 6.855,
+          "end": 7.295
+        },
+        {
+          "word": "no.",
+          "start": 7.295,
+          "end": 7.635
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.493,
+      "words": [
+        {
+          "word": "Problem.",
+          "start": 0.42,
+          "end": 0.84
+        },
+        {
+          "word": "Steven",
+          "start": 1.44,
+          "end": 1.68
+        },
+        {
+          "word": "Spielberg",
+          "start": 1.68,
+          "end": 2.18
+        },
+        {
+          "word": "needed",
+          "start": 2.18,
+          "end": 2.52
+        },
+        {
+          "word": "a",
+          "start": 2.52,
+          "end": 2.74
+        },
+        {
+          "word": "sweet",
+          "start": 2.74,
+          "end": 2.98
+        },
+        {
+          "word": "trail",
+          "start": 2.98,
+          "end": 3.34
+        },
+        {
+          "word": "to",
+          "start": 3.34,
+          "end": 3.58
+        },
+        {
+          "word": "lure",
+          "start": 3.58,
+          "end": 3.8
+        },
+        {
+          "word": "the",
+          "start": 3.8,
+          "end": 4.02
+        },
+        {
+          "word": "alien.",
+          "start": 4.02,
+          "end": 4.38
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.395,
+      "words": [
+        {
+          "word": "Then,",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "Jack",
+          "start": 1.08,
+          "end": 1.34
+        },
+        {
+          "word": "Dowd",
+          "start": 1.34,
+          "end": 1.72
+        },
+        {
+          "word": "at",
+          "start": 1.72,
+          "end": 1.78
+        },
+        {
+          "word": "Hershey",
+          "start": 1.78,
+          "end": 2.16
+        },
+        {
+          "word": "got",
+          "start": 2.16,
+          "end": 2.38
+        },
+        {
+          "word": "a",
+          "start": 2.38,
+          "end": 2.48
+        },
+        {
+          "word": "call",
+          "start": 2.48,
+          "end": 2.68
+        },
+        {
+          "word": "about",
+          "start": 2.68,
+          "end": 2.92
+        },
+        {
+          "word": "Reese's",
+          "start": 2.92,
+          "end": 3.34
+        },
+        {
+          "word": "Pieces.",
+          "start": 3.34,
+          "end": 3.76
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.831,
+      "words": [
+        {
+          "word": "They",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "spent",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "$1",
+          "start": 0.78,
+          "end": 1.16
+        },
+        {
+          "word": "million",
+          "start": 1.16,
+          "end": 1.4
+        },
+        {
+          "word": "on",
+          "start": 1.4,
+          "end": 1.96
+        },
+        {
+          "word": "ads.",
+          "start": 1.96,
+          "end": 2.34
+        },
+        {
+          "word": "Reese's",
+          "start": 3.092,
+          "end": 3.592
+        },
+        {
+          "word": "sales",
+          "start": 3.592,
+          "end": 3.932
+        },
+        {
+          "word": "jumped",
+          "start": 3.932,
+          "end": 4.352
+        },
+        {
+          "word": "massively.",
+          "start": 4.352,
+          "end": 5.032
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.551,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "watched",
+          "start": 0.68,
+          "end": 1.06
+        },
+        {
+          "word": "the",
+          "start": 1.06,
+          "end": 1.22
+        },
+        {
+          "word": "blockbuster",
+          "start": 1.22,
+          "end": 1.7
+        },
+        {
+          "word": "hit",
+          "start": 1.7,
+          "end": 1.9
+        },
+        {
+          "word": "theaters",
+          "start": 1.9,
+          "end": 2.22
+        },
+        {
+          "word": "and",
+          "start": 2.22,
+          "end": 2.5
+        },
+        {
+          "word": "regretted",
+          "start": 2.5,
+          "end": 2.94
+        },
+        {
+          "word": "everything.",
+          "start": 2.94,
+          "end": 3.38
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.093,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "next",
+          "start": 0.6,
+          "end": 0.9
+        },
+        {
+          "word": "time",
+          "start": 0.9,
+          "end": 1.32
+        },
+        {
+          "word": "you",
+          "start": 1.32,
+          "end": 1.74
+        },
+        {
+          "word": "eat",
+          "start": 1.74,
+          "end": 1.96
+        },
+        {
+          "word": "those",
+          "start": 1.96,
+          "end": 2.18
+        },
+        {
+          "word": "peanut",
+          "start": 2.18,
+          "end": 2.44
+        },
+        {
+          "word": "butter",
+          "start": 2.44,
+          "end": 2.66
+        },
+        {
+          "word": "candies,",
+          "start": 2.66,
+          "end": 3.06
+        },
+        {
+          "word": "remember...",
+          "start": 3.52,
+          "end": 4.26
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.693,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "rejected",
+          "start": 0.74,
+          "end": 1.24
+        },
+        {
+          "word": "ET.",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "So",
+          "start": 2.676,
+          "end": 2.876
+        },
+        {
+          "word": "Reese's",
+          "start": 2.876,
+          "end": 3.516
+        },
+        {
+          "word": "stepped",
+          "start": 3.516,
+          "end": 3.816
+        },
+        {
+          "word": "in.",
+          "start": 3.816,
+          "end": 4.056
+        }
+      ]
+    }
+  ]
+}
