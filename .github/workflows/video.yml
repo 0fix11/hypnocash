@@ -79,6 +79,7 @@ jobs:
           echo "Kein freier Plan-Eintrag mehr, die Nacht ist fertig"; echo go=false >> "$GITHUB_OUTPUT"
 
   build:
+    name: ${{ needs.pick.outputs.claim || 'Bau' }} # Freigabe-Seite ordnet den Lauf so dem Plan-Eintrag zu ("In Arbeit")
     needs: pick
     if: needs.pick.outputs.go == 'true'
     runs-on: ubuntu-latest

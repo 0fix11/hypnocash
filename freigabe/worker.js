@@ -75,18 +75,42 @@ export function replacePlan(md, lines) {
   return L.join(eol);
 }
 
+// In Arbeit: Plan-Einträge mit Tag claim-/pause-<JJJJ-MM-TT>-<HHMM>, die noch kein Release haben. Läuft gerade ein Bau
+// (Job heißt wie der claim-Tag, siehe video.yml), kommen Schritt und Link dazu.
+export function work(tags, jobs, items, plan) {
+  const built = new Set(items.map((i) => `${i.date} ${i.time}`)), out = new Map();
+  for (const t of tags) {
+    const m = /^(claim|pause)-(\d{4}-(\d\d)-(\d\d)-(\d\d)(\d\d))/.exec(t);
+    if (!m) continue;
+    const date = `${m[4]}.${m[3]}.`, time = `${m[5]}:${m[6]}`, key = `${date} ${time}`;
+    if (built.has(key)) continue;
+    const e = out.get(key) ?? { date, time, film: plan.find((p) => p.date === date && p.time === time)?.film ?? null, state: "reserved" };
+    if (m[1] === "pause" && e.state === "reserved") e.state = "paused";
+    const j = jobs.find((x) => x.name === `claim-${m[2]}` && x.status !== "completed");
+    if (j) Object.assign(e, { state: "running", step: j.steps?.find((s) => s.status === "in_progress")?.name ?? null, since: j.started_at, url: j.html_url });
+    out.set(key, e);
+  }
+  return [...out.values()];
+}
+
 async function state(env, a) {
-  const [rels, runs, plan, schedule, analyst, kv] = await Promise.all([
+  const [rels, runs, plan, schedule, analyst, kv, refs] = await Promise.all([
     ghJson(env, a.repo, "/releases?per_page=100"),
     ghJson(env, a.repo, "/actions/runs?per_page=30"),
     text(env, a.repo, "docs/IDEEN.md"),
     text(env, a.repo, "config/schedule.json").then(JSON.parse).catch(() => null),
     text(env, a.repo, "data/analyst.json").then(JSON.parse).catch(() => null),
     store(env, a),
+    ghJson(env, a.repo, "/git/matching-refs/tags/").catch(() => []),
   ]);
+  const live = runs.workflow_runs.filter((r) => r.name === "Video bauen" && r.status !== "completed").slice(0, 6);
+  const jobs = (await Promise.all(live.map((r) => ghJson(env, a.repo, `/actions/runs/${r.id}/jobs`).then((j) => j.jobs).catch(() => [])))).flat();
+  const tags = refs.map((r) => r.ref.replace("refs/tags/", "")), items = rels.filter((r) => r.tag_name.startsWith("review-")).map(meta);
   return {
     accounts: ACCOUNTS.map(({ repo, ...x }) => x), // Repo bleibt auf dem Server
-    items: rels.filter((r) => r.tag_name.startsWith("review-")).map((r) => ({ ...meta(r), rv: kv[r.tag_name] ?? {} })),
+    items: items.map((m) => ({ ...m, rv: kv[m.tag] ?? {} })),
+    work: work(tags, jobs, items, planRows(plan)),
+    quota: tags.filter((t) => t.startsWith("quota-")).sort().at(-1) ?? null,
     runs: runs.workflow_runs.map((r) => ({ name: r.display_title, workflow: r.name, status: r.status, conclusion: r.conclusion, created: r.created_at, url: r.html_url })),
     plan: planRows(plan),
     schedule,
