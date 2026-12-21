@@ -192,3 +192,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 17.12. 18:00: Jodorowsky's Dune → https://youtube.com/shorts/FWSIHOGaJkw
 - 18.12. 18:00: Iron Man → https://youtube.com/shorts/ZkG8xAU8xx8
 - 19.12. 21:00: It's a Wonderful Life → https://youtube.com/shorts/fLQ0b3GRcDM
+- 21.12. 16:00: Raiders of the Lost Ark (1981) → https://youtube.com/shorts/xUOZHwsxtrQ
