@@ -95,7 +95,8 @@ jobs:
       - name: Schriften
         run: |
           echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
-          sudo apt-get update && sudo apt-get install -y ttf-mscorefonts-installer && fc-cache -f
+          # Fremde Paketquellen des Runners (z. B. Microsoft) fallen manchmal aus (403): nicht daran scheitern
+          sudo rm -f /etc/apt/sources.list.d/microsoft*; sudo apt-get update || true; sudo apt-get install -y ttf-mscorefonts-installer && fc-cache -f
       - name: Python-Umgebungen
         run: |
           python -m venv .venv-cb && .venv-cb/bin/pip install -r requirements-cb.txt --extra-index-url https://download.pytorch.org/whl/cpu
