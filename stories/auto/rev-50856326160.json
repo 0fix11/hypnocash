@@ -1,0 +1,601 @@
+{
+  "lang": "en",
+  "movie": "Jurassic Park",
+  "year": 1993,
+  "hook": "Jurassic Park planned stop-motion. Then CGI happened.",
+  "scenes": [
+    {
+      "narration": "Day one. Director Steven Spielberg prepares stop-motion models for 1993.",
+      "caption": "STOP MOTION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "prepares"
+        }
+      ]
+    },
+    {
+      "narration": "Then ILM animators secretly built a computer-generated T-Rex on a workstation.",
+      "caption": "SECRET CGI",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "animator",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "PC",
+          "action": "appear",
+          "place": "ground",
+          "cue": "built"
+        }
+      ]
+    },
+    {
+      "narration": "Spielberg saw the test footage... and dropped his storyboard book in pure shock?!",
+      "caption": "TOTAL SHOCK",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Book",
+          "action": "slam",
+          "place": "ground",
+          "cue": "footage"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: the giant animatronic T-Rex kept short-circuiting in the rain!",
+      "caption": "WATER FAULT",
+      "setting": "ocean",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Rex",
+          "action": "break",
+          "place": "ground",
+          "cue": "rain"
+        }
+      ]
+    },
+    {
+      "narration": "So the crew had to constantly blow-dry the heavy dinosaur with leaf blowers!",
+      "caption": "BLOW DRY",
+      "setting": "workshop",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Rex",
+          "action": "appear",
+          "place": "ground",
+          "cue": "dinosaur"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time that giant beast roars, remember:",
+  "sources": [
+    "The Making of Jurassic Park by Don Shay and Jody Duncan",
+    "Industrial Light & Magic: The Art of Special Effects by Thomas G. Smith"
+  ],
+  "youtube": {
+    "title": "How Jurassic Park Dropped Stop-Motion for CGI #shorts",
+    "description": "Discover how Jurassic Park abandoned stop-motion animation for computer-generated dinosaurs, and why the animatronic T-Rex needed constant blow-drying on set. Would you prefer claymation dinosaurs in the final film? Characters are cartoon dramatizations.",
+    "tags": [
+      "Jurassic Park",
+      "Steven Spielberg",
+      "CGI",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.825,
+      "words": [
+        {
+          "word": "Jurassic",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "Park",
+          "start": 0.68,
+          "end": 0.92
+        },
+        {
+          "word": "planned,",
+          "start": 0.92,
+          "end": 1.36
+        },
+        {
+          "word": "stop",
+          "start": 1.56,
+          "end": 1.82
+        },
+        {
+          "word": "motion.",
+          "start": 1.82,
+          "end": 2.2
+        },
+        {
+          "word": "Then,",
+          "start": 2.7,
+          "end": 3
+        },
+        {
+          "word": "CGI",
+          "start": 3.34,
+          "end": 3.66
+        },
+        {
+          "word": "happened.",
+          "start": 3.66,
+          "end": 4.16
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.361,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "Director",
+          "start": 2.772,
+          "end": 3.112
+        },
+        {
+          "word": "Steven",
+          "start": 3.112,
+          "end": 3.532
+        },
+        {
+          "word": "Spielberg",
+          "start": 3.532,
+          "end": 4.152
+        },
+        {
+          "word": "prepares",
+          "start": 4.152,
+          "end": 4.592
+        },
+        {
+          "word": "dot",
+          "start": 4.592,
+          "end": 4.892
+        },
+        {
+          "word": "-motion",
+          "start": 4.892,
+          "end": 5.232
+        },
+        {
+          "word": "models",
+          "start": 5.232,
+          "end": 5.552
+        },
+        {
+          "word": "for",
+          "start": 5.552,
+          "end": 5.752
+        },
+        {
+          "word": "1993.",
+          "start": 5.752,
+          "end": 6.192
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.338,
+      "words": [
+        {
+          "word": "Then,",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "ILM",
+          "start": 1.22,
+          "end": 1.76
+        },
+        {
+          "word": "animators",
+          "start": 1.76,
+          "end": 2.3
+        },
+        {
+          "word": "secretly",
+          "start": 2.3,
+          "end": 2.68
+        },
+        {
+          "word": "built",
+          "start": 2.68,
+          "end": 2.98
+        },
+        {
+          "word": "a",
+          "start": 2.98,
+          "end": 3.2
+        },
+        {
+          "word": "computer",
+          "start": 3.2,
+          "end": 3.58
+        },
+        {
+          "word": "-generated",
+          "start": 3.58,
+          "end": 4.18
+        },
+        {
+          "word": "T",
+          "start": 4.18,
+          "end": 4.44
+        },
+        {
+          "word": "-Rex",
+          "start": 4.44,
+          "end": 4.72
+        },
+        {
+          "word": "on",
+          "start": 4.72,
+          "end": 4.92
+        },
+        {
+          "word": "a",
+          "start": 4.92,
+          "end": 5.02
+        },
+        {
+          "word": "workstation.",
+          "start": 5.02,
+          "end": 5.58
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.702,
+      "words": [
+        {
+          "word": "Spielberg",
+          "start": 0.42,
+          "end": 0.98
+        },
+        {
+          "word": "saw",
+          "start": 0.98,
+          "end": 1.32
+        },
+        {
+          "word": "the",
+          "start": 1.32,
+          "end": 1.48
+        },
+        {
+          "word": "test",
+          "start": 1.48,
+          "end": 1.72
+        },
+        {
+          "word": "footage.",
+          "start": 1.72,
+          "end": 1.98
+        },
+        {
+          "word": "and",
+          "start": 3.058,
+          "end": 3.178
+        },
+        {
+          "word": "dropped",
+          "start": 3.178,
+          "end": 3.398
+        },
+        {
+          "word": "his",
+          "start": 3.398,
+          "end": 3.658
+        },
+        {
+          "word": "storyboard",
+          "start": 3.658,
+          "end": 4.138
+        },
+        {
+          "word": "book",
+          "start": 4.138,
+          "end": 4.438
+        },
+        {
+          "word": "in",
+          "start": 4.438,
+          "end": 4.558
+        },
+        {
+          "word": "pure",
+          "start": 4.558,
+          "end": 5.038
+        },
+        {
+          "word": "shock.",
+          "start": 5.038,
+          "end": 5.818
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.129,
+      "words": [
+        {
+          "word": "problem.",
+          "start": 0.42,
+          "end": 0.86
+        },
+        {
+          "word": "The",
+          "start": 1.54,
+          "end": 1.64
+        },
+        {
+          "word": "giant",
+          "start": 1.64,
+          "end": 1.92
+        },
+        {
+          "word": "animatronic",
+          "start": 1.92,
+          "end": 2.56
+        },
+        {
+          "word": "T",
+          "start": 2.56,
+          "end": 2.8
+        },
+        {
+          "word": "-Rex",
+          "start": 2.8,
+          "end": 3.02
+        },
+        {
+          "word": "kept",
+          "start": 3.02,
+          "end": 3.26
+        },
+        {
+          "word": "short",
+          "start": 3.26,
+          "end": 3.52
+        },
+        {
+          "word": "-circoding",
+          "start": 3.52,
+          "end": 3.94
+        },
+        {
+          "word": "in",
+          "start": 3.94,
+          "end": 4.12
+        },
+        {
+          "word": "the",
+          "start": 4.12,
+          "end": 4.22
+        },
+        {
+          "word": "rain.",
+          "start": 4.22,
+          "end": 4.42
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.213,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "the",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "word": "crew",
+          "start": 0.68,
+          "end": 0.88
+        },
+        {
+          "word": "had",
+          "start": 0.88,
+          "end": 1.06
+        },
+        {
+          "word": "to",
+          "start": 1.06,
+          "end": 1.18
+        },
+        {
+          "word": "constantly",
+          "start": 1.18,
+          "end": 1.68
+        },
+        {
+          "word": "blow",
+          "start": 1.68,
+          "end": 1.96
+        },
+        {
+          "word": "dry",
+          "start": 1.96,
+          "end": 2.22
+        },
+        {
+          "word": "to",
+          "start": 2.22,
+          "end": 2.36
+        },
+        {
+          "word": "heavy",
+          "start": 2.36,
+          "end": 2.58
+        },
+        {
+          "word": "dinosaur",
+          "start": 2.58,
+          "end": 2.98
+        },
+        {
+          "word": "with",
+          "start": 2.98,
+          "end": 3.34
+        },
+        {
+          "word": "leaf",
+          "start": 3.34,
+          "end": 3.54
+        },
+        {
+          "word": "blowers.",
+          "start": 3.54,
+          "end": 4.14
+        },
+        {
+          "word": "Why?",
+          "start": 4.7,
+          "end": 5.22
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.181,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "next",
+          "start": 0.6,
+          "end": 0.92
+        },
+        {
+          "word": "time",
+          "start": 0.92,
+          "end": 1.24
+        },
+        {
+          "word": "that",
+          "start": 1.24,
+          "end": 1.46
+        },
+        {
+          "word": "giant",
+          "start": 1.46,
+          "end": 1.86
+        },
+        {
+          "word": "beast",
+          "start": 1.86,
+          "end": 2.2
+        },
+        {
+          "word": "roars,",
+          "start": 2.2,
+          "end": 2.86
+        },
+        {
+          "word": "remember.",
+          "start": 3.06,
+          "end": 3.44
+        }
+      ]
+    }
+  ]
+}
