@@ -198,7 +198,7 @@ async function ui(env) {
   return uiCache.html;
 }
 const page = (html, status = 200) => new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } });
-const MANIFEST = { name: "Freigabe", short_name: "Freigabe", start_url: "/", display: "standalone", background_color: "#1f2333", theme_color: "#1f2333", icons: [{ src: "/icon.png", sizes: "300x300", type: "image/png" }] };
+const MANIFEST = { name: "Freigabe", short_name: "Freigabe", start_url: "/", display: "standalone", background_color: "#1f2333", theme_color: "#1f2333", icons: [192, 512].map((n) => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png", purpose: "any" })) };
 const LOGIN = (err, info) => `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Freigabe</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"><meta name="theme-color" content="#1f2333">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1f2333;font:16px/1.5 system-ui,sans-serif;color:#1f2333}
@@ -215,8 +215,8 @@ export default {
     try {
       if (p === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n");
       if (p === "/manifest.webmanifest") return new Response(JSON.stringify(MANIFEST), { headers: { "Content-Type": "application/manifest+json" } });
-      if (p === "/icon.png") {
-        const r = await raw(env, UI_REPO, "freigabe/icon.png");
+      if (/^\/icon(-192|-512)?\.png$/.test(p)) {
+        const r = await raw(env, UI_REPO, "freigabe" + p);
         return new Response(r.body, { status: r.status, headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" } });
       }
       if (p === "/login" && req.method === "POST") return await login(req, env);
