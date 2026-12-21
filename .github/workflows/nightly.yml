@@ -7,7 +7,7 @@
 name: Videoproduktion
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "17 * * * *" # stündlich (neu eingetragen 21.12., der alte Zeitplan feuerte nach dem Umstellen nicht)
   workflow_dispatch:
 
 permissions:
