@@ -1,0 +1,566 @@
+{
+  "lang": "en",
+  "movie": "A Christmas Story",
+  "year": 1983,
+  "hook": "A Christmas classic that was a modest success in theaters.",
+  "scenes": [
+    {
+      "narration": "Day one. The holiday movie opens in theaters and did okay, but then vanishes.",
+      "caption": "FLOPPED!",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "narrator",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "projector",
+          "action": "break",
+          "place": "ground",
+          "cue": "vanishes"
+        }
+      ]
+    },
+    {
+      "narration": "By December 1983, some cinemas pulled the film from their screens.",
+      "caption": "PULLED!",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "beanie",
+          "outfit": "winter",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "date",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "1983"
+        }
+      ]
+    },
+    {
+      "narration": "Then television picked it up. Bruno kept broadcasting it day and night!",
+      "caption": "MARATHON!",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "tv executive",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "screen",
+          "action": "switch_on",
+          "place": "ground",
+          "cue": "broadcasting"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: it became a 24 hour holiday tradition...",
+      "caption": "24 HOURS",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "viewer",
+          "hat": "santa",
+          "outfit": "santa",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "hours",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "tradition"
+        }
+      ]
+    },
+    {
+      "narration": "Could a box office sleeper hit really become a beloved icon?!",
+      "caption": "ICON?!",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "host",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "classic",
+          "action": "appear",
+          "place": "ground",
+          "cue": "icon"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time that TV marathon plays, remember:",
+  "sources": [
+    "The New York Times film archives 1983",
+    "Turner Broadcasting history records"
+  ],
+  "youtube": {
+    "title": "How A Christmas Story Survived Its Box Office Flop #shorts",
+    "description": "A Christmas Story did reasonably well in December 1983 before theaters dropped it, but television saved it. Would you watch a 24 hour marathon of it? Characters are cartoon dramatizations.",
+    "tags": [
+      "A Christmas Story",
+      "holiday movies",
+      "box office",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.05,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "Christmas",
+          "start": 0.52,
+          "end": 0.82
+        },
+        {
+          "word": "classic",
+          "start": 0.82,
+          "end": 1.26
+        },
+        {
+          "word": "that",
+          "start": 1.26,
+          "end": 1.64
+        },
+        {
+          "word": "was",
+          "start": 1.64,
+          "end": 1.78
+        },
+        {
+          "word": "a",
+          "start": 1.78,
+          "end": 1.9
+        },
+        {
+          "word": "modest",
+          "start": 1.9,
+          "end": 2.18
+        },
+        {
+          "word": "success",
+          "start": 2.18,
+          "end": 2.62
+        },
+        {
+          "word": "in",
+          "start": 2.62,
+          "end": 2.98
+        },
+        {
+          "word": "theaters.",
+          "start": 2.98,
+          "end": 3.3
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.059,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "The",
+          "start": 2.772,
+          "end": 2.892
+        },
+        {
+          "word": "holiday",
+          "start": 2.892,
+          "end": 3.072
+        },
+        {
+          "word": "movie",
+          "start": 3.072,
+          "end": 3.312
+        },
+        {
+          "word": "opens",
+          "start": 3.312,
+          "end": 3.692
+        },
+        {
+          "word": "in",
+          "start": 3.692,
+          "end": 3.932
+        },
+        {
+          "word": "theaters",
+          "start": 3.932,
+          "end": 4.212
+        },
+        {
+          "word": "and",
+          "start": 4.212,
+          "end": 4.592
+        },
+        {
+          "word": "did",
+          "start": 4.592,
+          "end": 4.752
+        },
+        {
+          "word": "okay,",
+          "start": 4.752,
+          "end": 5.092
+        },
+        {
+          "word": "but",
+          "start": 5.592,
+          "end": 5.732
+        },
+        {
+          "word": "then",
+          "start": 5.732,
+          "end": 5.912
+        },
+        {
+          "word": "vanishes.",
+          "start": 5.912,
+          "end": 6.312
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.295,
+      "words": [
+        {
+          "word": "by",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "December",
+          "start": 0.54,
+          "end": 0.92
+        },
+        {
+          "word": "1983,",
+          "start": 0.92,
+          "end": 1.86
+        },
+        {
+          "word": "some",
+          "start": 2.44,
+          "end": 2.58
+        },
+        {
+          "word": "cinemas",
+          "start": 2.58,
+          "end": 2.96
+        },
+        {
+          "word": "pulled",
+          "start": 2.96,
+          "end": 3.28
+        },
+        {
+          "word": "the",
+          "start": 3.28,
+          "end": 3.48
+        },
+        {
+          "word": "film",
+          "start": 3.48,
+          "end": 3.78
+        },
+        {
+          "word": "from",
+          "start": 3.78,
+          "end": 3.94
+        },
+        {
+          "word": "their",
+          "start": 3.94,
+          "end": 4.14
+        },
+        {
+          "word": "screens.",
+          "start": 4.14,
+          "end": 4.6
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.139,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "television",
+          "start": 0.58,
+          "end": 1
+        },
+        {
+          "word": "picked",
+          "start": 1,
+          "end": 1.38
+        },
+        {
+          "word": "it",
+          "start": 1.38,
+          "end": 1.5
+        },
+        {
+          "word": "up.",
+          "start": 1.5,
+          "end": 1.68
+        },
+        {
+          "word": "Bruno",
+          "start": 2.301,
+          "end": 2.541
+        },
+        {
+          "word": "kept",
+          "start": 2.541,
+          "end": 2.741
+        },
+        {
+          "word": "broadcasting",
+          "start": 2.741,
+          "end": 3.321
+        },
+        {
+          "word": "at",
+          "start": 3.321,
+          "end": 3.541
+        },
+        {
+          "word": "day",
+          "start": 3.541,
+          "end": 3.781
+        },
+        {
+          "word": "and",
+          "start": 3.781,
+          "end": 4.121
+        },
+        {
+          "word": "night.",
+          "start": 4.121,
+          "end": 4.401
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.271,
+      "words": [
+        {
+          "word": "worse,",
+          "start": 0.42,
+          "end": 0.72
+        },
+        {
+          "word": "it",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": "became",
+          "start": 1.2,
+          "end": 1.44
+        },
+        {
+          "word": "a",
+          "start": 1.44,
+          "end": 1.56
+        },
+        {
+          "word": "24",
+          "start": 1.56,
+          "end": 2.06
+        },
+        {
+          "word": "-hour",
+          "start": 2.06,
+          "end": 2.42
+        },
+        {
+          "word": "holiday",
+          "start": 2.42,
+          "end": 2.74
+        },
+        {
+          "word": "tradition.",
+          "start": 2.74,
+          "end": 3.16
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.64,
+      "words": [
+        {
+          "word": "Could",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "a",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "word": "box",
+          "start": 0.68,
+          "end": 0.98
+        },
+        {
+          "word": "office",
+          "start": 0.98,
+          "end": 1.36
+        },
+        {
+          "word": "sleeper",
+          "start": 1.36,
+          "end": 1.82
+        },
+        {
+          "word": "hit",
+          "start": 1.82,
+          "end": 1.98
+        },
+        {
+          "word": "really",
+          "start": 1.98,
+          "end": 2.46
+        },
+        {
+          "word": "become",
+          "start": 2.46,
+          "end": 2.84
+        },
+        {
+          "word": "a",
+          "start": 2.84,
+          "end": 3.02
+        },
+        {
+          "word": "beloved",
+          "start": 3.02,
+          "end": 3.34
+        },
+        {
+          "word": "icon?",
+          "start": 3.34,
+          "end": 3.74
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.827,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "next",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "time",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "word": "that",
+          "start": 1.02,
+          "end": 1.2
+        },
+        {
+          "word": "TV",
+          "start": 1.2,
+          "end": 1.48
+        },
+        {
+          "word": "marathon",
+          "start": 1.48,
+          "end": 1.86
+        },
+        {
+          "word": "plays,",
+          "start": 1.86,
+          "end": 2.28
+        },
+        {
+          "word": "remember.",
+          "start": 2.66,
+          "end": 3.14
+        }
+      ]
+    }
+  ]
+}
