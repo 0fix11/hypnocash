@@ -45,9 +45,15 @@ if (!args.includes("--no-voice")) {
   console.log(`   Stimme (Chatterbox, Tims Klang, ${lang}) …`);
   const voiceDir = path.join(runDir, "voice");
   mkdirSync(voiceDir, { recursive: true });
-  const segs = [story.hook, ...story.scenes.map((s) => s.narration), story.outro];
+  // Storytelling (21.12.): Szenen mit lines -> Figurenstimmen; Du-/Cast-Form -> kurze Sätze einzeln mit Pausen; delivery = Flüstern bis laut
+  const story_ = story.mode === "you" || story.mode === "cast";
+  const keys = (s: { caption: string }) => (story_ ? { keys: s.caption.toLowerCase().match(/[a-zäöüß']{4,}/g) ?? [] } : {}); // Wörter der Einblendung = Schlüsselwörter
+  const segs: (string | object)[] = [story.hook, ...story.scenes.map((s) =>
+    s.lines?.length ? { lines: s.lines, ...keys(s), ...(s.delivery ? { delivery: s.delivery } : {}) }
+    : story_ || s.delivery ? { text: s.narration, ...keys(s), ...(story_ ? { story: true } : {}), ...(s.delivery ? { delivery: s.delivery } : {}) }
+    : s.narration), story.outro];
   writeFileSync(path.join(voiceDir, "segments.json"), JSON.stringify(segs));
-  const missing = segs.filter((t, i) => { const m = path.join(voiceDir, `seg-${i}.json`); return !existsSync(m) || JSON.parse(readFileSync(m, "utf8")).text !== t; }).length;
+  const missing = segs.filter((t, i) => { const m = path.join(voiceDir, `seg-${i}.json`); return !existsSync(m) || typeof t !== "string" || JSON.parse(readFileSync(m, "utf8")).text !== t; }).length; // Objekt-Segmente prüft tts_cb.py selbst
   if (!missing) console.log("   Stimme aus Zwischenstand"); else
   // Stimme 2 (ofix 09.12.2026): Chatterbox mit Tims Kokoro-Klang als Vorlage, Regie nach agents/voice-direction.md
   execFileSync(py("cb"), ["pipeline/tts_cb.py", voiceDir, path.join(voiceDir, "segments.json"), "--ref", `pipeline/voices/tim-ref${lang === "en" ? "" : "-" + lang}.wav`, "--lang", lang, ...(lang === "en" ? [] : ["--boost", "4", "--cfg-x", "0.3"])], // DE: Variante "E+1" (ofix 09.12.), aufgedreht

@@ -1,5 +1,5 @@
 import React from "react";
-import { ActionsSheet, GenPropTest, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
+import { ActionsSheet, GenPropTest, LocationViews, OutfitSheet, PropsSheet, SetsSheet } from "./story/SetsPreview";
 import { Composition } from "remotion";
 import { Room3D, room3dFrames } from "./three/Room3D";
 import { SetsTest } from "./three/SetsTest";
@@ -49,6 +49,7 @@ export const Root: React.FC = () => (
     <Composition id="PropsSheet" component={PropsSheet} width={1080} height={1520} fps={30} durationInFrames={60} />
     <Composition id="ActionsSheet" component={ActionsSheet} width={1080} height={5280} fps={30} durationInFrames={150} />
     <Composition id="GenPropTest" component={GenPropTest} width={1350} height={750} fps={30} durationInFrames={300} defaultProps={{ kind: "", setting: "office" as const }} />
-    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={2200} fps={30} durationInFrames={1} />
+    <Composition id="LocationViews" component={LocationViews} width={1080} height={1920} fps={30} durationInFrames={120} defaultProps={{ setting: "desert_location" as const, yaw: 0, pitch: 0, sick: false }} />
+    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={3100} fps={30} durationInFrames={1} />
   </>
 );

@@ -20,6 +20,9 @@ export type Pose = {
   gaze?: [number, number]; // -1..1
   blink?: number; // 0 offen .. 1 zu
   hat?: Hat;
+  sick?: boolean; // krank: grünlicher Schleier im Gesicht, Schweiß
+  back?: boolean; // Rückansicht (z. B. Schulter im Gegenschuss): Hinterkopf ohne Gesicht, Kostüm von hinten
+  holsterEmpty?: boolean; // Revolver ist gezogen: Holster leer
   glasses?: boolean; // Brille, sitzt im Kopf-Teil und bewegt sich mit
   outfit?: Outfit; // Kostüm; "winter"/"santa" setzen ohne Hut automatisch Mütze bzw. Weihnachtsmütze
   prop?: "mic" | "none";

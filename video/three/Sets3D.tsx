@@ -708,32 +708,37 @@ const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing
 export const has3D = (setting: Scene["setting"]) => !!SETS[setting];
 
 /** Kamera: schaut auf den Stage-Punkt look (px) mit Zoom wie die 2D-Kamera, kreist dabei langsam um diesen Punkt */
-const CameraRig: React.FC<{ f: number; swing: number; look: [number, number]; zoom: number; roll: number }> = ({ f, swing, look, zoom, roll }) => {
+/** Kamera (Schnitt): yaw = seitlich um den Blickpunkt (Grad, + = von rechts), pitch = Höhe (Grad, − = von unten, + = von oben) */
+const CameraRig: React.FC<{ f: number; swing: number; look: [number, number]; zoom: number; roll: number; yaw?: number; pitch?: number }> = ({ f, swing, look, zoom, roll, yaw = 0, pitch = 0 }) => {
   const { camera, size } = useThree();
   useLayoutEffect(() => {
     const t = Math.min(1, f / 240), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const a = (-0.5 + e) * swing, d = DIST / zoom;
+    const a = (-0.5 + e) * swing + (yaw * Math.PI) / 180, d = DIST / zoom;
     const X = (look[0] - SW / 2) / K, Y = (FEET - look[1]) / K + LIFT;
     const p = camera as THREE.PerspectiveCamera;
     p.fov = FOV; p.aspect = size.width / size.height; p.near = 0.05; p.far = 200;
-    const up = d * Math.tan(TILT); // leicht von oben (wie im TikTok): sieht mehr Boden und Schatten
-    p.position.set(X + Math.sin(a) * d, Math.max(0.12, Y) + up, Math.cos(a) * d);
+    const up = d * Math.tan(Math.max(-0.5, Math.min(1.1, TILT + (pitch * Math.PI) / 180))); // Standard leicht von oben (wie im TikTok)
+    p.position.set(X + Math.sin(a) * d, Math.max(0.04, Math.max(0.12, Y) + up), Math.cos(a) * d);
     p.lookAt(X, Math.max(0.12, Y), 0);
     p.rotateZ((roll * Math.PI) / 180);
     p.updateProjectionMatrix();
-  }, [camera, f, size, swing, look, zoom, roll]);
+  }, [camera, f, size, swing, look, zoom, roll, yaw, pitch]);
   return null;
 };
 
 /** Spielebene im Raum: Textur aus der 2D-Ebene, wirft Schatten in Form der Figuren */
-const PlayPlane: React.FC<{ tex: THREE.CanvasTexture }> = ({ tex }) => {
+const PlayPlane: React.FC<{ tex: THREE.CanvasTexture; rotY?: number; px?: number }> = ({ tex, rotY = 0, px = 0 }) => {
   const m = useMemo(() => ({
-    mat: new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, roughness: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: tex, emissiveIntensity: 0.5 }),
+    mat: new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.02, depthTest: false /* Figuren nie von Kulisse verdeckt (Gegenschuss) */, side: THREE.DoubleSide, roughness: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: tex, emissiveIntensity: 0.5 }),
   }), [tex]);
   return (
-    <mesh position={[0, (FEET - SH / 2) / K + LIFT, 0]} material={m.mat} >
-      <planeGeometry args={[SW / K, SH / K]} />
-    </mesh>
+    // dreht sich zur Kamera (Pappaufsteller-Prinzip): Figuren bleiben lesbar, die 3D-Kulisse dahinter zeigt den neuen Winkel
+    // Drehpunkt = Blickpunkt, damit die Kamera ihr Ziel trifft; Gegenschuss (|yaw|>90): Vorderseite bleibt zur Kamera (nicht gespiegelt)
+    <group position={[px, 0, 0]} rotation={[0, Math.abs(rotY) > Math.PI / 2 ? rotY - Math.sign(rotY) * Math.PI : rotY, 0]}>
+      <mesh position={[-px, (FEET - SH / 2) / K + LIFT, 0]} material={m.mat} renderOrder={10}>
+        <planeGeometry args={[SW / K, SH / K]} />
+      </mesh>
+    </group>
   );
 };
 
@@ -759,7 +764,7 @@ const Refresh: React.FC<{ ver: number; onDone: () => void }> = ({ ver, onDone })
 };
 
 /** Ganze Einstellung in 3D: Set + Spielebene (play = Requisiten und Figuren in Stage-Koordinaten) */
-export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, number]; zoom: number; roll: number; play: React.ReactNode }> = ({ setting, look, zoom, roll, play }) => {
+export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, number]; zoom: number; roll: number; play: React.ReactNode; yaw?: number; pitch?: number }> = ({ setting, look, zoom, roll, play, yaw = 0, pitch = 0 }) => {
   const f = useCurrentFrame();
   const set = SETS[setting]!;
   const cap = useRef<HTMLDivElement>(null);
@@ -803,9 +808,9 @@ export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, numbe
         <div ref={cap} style={{ position: "relative", width: SW, height: SH, overflow: "hidden" }}>{play}</div>
       </div>
       <ThreeCanvas width={SW} height={SH} shadows gl={{ antialias: true }}>
-        <CameraRig f={f} swing={set.swing} look={look} zoom={zoom} roll={roll} />
+        <CameraRig f={f} swing={set.swing} look={look} zoom={zoom} roll={roll} yaw={yaw} pitch={pitch} />
         <set.C f={f} />
-        <PlayPlane tex={tex} />
+        <PlayPlane tex={tex} rotY={(yaw * Math.PI) / 180} px={(look[0] - SW / 2) / K} />
         <DropShadow tex={shadow} lean={set.lean} />
         <Refresh ver={ver} onDone={onDone} />
       </ThreeCanvas>

@@ -1,0 +1,226 @@
+{
+  "roulette": false,
+  "lang": "en",
+  "mode": "you",
+  "movie": "Raiders of the Lost Ark",
+  "year": 1981,
+  "music": "adventure",
+  "hook": "Would you have shot the swordsman?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "Tunisia, 1980.",
+      "caption": "TUNISIA, 1980",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Tunisia",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "1980",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "where": "TUNISIA · 1980",
+      "key": "1980"
+    },
+    {
+      "beat": "setup",
+      "narration": "You are Harrison Ford.",
+      "caption": "YOU = HARRISON FORD",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Ford",
+          "kind": "close",
+          "on": "tim",
+          "act": "point"
+        }
+      ],
+      "key": "Ford"
+    },
+    {
+      "beat": "setup",
+      "delivery": "low",
+      "narration": "Over 150 crew members are sick.",
+      "caption": "150+ SICK",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "crew member",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked",
+          "sick": true
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Over",
+          "kind": "establish",
+          "angle": "side"
+        },
+        {
+          "cue": "sick",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "sick",
+          "angle": "side"
+        }
+      ],
+      "counter": {
+        "value": "150+",
+        "label": "CREW SICK",
+        "source": "Wikipedia"
+      },
+      "key": "sick"
+    },
+    {
+      "beat": "complication",
+      "delivery": "low",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "You look green."
+        },
+        {
+          "who": "narrator",
+          "text": "Today... so are you."
+        }
+      ],
+      "narration": "You look green. Today... so are you.",
+      "caption": "SO ARE YOU",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Today"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "Today",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick"
+        }
+      ],
+      "key": "you"
+    },
+    {
+      "beat": "plant",
+      "narration": "On your hip, a revolver. You won't need it.",
+      "caption": "THE REVOLVER",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "idle",
+          "sick": true
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "hip",
+          "kind": "pov",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "won't",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "revolver"
+    }
+  ],
+  "outro": "And all of that because",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
+    "https://en.wikipedia.org/wiki/Terry_Richards",
+    "https://cinemablend.com/movies/harrison-ford-reveals-the-funny-way-steven-spielberg-avoided-getting-dysentery-on-the-raiders-of-the-lost-ark-set"
+  ],
+  "youtube": {
+    "title": "Would You Have Shot the Swordsman? Indiana Jones #shorts",
+    "description": "While filming Raiders of the Lost Ark in Tunisia in 1980, more than 150 crew members got sick, and so did Harrison Ford. Would you have shot the swordsman? Characters are cartoon dramatizations.",
+    "tags": [
+      "Indiana Jones",
+      "Raiders of the Lost Ark",
+      "Harrison Ford",
+      "Steven Spielberg",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}

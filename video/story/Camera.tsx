@@ -12,13 +12,13 @@ export const LAYOUT: Record<number, { x: number[]; size: number }> = { 1: { x: [
 export const GAP: Record<number, { x: number[]; size: number; spot: number }> = { 1: { x: [330], size: 460, spot: 800 }, 2: { x: [210, 870], size: 360, spot: 540 }, 3: { x: [140, 350, 950], size: 290, spot: 640 } };
 export const stage = (n: number, gap: boolean) => (gap ? GAP[n] ?? GAP[3] : LAYOUT[n] ?? LAYOUT[3]);
 
-export type ShotKind = "wide" | "medium" | "close" | "reaction" | "insert" | "ots";
+export type ShotKind = "wide" | "medium" | "close" | "reaction" | "insert" | "ots" | "establish" | "extreme" | "pov";
 /** beat = Index der Requisite, deren Handlung die Kamera verfolgt; show = Figuren, die im Detail mit im Bild sind (Halter, Fänger) */
-export type Shot = { kind: ShotKind; from: number; who?: CastInScene["who"]; at?: [number, number]; dutch?: number; snap?: boolean; beat?: number; show?: CastInScene["who"][] };
+export type Shot = { yaw?: number; pitch?: number; kind: ShotKind; from: number; who?: CastInScene["who"]; at?: [number, number]; dutch?: number; snap?: boolean; beat?: number; show?: CastInScene["who"][] };
 /** Requisiten-Handlung: Startframe (Stichwort), Dauer, Weltpunkt, Einstellung dafür, beteiligte Figuren */
 export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][]; hero?: boolean };
 
-const SET = { wide: 1, medium: 1.55, ots: 1.5, close: 2.4, reaction: 2.7, insert: 1.7 } as const;
+const SET = { wide: 1.3, establish: 1.4, medium: 1.55, ots: 1.5, close: 2.4, reaction: 2.7, extreme: 4.2, insert: 1.7, pov: 5.4 } as const;
 const IO = Easing.bezier(0.65, 0, 0.35, 1); // Kamera: ease-in-out
 const POP = Easing.bezier(0.175, 0.885, 0.32, 1.275);
 
@@ -33,9 +33,10 @@ export const actorSpot = (cast: CastInScene[], who: CastInScene["who"], gap = fa
 /** Brennpunkt und Zoom der Einstellung */
 const target = (shot: Shot, cast: CastInScene[], gap: boolean) => {
   const z = SET[shot.kind];
-  if (shot.kind === "insert") return { z, fx: shot.at?.[0] ?? W / 2, fy: shot.at?.[1] ?? H / 2 };
-  if (shot.kind === "wide" || !shot.who) return { z, fx: W / 2, fy: H / 2 };
+  if (shot.kind === "insert" || shot.kind === "pov") return { z, fx: shot.at?.[0] ?? W / 2, fy: shot.at?.[1] ?? H / 2 };
+  if (shot.kind === "wide" || shot.kind === "establish" || !shot.who) return { z, fx: W / 2, fy: H / 2 };
   const a = actorSpot(cast, shot.who, gap);
+  if (shot.kind === "extreme") return { z, fx: a.x, fy: a.head - 10 }; // Augenpartie bildfüllend
   return { z, fx: a.x, fy: shot.kind === "close" || shot.kind === "reaction" ? a.head : a.chest };
 };
 
@@ -52,10 +53,11 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
   const { z: z0, fx, fy } = target(shot, cast, gap);
   const p = interpolate(f, [shot.from, next], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: IO });
   const snap = shot.snap ? interpolate(f, [shot.from, shot.from + 6], [0.78, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP }) : 1;
-  const z = z0 * snap * (1 + 0.06 * p);
+  // establish: Ort zeigen, langsam aufziehen (Reveal); sonst langsam ranfahren, extreme kriecht stärker (Spannung)
+  const z = z0 * snap * (shot.kind === "establish" ? 1.14 - 0.14 * p : 1 + (shot.kind === "extreme" ? 0.1 : 0.06) * p);
   // Figur links -> auf die linke Drittel-Linie, rechts -> rechte (Blickraum zur Bildmitte)
-  const tx = shot.kind === "wide" ? W / 2 : fx < W / 2 - 40 ? W * 0.4 : fx > W / 2 + 40 ? W * 0.6 : W / 2;
-  const ty = H * (shot.kind === "insert" ? 0.4 : 0.36);
+  const tx = shot.kind === "establish" ? W * 0.62 : shot.kind === "wide" || shot.kind === "extreme" || shot.kind === "pov" ? W / 2 : fx < W / 2 - 40 ? W * 0.4 : fx > W / 2 + 40 ? W * 0.6 : W / 2;
+  const ty = H * (shot.kind === "insert" ? 0.4 : shot.kind === "extreme" ? 0.42 : 0.36);
   const m = place(z, fx, fy, tx, ty);
   const zb = 1 + (z - 1) * 0.5; // Hintergrund bewegt sich halb so stark: Tiefe
   const b = place(zb, fx, fy, tx, ty);
@@ -69,7 +71,7 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
     const look: [number, number] = [(W / 2 - m.x) / z, (H / 2 - m.y) / z];
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} play={<>{bg}{children}</>} />
+        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} yaw={shot.yaw} pitch={shot.pitch} play={<>{bg}{children}</>} />
         {fg && <div style={layer(...Object.values(place(zf, fx, fy, tx, ty)) as [number, number], zf)}>{fg}</div>}
       </div>
     );
@@ -185,7 +187,7 @@ export const OtsForeground: React.FC<{ children: React.ReactNode; side: "left" |
   return (
     <div
       style={{
-        position: "absolute", bottom: -520, [side]: -260 - drift, width: 900, filter: "brightness(0.1) blur(9px)", opacity: 0.92,
+        position: "absolute", bottom: -520, [side]: -260 - drift, width: 900, filter: "brightness(0.42) saturate(0.6) blur(3px)", opacity: 0.95, // Umriss (Hut, Ohr) bleibt lesbar
         transform: side === "left" ? "scaleX(-1)" : undefined,
       }}
     >

@@ -100,7 +100,7 @@ export const ActionsSheet: React.FC = () => (
 );
 
 /* Kostümblatt: jede Figur in jedem Kostüm (Prüfung der Rig-Teile costume/scarf und der Mützen) */
-const OUTFIT_LIST = ["default", "winter", "suit", "santa", "cardigan"] as const;
+const OUTFIT_LIST = ["default", "winter", "suit", "santa", "cardigan", "explorer", "swordsman"] as const;
 export const OutfitSheet: React.FC = () => (
   <AbsoluteFill style={{ background: "#FFF6E5", flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start" }}>
     {(["tim", "bruno", "pip"] as const).flatMap((who) =>
@@ -122,6 +122,15 @@ export const OutfitSheet: React.FC = () => (
       <div style={{ position: "absolute", left: 15, top: 10, width: 240 }}><Bruno size={240} pose={{ expr: "happy", prop: "none", outfit: "artist", hat: "beret" }} /></div>
       <div style={{ position: "absolute", bottom: 4, left: 8, fontFamily: "Arial Black", fontSize: 22, color: "#161616" }}>bruno · artist + beret</div>
     </div>
+    {([["tim", { outfit: "explorer", back: true }, "tim · back"], ["pip", { back: true, hat: "beret" }, "pip · back + beret"], ["bruno", { outfit: "swordsman", back: true }, "bruno · swordsman back"], ["tim", { outfit: "explorer", holsterEmpty: true }, "tim · holsterEmpty"]] as const).map(([who, extra, label]) => {
+      const C = CHAR[who];
+      return (
+        <div key={label} style={{ width: 270, height: 440, position: "relative", border: "3px solid #161616", boxSizing: "border-box" }}>
+          <div style={{ position: "absolute", left: 15, top: 10, width: 240 }}><C size={240} pose={{ expr: "happy", prop: "none", ...extra }} /></div>
+          <div style={{ position: "absolute", bottom: 4, left: 8, fontFamily: "Arial Black", fontSize: 22, color: "#161616" }}>{label}</div>
+        </div>
+      );
+    })}
   </AbsoluteFill>
 );
 
@@ -167,5 +176,25 @@ export const GenPropTest: React.FC<GenTestProps> = ({ kind, setting = "office" }
         </Freeze>
       ))}
     </AbsoluteFill>
+  );
+};
+
+/* Drehort aus verschiedenen Blickwinkeln (3D): yaw/pitch wie bei Schnitt (Camera Shot) */
+import { Use3D } from "./Backgrounds";
+import { Camera } from "./Camera";
+export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number; pitch?: number; sick?: boolean }> = ({ setting = "desert_location", yaw = 0, pitch = 0, sick = false }) => {
+  const { x, size } = LAYOUT[2], h = (size * 680) / 440;
+  const cast = [{ who: "tim", outfit: "explorer", sick }, { who: "pip", hat: "beret" }] as const;
+  return (
+    <Use3D.Provider value>
+      <AbsoluteFill>
+        <Camera setting={setting} shot={{ kind: "wide", from: 0, who: "tim", yaw, pitch }} next={120} cast={cast as never} bg={null}>
+          {cast.map((c, i) => {
+            const C = CHAR[c.who];
+            return <div key={i} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.97, width: size }}><C size={size} pose={{ expr: "smug", prop: "none", outfit: (c as { outfit?: never }).outfit, hat: (c as { hat?: never }).hat, sick: (c as { sick?: boolean }).sick }} /></div>;
+          })}
+        </Camera>
+      </AbsoluteFill>
+    </Use3D.Provider>
   );
 };

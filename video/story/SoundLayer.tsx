@@ -34,6 +34,9 @@ const PROP_SFX: Record<string, { sfx: string; vol: number; off?: number }> = {
   "cereal_box:spill": { sfx: "spill", vol: 0.35 }, "money_bag:spill": { sfx: "coins", vol: 0.25 },
 };
 
+// Spannungs-Geräusche aus pipeline/sfx.py, die ein Skript per scene.sounds anfordern darf
+const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd"]);
+
 /** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
 export const planCues = (story: Story, segs: number[], fps: number, lead: number): Cue[] => {
   const starts = segs.map((_, i) => segs.slice(0, i).reduce((a, b) => a + b, 0));
@@ -56,6 +59,14 @@ export const planCues = (story: Story, segs: number[], fps: number, lead: number
       const fx = PROP_SFX[`${p.kind}:${p.action}`] ?? PROP_SFX[p.action as string];
       const w = fx && clip?.words.find((x) => cueWord(x.word) === cueWord(p.cue ?? ""));
       if (fx && w) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps) + (fx.off ?? 0), sfx: fx.sfx, vol: fx.vol });
+    }
+  });
+  // Geräusch-Sätze (Storytelling 21.12.): scene.sounds = [{ sfx, cue }] -> Effekt auf dem Wort ("Glocken. Ganz nah.")
+  story.scenes.forEach((sc, i) => {
+    const clip = story.voice?.[i + 1];
+    for (const s of (sc as { sounds?: { sfx: string; cue: string; vol?: number }[] }).sounds ?? []) {
+      const w = clip?.words.find((x) => cueWord(x.word) === cueWord(s.cue ?? ""));
+      if (w && TENSION_SFX.has(s.sfx)) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps), sfx: s.sfx, vol: s.vol ?? 0.35 });
     }
   });
   // Outro: Whoosh hinein, Schlussakkord der Musik (Cue M02), wenn alle in der Totale feiern; der Loop blendet davor aus

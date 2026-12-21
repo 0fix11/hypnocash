@@ -44,16 +44,89 @@ const Paw: React.FC<{ x: number; y: number; fill: string; point?: boolean }> = (
 );
 
 /* ================= Kostüme (eigene Rig-Teile "costume" über dem Körper, "scarf" unter dem Kopf) ================= */
-const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6";
+const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25";
 /** Ärmelfarbe passend zum Kostüm */
-const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : base);
+const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : base);
 /** Hut: ausdrücklicher Hut gewinnt, sonst bringt das Kostüm seine Mütze mit */
-const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : "none");
+const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : pose.outfit === "explorer" ? "bush_hat" : pose.outfit === "swordsman" ? "head_wrap" : "none");
 
 type Fit = { torso: string; neck: [number, number]; bottom: number; w: number };
-const Costume: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { torso, neck: [nx, ny], bottom, w } }) => {
+const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: { torso, neck: [nx, ny], bottom, w }, base }) => {
   const id = useId().replace(/:/g, "");
   const h = bottom - ny;
+  if (pose.back) {
+    // Rückansicht: glatter Rücken in der Kostümfarbe, Mittelnaht, Kragen; Weste/Schärpe/Halstuch von hinten
+    const main = pose.outfit === "explorer" ? VEST : pose.outfit === "swordsman" ? ROBE : sleeve(pose, base);
+    return (
+      <g>
+        <Part d={torso} fill={main} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <path d={`M${nx} ${ny + 6} V${bottom}`} stroke={darken(main, 0.75)} strokeWidth={5} />
+          {pose.outfit === "explorer" && <rect x={nx - w * 1.2} y={bottom - 34} width={w * 2.4} height={16} fill="#5A3E24" />}
+          {pose.outfit === "swordsman" && <rect x={nx - w * 1.3} y={bottom - h * 0.34} width={w * 2.6} height={h * 0.26} fill={SASH} stroke={OUT} strokeWidth={4} />}
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+        <path d={`M${nx - w * 0.4} ${ny} Q${nx} ${ny + 16} ${nx + w * 0.4} ${ny}`} fill="none" stroke={pose.outfit === "explorer" ? "#C0392B" : darken(main, 0.7)} strokeWidth={pose.outfit === "explorer" ? 14 : 8} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (pose.outfit === "swordsman") {
+    // Schwertkämpfer (eigene Gestaltung): weites, dunkles Gewand bis über die Beine, breite rote Schärpe
+    // mit hängenden Enden, heller Kragen. Wirkt durch die ausgestellte Form groß und bedrohlich.
+    const hem = bottom + h * 0.55;
+    return (
+      <g>
+        <path d={`M${nx - w * 1.02} ${ny + h * 0.25} Q${nx - w * 1.25} ${bottom} ${nx - w * 1.42} ${hem} Q${nx} ${hem + 26} ${nx + w * 1.42} ${hem} Q${nx + w * 1.25} ${bottom} ${nx + w * 1.02} ${ny + h * 0.25} Z`} fill={darken(ROBE, 0.9)} stroke={OUT} strokeWidth={SW} />
+        {[-0.7, -0.25, 0.25, 0.7].map((k) => <path key={k} d={`M${nx + k * w * 0.9} ${bottom - 10} Q${nx + k * w * 1.1} ${(bottom + hem) / 2} ${nx + k * w * 1.25} ${hem - 4}`} stroke="#18161D" strokeWidth={5} fill="none" />)}
+        <Part d={torso} fill={ROBE} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <path d={`M${nx - w * 0.36} ${ny - 4} L${nx} ${ny + h * 0.42} L${nx + w * 0.36} ${ny - 4} Z`} fill="#D9CFBF" stroke={OUT} strokeWidth={4} />
+          <path d={`M${nx - w * 0.36} ${ny - 4} L${nx + w * 0.1} ${ny + h * 0.62}`} stroke="#18161D" strokeWidth={6} />
+          <path d={`M${nx - w * 1.3} ${bottom - h * 0.34} Q${nx} ${bottom - h * 0.24} ${nx + w * 1.3} ${bottom - h * 0.34} V${bottom - h * 0.08} Q${nx} ${bottom + 2} ${nx - w * 1.3} ${bottom - h * 0.08} Z`} fill={SASH} stroke={OUT} strokeWidth={4} />
+          <path d={`M${nx - w * 1.3} ${bottom - h * 0.22} Q${nx} ${bottom - h * 0.12} ${nx + w * 1.3} ${bottom - h * 0.22}`} stroke="#7A1F1A" strokeWidth={5} fill="none" />
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+        {/* Schärpen-Enden hängen vorne herab */}
+        <path d={`M${nx + w * 0.3} ${bottom - h * 0.18} Q${nx + w * 0.45} ${bottom + h * 0.2} ${nx + w * 0.36} ${bottom + h * 0.42} L${nx + w * 0.58} ${bottom + h * 0.38} Q${nx + w * 0.6} ${bottom + h * 0.1} ${nx + w * 0.5} ${bottom - h * 0.16} Z`} fill={SASH} stroke={OUT} strokeWidth={4} />
+        <path d={`M${nx + w * 0.5} ${bottom - h * 0.16} Q${nx + w * 0.72} ${bottom + h * 0.1} ${nx + w * 0.78} ${bottom + h * 0.3} L${nx + w * 0.94} ${bottom + h * 0.22} Q${nx + w * 0.84} ${bottom} ${nx + w * 0.66} ${bottom - h * 0.18} Z`} fill="#86241F" stroke={OUT} strokeWidth={4} />
+      </g>
+    );
+  }
+  if (pose.outfit === "explorer") {
+    // Abenteurer (eigene Gestaltung): sandfarbenes Feldhemd, olivgrüne Segeltuch-Weste mit Taschen,
+    // rotes Halstuch, Gürtel mit Feldflasche
+    return (
+      <g>
+        <Part d={torso} fill={KHAKI} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          {[-1, 1].map((d) => (
+            <path key={d} d={`M${nx + d * w * 0.16} ${ny - 6} L${nx + d * w * 0.5} ${ny + h * 0.15} L${nx + d * w * 1.2} ${ny + h * 0.15} V${bottom + 4} H${nx + d * w * 0.24} Z`} fill={VEST} stroke={OUT} strokeWidth={4} />
+          ))}
+          {[-1, 1].flatMap((d) => [0.32, 0.6].map((k) => (
+            <g key={`${d}${k}`}>
+              <rect x={nx + d * w * 0.62 - 20} y={ny + h * k} width={40} height={32} rx={4} fill={darken(VEST, 0.88)} stroke={OUT} strokeWidth={3} />
+              <path d={`M${nx + d * w * 0.62 - 20} ${ny + h * k + 9} h40`} stroke={OUT} strokeWidth={3} />
+            </g>
+          )))}
+          <path d={`M${nx - w * 0.1} ${ny + 30} V${bottom - 30}`} stroke={darken(KHAKI, 0.8)} strokeWidth={3} strokeDasharray="2 14" />
+          <rect x={nx - w * 1.2} y={bottom - 34} width={w * 2.4} height={16} fill="#5A3E24" />
+          <rect x={nx - 12} y={bottom - 37} width={24} height={22} rx={3} fill="none" stroke="#C9A050" strokeWidth={4} />
+          <g transform={`translate(${nx - w * 0.72} ${bottom - 30})`}>
+            <path d="M-4 0 V16" stroke="#5A3E24" strokeWidth={5} />
+            <ellipse cx={0} cy={36} rx={20} ry={24} fill="#7E8A6A" stroke={OUT} strokeWidth={4} />
+            <rect x={-6} y={8} width={12} height={8} rx={2} fill="#B9C0C8" stroke={OUT} strokeWidth={2} />
+          </g>
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+        {/* Halstuch: Knoten vorne, Zipfel */}
+        <path d={`M${nx - w * 0.34} ${ny - 4} Q${nx} ${ny + 18} ${nx + w * 0.34} ${ny - 4} L${nx + w * 0.3} ${ny + 8} Q${nx} ${ny + 32} ${nx - w * 0.3} ${ny + 8} Z`} fill="#C0392B" stroke={OUT} strokeWidth={4} />
+        <path d={`M${nx - 6} ${ny + 18} l-12 30 l18 -6 Z`} fill="#A93226" stroke={OUT} strokeWidth={3} />
+      </g>
+    );
+  }
   if (pose.outfit === "artist") {
     // Malerkittel: weit, mit Farbklecksen, Pinsel in der Brusttasche
     const dots: [number, number, string][] = [[-0.5, 0.25, "#D7263D"], [0.35, 0.4, "#2E86DE"], [-0.2, 0.62, "#F2C230"], [0.5, 0.78, "#4F7A4A"], [-0.55, 0.85, "#8C6BB1"], [0.1, 0.2, "#F28C28"]];
@@ -126,6 +199,25 @@ const Costume: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { torso, neck:
   );
 };
 /** Schal (Winter): Band um den Hals, ein Ende hängt mit Fransen herunter */
+/** Holster mit Revolver (gehört zu outfit explorer): eigenes Rig-Teil über dem hinteren Arm, Griff zeigt nach vorn oben */
+const Holster: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { neck: [nx], bottom, w } }) =>
+  pose.outfit !== "explorer" || pose.back ? null : (
+    <g transform={`translate(${nx + w * 0.9} ${bottom - 44}) rotate(-12)`}>
+      <path d="M-18 -6 H18 L14 66 Q0 78 -14 66 Z" fill="#6B4422" stroke={OUT} strokeWidth={4} />
+      <path d="M-12 4 Q0 10 12 4" stroke="#8A5A30" strokeWidth={3} fill="none" />
+      {pose.holsterEmpty ? (
+        <path d="M-18 -6 Q0 -14 18 -6" fill="#3A2412" stroke={OUT} strokeWidth={4} />
+      ) : (
+        <>
+          <path d="M-8 -6 V-30 Q-8 -40 4 -40 H22 Q30 -40 30 -32 V-24 H6 V-6 Z" fill="#4A4F5C" stroke={OUT} strokeWidth={4} />
+          <path d="M-8 -30 Q-26 -32 -30 -12 Q-30 0 -18 -2" fill="#7A4E2E" stroke={OUT} strokeWidth={4} />
+          <path d="M-14 -26 l-8 12" stroke="#5A3A20" strokeWidth={3} />
+          <circle cx={2} cy={-26} r={5} fill="#B9C0C8" stroke={OUT} strokeWidth={2} />
+        </>
+      )}
+    </g>
+  );
+
 const Scarf: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { neck: [nx, ny], w } }) =>
   pose.outfit !== "winter" ? null : (
     <g>
@@ -134,6 +226,18 @@ const Scarf: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { neck: [nx, ny]
       <Strokes d={`M${nx + w * 0.24} ${ny + 134} v14 M${nx + w * 0.38} ${ny + 132} v14 M${nx + w * 0.52} ${ny + 130} v14`} w={4} color="#D7263D" />
       <path d={`M${nx - w} ${ny - 6} Q${nx} ${ny + 26} ${nx + w} ${ny - 6} L${nx + w} ${ny + 22} Q${nx} ${ny + 54} ${nx - w} ${ny + 22} Z`} {...outlined("#D7263D")} />
       <path d={`M${nx - w * 0.5} ${ny + 8} l0 24 M${nx} ${ny + 18} l0 24 M${nx + w * 0.5} ${ny + 8} l0 24`} stroke="#fff" strokeWidth={8} />
+    </g>
+  );
+
+/** Krank: grünlich-blasser Schleier, dunkle Augenringe, Schweißtropfen (im Kopf-Teil, bewegt sich mit) */
+const Sick: React.FC<{ on?: boolean; l: number; r: number; y: number; rad: number }> = ({ on, l, r, y, rad }) =>
+  !on ? null : (
+    <g>
+      <ellipse cx={(l + r) / 2} cy={y + rad * 0.6} rx={(r - l) * 0.95} ry={rad * 2.6} fill="#9CCB6A" opacity={0.32} />
+      {[l, r].map((x) => <path key={x} d={`M${x - rad * 0.9} ${y + rad * 1.05} Q${x} ${y + rad * 1.6} ${x + rad * 0.9} ${y + rad * 1.05}`} stroke="#6E7F52" strokeWidth={4} fill="none" opacity={0.8} />)}
+      {[[r + rad * 1.4, y - rad * 1.4, 1], [l - rad * 1.2, y - rad * 0.6, 0.8], [r + rad * 0.6, y - rad * 2.3, 0.7]].map(([x, yy, s], i) => (
+        <path key={i} d={`M${x} ${yy - 14 * s} Q${x + 10 * s} ${yy + 2 * s} ${x} ${yy + 8 * s} Q${x - 10 * s} ${yy + 2 * s} ${x} ${yy - 14 * s} Z`} fill="#BFE6FF" stroke={OUT} strokeWidth={2.5} />
+      ))}
     </g>
   );
 
@@ -160,6 +264,7 @@ export const timRig: Rig = {
     { id: "tail", parent: "body", layer: 0, pivot: [255, 520], rotation: [-20, 20] },
     { id: "body", layer: 10, pivot: [200, 596], rotation: [-8, 8] },
     { id: "costume", parent: "body", layer: 12, pivot: [200, 596] },
+    { id: "holster", parent: "body", layer: 22, pivot: [200, 596] },
     { id: "arm_back", parent: "body", layer: 20, pivot: [256, 346], rotation: [-150, 30] },
     { id: "scarf", parent: "body", layer: 26, pivot: [200, 310] },
     { id: "head", parent: "body", layer: 30, pivot: [200, 300], rotation: [-20, 20], scale: 1.18 },
@@ -169,8 +274,9 @@ export const timRig: Rig = {
 };
 
 const timArt: PartArt = {
-  costume: ({ pose }) => <Costume pose={pose} fit={TIM_FIT} />,
+  costume: ({ pose }) => <Costume pose={pose} fit={TIM_FIT} base={JACKET} />,
   scarf: ({ pose }) => <Scarf pose={pose} fit={TIM_FIT} />,
+  holster: ({ pose }) => <Holster pose={pose} fit={TIM_FIT} />,
   tail: () => (
     <g>
       <Part d="M250 500 Q350 505 345 390 Q343 372 356 368 Q378 420 360 480 Q336 548 250 538 Z" fill={FUR} />
@@ -207,7 +313,17 @@ const timArt: PartArt = {
       <Paw x={264} y={486} fill={FUR} point={pose.point} />
     </g>
   ),
-  head: ({ pose }) => (
+  head: ({ pose }) => pose.back ? (
+    <g>
+      <Part d={ell(128, 178, 20, 20)} fill={FUR_D} />
+      <Part d={ell(272, 178, 20, 20)} fill={FUR_D} />
+      <path d="M186 108 L192 84 L200 100 L210 82 L214 108 Z" {...outlined(FUR_D)} />
+      <Part d="M134 205 Q122 108 200 102 Q278 108 266 205 L280 216 L264 222 L272 236 L254 240 Q240 272 222 288 Q200 302 178 288 Q160 272 146 240 L128 236 L136 222 L120 216 Z" fill={FUR} dx={-14} dy={-12} />
+      <path d="M170 150 Q200 120 230 150 Q236 220 200 270 Q164 220 170 150 Z" fill={FUR_D} opacity={0.55} />
+      <Strokes d="M180 180 l8 10 M220 180 l-8 10 M196 210 v14 M178 236 l8 8 M222 236 l-8 8" w={3} color={FUR_D} />
+      <HatAt hat={hatOf(pose)} x={200} y={122} s={1} />
+    </g>
+  ) : (
     <g>
       <Part d={ell(128, 178, 20, 20)} fill={FUR_D} />
       <Part d={ell(272, 178, 20, 20)} fill={FUR_D} />
@@ -229,6 +345,7 @@ const timArt: PartArt = {
       <ellipse cx={195} cy={254} rx={4} ry={2.5} fill="#fff" opacity={0.8} />
       <Strokes d="M172 262 l-14 -2 M172 270 l-12 4 M228 262 l14 -2 M228 270 l12 4" w={2.5} />
       <Face pose={pose} eyes={[167, 233, 194]} r={20} lid={FUR} arc={BELLY} brow={160} browW={38} browColor={PATCH} mouth={[202, 281, 30]} />
+      <Sick on={pose.sick} l={167} r={233} y={194} rad={20} />
       <Glasses on={pose.glasses} l={167} r={233} y={194} rad={20} />
       <HatAt hat={hatOf(pose)} x={200} y={122} s={1} />
     </g>
@@ -274,6 +391,7 @@ export const brunoRig: Rig = {
     { id: "forearm_r", parent: "arm_r", layer: 5, pivot: [316, 436], rotation: [-150, 10] },
     { id: "body", layer: 10, pivot: [200, 596], rotation: [-8, 8] },
     { id: "costume", parent: "body", layer: 12, pivot: [200, 596] },
+    { id: "holster", parent: "body", layer: 22, pivot: [200, 596] },
     { id: "scarf", parent: "body", layer: 26, pivot: [200, 316] },
     { id: "ear_l", parent: "head", layer: 28, pivot: [140, 146], rotation: [-35, 25] },
     { id: "ear_r", parent: "head", layer: 28, pivot: [260, 146], rotation: [-25, 35] },
@@ -310,8 +428,9 @@ const brunoArm = (side: -1 | 1): Pick<PartArt, string> => {
 const brunoArt: PartArt = {
   ...brunoArm(-1),
   ...brunoArm(1),
-  costume: ({ pose }) => <Costume pose={pose} fit={BRUNO_FIT} />,
+  costume: ({ pose }) => <Costume pose={pose} fit={BRUNO_FIT} base={SWEATER} />,
   scarf: ({ pose }) => <Scarf pose={pose} fit={BRUNO_FIT} />,
+  holster: ({ pose }) => <Holster pose={pose} fit={BRUNO_FIT} />,
   body: () => (
     <g>
       <Part d="M128 540 h56 v46 q0 10 -10 10 h-36 q-10 0 -10 -10 Z" fill={CAPY_D} />
@@ -340,7 +459,13 @@ const brunoArt: PartArt = {
       <circle cx={266} cy={134} r={9} fill={darken(CAPY_D, 0.7)} />
     </g>
   ),
-  head: ({ pose }) => (
+  head: ({ pose }) => pose.back ? (
+    <g>
+      <Part d="M106 196 Q104 118 200 114 Q296 118 294 196 L298 210 L290 216 L294 230 L290 250 Q290 312 200 314 Q110 312 110 250 L106 230 L110 216 L102 210 Z" fill={CAPY} dx={-16} dy={-12} />
+      <Strokes d="M170 150 l6 10 M200 140 v14 M230 150 l-6 10 M160 210 l8 8 M240 210 l-8 8 M200 230 v14 M176 270 l6 8 M224 270 l-6 8" w={3} color={CAPY_D} />
+      <HatAt hat={hatOf(pose)} x={200} y={130} s={1.25} />
+    </g>
+  ) : (
     <g>
       <Part
         d="M106 196 Q104 118 200 114 Q296 118 294 196 L298 210 L290 216 L294 230 L290 250 Q290 312 200 314 Q110 312 110 250 L106 230 L110 216 L102 210 Z"
@@ -354,6 +479,7 @@ const brunoArt: PartArt = {
       <ellipse cx={222} cy={250} rx={9} ry={13} fill={OUT} />
       <Strokes d="M150 270 l-16 -4 M150 280 l-14 4 M250 270 l16 -4 M250 280 l14 4" w={2.5} />
       <Face pose={pose} eyes={[160, 240, 184]} r={18} lid={CAPY} iris="#3B2614" brow={152} browW={38} browColor={darken(CAPY_D, 0.6)} mouth={[200, 284, 34]} />
+      <Sick on={pose.sick} l={160} r={240} y={184} rad={18} />
       <Glasses on={pose.glasses} l={160} r={240} y={184} rad={18} />
       <HatAt hat={hatOf(pose)} x={200} y={130} s={1.25} />
     </g>
@@ -371,6 +497,7 @@ export const pipRig: Rig = {
     { id: "tail", parent: "body", layer: 0, pivot: [255, 556], rotation: [-25, 25] },
     { id: "body", layer: 10, pivot: [200, 600], rotation: [-8, 8] },
     { id: "costume", parent: "body", layer: 12, pivot: [200, 600] },
+    { id: "holster", parent: "body", layer: 22, pivot: [200, 600] },
     { id: "scarf", parent: "body", layer: 26, pivot: [200, 410] },
     { id: "arm_l", parent: "body", layer: 20, pivot: [150, 436], rotation: [-30, 150] },
     { id: "arm_r", parent: "body", layer: 20, pivot: [250, 436], rotation: [-150, 30] },
@@ -381,8 +508,9 @@ export const pipRig: Rig = {
 };
 
 const pipArt: PartArt = {
-  costume: ({ pose }) => <Costume pose={pose} fit={PIP_FIT} />,
+  costume: ({ pose }) => <Costume pose={pose} fit={PIP_FIT} base={HOODIE} />,
   scarf: ({ pose }) => <Scarf pose={pose} fit={PIP_FIT} />,
+  holster: ({ pose }) => <Holster pose={pose} fit={PIP_FIT} />,
   tail: () => (
     <g>
       <Part d="M250 540 Q340 540 330 450 Q322 404 346 392 Q384 432 368 504 Q350 578 250 572 Z" fill={FEN} />
@@ -414,21 +542,28 @@ const pipArt: PartArt = {
       <Paw x={262} y={536} fill={FEN} point={pose.point} />
     </g>
   ),
-  ear_l: () => (
+  ear_l: ({ pose }) => (
     <g>
       <Part d="M152 304 L104 158 Q154 176 190 282 Z" fill={FEN} />
-      <path d="M158 290 L120 186 Q152 204 178 278 Z" fill={EAR_IN} />
+      <path d="M158 290 L120 186 Q152 204 178 278 Z" fill={pose.back ? "#D9AE6E" : EAR_IN} />
       <Strokes d="M140 236 l10 -2 M146 256 l10 -2" w={3} color="#fff" />
     </g>
   ),
-  ear_r: () => (
+  ear_r: ({ pose }) => (
     <g>
       <Part d="M248 304 L296 158 Q246 176 210 282 Z" fill={FEN} />
-      <path d="M242 290 L280 186 Q248 204 222 278 Z" fill={EAR_IN} />
+      <path d="M242 290 L280 186 Q248 204 222 278 Z" fill={pose.back ? "#D9AE6E" : EAR_IN} />
       <Strokes d="M260 236 l-10 -2 M254 256 l-10 -2" w={3} color="#fff" />
     </g>
   ),
-  head: ({ pose }) => (
+  head: ({ pose }) => pose.back ? (
+    <g>
+      <path d="M190 270 L196 254 L202 268 L210 256 L212 272 Z" {...outlined(FEN)} />
+      <Part d="M132 330 Q130 272 200 266 Q270 272 268 330 L284 342 L266 348 L278 362 L256 364 Q240 392 200 404 Q160 392 144 364 L122 362 L134 348 L116 342 Z" fill={FEN} dx={-12} dy={-10} />
+      <Strokes d="M184 300 l6 8 M216 300 l-6 8 M200 320 v12 M182 356 l6 8 M218 356 l-6 8" w={3} color="#C99A5A" />
+      <HatAt hat={hatOf(pose)} x={200} y={276} s={0.85} />
+    </g>
+  ) : (
     <g>
       <Part
         d="M132 330 Q130 272 200 266 Q270 272 268 330 L284 342 L266 348 L278 362 L256 364 Q240 392 200 404 Q160 392 144 364 L122 362 L134 348 L116 342 Z"
@@ -442,6 +577,7 @@ const pipArt: PartArt = {
       <ellipse cx={197} cy={360} rx={3} ry={2} fill="#fff" />
       <Strokes d="M180 368 l-18 -2 M180 376 l-16 4 M220 368 l18 -2 M220 376 l16 4" w={2.5} />
       <Face pose={pose} eyes={[172, 228, 326]} r={20} lid={FEN} iris="#9A5B1E" brow={294} browW={30} browColor="#8C5A2B" mouth={[200, 384, 22]} />
+      <Sick on={pose.sick} l={172} r={228} y={326} rad={17} />
       <Glasses on={pose.glasses} l={172} r={228} y={326} rad={17} />
       <HatAt hat={hatOf(pose)} x={200} y={276} s={0.85} />
     </g>

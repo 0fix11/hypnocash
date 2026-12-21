@@ -11,9 +11,10 @@ const prop: GenProp = {
   kind: "sword",
   desc: "A showy villain saber planted in a dirt mound; appear = gentle planted sway, swing = a flashy gold double twirl that ends slamming back with a squash, dust, flying pebbles and a smug glint.",
   bottom: 150,
-  places: ["ground"],
+  places: ["ground", "hand"],
+  hand: 2.4, // in der Hand: Griff in der Faust, Klinge nach oben, ohne Erdhügel (Szenerie 21.12.2026)
   actions: { appear: 12, swing: 50 },
-  art: (t, act, k) => {
+  art: (t, act, k, place) => {
     const on = act === "swing" ? cl(k) : 0;
     const sway = Math.sin(t / 12) * 3 * (1 - cl(on * 6));
     const ant = cl(on / 0.12); // wind-up
@@ -68,6 +69,17 @@ const prop: GenProp = {
         )}
       </>
     );
+    if (place === "hand") {
+      // gehalten: Griffmitte (0,-200) in der Hand, Klinge zeigt nach oben; swing = Ausholen und Hieb
+      const cut = act === "swing" ? cl(k) : 0;
+      const a = -35 * ss(cl(cut / 0.35)) + 120 * ss(cl((cut - 0.35) / 0.3)) - 85 * ss(cl((cut - 0.7) / 0.3));
+      return (
+        <g transform={`rotate(${(a + Math.sin(t / 14) * 3).toFixed(2)}) rotate(180) translate(0 200)`}>
+          {cut > 0.35 && cut < 0.8 && <path d="M-200 -260 A300 300 0 0 1 200 -260" transform="rotate(180) translate(0 -200)" fill="none" stroke="#fff" strokeWidth={14} opacity={0.5} strokeLinecap="round" />}
+          {SWORD}
+        </g>
+      );
+    }
     return (
       <g>
         {/* ground shadow */}
