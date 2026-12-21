@@ -31,3 +31,4 @@ Example: claim "rehearsed for weeks" → fix "rehearsed for days".
   - claim: exact words from the story (see above)
   - verdict: wrong | exaggerated | unsure | invented | inconsistent
   - fix: exact replacement text (see above)
+- rules: only if there are issues: at most 2 short GENERAL rules (one sentence each) that would prevent such mistakes in future scripts about other movies. No rule that only fits this one case. Otherwise an empty list.

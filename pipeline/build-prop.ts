@@ -1,18 +1,19 @@
 // Neue Requisite von Gemini bauen lassen: Code schreiben → tsc → Testbild → Gemini prüft das Bild → verbessern.
-// npm run prop -- <kind> "what it is; action <name>: what happens" [--setting office] [--rounds 4]
+// npm run prop -- <kind> "what it is; action <name>: what happens" [--setting office] [--rounds 1]
+// Standard 1 Runde = 2 KI-Anfragen (Code + Prüfung), weil das Gratis-Kontingent knapp ist (ofix 21.12.2026). Die letzte Runde nimmt ab Note 3 überall.
 // Ergebnis: video/story/gen/<kind>.tsx (+ Eintrag in gen/index.ts). Klappt es nicht, wird nichts übernommen (Exit 2).
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ask as askAi, type Part } from "./ai.ts";
-import { learn, lessons } from "./lessons.ts";
+import { addRules, lessons } from "./lessons.ts";
 
 const args = process.argv.slice(2);
 const opt = (n: string, d: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : d);
 const [kind, brief] = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
 if (!kind || !/^[a-z][a-z0-9_]*$/.test(kind) || !brief) throw new Error('Aufruf: npm run prop -- <kind_snake_case> "Beschreibung; action <name>: was passiert"');
 const setting = opt("setting", "office");
-const ROUNDS = Number(opt("rounds", "5"));
+const ROUNDS = Number(opt("rounds", "1"));
 
 const GEN = path.resolve("video/story/gen");
 const file = path.join(GEN, `${kind}.tsx`);
@@ -42,7 +43,7 @@ const ask = (task: "prop_code" | "prop_review", parts: string | Part[], json = f
 let code = "", feedback = "";
 let best = { sum: -1, code: "" }; // bester Stand über alle Runden (spätere Runden können schlechter werden)
 let ok = false;
-const seenProblems: string[] = []; // alle Kritikpunkte, daraus wird am Ende gelernt
+const seenRules: string[] = []; // Regeln, die die Prüfung gleich mitliefert (keine eigene Lern-Anfrage)
 try {
 for (let round = 1; round <= ROUNDS && !ok; round++) {
   console.log(`Runde ${round}/${ROUNDS} …`);
@@ -77,20 +78,20 @@ for (let round = 1; round <= ROUNDS && !ok; round++) {
 6 style: thick dark outlines, flat colors, cel shadow, one highlight, same look and detail level as IMAGE 1
 7 clean: no broken or wrongly overlapping shapes, no stray lines, nothing outside the prop
 8 safe: no logos, brands, real people, movie characters
-Answer JSON: {"scores": {"recognizable": n, "brief": n, "before": n, "scale": n, "grounded": n, "style": n, "clean": n, "safe": n}, "problems": ["concrete fix for every score below 5", ...]}` },
+Answer JSON: {"scores": {"recognizable": n, "brief": n, "before": n, "scale": n, "grounded": n, "style": n, "clean": n, "safe": n}, "problems": ["concrete fix for every score below 5", ...], "rules": ["at most 1 short GENERAL rule for drawing future cartoon props that would have prevented the biggest problem; empty list if none"]}` },
   ], true);
-  const r = JSON.parse(review) as { scores: Record<string, number>; problems: string[] };
-  const low = Object.entries(r.scores).filter(([, n]) => n < 4);
+  const r = JSON.parse(review) as { scores: Record<string, number>; problems: string[]; rules?: string[] };
+  const low = Object.entries(r.scores).filter(([k, n]) => n < (round === ROUNDS && k !== "safe" ? 3 : 4)); // letzte Runde: ab 3 gut genug
   const sum = Object.values(r.scores).reduce((a, b) => a + b, 0);
   if (sum > best.sum) best = { sum, code };
   else if (low.length) { code = best.code; } // auf dem besseren Stand weiterbauen
   const v = { ok: low.length === 0, problems: r.problems };
   console.log(`   Prüfung: ${Object.entries(r.scores).map(([k, n]) => `${k} ${n}`).join(", ")}${v.ok ? " → OK" : ""}`);
-  seenProblems.push(...r.problems);
+  seenRules.push(...(r.rules ?? []));
   ok = v.ok; feedback = v.problems.map((p) => `- ${p}`).join("\n");
 }
 } catch (e) { console.log(`Abbruch: ${String((e as Error).message).slice(0, 300)}`); }
-await learn("props", "cartoon props drawn as React/SVG code", seenProblems);
+addRules("props", seenRules);
 
 if (!ok) { rmSync(file, { force: true }); writeIndex(); console.log(`Nicht übernommen: ${kind}. Die Story nimmt eine vorhandene Requisite.`); process.exit(2); }
 console.log(`Fertig: ${file}\nTestbild: ${png}`);

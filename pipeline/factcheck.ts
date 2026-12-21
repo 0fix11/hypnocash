@@ -4,11 +4,11 @@
 import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { writeStory } from "./gemini.ts";
-import { audience, learn, lessons } from "./lessons.ts";
+import { addRules, audience, lessons } from "./lessons.ts";
 import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
-export type Check = { verdict: "pass" | "fix"; issues: Issue[] };
+export type Check = { verdict: "pass" | "fix"; issues: Issue[]; rules?: string[] };
 export type CheckLog = { round: number; check: Check; validation: string[]; applied?: number; missed?: string[] }[];
 
 const checkSchema = {
@@ -28,6 +28,7 @@ const checkSchema = {
         required: ["where", "claim", "verdict", "fix"],
       },
     },
+    rules: { type: "array", items: { type: "string" } },
   },
   required: ["verdict", "issues"],
 };
@@ -94,6 +95,6 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
     validation = validateStory(story);
   }
   const log: CheckLog = [{ round: 1, check, validation, applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`) }];
-  await learn("facts", "a short true-movie-story script", check.issues.map((i) => `"${i.claim}" was ${i.verdict}: ${i.fix}`));
+  if (check.issues.length) addRules("facts", check.rules ?? []); // Regeln kommen gleich mit der Prüfung (keine eigene Lern-Anfrage)
   return { story, log, passed: !missed.length && !validation.length };
 }

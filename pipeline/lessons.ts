@@ -31,11 +31,16 @@ export async function learn(topic: string, what: string, problems: string[]) {
       `Write at most 2 NEW general rules (one short sentence each) that would prevent such problems in FUTURE videos about other topics. ` +
       `No rule that only fits this one case, none that repeats an existing rule. Answer JSON: {"rules": ["...", ...]} (empty list if nothing new).`,
       { json: true })) as { rules?: string[] };
-    const add = (out.rules ?? []).map((r) => `- ${r.trim().replace(/^- /, "")}`).filter((r) => r.length > 4 && !old.includes(r));
-    if (!add.length) return;
-    mkdirSync("agents/lessons", { recursive: true });
-    const all = [...old, ...add].slice(-MAX);
-    writeFileSync(file(topic), `# Gelernte Regeln: ${topic} (automatisch, pipeline/lessons.ts)\n\n${all.join("\n")}\n`);
-    console.log(`   Gelernt (${topic}): ${add.join(" | ")}`);
+    addRules(topic, out.rules ?? []);
   } catch (e) { console.log(`   Lernen übersprungen: ${String((e as Error).message).slice(0, 100)}`); }
+}
+
+/** Regeln speichern, die eine Prüfung gleich mitgeliefert hat (spart die eigene Lern-Anfrage). */
+export function addRules(topic: string, rulesIn: string[]) {
+  const old = rules(topic);
+  const add = [...new Set(rulesIn.map((r) => `- ${String(r).trim().replace(/^- /, "")}`))].filter((r) => r.length > 6 && !old.includes(r)).slice(0, 2);
+  if (!add.length) return;
+  mkdirSync("agents/lessons", { recursive: true });
+  writeFileSync(file(topic), `# Gelernte Regeln: ${topic} (automatisch, pipeline/lessons.ts)\n\n${[...old, ...add].slice(-MAX).join("\n")}\n`);
+  console.log(`   Gelernt (${topic}): ${add.join(" | ")}`);
 }
