@@ -195,4 +195,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 21.12. 16:00: Raiders of the Lost Ark (1981) → https://youtube.com/shorts/xUOZHwsxtrQ
 - 22.12. 21:00: E.T. the Extra-Terrestrial (1982) → https://youtube.com/shorts/YNVSY9iFluk
 - 22.12. 16:00: Elf (2003) → https://youtube.com/shorts/vj5E7mqN1N4
-- 21.12. 21:00: Jurassic Park (1993) → https://youtube.com/shorts/nKDMk-xoBv0
+- 21.12. 21:00: Jurassic Park (1993) → https://youtube.com/shorts/rSplMamg8io
