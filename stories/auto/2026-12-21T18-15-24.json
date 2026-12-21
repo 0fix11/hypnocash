@@ -1,0 +1,518 @@
+{
+  "lang": "en",
+  "movie": "The Polar Express",
+  "year": 2004,
+  "hook": "Tom Hanks played five roles in The Polar Express.",
+  "scenes": [
+    {
+      "narration": "Director Robert Zemeckis wanted a totally new way to make a movie.",
+      "caption": "FIVE ROLES",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "movie"
+        }
+      ]
+    },
+    {
+      "narration": "So they used motion capture sensors on every single actor.",
+      "caption": "MOTION CAPTURE",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "actor",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "armor",
+          "label": "Sensor Suit",
+          "action": "assemble",
+          "place": "ground",
+          "cue": "sensors"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: Tom Hanks did not just voice the hero boy...",
+      "caption": "TOM HANKS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "He also played the conductor, the hobo, and even Santa!",
+      "caption": "SANTA CLAUS",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "conductor",
+          "hat": "police",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "Snow Machine",
+          "action": "spray",
+          "place": "ground",
+          "cue": "Santa"
+        }
+      ]
+    },
+    {
+      "narration": "Could one actor carry five completely different characters?!",
+      "caption": "FIVE PARTS?!",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "crew member",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "Doubt",
+          "action": "appear",
+          "place": "air",
+          "holder": "pip",
+          "cue": "characters"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time that train whistle blows, remember:",
+  "sources": [
+    "The Making of The Polar Express, Warner Bros. Pictures, 2004",
+    "Tom Hanks interview on playing multiple roles, USA Today, 2004"
+  ],
+  "youtube": {
+    "title": "How Tom Hanks Played 5 Roles in The Polar Express #shorts",
+    "description": "Discover how Tom Hanks brought six different characters to life using motion capture technology in The Polar Express. Could one actor really carry the whole train? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Polar Express",
+      "Tom Hanks",
+      "Robert Zemeckis",
+      "behind the scenes",
+      "movie facts",
+      "motion capture",
+      "Christmas movies"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.538,
+      "words": [
+        {
+          "word": "Tom",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "Hanks",
+          "start": 0.62,
+          "end": 0.96
+        },
+        {
+          "word": "played",
+          "start": 0.96,
+          "end": 1.12
+        },
+        {
+          "word": "five",
+          "start": 1.12,
+          "end": 1.48
+        },
+        {
+          "word": "roles",
+          "start": 1.48,
+          "end": 1.8
+        },
+        {
+          "word": "in",
+          "start": 1.8,
+          "end": 1.98
+        },
+        {
+          "word": "the",
+          "start": 1.98,
+          "end": 2.06
+        },
+        {
+          "word": "polar",
+          "start": 2.06,
+          "end": 2.28
+        },
+        {
+          "word": "express.",
+          "start": 2.28,
+          "end": 2.66
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.332,
+      "words": [
+        {
+          "word": "Director",
+          "start": 0.42,
+          "end": 0.76
+        },
+        {
+          "word": "Robert",
+          "start": 0.76,
+          "end": 1.04
+        },
+        {
+          "word": "Zemeckis",
+          "start": 1.04,
+          "end": 1.6
+        },
+        {
+          "word": "wanted",
+          "start": 1.6,
+          "end": 1.84
+        },
+        {
+          "word": "a",
+          "start": 1.84,
+          "end": 2
+        },
+        {
+          "word": "totally",
+          "start": 2,
+          "end": 2.42
+        },
+        {
+          "word": "new",
+          "start": 2.42,
+          "end": 2.72
+        },
+        {
+          "word": "way",
+          "start": 2.72,
+          "end": 2.98
+        },
+        {
+          "word": "to",
+          "start": 2.98,
+          "end": 3.18
+        },
+        {
+          "word": "make",
+          "start": 3.18,
+          "end": 3.3
+        },
+        {
+          "word": "a",
+          "start": 3.3,
+          "end": 3.42
+        },
+        {
+          "word": "movie.",
+          "start": 3.42,
+          "end": 3.68
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.326,
+      "words": [
+        {
+          "word": "so",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "they",
+          "start": 0.56,
+          "end": 0.72
+        },
+        {
+          "word": "used",
+          "start": 0.72,
+          "end": 1.1
+        },
+        {
+          "word": "motion",
+          "start": 1.1,
+          "end": 1.38
+        },
+        {
+          "word": "capture",
+          "start": 1.38,
+          "end": 1.76
+        },
+        {
+          "word": "sensors",
+          "start": 1.76,
+          "end": 2.14
+        },
+        {
+          "word": "on",
+          "start": 2.14,
+          "end": 2.46
+        },
+        {
+          "word": "every",
+          "start": 2.46,
+          "end": 2.88
+        },
+        {
+          "word": "single",
+          "start": 2.88,
+          "end": 3.22
+        },
+        {
+          "word": "actor.",
+          "start": 3.22,
+          "end": 3.62
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.206,
+      "words": [
+        {
+          "word": "Problem,",
+          "start": 0.42,
+          "end": 0.9
+        },
+        {
+          "word": "Tom",
+          "start": 1.34,
+          "end": 1.52
+        },
+        {
+          "word": "Hanks",
+          "start": 1.52,
+          "end": 1.92
+        },
+        {
+          "word": "did",
+          "start": 1.92,
+          "end": 2.1
+        },
+        {
+          "word": "not",
+          "start": 2.1,
+          "end": 2.36
+        },
+        {
+          "word": "just",
+          "start": 2.36,
+          "end": 2.7
+        },
+        {
+          "word": "voice",
+          "start": 2.7,
+          "end": 3.16
+        },
+        {
+          "word": "the",
+          "start": 3.16,
+          "end": 3.46
+        },
+        {
+          "word": "hero",
+          "start": 3.46,
+          "end": 3.8
+        },
+        {
+          "word": "boy.",
+          "start": 3.8,
+          "end": 4.12
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.922,
+      "words": [
+        {
+          "word": "He",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "also",
+          "start": 0.54,
+          "end": 0.76
+        },
+        {
+          "word": "played",
+          "start": 0.76,
+          "end": 0.96
+        },
+        {
+          "word": "the",
+          "start": 0.96,
+          "end": 1.1
+        },
+        {
+          "word": "conductor,",
+          "start": 1.1,
+          "end": 1.52
+        },
+        {
+          "word": "the",
+          "start": 1.82,
+          "end": 1.9
+        },
+        {
+          "word": "hobo,",
+          "start": 1.9,
+          "end": 2.34
+        },
+        {
+          "word": "and",
+          "start": 2.5,
+          "end": 2.6
+        },
+        {
+          "word": "even",
+          "start": 2.6,
+          "end": 2.82
+        },
+        {
+          "word": "Santa.",
+          "start": 2.82,
+          "end": 3.18
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.889,
+      "words": [
+        {
+          "word": "Could",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "one",
+          "start": 0.54,
+          "end": 0.72
+        },
+        {
+          "word": "actor",
+          "start": 0.72,
+          "end": 1.08
+        },
+        {
+          "word": "carry",
+          "start": 1.08,
+          "end": 1.4
+        },
+        {
+          "word": "five",
+          "start": 1.4,
+          "end": 1.78
+        },
+        {
+          "word": "completely",
+          "start": 1.78,
+          "end": 2.24
+        },
+        {
+          "word": "different",
+          "start": 2.24,
+          "end": 2.6
+        },
+        {
+          "word": "characters?",
+          "start": 2.6,
+          "end": 3.06
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.098,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "next",
+          "start": 0.58,
+          "end": 0.9
+        },
+        {
+          "word": "time",
+          "start": 0.9,
+          "end": 1.14
+        },
+        {
+          "word": "that",
+          "start": 1.14,
+          "end": 1.32
+        },
+        {
+          "word": "train",
+          "start": 1.32,
+          "end": 1.58
+        },
+        {
+          "word": "whistle",
+          "start": 1.58,
+          "end": 1.84
+        },
+        {
+          "word": "blows,",
+          "start": 1.84,
+          "end": 2.2
+        },
+        {
+          "word": "remember...",
+          "start": 2.64,
+          "end": 3.58
+        }
+      ]
+    }
+  ]
+}

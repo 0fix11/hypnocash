@@ -6,3 +6,5 @@
 - Never infer a source's subject or scope from the topic at hand—confirm what the work actually covers before citing it.
 - Verify the release or publication year of any referenced work against an authoritative source, not just its title and author.
 - Cite a work's original version and date—never attribute details from later reissues or companion materials to it.
+- Always verify the exact count of multiple roles played by a single actor in a film.
+- Ensure all references to character counts match consistently across the hook, captions, and title.
