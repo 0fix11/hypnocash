@@ -13,8 +13,10 @@ const argv = process.argv.slice(2);
 const opt = (k: string) => { const i = argv.indexOf(k); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
 const slotDate = opt("--date"), slotNo = Number(opt("--slot") ?? 0);
 const want = argv.filter((a) => !a.startsWith("--")).join(" ").trim();
-const open = argv.includes("--neu") || slotDate || !existsSync("runs") ? undefined : readdirSync("runs").sort().reverse()
-  .filter((d) => existsSync(`runs/${d}/auto.json`) && !existsSync(`runs/${d}/final.mp4`))
+// Plan-Lauf (--date/--slot): nur einen unfertigen Lauf desselben Plan-Eintrags fortsetzen (z. B. nach Abbruch wegen KI-Kontingent)
+const sameSlot = (d: string) => { try { const j = JSON.parse(readFileSync(`runs/${d}/slot.json`, "utf8")); return j.date === slotDate && j.slot === slotNo; } catch { return false; } };
+const open = argv.includes("--neu") || !existsSync("runs") ? undefined : readdirSync("runs").sort().reverse()
+  .filter((d) => existsSync(`runs/${d}/auto.json`) && !existsSync(`runs/${d}/final.mp4`) && (!slotDate || sameSlot(d)))
   .map((d) => ({ dir: `runs/${d}`, s: JSON.parse(readFileSync(`runs/${d}/auto.json`, "utf8")) as State }))
   .find((o) => !want || o.s.topic === want);
 const dir = open?.dir ?? `runs/${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}`;

@@ -1,17 +1,18 @@
-# Nachtlauf: um 0:00 (Zeitzone aus config/schedule.json) mehrere Ketten starten, die bis "bis" (z. B. 06:00) so viele Videos bauen,
-# wie sie schaffen. Jede Kette = "Video bauen" mit Eingabe bis: nimmt den nächsten freien Plan-Eintrag ab morgen (docs/IDEEN.md)
-# und startet danach selbst den nächsten, solange er vor "bis" fertig wird. Fertige Videos landen mit Sendezeit auf der Freigabe-Seite.
-# GitHub-Cron läuft in UTC: 22:00 (Sommerzeit) und 23:00 (Winterzeit), der Lauf prüft, welcher gerade Mitternacht ist.
-name: Nachtlauf
+# Videoproduktion rund um die Uhr (ofix 21.12.2026), angepasst an die KI-Kontingente.
+# Jede Stunde: hält "ketten" Läufe von "Video bauen" am Laufen. Jeder nimmt den nächsten freien Plan-Eintrag (docs/IDEEN.md),
+# zuerst pausierte. Bricht ein Lauf ab, weil alle KIs am Limit sind, bleibt sein Zwischenstand, der Eintrag wird pausiert
+# (Tag pause-…) und hier wird gewartet (Tag quota-<UTC-Zeit>): bis das Gemini-Kontingent zurückgesetzt ist (Mitternacht Pazifikzeit,
+# 9:00 Wien) oder höchstens 2 h, dann startet erst ein Probelauf. Fertige Videos landen mit Sendezeit auf der Freigabe-Seite.
+# Privates Repo (begrenzte Actions-Minuten): nur einmal um 0:00 Wien mit Ende 06:00 wie der frühere Nachtlauf.
+name: Videoproduktion
 on:
   schedule:
-    - cron: "0 22 * * *"
-    - cron: "0 23 * * *"
-  workflow_dispatch: # von Hand: sofort starten (Ende wie eingestellt, also die nächste "bis"-Uhrzeit)
+    - cron: "23 * * * *"
+  workflow_dispatch:
 
 permissions:
   actions: write  # "Video bauen" starten
-  contents: write # alte Reservierungen (Tags claim-…) löschen
+  contents: write # alte Reservierungen und Pausen-Tags löschen
 
 jobs:
   start:
@@ -20,19 +21,32 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
-          CRON: ${{ github.event.schedule }}
+          PRIVATE: ${{ github.event.repository.private }}
         run: |
+          R=$GITHUB_REPOSITORY
           export TZ=$(jq -r .zeitzone config/schedule.json)
-          off=$(date +%z)
-          if [ -n "$CRON" ] && [ "$CRON" != "0 $(( (24 - 10#${off:1:2}) % 24 )) * * *" ]; then echo "In $TZ ist gerade nicht Mitternacht"; exit 0; fi
-          # Reservierungen für vergangene Tage weg (claim-JJJJ-MM-TT-HHMM)
+          ketten=$(jq .ketten config/schedule.json)
+          if [ "$PRIVATE" = "true" ]; then
+            [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%H)" != "00" ] && { echo "Privates Repo: nur um 0 Uhr"; exit 0; }
+            bis=$(date -u -d "$(date +%F) 06:00 $(date +%z)" +%FT%TZ)
+          else bis=$(date -u -d "+24 hours" +%FT%TZ); fi
+          tags() { gh api "repos/$R/git/matching-refs/tags/$1" -q '.[].ref' | sed 's#refs/tags/##'; }
+          del() { gh api -X DELETE "repos/$R/git/refs/tags/$1" > /dev/null && echo "Weg: $1"; }
+          # Reservierungen und Pausen vergangener Tage weg (claim-/pause-JJJJ-MM-TT-…)
           today=$(date +%F)
-          for t in $(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/claim-" -q '.[].ref' | sed 's#refs/tags/##'); do
-            [[ "${t:6:10}" < "$today" ]] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$t" && echo "Alt: $t"
-          done
-          bis=$(date -d "today $(jq -r .bis config/schedule.json)" +%s); [ "$bis" -le "$(date +%s)" ] && bis=$(( bis + 86400 ))
-          bis=$(date -u -d "@$bis" +%FT%TZ)
-          for k in $(seq 1 "$(jq .ketten config/schedule.json)"); do
+          for t in $(tags claim-) $(tags pause-); do d=${t#*-}; [[ "${d:0:10}" < "$today" ]] && del "$t"; done
+          # KI-Kontingent: letzter Abbruch (quota-JJJJMMDDHHMM, UTC). Gemini setzt um Mitternacht Pazifikzeit zurück.
+          q=$(tags quota- | sort | tail -1)
+          if [ -n "$q" ]; then
+            t=$(date -u -d "${q:6:8} ${q:14:2}:${q:16:2}" +%s); now=$(date +%s)
+            reset=$(TZ=America/Los_Angeles date -d "today 00:00" +%s)
+            if [ "$t" -lt "$reset" ]; then for x in $(tags quota-); do del "$x"; done; echo "Kontingent zurückgesetzt"
+            elif [ $(( now - t )) -lt 7200 ]; then echo "KI-Kontingent leer seit $q, warte"; exit 0
+            else ketten=1; echo "Seit 2 h kein Reset: ein Probelauf"; fi
+          fi
+          running=$(gh run list -R "$R" -w video.yml -L 50 --json status -q '[.[] | select(.status != "completed")] | length')
+          for k in $(seq $(( running + 1 )) "$ketten"); do
             gh workflow run video.yml -f bis="$bis" && echo "Kette $k gestartet, Ende $bis"
-            sleep 20 # versetzt starten: Ketten reservieren nacheinander, Gemini-Anfragen verteilen sich
+            sleep 20 # versetzt starten: Ketten reservieren nacheinander
           done
+          echo "$running Läufe liefen schon, Ziel $ketten"

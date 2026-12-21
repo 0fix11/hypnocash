@@ -1,7 +1,9 @@
 {
-  "_hinweis": "Sendezeiten pro Tag (ofix 20.12.: 16:00 und 21:00) in dieser Zeitzone. Der Nachtlauf (nightly.yml) startet um 0:00 so viele Ketten wie 'ketten'; jede baut Plan-Einträge, bis das nächste Video nicht mehr vor 'bis' fertig würde. Mehr Ketten = mehr Videos, aber mehr Gemini-Anfragen gleichzeitig (Kontingent).",
+  "_hinweis": "Sendezeiten pro Tag (ofix 20.12.: 16:00 und 21:00) in dieser Zeitzone. Die Videoproduktion (nightly.yml) läuft rund um die Uhr: jede Stunde hält sie 'ketten' Läufe am Laufen (ofix 21.12.). Mehr Ketten = mehr Videos gleichzeitig, aber mehr KI-Anfragen gleichzeitig; ist das Kontingent leer, pausiert sie bis zum Reset.",
   "zeitzone": "Europe/Vienna",
-  "zeiten": ["16:00", "21:00"],
-  "ketten": 2,
-  "bis": "06:00"
+  "zeiten": [
+    "16:00",
+    "21:00"
+  ],
+  "ketten": 2
 }

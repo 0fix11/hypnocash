@@ -2,7 +2,7 @@
 // Anbieter ohne Key werden übersprungen. Bei Überlastung, leerem Kontingent oder kaputter Antwort kommt der nächste dran.
 // Jeder Aufruf landet in data/ki-log.jsonl (wer, wie lange, ob ok).
 import "dotenv/config";
-import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 export type Part = { text: string } | { image: string }; // image = PNG als base64
@@ -10,6 +10,7 @@ export type Part = { text: string } | { image: string }; // image = PNG als base
 export type AskOpts = { system?: string; json?: boolean; schema?: object; temperature?: number; think?: "low" };
 
 const cfg = JSON.parse(readFileSync(new URL("../config/ai.json", import.meta.url), "utf8")) as Record<string, string[]>;
+export const PAUSE = "data/ki-pause"; // existiert = letzter Ausfall war Kontingent/Überlastung (siehe ask)
 
 // Alle außer Gemini sprechen das OpenAI-Format
 const OPENAI: Record<string, { url: () => string; key: () => string | undefined }> = {
@@ -95,6 +96,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
         if (o.json) JSON.parse(out);
         log({ task, use, ok: true, ms: Date.now() - t0 });
         if (use !== list.find((u) => hasKey(u.slice(0, u.indexOf(":"))))) console.log(`   (${task}: Ausweich ${use})`);
+        rmSync(PAUSE, { force: true }); // KI liefert wieder: ein früherer Kontingent-Ausfall zählt nicht mehr
         return out;
       } catch (e: any) {
         const status = e?.status ?? 0, msg = String(e?.message ?? e).slice(0, 200);
@@ -107,6 +109,10 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
       }
     }
   }
+  }
+  // Alle nur überlastet oder Kontingent leer: Markierung für video.yml (Lauf pausiert, Zwischenstand bleibt, Fortsetzen nach dem Reset)
+  if (errors.length && errors.every((e) => /\b(429|503|529)\b|quota|rate.?limit|high demand|overload|abort|timeout/i.test(e))) {
+    mkdirSync("data", { recursive: true }); writeFileSync(PAUSE, `${new Date().toISOString()} ${task}\n`);
   }
   throw new Error(`Keine KI hat für "${task}" geliefert.\n${errors.join("\n") || "Kein Key eingetragen (.env)."}`);
 }
