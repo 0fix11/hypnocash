@@ -66,7 +66,7 @@ jobs:
               printf 'go=true\ndate=%s\nslot=%s\nclaim=%s\n' "$dm" "$slot" "$tag" >> "$GITHUB_OUTPUT"
               echo "Reserviert: $dm Slot $slot ($time)"; exit 0
             fi
-          done < <(node pipeline/next-slot.mjs "$(date -d tomorrow +%F)")
+          done < <(node pipeline/next-slot.mjs "$(date +%F)") # ab heute (Wien): holt gescheiterte Einträge von heute nach, sonst ab morgen
           echo "Kein freier Plan-Eintrag mehr, die Nacht ist fertig"; echo go=false >> "$GITHUB_OUTPUT"
 
   build:
