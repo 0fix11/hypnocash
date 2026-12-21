@@ -1,5 +1,7 @@
 {
-  "_hinweis": "Sendezeiten pro Tag in dieser Zeitzone. Der Nachtlauf (.github/workflows/nightly.yml) baut so viele Videos wie Zeiten, Slot 1 = erste Zeit. Steht im Plan (docs/IDEEN.md) eine Zeit, gilt die.",
+  "_hinweis": "Sendezeiten pro Tag (ofix 20.12.: 16:00 und 21:00) in dieser Zeitzone. Der Nachtlauf (nightly.yml) startet um 0:00 so viele Ketten wie 'ketten'; jede baut Plan-Einträge, bis das nächste Video nicht mehr vor 'bis' fertig würde. Mehr Ketten = mehr Videos, aber mehr Gemini-Anfragen gleichzeitig (Kontingent).",
   "zeitzone": "Europe/Vienna",
-  "zeiten": ["16:00", "21:00"]
+  "zeiten": ["16:00", "21:00"],
+  "ketten": 2,
+  "bis": "06:00"
 }

@@ -1,9 +1,10 @@
 # Video bauen in der Cloud (GitHub Actions), ohne Upload.
 # Start: GitHub > Actions > "Video bauen" > Run workflow. Ergebnis: Release review-<lauf> für die Freigabe-Seite (docs/FREIGABE-SEITE.md)
 # und Artefakt "video". Mit "revise" (startet die Freigabe-Seite) setzt Gemini die Notizen in eine fertige Story um und rendert neu.
-# Mit "date" + "slot" (startet der Nachtlauf, nightly.yml) baut er den Plan-Eintrag dieses Tages und gibt die Sendezeit mit.
+# Mit "date" + "slot" baut er den Plan-Eintrag dieses Tages und gibt die Sendezeit mit. Mit "bis" (startet der Nachtlauf, nightly.yml)
+# reserviert er den nächsten freien Plan-Eintrag ab morgen (Tag claim-<datum>-<zeit>) und startet danach den nächsten, wenn der vor "bis" fertig wird.
 name: Video bauen
-run-name: ${{ inputs.revise && format('Überarbeiten {0}', inputs.revise) || inputs.slot && format('Video {0} Slot {1}', inputs.date, inputs.slot) || 'Video bauen' }}
+run-name: ${{ inputs.revise && format('Überarbeiten {0}', inputs.revise) || inputs.bis && 'Nachtvideo' || inputs.slot && format('Video {0} Slot {1}', inputs.date, inputs.slot) || 'Video bauen' }}
 on:
   workflow_dispatch:
     inputs:
@@ -27,18 +28,54 @@ on:
         description: "Nur Nachtlauf: Sendetag TT.MM."
         required: false
       slot:
-        description: "Nur Nachtlauf: Nummer der Sendezeit (1, 2, …) aus config/schedule.json"
+        description: "Plan-Eintrag: Nummer der Sendezeit an diesem Tag (1, 2, …)"
+        required: false
+      bis:
+        description: "Nur Nachtlauf: Ende der Nacht (ISO-Zeit). Nimmt selbst den nächsten freien Plan-Eintrag und startet danach den nächsten."
         required: false
 
 permissions:
-  contents: write # Bibliothek (Requisiten, Lektionen, Storys) ins Repo zurückspeichern
-  actions: read   # Zwischenstand des letzten abgebrochenen Laufs holen
+  contents: write # Bibliothek ins Repo, Reservierung (Tag claim-…), Release
+  actions: write  # Zwischenstand holen, nächstes Nachtvideo starten
 
 jobs:
+  # Nachtlauf: freien Plan-Eintrag ab morgen reservieren. Das Tag anlegen klappt nur einmal, so nehmen zwei Ketten nie denselben.
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.p.outputs.go }}
+      date: ${{ steps.p.outputs.date }}
+      slot: ${{ steps.p.outputs.slot }}
+      claim: ${{ steps.p.outputs.claim }}
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.bis
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIS: ${{ inputs.bis }}
+          DATE: ${{ needs.pick.outputs.date }}
+          SLOT: ${{ needs.pick.outputs.slot }}
+        run: |
+          if [ -z "$BIS" ]; then printf 'go=true\ndate=%s\nslot=%s\n' "$DATE" "$SLOT" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$(date +%s)" -ge "$(date -d "$BIS" +%s)" ]; then echo "Die Nacht ist vorbei ($BIS)"; echo go=false >> "$GITHUB_OUTPUT"; exit 0; fi
+          export TZ=$(jq -r .zeitzone config/schedule.json)
+          while read -r iso dm slot time; do
+            tag="claim-$iso-${time/:/}"
+            if gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" > /dev/null 2>&1; then
+              printf 'go=true\ndate=%s\nslot=%s\nclaim=%s\n' "$dm" "$slot" "$tag" >> "$GITHUB_OUTPUT"
+              echo "Reserviert: $dm Slot $slot ($time)"; exit 0
+            fi
+          done < <(node pipeline/next-slot.mjs "$(date -d tomorrow +%F)")
+          echo "Kein freier Plan-Eintrag mehr, die Nacht ist fertig"; echo go=false >> "$GITHUB_OUTPUT"
+
   build:
+    needs: pick
+    if: needs.pick.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350 # GitHub-Höchstwert 360; 3D ohne Grafikkarte braucht bis zu 2,5 h
     steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV" # Dauer dieses Videos = Schätzung für das nächste der Nacht
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
@@ -63,7 +100,7 @@ jobs:
       - run: npm ci
       # Zwischenstände: Ist der letzte Lauf abgebrochen, macht dieser dort weiter (Story, fertige Sätze, Render bleiben)
       - name: Zwischenstand holen
-        if: ${{ !inputs.neu && !inputs.story && !inputs.revise && !inputs.slot }}
+        if: ${{ !inputs.neu && !inputs.story && !inputs.revise && !needs.pick.outputs.slot }}
         env:
           GH_TOKEN: ${{ github.token }}
           VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
@@ -162,7 +199,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: zwischenstand${{ inputs.slot && format('-slot{0}', inputs.slot) || '' }} # Nachtläufe getrennt, damit kein Handlauf sie fortsetzt
+          name: zwischenstand${{ needs.pick.outputs.slot && format('-{0}-slot{1}', needs.pick.outputs.date, needs.pick.outputs.slot) || '' }} # Plan-Läufe getrennt, damit kein Handlauf sie fortsetzt
           path: enc/zwischenstand.tar.gz*
           if-no-files-found: ignore
           retention-days: 7
+      # Fehlgeschlagen: Reservierung lösen, damit eine spätere Nacht den Plan-Eintrag neu baut
+      - name: Reservierung lösen
+        if: (failure() || cancelled()) && needs.pick.outputs.claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/${{ needs.pick.outputs.claim }}"
+      # Nachtkette: nächstes Video nur, wenn es bei gleicher Dauer vor dem Ende der Nacht fertig wird
+      - name: Nächstes Nachtvideo
+        if: success() && inputs.bis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIS: ${{ inputs.bis }}
+        run: |
+          now=$(date +%s); dur=$(( now - START ))
+          if [ $(( now + dur )) -lt "$(date -d "$BIS" +%s)" ]; then gh workflow run video.yml -f bis="$BIS" && echo "Nächstes gestartet (dieses dauerte $(( dur / 60 )) min)"
+          else echo "Ein weiteres ($(( dur / 60 )) min) wird nicht mehr vor $BIS fertig"; fi

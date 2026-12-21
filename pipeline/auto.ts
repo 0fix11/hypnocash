@@ -1,6 +1,6 @@
 // Ganzer Lauf ohne Claude: Idee → (eine neue Requisite) → Story mit Faktencheck → Stimme → Video.
 // npx tsx pipeline/auto.ts ["Thema"] [--neu]   (ohne Thema: nächster offene Tag der Plan-Tabelle in docs/IDEEN.md, sonst nächste Ideenkarte)
-// npx tsx pipeline/auto.ts --date 22.12. --slot 2   (Nachtlauf: zweiter Plan-Eintrag dieses Tages; schreibt runs/<id>/slot.json mit Sendezeit)
+// npx tsx pipeline/auto.ts --date 22.12. --slot 2   (Plan-Eintrag, z. B. im Nachtlauf: zweiter Plan-Eintrag dieses Tages; schreibt runs/<id>/slot.json mit Sendezeit)
 // Zwischenstand: Ein unfertiger Lauf (runs/<id>/auto.json ohne final.mp4) wird fortgesetzt, statt neu anzufangen. --neu erzwingt einen neuen.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

@@ -30,7 +30,7 @@ Eine Webseite, auf der ofix neue Videos ansieht, Änderungen wünscht oder freig
 - Secrets bei Cloudflare (ofix, 20.12.): `GITHUB_TOKEN` (fine-grained, nur dieses Repo, Actions + Contents) und `PASSWORD`, dazu `VIDEO_KEY` (derselbe Wert wie das GitHub-Secret, zum Entschlüsseln der Videos). YouTube-Zugang braucht der Worker nicht, das machen die GitHub-Läufe.
 
 ## So läuft es (gebaut 20.12.2026)
-- **Nachtlauf:** `nightly.yml` startet jede Nacht um 0:00 (Zeitzone in `config/schedule.json`) `video.yml` einmal pro Sendezeit mit `date` (morgen) und `slot`. `auto.ts --date --slot` nimmt den n-ten Plan-Eintrag dieses Tages und schreibt `runs/<id>/slot.json` (Sendezeit). Die Seite schlägt diese Zeit beim Freigeben vor.
+- **Nachtlauf:** `nightly.yml` startet um 0:00 (Zeitzone in `config/schedule.json`) so viele Ketten wie `ketten`. Jede Kette ist ein `video.yml`-Lauf mit `bis` (Ende der Nacht, z. B. 06:00): Er reserviert den nächsten freien Plan-Eintrag ab morgen über das Tag `claim-<JJJJ-MM-TT>-<HHMM>` (anlegen klappt nur einmal), baut ihn mit `auto.ts --date --slot` und startet danach den nächsten, wenn der bei gleicher Dauer vor `bis` fertig wird. Fehlgeschlagen = Tag wieder gelöscht. Frei = Film nicht in `stories/auto` und kein Tag (`pipeline/next-slot.mjs`). Alte Tags löscht der Nachtlauf. `runs/<id>/slot.json` trägt die Sendezeit, die Seite schlägt sie beim Freigeben vor.
 - **Sendezeiten:** `config/schedule.json` (`zeiten`, z. B. 16:00 und 21:00). Steht im Plan eine Zeit, gilt die.
 - **Neues Video:** `video.yml` legt am Ende das Release `review-<lauf>` an. Die Dateien sind verschlüsselt (`final.mp4.enc`, `story.json.enc`, `ranking.json.enc`; `pipeline/seal.sh`, AES-256-CTR mit `VIDEO_KEY`), weil das Repo öffentlich ist. Im Text stehen Film, Titel, Quellen und Sendezeit als JSON. Der Worker entschlüsselt das Video beim Abspielen in 2-MB-Stücken.
 - **Notizen umsetzen:** Die Seite startet `video.yml` mit `revise=<tag>` und `notes`. `pipeline/revise.ts` (Prompt `agents/revisor.md`) ändert die Story, prüft geänderte Fakten, rendert neu, neues Release mit `revisionOf`; das alte bekommt `replacedBy`. Was nur mit Code geht, steht im Release als `needsClaude` (Schild „braucht Claude“).
@@ -59,4 +59,4 @@ Eine Webseite, auf der ofix neue Videos ansieht, Änderungen wünscht oder freig
 - [x] Aufräumen nach 14 Tagen (Cron im Worker)
 - [x] Lokale Seite `dashboard/` entfernt
 - [x] Videos im Release verschlüsselt, Worker entschlüsselt (öffentliches Repo, 20.12.)
-- [x] Nachtlauf mit zwei Slots und Sendezeiten aus `config/schedule.json` (20.12.)
+- [x] Nachtlauf: Ketten bauen bis 6 Uhr so viele Plan-Einträge wie möglich, Sendezeiten aus `config/schedule.json` (20.12.)

@@ -1,16 +1,17 @@
-# Nachtlauf: jede Nacht um 0:00 (Zeitzone aus config/schedule.json) die Videos für morgen bauen, eins pro Sendezeit,
-# Film laut Plan-Tabelle in docs/IDEEN.md. Startet dafür "Video bauen" einmal pro Slot; fertige Videos landen auf der Freigabe-Seite.
+# Nachtlauf: um 0:00 (Zeitzone aus config/schedule.json) mehrere Ketten starten, die bis "bis" (z. B. 06:00) so viele Videos bauen,
+# wie sie schaffen. Jede Kette = "Video bauen" mit Eingabe bis: nimmt den nächsten freien Plan-Eintrag ab morgen (docs/IDEEN.md)
+# und startet danach selbst den nächsten, solange er vor "bis" fertig wird. Fertige Videos landen mit Sendezeit auf der Freigabe-Seite.
 # GitHub-Cron läuft in UTC: 22:00 (Sommerzeit) und 23:00 (Winterzeit), der Lauf prüft, welcher gerade Mitternacht ist.
 name: Nachtlauf
 on:
   schedule:
     - cron: "0 22 * * *"
     - cron: "0 23 * * *"
-  workflow_dispatch: # von Hand: sofort die Videos für morgen starten
+  workflow_dispatch: # von Hand: sofort starten (Ende wie eingestellt, also die nächste "bis"-Uhrzeit)
 
 permissions:
-  actions: write # "Video bauen" starten
-  contents: read
+  actions: write  # "Video bauen" starten
+  contents: write # alte Reservierungen (Tags claim-…) löschen
 
 jobs:
   start:
@@ -24,7 +25,14 @@ jobs:
           export TZ=$(jq -r .zeitzone config/schedule.json)
           off=$(date +%z)
           if [ -n "$CRON" ] && [ "$CRON" != "0 $(( (24 - 10#${off:1:2}) % 24 )) * * *" ]; then echo "In $TZ ist gerade nicht Mitternacht"; exit 0; fi
-          d=$(date -d tomorrow +%d.%m.)
-          for s in $(seq 1 "$(jq '.zeiten | length' config/schedule.json)"); do
-            gh workflow run video.yml -f date="$d" -f slot="$s" && echo "Gestartet: $d Slot $s"
+          # Reservierungen für vergangene Tage weg (claim-JJJJ-MM-TT-HHMM)
+          today=$(date +%F)
+          for t in $(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/claim-" -q '.[].ref' | sed 's#refs/tags/##'); do
+            [[ "${t:6:10}" < "$today" ]] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$t" && echo "Alt: $t"
+          done
+          bis=$(date -d "today $(jq -r .bis config/schedule.json)" +%s); [ "$bis" -le "$(date +%s)" ] && bis=$(( bis + 86400 ))
+          bis=$(date -u -d "@$bis" +%FT%TZ)
+          for k in $(seq 1 "$(jq .ketten config/schedule.json)"); do
+            gh workflow run video.yml -f bis="$bis" && echo "Kette $k gestartet, Ende $bis"
+            sleep 20 # versetzt starten: Ketten reservieren nacheinander, Gemini-Anfragen verteilen sich
           done
