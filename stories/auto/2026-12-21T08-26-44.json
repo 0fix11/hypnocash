@@ -1,0 +1,622 @@
+{
+  "lang": "en",
+  "movie": "Elf",
+  "year": 2003,
+  "hook": "Will Ferrell did not burp in Elf.",
+  "scenes": [
+    {
+      "narration": "Day one in New York. The 12-second burp scene needed a special trick...",
+      "caption": "12-SECOND BURP",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "elf",
+          "hat": "none",
+          "outfit": "santa",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "microphone",
+          "label": "voice_mic",
+          "action": "vibrate",
+          "place": "ground",
+          "cue": "burp"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: Will Ferrell could not hold the sound long enough. So a voice actor stepped in.",
+      "caption": "VOICE ACTOR",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "sound_script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "actor"
+        }
+      ]
+    },
+    {
+      "narration": "Then cameras hit the real city streets. Most passersby had no idea what was happening?!",
+      "caption": "REAL STREETS",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "hidden_cam",
+          "action": "roll",
+          "place": "ground",
+          "cue": "streets"
+        }
+      ]
+    },
+    {
+      "narration": "Will Ferrell walked through New York in his yellow costume, surprising everyone.",
+      "caption": "YELLOW SUIT",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "extra",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "car",
+          "label": "ny_taxi",
+          "action": "drive",
+          "place": "ground",
+          "cue": "costume"
+        }
+      ]
+    },
+    {
+      "narration": "Those genuinely shocked faces on screen? Totally real peoplereacting in real time.",
+      "caption": "REAL REACTIONS",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "winter",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "screen",
+          "action": "switch_on",
+          "place": "ground",
+          "cue": "real"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch Buddy walk down town, remember:",
+  "sources": [
+    "Elf DVD Audio Commentary by Jon Favreau",
+    "Variety production notes on Elf 2003"
+  ],
+  "youtube": {
+    "title": "The Secret Behind Will Ferrell's Famous Elf Scene #shorts",
+    "description": "Discover the true story behind the famous 12-second burp and real New York street reactions in Elf (2003). Would you have recognized Will Ferrell in that yellow suit? Characters are cartoon dramatizations.",
+    "tags": [
+      "Elf",
+      "Will Ferrell",
+      "Jon Favreau",
+      "Christmas movies",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.407,
+      "words": [
+        {
+          "word": "Well,",
+          "start": 0.42,
+          "end": 0.76
+        },
+        {
+          "word": "Farrell",
+          "start": 1.42,
+          "end": 1.78
+        },
+        {
+          "word": "did",
+          "start": 1.78,
+          "end": 1.88
+        },
+        {
+          "word": "not",
+          "start": 1.88,
+          "end": 2.04
+        },
+        {
+          "word": "burp",
+          "start": 2.04,
+          "end": 2.38
+        },
+        {
+          "word": "in",
+          "start": 2.38,
+          "end": 2.48
+        },
+        {
+          "word": "elf.",
+          "start": 2.48,
+          "end": 2.78
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.106,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.66
+        },
+        {
+          "word": "1",
+          "start": 0.66,
+          "end": 1.12
+        },
+        {
+          "word": "in",
+          "start": 1.12,
+          "end": 1.48
+        },
+        {
+          "word": "New",
+          "start": 1.48,
+          "end": 1.66
+        },
+        {
+          "word": "York.",
+          "start": 1.66,
+          "end": 1.96
+        },
+        {
+          "word": "The",
+          "start": 2.641,
+          "end": 2.741
+        },
+        {
+          "word": "12",
+          "start": 2.741,
+          "end": 3.041
+        },
+        {
+          "word": "-second",
+          "start": 3.041,
+          "end": 3.361
+        },
+        {
+          "word": "burp",
+          "start": 3.361,
+          "end": 3.681
+        },
+        {
+          "word": "scene",
+          "start": 3.681,
+          "end": 3.901
+        },
+        {
+          "word": "needed",
+          "start": 3.901,
+          "end": 4.241
+        },
+        {
+          "word": "a",
+          "start": 4.241,
+          "end": 4.461
+        },
+        {
+          "word": "special",
+          "start": 4.461,
+          "end": 4.761
+        },
+        {
+          "word": "trick.",
+          "start": 4.761,
+          "end": 5.041
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.681,
+      "words": [
+        {
+          "word": "Problem,",
+          "start": 0.42,
+          "end": 0.82
+        },
+        {
+          "word": "Will",
+          "start": 1.4,
+          "end": 1.52
+        },
+        {
+          "word": "Ferrell",
+          "start": 1.52,
+          "end": 1.9
+        },
+        {
+          "word": "could",
+          "start": 1.9,
+          "end": 2.08
+        },
+        {
+          "word": "not",
+          "start": 2.08,
+          "end": 2.24
+        },
+        {
+          "word": "hold",
+          "start": 2.24,
+          "end": 2.46
+        },
+        {
+          "word": "the",
+          "start": 2.46,
+          "end": 2.62
+        },
+        {
+          "word": "sound",
+          "start": 2.62,
+          "end": 2.82
+        },
+        {
+          "word": "long",
+          "start": 2.82,
+          "end": 3.08
+        },
+        {
+          "word": "enough.",
+          "start": 3.08,
+          "end": 3.36
+        },
+        {
+          "word": "So,",
+          "start": 4.018,
+          "end": 4.338
+        },
+        {
+          "word": "a",
+          "start": 4.698,
+          "end": 4.758
+        },
+        {
+          "word": "voice",
+          "start": 4.758,
+          "end": 5.038
+        },
+        {
+          "word": "actor",
+          "start": 5.038,
+          "end": 5.378
+        },
+        {
+          "word": "stepped",
+          "start": 5.378,
+          "end": 5.678
+        },
+        {
+          "word": "in.",
+          "start": 5.678,
+          "end": 6.038
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.035,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "cameras",
+          "start": 0.56,
+          "end": 1
+        },
+        {
+          "word": "hit",
+          "start": 1,
+          "end": 1.24
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.38
+        },
+        {
+          "word": "real",
+          "start": 1.38,
+          "end": 1.64
+        },
+        {
+          "word": "city",
+          "start": 1.64,
+          "end": 1.92
+        },
+        {
+          "word": "streets.",
+          "start": 1.92,
+          "end": 2.26
+        },
+        {
+          "word": "Most",
+          "start": 3.038,
+          "end": 3.258
+        },
+        {
+          "word": "passersby",
+          "start": 3.258,
+          "end": 3.838
+        },
+        {
+          "word": "had",
+          "start": 3.838,
+          "end": 4.118
+        },
+        {
+          "word": "no",
+          "start": 4.118,
+          "end": 4.298
+        },
+        {
+          "word": "idea",
+          "start": 4.298,
+          "end": 4.638
+        },
+        {
+          "word": "what",
+          "start": 4.638,
+          "end": 4.818
+        },
+        {
+          "word": "was",
+          "start": 4.818,
+          "end": 4.958
+        },
+        {
+          "word": "happening.",
+          "start": 4.958,
+          "end": 5.278
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.65,
+      "words": [
+        {
+          "word": "Will",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "Farrell",
+          "start": 0.54,
+          "end": 0.94
+        },
+        {
+          "word": "walked",
+          "start": 0.94,
+          "end": 1.22
+        },
+        {
+          "word": "through",
+          "start": 1.22,
+          "end": 1.42
+        },
+        {
+          "word": "New",
+          "start": 1.42,
+          "end": 1.6
+        },
+        {
+          "word": "York",
+          "start": 1.6,
+          "end": 1.78
+        },
+        {
+          "word": "in",
+          "start": 1.78,
+          "end": 1.98
+        },
+        {
+          "word": "his",
+          "start": 1.98,
+          "end": 2.1
+        },
+        {
+          "word": "yellow",
+          "start": 2.1,
+          "end": 2.3
+        },
+        {
+          "word": "costume,",
+          "start": 2.3,
+          "end": 2.76
+        },
+        {
+          "word": "surprising",
+          "start": 3.04,
+          "end": 3.44
+        },
+        {
+          "word": "everyone.",
+          "start": 3.44,
+          "end": 3.86
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.605,
+      "words": [
+        {
+          "word": "those",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "genuinely",
+          "start": 0.6,
+          "end": 1.14
+        },
+        {
+          "word": "shocked",
+          "start": 1.14,
+          "end": 1.62
+        },
+        {
+          "word": "faces",
+          "start": 1.62,
+          "end": 1.96
+        },
+        {
+          "word": "on",
+          "start": 1.96,
+          "end": 2.16
+        },
+        {
+          "word": "screen?",
+          "start": 2.16,
+          "end": 2.56
+        },
+        {
+          "word": "totally",
+          "start": 3.303,
+          "end": 3.703
+        },
+        {
+          "word": "real",
+          "start": 3.703,
+          "end": 4.063
+        },
+        {
+          "word": "people",
+          "start": 4.063,
+          "end": 4.443
+        },
+        {
+          "word": "reacting",
+          "start": 4.443,
+          "end": 4.923
+        },
+        {
+          "word": "in",
+          "start": 4.923,
+          "end": 5.243
+        },
+        {
+          "word": "real",
+          "start": 5.243,
+          "end": 5.523
+        },
+        {
+          "word": "time.",
+          "start": 5.523,
+          "end": 5.883
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.128,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "next",
+          "start": 0.58,
+          "end": 0.84
+        },
+        {
+          "word": "time",
+          "start": 0.84,
+          "end": 1.04
+        },
+        {
+          "word": "you",
+          "start": 1.04,
+          "end": 1.22
+        },
+        {
+          "word": "watch",
+          "start": 1.22,
+          "end": 1.4
+        },
+        {
+          "word": "Buddy",
+          "start": 1.4,
+          "end": 1.68
+        },
+        {
+          "word": "Walk",
+          "start": 1.68,
+          "end": 1.94
+        },
+        {
+          "word": "Downtown,",
+          "start": 1.94,
+          "end": 2.34
+        },
+        {
+          "word": "remember...",
+          "start": 2.88,
+          "end": 3.7
+        }
+      ]
+    }
+  ]
+}
