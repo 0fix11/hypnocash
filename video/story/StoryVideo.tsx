@@ -17,6 +17,7 @@ import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt 
 import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, planShots, stage, type Beat, type Shot } from "./Camera";
 import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
+import { GEN_SET_NAMES } from "../three/gen/names";
 
 export const HOOK_S = 3.5;
 export const OUTRO_S = 3.5;
@@ -617,7 +618,7 @@ const reactPose = (hit: Reaction | undefined, f: number, fps: number) => {
 };
 
 /** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
-const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter"]);
+const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", ...GEN_SET_NAMES]);
 const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
   let prev: Shot | undefined;
   return shots.map((sh, k) => {
