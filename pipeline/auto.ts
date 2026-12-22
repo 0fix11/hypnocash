@@ -5,10 +5,11 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ask } from "./ai.ts";
-import { PROPS } from "./story-schema.ts";
+import { PROPS, SETTINGS } from "./story-schema.ts";
 import { GEN } from "../video/story/gen/index.ts";
+import { GEN_SET_NAMES } from "../video/three/gen/names.ts";
 
-type State = { topic: string; prop?: { kind: string; brief: string } | null; propDone?: boolean };
+type State = { topic: string; prop?: { kind: string; brief: string } | null; propDone?: boolean; set?: { name: string; brief: string } | null; setDone?: boolean };
 const argv = process.argv.slice(2);
 const opt = (k: string) => { const i = argv.indexOf(k); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
 const slotDate = opt("--date"), slotNo = Number(opt("--slot") ?? 0);
@@ -60,16 +61,21 @@ if (!topic) {
 st.topic = topic; save();
 console.log(`1/3 Konzept: ${topic}`);
 
-// 2. Requisite: Fehlt für den Kernmoment etwas Wichtiges, baut Gemini sie (sonst nimmt die Story Vorhandenes)
+// 2. Requisite und Drehort: Fehlt für den Kernmoment etwas Wichtiges, baut Gemini es (sonst nimmt die Story Vorhandenes). Eine Anfrage entscheidet beides.
 const have = [...PROPS, ...Object.keys(GEN)];
+const places = [...SETTINGS, ...GEN_SET_NAMES];
 if (st.prop === undefined) {
 const plan = await ask("plan", `A 45-second cartoon Short tells this true movie story: "${topic}".
 Existing props: ${have.join(", ")}.
 Is ONE new generic prop needed to show the key moment much better than any existing prop? Only if clearly yes.
 It must be a simple everyday object (no logos, brands, movie characters, real people), drawable as a cartoon sticker.
-Answer JSON: {"new_prop": null} or {"new_prop": {"kind": "snake_case_name", "brief": "what it is; action <verb>: what happens visually"}}`,
+The whole Short plays at ONE filming location. Existing locations: ${places.join(", ")}.
+Is a new location needed because no existing one fits where this story really happened? Only if clearly yes.
+It must be a generic place (no famous film set, no real building from the movie, no brands), reusable for other movies.
+Answer JSON: {"new_prop": null or {"kind": "snake_case_name", "brief": "what it is; action <verb>: what happens visually"}, "new_location": null or {"name": "snake_case_name", "brief": "place, era, time of day, weather; 5-8 things that must be visible around the actors"}}`,
 { json: true });
-const np = (JSON.parse(plan) as { new_prop?: { kind: string; brief: string } | null }).new_prop;
+const { new_prop: np, new_location: ns } = JSON.parse(plan) as { new_prop?: { kind: string; brief: string } | null; new_location?: { name: string; brief: string } | null };
+st.set = ns && /^[a-z][a-z0-9_]*$/.test(ns.name) && !(places as string[]).includes(ns.name) ? ns : null;
 st.prop = np && /^[a-z][a-z0-9_]*$/.test(np.kind) ? np : null; save();
 }
 const np = st.prop;
@@ -81,6 +87,14 @@ else if (np) {
   st.propDone = true; save(); // auch bei Misserfolg: beim Fortsetzen nicht nochmal 15 min bauen
 } else console.log("2/3 Keine neue Requisite nötig.");
 
+// Neuer Drehort (pipeline/build-set.ts): steht danach im Schema, darum läuft die Story unten als eigener Prozess. Durchgefallen = vorhandener Ort.
+if (st.set && !st.setDone) {
+  console.log(`2/3 Neuer Drehort: ${st.set.name} (${st.set.brief})`);
+  const r = spawnSync("npx", ["tsx", "pipeline/build-set.ts", st.set.name, JSON.stringify(st.set.brief)], { stdio: "inherit", shell: true });
+  if (r.status !== 0) { console.log("   Drehort nicht übernommen, die Story nimmt einen vorhandenen."); st.set = null; }
+  st.setDone = true; save();
+}
+
 // 3. Story (mit Faktencheck), Stimme, Video. Neue Requisiten stehen über genPropPrompt im Story-Prompt.
 console.log("3/3 Story, Stimme, Video …");
-execFileSync("npx", ["tsx", "pipeline/make-story.ts", JSON.stringify(topic), "--run", dir], { stdio: "inherit", shell: true });
+execFileSync("npx", ["tsx", "pipeline/make-story.ts", JSON.stringify(st.set ? `${topic} (filming location: use setting "${st.set.name}")` : topic).replace(/\\"/g, "'"), "--run", dir], { stdio: "inherit", shell: true });
