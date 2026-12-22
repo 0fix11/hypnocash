@@ -1,0 +1,579 @@
+{
+  "lang": "en",
+  "movie": "Jumanji: Welcome to the Jungle",
+  "year": 2017,
+  "hook": "This comedy faced Star Wars and won.",
+  "scenes": [
+    {
+      "narration": "December 2017. Sony drops Jumanji right against Star Wars The Last Jedi!",
+      "caption": "STAR WARS RIVAL",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "drops"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: nobody expected a modest reboot to stand a chance against the giant franchise.",
+      "caption": "THE GIANT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "analyst",
+          "hat": "none",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "budget",
+          "action": "spill",
+          "place": "ground",
+          "cue": "giant"
+        }
+      ]
+    },
+    {
+      "narration": "Then, ticket sales exploded! Families picked the jungle adventure over the space epic.",
+      "caption": "TICKET SURGE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "boom",
+          "action": "explode",
+          "place": "air",
+          "cue": "exploded"
+        }
+      ]
+    },
+    {
+      "narration": "Week after week, Jumanji stayed in the top five at the box office?!",
+      "caption": "NUMBER ONE",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "cup",
+          "action": "appear",
+          "place": "ground",
+          "cue": "office"
+        }
+      ]
+    },
+    {
+      "narration": "It earned nearly $1 billion worldwide... beating all expectations.",
+      "caption": "ONE BILLION",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "cash",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "worldwide"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you bet against the jungle, remember:",
+  "sources": [
+    "Box Office Mojo: 2017 Worldwide Box Office",
+    "Variety: Jumanji Welcome to the Jungle Box Office Run"
+  ],
+  "youtube": {
+    "title": "When Jumanji Challenged Star Wars At The Box Office #shorts",
+    "description": "How Jumanji Welcome to the Jungle shocked Hollywood by holding its own against Star Wars The Last Jedi at the box office. Would you have picked the jungle or space? Characters are cartoon dramatizations.",
+    "tags": [
+      "Jumanji",
+      "Star Wars",
+      "Box Office",
+      "Movie Facts",
+      "Behind The Scenes"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.42,
+      "words": [
+        {
+          "word": "This",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "comedy",
+          "start": 0.62,
+          "end": 1
+        },
+        {
+          "word": "faced",
+          "start": 1,
+          "end": 1.26
+        },
+        {
+          "word": "Star",
+          "start": 1.26,
+          "end": 1.56
+        },
+        {
+          "word": "Wars",
+          "start": 1.56,
+          "end": 1.78
+        },
+        {
+          "word": "and",
+          "start": 1.78,
+          "end": 2.2
+        },
+        {
+          "word": "won.",
+          "start": 2.2,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.419,
+      "words": [
+        {
+          "word": "December",
+          "start": 0.42,
+          "end": 0.86
+        },
+        {
+          "word": "2017.",
+          "start": 0.86,
+          "end": 1.72
+        },
+        {
+          "word": "Sony",
+          "start": 2.523,
+          "end": 2.763
+        },
+        {
+          "word": "drops",
+          "start": 2.763,
+          "end": 3.003
+        },
+        {
+          "word": "Jumanji",
+          "start": 3.003,
+          "end": 3.523
+        },
+        {
+          "word": "right",
+          "start": 3.523,
+          "end": 3.743
+        },
+        {
+          "word": "again",
+          "start": 3.743,
+          "end": 3.923
+        },
+        {
+          "word": "Star",
+          "start": 3.923,
+          "end": 4.203
+        },
+        {
+          "word": "Wars.",
+          "start": 4.203,
+          "end": 4.403
+        },
+        {
+          "word": "The",
+          "start": 4.983,
+          "end": 5.103
+        },
+        {
+          "word": "last",
+          "start": 5.103,
+          "end": 5.883
+        },
+        {
+          "word": "Jedi.",
+          "start": 5.883,
+          "end": 6.503
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 7.079,
+      "words": [
+        {
+          "word": "worse,",
+          "start": 0.42,
+          "end": 0.8
+        },
+        {
+          "word": "nobody",
+          "start": 1.36,
+          "end": 1.82
+        },
+        {
+          "word": "expected",
+          "start": 1.82,
+          "end": 2.44
+        },
+        {
+          "word": "a",
+          "start": 2.44,
+          "end": 2.66
+        },
+        {
+          "word": "modest",
+          "start": 2.66,
+          "end": 2.96
+        },
+        {
+          "word": "reboot",
+          "start": 2.96,
+          "end": 3.46
+        },
+        {
+          "word": "to",
+          "start": 3.46,
+          "end": 3.84
+        },
+        {
+          "word": "stand",
+          "start": 3.84,
+          "end": 4.12
+        },
+        {
+          "word": "a",
+          "start": 4.12,
+          "end": 4.26
+        },
+        {
+          "word": "chance",
+          "start": 4.26,
+          "end": 4.54
+        },
+        {
+          "word": "against",
+          "start": 4.54,
+          "end": 4.96
+        },
+        {
+          "word": "the",
+          "start": 4.96,
+          "end": 5.22
+        },
+        {
+          "word": "giant",
+          "start": 5.22,
+          "end": 5.52
+        },
+        {
+          "word": "franchise.",
+          "start": 5.52,
+          "end": 5.96
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.464,
+      "words": [
+        {
+          "word": "then",
+          "start": 0.42,
+          "end": 0.8
+        },
+        {
+          "word": "ticket",
+          "start": 0.8,
+          "end": 1.26
+        },
+        {
+          "word": "sales",
+          "start": 1.26,
+          "end": 1.6
+        },
+        {
+          "word": "exploded.",
+          "start": 1.6,
+          "end": 2.2
+        },
+        {
+          "word": "Families",
+          "start": 2.939,
+          "end": 3.299
+        },
+        {
+          "word": "pick",
+          "start": 3.299,
+          "end": 3.539
+        },
+        {
+          "word": "the",
+          "start": 3.539,
+          "end": 3.759
+        },
+        {
+          "word": "jungle",
+          "start": 3.759,
+          "end": 4.019
+        },
+        {
+          "word": "adventure",
+          "start": 4.019,
+          "end": 4.519
+        },
+        {
+          "word": "over",
+          "start": 4.519,
+          "end": 4.879
+        },
+        {
+          "word": "the",
+          "start": 4.879,
+          "end": 5.059
+        },
+        {
+          "word": "space",
+          "start": 5.059,
+          "end": 5.399
+        },
+        {
+          "word": "epic.",
+          "start": 5.399,
+          "end": 5.719
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.621,
+      "words": [
+        {
+          "word": "week",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "after",
+          "start": 0.68,
+          "end": 1.24
+        },
+        {
+          "word": "week.",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "Jumanji",
+          "start": 2.08,
+          "end": 2.56
+        },
+        {
+          "word": "stayed",
+          "start": 2.56,
+          "end": 2.82
+        },
+        {
+          "word": "in",
+          "start": 2.82,
+          "end": 3.04
+        },
+        {
+          "word": "the",
+          "start": 3.04,
+          "end": 3.12
+        },
+        {
+          "word": "top",
+          "start": 3.12,
+          "end": 3.4
+        },
+        {
+          "word": "five",
+          "start": 3.4,
+          "end": 3.86
+        },
+        {
+          "word": "at",
+          "start": 3.86,
+          "end": 4.02
+        },
+        {
+          "word": "the",
+          "start": 4.02,
+          "end": 4.12
+        },
+        {
+          "word": "box",
+          "start": 4.12,
+          "end": 4.4
+        },
+        {
+          "word": "office.",
+          "start": 4.4,
+          "end": 4.84
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.019,
+      "words": [
+        {
+          "word": "It",
+          "start": 0.42,
+          "end": 0.54
+        },
+        {
+          "word": "earned",
+          "start": 0.54,
+          "end": 0.82
+        },
+        {
+          "word": "nearly",
+          "start": 0.82,
+          "end": 1.2
+        },
+        {
+          "word": "$1",
+          "start": 1.2,
+          "end": 1.78
+        },
+        {
+          "word": "billion",
+          "start": 1.78,
+          "end": 2.1
+        },
+        {
+          "word": "worldwide,",
+          "start": 2.1,
+          "end": 3.02
+        },
+        {
+          "word": "beating",
+          "start": 3.48,
+          "end": 3.9
+        },
+        {
+          "word": "all",
+          "start": 3.9,
+          "end": 4.3
+        },
+        {
+          "word": "expectations.",
+          "start": 4.3,
+          "end": 4.86
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.567,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "next",
+          "start": 0.56,
+          "end": 0.76
+        },
+        {
+          "word": "time",
+          "start": 0.76,
+          "end": 1.02
+        },
+        {
+          "word": "you",
+          "start": 1.02,
+          "end": 1.22
+        },
+        {
+          "word": "bet",
+          "start": 1.22,
+          "end": 1.36
+        },
+        {
+          "word": "against",
+          "start": 1.36,
+          "end": 1.68
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.78
+        },
+        {
+          "word": "jungle,",
+          "start": 1.78,
+          "end": 2.06
+        },
+        {
+          "word": "remember.",
+          "start": 2.56,
+          "end": 2.88
+        }
+      ]
+    }
+  ]
+}
