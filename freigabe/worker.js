@@ -345,13 +345,13 @@ async function ui(env) {
   return uiCache.html;
 }
 const page = (html, status = 200) => new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } });
-const MANIFEST = { name: "Freigabe", short_name: "Freigabe", start_url: "/", display: "standalone", background_color: "#1f2333", theme_color: "#1f2333", icons: [192, 512].map((n) => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png", purpose: "any" })) };
+const MANIFEST = { name: "Freigabe", short_name: "Freigabe", start_url: "/", display: "standalone", background_color: "#151826", theme_color: "#151826", icons: [192, 512].map((n) => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png", purpose: "any" })) };
 const LOGIN = (err, info) => `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Freigabe</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"><meta name="theme-color" content="#1f2333">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1f2333;font:16px/1.5 system-ui,sans-serif;color:#1f2333}
-form{background:#fff;border-radius:16px;padding:28px;width:min(340px,88vw);display:grid;gap:14px}img{width:64px;height:64px;border-radius:50%;background:#f5b323}
-h1{margin:0;font-size:22px}input{font:inherit;padding:11px 12px;border:1px solid #dfe2ea;border-radius:10px}input:focus{outline:2px solid #f5b323;border-color:#1f2333}
-button{font:inherit;font-weight:600;padding:11px;border:0;border-radius:10px;background:#1e7a4f;color:#fff;cursor:pointer}p{margin:0;color:#b3261e;font-size:14px}</style>
+<title>Freigabe</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"><meta name="theme-color" content="#151826">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#151826;font:16px/1.5 system-ui,sans-serif;color:#eef0f7;color-scheme:dark}
+form{background:#1f2333;border-radius:16px;padding:28px;width:min(340px,88vw);display:grid;gap:14px}img{width:64px;height:64px;border-radius:50%;background:#f5b323}
+h1{margin:0;font-size:22px}input{font:inherit;padding:11px 12px;border:1px solid #363c55;border-radius:10px;background:#151826;color:inherit}input:focus{outline:2px solid #f5b323}
+button{font:inherit;font-weight:600;padding:11px;border:0;border-radius:10px;background:#1e7a4f;color:#fff;cursor:pointer}p{margin:0;color:#ff9388;font-size:14px}</style>
 <form method="post" action="/login"><img src="/icon.png" alt=""><h1>Freigabe</h1>${info ? `<p>${info}</p>` : `
 <input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required autofocus aria-label="Passwort">${err ? `<p role="alert">${err}</p>` : ""}
 <button>Anmelden</button>`}</form></html>`;
