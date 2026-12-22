@@ -79,6 +79,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
   const list = cfg[task];
   if (!list) throw new Error(`Aufgabe "${task}" fehlt in config/ai.json.`);
   const parts: Part[] = typeof input === "string" ? [{ text: input }] : input;
+  const tries = task === "story" ? 4 : 2; // Story: bei Überlastung länger warten (5, 20, 45 s), Ausweichmodelle schreiben schwächer (ofix-Stil Raiders, 22.12.2026)
   const errors: string[] = [];
   // Zwei Durchgänge: Sind alle kurz überlastet, nach 60 s die ganze Liste nochmal (ofix 18.12.2026: nicht aufgeben, wenn ein Modell ausfällt)
   for (let round = 1; round <= 2; round++) {
@@ -88,7 +89,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
     if (!hasKey(p)) continue;
     const sees = p === "gemini" || cfg.vision.includes(use);
     const ps = sees ? parts : parts.filter((x) => "text" in x); // Modelle ohne Bildverständnis bekommen nur den Text
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= tries; attempt++) {
       const t0 = Date.now();
       try {
         const out = clean(await withoutThink((oo) => (p === "gemini" ? gemini(model, ps, oo) : openai(p, model, ps, oo)), o), o.json);
@@ -103,9 +104,9 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
         log({ task, use, ok: false, ms: Date.now() - t0, error: msg });
         // Kurz überlastet → nochmal; Tageskontingent leer → gleich weiter
         const busy = ([429, 500, 502, 503, 529].includes(status) || msg.includes("fetch failed")) && !/quota|per day|daily/i.test(msg);
-        if (!busy || attempt === 2 || /abort|timeout/i.test(msg)) { errors.push(`${use}: ${msg}`); console.log(`   ${use} geht nicht (${status || msg.slice(0, 60)}), nächster …`); break; }
-        console.log(`   ${use} überlastet (${status || "Netz"}), neuer Versuch in 5 s …`);
-        await new Promise((r) => setTimeout(r, 5000));
+        if (!busy || attempt === tries || /abort|timeout/i.test(msg)) { errors.push(`${use}: ${msg}`); console.log(`   ${use} geht nicht (${status || msg.slice(0, 60)}), nächster …`); break; }
+        console.log(`   ${use} überlastet (${status || "Netz"}), neuer Versuch in ${5 * attempt ** 2} s …`);
+        await new Promise((r) => setTimeout(r, 5000 * attempt ** 2));
       }
     }
   }
