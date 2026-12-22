@@ -194,7 +194,7 @@ jobs:
           for f in runs/*/story.json; do [ -f "$f" ] && cp "$f" "stories/auto/$(basename "$(dirname "$f")").json"; done
           git config user.name "library-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in video/story/gen agents/lessons stories/auto; do [ -e "$p" ] && git add "$p"; done
+          for p in video/story/gen video/three/gen agents/lessons stories/auto; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet && exit 0
           git commit -m "Bibliothek: neues Material aus Lauf ${{ github.run_id }}"
           # -X theirs: bei Konflikten (z. B. zwei Läufe ergänzen agents/lessons) gewinnt dieser Lauf, damit die Story sicher ins Repo kommt
