@@ -1,0 +1,513 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "three": true,
+  "movie": "E.T. the Extra-Terrestrial",
+  "year": 1982,
+  "music": "adventure",
+  "hook": "Would you bet $1 million on an alien?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "1982. A secret movie. Code name: A Boy's Life.",
+      "caption": "A SECRET MOVIE",
+      "setting": "backyard_night",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Universal marketing man",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "secret",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Code",
+          "kind": "medium",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "where": "1982 · SECRET SET",
+      "key": "secret",
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "secret"
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "narration": "You are Jack Dowd. New candy boss at Hershey.",
+      "caption": "YOU = JACK DOWD",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Hershey",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "where": "HERSHEY · 1982",
+      "key": "Hershey"
+    },
+    {
+      "beat": "plant",
+      "narration": "On your desk: Reese's Pieces. Few people know them.",
+      "caption": "REESE'S PIECES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "desk",
+          "kind": "pov",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "Few",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "key": "Pieces"
+    },
+    {
+      "beat": "complication",
+      "narration": "The phone rings. Universal. We need a candy. For an alien.",
+      "caption": "THE CALL",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Universal marketing man",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "phone",
+          "kind": "wide",
+          "angle": "reverse"
+        },
+        {
+          "cue": "We",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The phone rings. Universal."
+        },
+        {
+          "who": "pip",
+          "text": "We need a candy. For an alien."
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "rings"
+        }
+      ],
+      "key": "alien"
+    },
+    {
+      "beat": "rule",
+      "narration": "Hershey has never teamed up with Hollywood.",
+      "caption": "FIRST EVER",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Hershey",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        },
+        {
+          "cue": "Hollywood",
+          "kind": "wide",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "key": "never"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Their first choice? M&M's. Mars says no.",
+      "caption": "M&M'S SAID NO",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "candy maker Mars",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "refusal",
+          "action": "deny",
+          "place": "hand",
+          "cue": "no",
+          "holder": "bruno"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Their",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Mars",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Their first choice? M&M's."
+        },
+        {
+          "who": "bruno",
+          "text": "Mars says no."
+        }
+      ],
+      "key": "no"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Now it's your call. Promote it. A million dollars.",
+      "caption": "THE PRICE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Universal marketing man",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Now",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        },
+        {
+          "cue": "Promote",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Now it's your call."
+        },
+        {
+          "who": "pip",
+          "text": "Promote it. A million dollars."
+        }
+      ],
+      "counter": {
+        "value": "$1M",
+        "label": "MARKETING",
+        "source": "Hershey Archives"
+      },
+      "key": "million"
+    },
+    {
+      "beat": "escalation",
+      "narration": "A million. For an alien... What if it flops?",
+      "caption": "FOR AN ALIEN",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "marketing money",
+          "action": "spill",
+          "place": "ground",
+          "cue": "million"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "million",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "flops",
+          "kind": "wide",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "alien"
+        }
+      ],
+      "delivery": "low",
+      "key": "alien"
+    },
+    {
+      "beat": "turn",
+      "narration": "Deal! Hershey gets the alien for its ads.",
+      "caption": "YES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Universal marketing man",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Deal",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Hershey",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "side"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Deal!"
+        },
+        {
+          "who": "narrator",
+          "text": "Hershey gets the alien for its ads."
+        }
+      ],
+      "key": "Deal"
+    },
+    {
+      "beat": "payoff",
+      "narration": "June 1982. A boy lays a candy trail. The alien follows it.",
+      "caption": "THE CANDY TRAIL",
+      "setting": "backyard_night",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "the boy Elliott",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "June",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "trail",
+          "kind": "wide",
+          "on": "pip",
+          "act": "point",
+          "angle": "reverse"
+        },
+        {
+          "cue": "alien",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "where": "JUNE 1982 · BACKYARD",
+      "key": "trail"
+    },
+    {
+      "beat": "twist",
+      "narration": "That June, sales of Reese's Pieces jump 65 percent!",
+      "caption": "+65% SALES",
+      "setting": "backyard_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Hershey manager Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "June",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "side"
+        },
+        {
+          "cue": "65",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        }
+      ],
+      "counter": {
+        "value": "+65%",
+        "label": "SALES IN JUNE",
+        "source": "Time, 1982"
+      },
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "jump"
+        }
+      ],
+      "key": "65"
+    }
+  ],
+  "outro": "All because you said yes.",
+  "sources": [
+    "https://hersheyarchives.org/encyclopedia/reeses-pieces-e-ts-favorite-candy/",
+    "https://en.wikipedia.org/wiki/John_H._Dowd",
+    "https://www.snopes.com/fact-check/say-no-to-et/",
+    "https://content.time.com/time/subscriber/article/0,33009,922960,00.html"
+  ],
+  "youtube": {
+    "title": "Would You Bet $1 Million on an Alien? E.T. #shorts",
+    "description": "Mars passed on putting M&M's in E.T. Hershey's Jack Dowd agreed to support the secret movie with about a million dollars of marketing, Hershey's first Hollywood partnership. After the release, Reese's Pieces sales rose 65 percent that June. Would you have taken the deal? Characters are cartoon dramatizations.",
+    "tags": [
+      "E.T.",
+      "E.T. the Extra-Terrestrial",
+      "Steven Spielberg",
+      "Reese's Pieces",
+      "Hershey",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}
