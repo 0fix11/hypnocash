@@ -5,4 +5,4 @@
 - Size every handheld prop to a substantial fraction of the character's height (at least a third) and anchor it exactly at the gripping hand — never floating near the torso — so it reads clearly at phone resolution.
 - Render action-moment effects (flashes, bursts, smoke, impact stars) oversized and exaggerated well beyond realistic scale so each beat is instantly readable at a glance.
 - Animate the inner fill path or clipping mask height of liquid containers during draining/filling actions so fluid levels visibly move.
-- Use thick, bold outlines and chunky, oversized shapes for action effects to ensure readability at phone size.
+- Design iconic silhouettes with curved, distinctive waist and neck tapers for everyday items like bottles so they read immediately at phone scale.
