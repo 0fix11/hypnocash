@@ -1,3 +1,3 @@
-# Zuschauer-Rückmeldung: video (automatisch, pipeline/analyst.ts, 2026-12-21)
+# Zuschauer-Rückmeldung: video (automatisch, pipeline/analyst.ts, 2026-12-22)
 
-- WORKED (Iron Man (2008), 0:26–0:34): The script drop insert and set change kept viewer retention completely flat from 0:26 onwards. (Die Kurve stagniert stabil bei genau 0,51 bis 0,53 zwischen Sekunde 26 und 32.)
+- LOST VIEWERS (Jaws, 0:11): Cutting to explanations about broken hoses and shoot schedules without visual monster payoff bled viewers steadily: from 52% at 0:11 down to 29% at 0:17. (Rückgang von 0.52 auf 0.29 in 6 Sekunden)

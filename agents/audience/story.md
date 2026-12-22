@@ -1,5 +1,5 @@
-# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-21)
+# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-22)
 
-- WORKED (Iron Man (2008), Hook): The hook clearly states the conflict in very few words and retains viewers extremely well. (Retention bei 0:04 liegt bei 124 % (über dem Startwert).)
-- LOST VIEWERS (Toy Story 2 (1999), 0:06–0:11): Scene 1 spends too much time explaining the technical setup before the catastrophe begins, causing a severe drop. (Retention stürzt von 0:06 (90 %) bis 0:11 auf 52 % ab.)
-- LOST VIEWERS (Die Hard (1988), 0:06–0:11): Explaining the book sequel background halts the pacing immediately after a strong hook. (Retention fällt von 1,05 bei 0:06 auf 0,67 bei 0:11.)
+- WORKED (Home Alone, ganzes Video): The tight pacing at 41 seconds without lengthy backstory worked exceptionally well: 60.9% average viewed and 37% stayed until the very end. (60,85 % avgPct bei 41s Länge, 37 % Retention bei 0:41)
+- LOST VIEWERS (Die Hard, 0:04): The historical setup explaining the 1968 prequel novel was too slow: retention dropped 38 percentage points between 0:05 and 0:08. (Kurve fällt von 1.19 bei 0:05 auf 0.81 bei 0:08)
+- WORKED (Toy Story 2, Hook): The hook ('Someone deleted Toy Story 2.') was extremely strong because it establishes major drama in four words: 113% retention at second 4. (1.13 Retention bei 0:04)
