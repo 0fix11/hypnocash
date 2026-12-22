@@ -1,0 +1,1502 @@
+{
+  "roulette": false,
+  "lang": "en",
+  "mode": "you",
+  "movie": "Raiders of the Lost Ark",
+  "year": 1981,
+  "music": "adventure",
+  "hook": "Would you have shot the swordsman?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "Tunisia, 1980.",
+      "caption": "TUNISIA, 1980",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Tunisia",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "1980",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "where": "TUNISIA · 1980",
+      "key": "1980"
+    },
+    {
+      "beat": "setup",
+      "narration": "You are Harrison Ford.",
+      "caption": "YOU = HARRISON FORD",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Ford",
+          "kind": "close",
+          "on": "tim",
+          "act": "point"
+        }
+      ],
+      "key": "Ford"
+    },
+    {
+      "beat": "setup",
+      "delivery": "low",
+      "narration": "Over 150 crew members are sick.",
+      "caption": "150+ SICK",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Over",
+          "kind": "establish",
+          "angle": "side"
+        },
+        {
+          "cue": "sick",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "counter": {
+        "value": "150+",
+        "label": "CREW SICK",
+        "source": "Wikipedia"
+      },
+      "key": "sick"
+    },
+    {
+      "beat": "complication",
+      "delivery": "low",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "You look green."
+        },
+        {
+          "who": "narrator",
+          "text": "Today... so are you."
+        }
+      ],
+      "narration": "You look green. Today... so are you.",
+      "caption": "SO ARE YOU",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Today"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "Today",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick"
+        }
+      ],
+      "key": "you"
+    },
+    {
+      "beat": "plant",
+      "narration": "On your hip, a revolver. You won't need it.",
+      "caption": "THE REVOLVER",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "idle",
+          "sick": true
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "hip",
+          "kind": "pov",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "won't",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "revolver"
+    },
+    {
+      "beat": "rule",
+      "narration": "Spielberg stays healthy. Only food from England!",
+      "caption": "SPIELBERG: HEALTHY",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "lunch_box",
+          "label": "food from England",
+          "action": "open",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "food"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Spielberg",
+          "kind": "wide",
+          "on": "pip",
+          "act": "idle",
+          "angle": "reverse"
+        },
+        {
+          "cue": "Only",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Spielberg stays healthy."
+        },
+        {
+          "who": "pip",
+          "text": "Only food from England!"
+        }
+      ],
+      "key": "England"
+    },
+    {
+      "beat": "complication",
+      "narration": "Today's scene: a market fight. Against a giant swordsman.",
+      "caption": "SWORD FIGHT",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "shocked",
+          "sick": true
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "appear",
+          "place": "hand",
+          "cue": "swordsman",
+          "holder": "bruno"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Today's",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "giant",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "key": "swordsman",
+      "where": "MARKET · MORNING"
+    },
+    {
+      "beat": "complication",
+      "narration": "I trained for weeks! You can barely stand.",
+      "caption": "WEEKS OF TRAINING",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "sick",
+          "sick": true
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "I",
+          "kind": "close",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "You",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "I trained for weeks!"
+        },
+        {
+          "who": "narrator",
+          "text": "You can barely stand."
+        }
+      ],
+      "key": "weeks",
+      "counter": {
+        "value": "WEEKS",
+        "label": "SWORD TRAINING",
+        "source": "Wikipedia"
+      }
+    },
+    {
+      "beat": "escalation",
+      "narration": "The plan: a long duel. Your whip. His blade.",
+      "caption": "WHIP VS. SWORD",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "idle",
+          "sick": true
+        },
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "whip",
+          "label": "whip",
+          "action": "crack",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "whip"
+        },
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "appear",
+          "place": "hand",
+          "cue": "blade",
+          "holder": "bruno"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "angle": "side"
+        },
+        {
+          "cue": "whip",
+          "kind": "insert",
+          "on": "prop0"
+        },
+        {
+          "cue": "His",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "point"
+        }
+      ],
+      "key": "duel"
+    },
+    {
+      "beat": "escalation",
+      "narration": "He twirls the blade. Your stomach twirls too.",
+      "caption": "TWIRL",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "sick",
+          "sick": true
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "swing",
+          "place": "hand",
+          "cue": "twirls",
+          "holder": "bruno"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "reverse"
+        },
+        {
+          "cue": "stomach",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "twirls"
+        }
+      ],
+      "key": "stomach"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Noon. Heat. Cramps. Again, from the top!",
+      "caption": "NOON",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "sick",
+          "sick": true
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Noon",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Again",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Noon. Heat. Cramps."
+        },
+        {
+          "who": "pip",
+          "text": "Again, from the top!"
+        }
+      ],
+      "delivery": "low",
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Cramps"
+        }
+      ],
+      "key": "Cramps",
+      "where": "MARKET · NOON"
+    },
+    {
+      "beat": "turn",
+      "narration": "Lunch break. Why don't I just shoot him?! Let's try it.",
+      "caption": "JUST SHOOT HIM?!",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "talk",
+          "sick": true
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Lunch",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "Why",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "try",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Lunch break."
+        },
+        {
+          "who": "tim",
+          "text": "Why don't I just shoot him?!"
+        },
+        {
+          "who": "pip",
+          "text": "Let's try it."
+        }
+      ],
+      "key": "shoot",
+      "where": "LUNCH BREAK"
+    },
+    {
+      "beat": "payoff",
+      "narration": "Cameras roll. He swings his sword... You draw.",
+      "caption": "ONE SHOT",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "point",
+          "sick": true
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "revolver",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "draw"
+        },
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "roll"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Cameras",
+          "kind": "wide",
+          "angle": "reverse"
+        },
+        {
+          "cue": "He",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "draw",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "swings"
+        },
+        {
+          "sfx": "gunshot",
+          "cue": "draw"
+        }
+      ],
+      "delivery": "loud",
+      "key": "draw"
+    },
+    {
+      "beat": "twist",
+      "narration": "Weeks of training. One second on screen.",
+      "caption": "ONE SECOND",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "swordsman",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "none",
+          "outfit": "explorer",
+          "action": "celebrate",
+          "sick": true
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Weeks",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "side"
+        },
+        {
+          "cue": "One",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "key": "second",
+      "counter": {
+        "value": "1 SEC",
+        "label": "ON SCREEN"
+      }
+    }
+  ],
+  "outro": "Your stomach burns. He raises his sword.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
+    "https://en.wikipedia.org/wiki/Terry_Richards",
+    "https://cinemablend.com/movies/harrison-ford-reveals-the-funny-way-steven-spielberg-avoided-getting-dysentery-on-the-raiders-of-the-lost-ark-set"
+  ],
+  "youtube": {
+    "title": "Would You Have Shot the Swordsman? Indiana Jones #shorts",
+    "description": "While filming Raiders of the Lost Ark in Tunisia in 1980, more than 150 crew members got sick, and so did Harrison Ford. Spielberg stayed healthy by eating food he brought from England. Stuntman Terry Richards trained for weeks for a long sword fight, but after lunch Ford and Spielberg cut it down to a single gunshot. Would you have shot him? Characters are cartoon dramatizations.",
+    "tags": [
+      "Indiana Jones",
+      "Raiders of the Lost Ark",
+      "Harrison Ford",
+      "Steven Spielberg",
+      "Terry Richards",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.368,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.58,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "have",
+          "start": 0.74,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "shot",
+          "start": 0.88,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.06,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "swordsmen?",
+          "start": 1.24,
+          "end": 1.66,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 2.28,
+      "words": [
+        {
+          "word": "Tunisia",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "1980.",
+          "start": 0.44,
+          "end": 1.3,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 2.015,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 0.2,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Harrison",
+          "start": 0.36,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Ford.",
+          "start": 0.78,
+          "end": 1.14,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.837,
+      "words": [
+        {
+          "word": "Over",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "150",
+          "start": 0.66,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "crew",
+          "start": 1.44,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "members",
+          "start": 1.9,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.22,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "sick.",
+          "start": 2.44,
+          "end": 2.72,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.097,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.34,
+          "who": "pip"
+        },
+        {
+          "word": "look",
+          "start": 0.34,
+          "end": 0.74,
+          "who": "pip"
+        },
+        {
+          "word": "green.",
+          "start": 0.74,
+          "end": 1.42,
+          "who": "pip"
+        },
+        {
+          "word": "Today,",
+          "start": 2.89,
+          "end": 3.17,
+          "who": "narrator"
+        },
+        {
+          "word": "so",
+          "start": 3.53,
+          "end": 3.67,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.67,
+          "end": 3.79,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 3.79,
+          "end": 4.03,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.171,
+      "words": [
+        {
+          "word": "on",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.16,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "hip,",
+          "start": 0.3,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.1,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "revolver.",
+          "start": 1.2,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.535,
+          "end": 2.695,
+          "who": "narrator"
+        },
+        {
+          "word": "won't",
+          "start": 2.695,
+          "end": 2.895,
+          "who": "narrator"
+        },
+        {
+          "word": "need",
+          "start": 2.895,
+          "end": 3.115,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 3.115,
+          "end": 3.335,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.435,
+      "words": [
+        {
+          "word": "Spielberg",
+          "start": 0,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "stays",
+          "start": 0.54,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "healthy.",
+          "start": 0.8,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "only",
+          "start": 2.046,
+          "end": 2.486,
+          "who": "pip"
+        },
+        {
+          "word": "food",
+          "start": 2.486,
+          "end": 2.906,
+          "who": "pip"
+        },
+        {
+          "word": "from",
+          "start": 2.906,
+          "end": 3.246,
+          "who": "pip"
+        },
+        {
+          "word": "England.",
+          "start": 3.246,
+          "end": 3.706,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.722,
+      "words": [
+        {
+          "word": "Today's",
+          "start": 0,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "scene,",
+          "start": 0.46,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.94,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "market",
+          "start": 1,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "fight.",
+          "start": 1.26,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "against",
+          "start": 2.288,
+          "end": 2.588,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.588,
+          "end": 2.808,
+          "who": "narrator"
+        },
+        {
+          "word": "giant",
+          "start": 2.808,
+          "end": 3.248,
+          "who": "narrator"
+        },
+        {
+          "word": "swordsman.",
+          "start": 3.248,
+          "end": 3.888,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.058,
+      "words": [
+        {
+          "word": "I",
+          "start": 0,
+          "end": 0.24,
+          "who": "bruno"
+        },
+        {
+          "word": "drink",
+          "start": 0.24,
+          "end": 0.64,
+          "who": "bruno"
+        },
+        {
+          "word": "for",
+          "start": 0.64,
+          "end": 0.98,
+          "who": "bruno"
+        },
+        {
+          "word": "weeks!",
+          "start": 0.98,
+          "end": 1.44,
+          "who": "bruno"
+        },
+        {
+          "word": "You",
+          "start": 2.302,
+          "end": 2.422,
+          "who": "narrator"
+        },
+        {
+          "word": "can",
+          "start": 2.422,
+          "end": 2.502,
+          "who": "narrator"
+        },
+        {
+          "word": "barely",
+          "start": 2.502,
+          "end": 2.762,
+          "who": "narrator"
+        },
+        {
+          "word": "stand.",
+          "start": 2.762,
+          "end": 3.122,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.148,
+      "words": [
+        {
+          "word": "the",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "plan",
+          "start": 0.1,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.44,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "long",
+          "start": 0.92,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "duel.",
+          "start": 1.26,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.539,
+          "end": 2.779,
+          "who": "narrator"
+        },
+        {
+          "word": "whip.",
+          "start": 2.779,
+          "end": 3.139,
+          "who": "narrator"
+        },
+        {
+          "word": "His",
+          "start": 3.699,
+          "end": 3.939,
+          "who": "narrator"
+        },
+        {
+          "word": "blade.",
+          "start": 3.939,
+          "end": 4.239,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.695,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "twirls",
+          "start": 0.12,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.58,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "blade.",
+          "start": 0.68,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.822,
+          "end": 1.942,
+          "who": "narrator"
+        },
+        {
+          "word": "stomach",
+          "start": 1.942,
+          "end": 2.202,
+          "who": "narrator"
+        },
+        {
+          "word": "twirls",
+          "start": 2.202,
+          "end": 2.642,
+          "who": "narrator"
+        },
+        {
+          "word": "too.",
+          "start": 2.642,
+          "end": 2.822,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 5.8,
+      "words": [
+        {
+          "word": "noon,",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "heat,",
+          "start": 1.36,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "cramps.",
+          "start": 2.12,
+          "end": 2.46,
+          "who": "narrator"
+        },
+        {
+          "word": "again",
+          "start": 3.657,
+          "end": 4.057,
+          "who": "pip"
+        },
+        {
+          "word": "from",
+          "start": 4.057,
+          "end": 4.697,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 4.697,
+          "end": 4.857,
+          "who": "pip"
+        },
+        {
+          "word": "top.",
+          "start": 4.857,
+          "end": 5.117,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 5.242,
+      "words": [
+        {
+          "word": "Lunch",
+          "start": 0,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "break.",
+          "start": 0.76,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "Why",
+          "start": 1.864,
+          "end": 2.024,
+          "who": "tim"
+        },
+        {
+          "word": "aren't",
+          "start": 2.024,
+          "end": 2.144,
+          "who": "tim"
+        },
+        {
+          "word": "I",
+          "start": 2.144,
+          "end": 2.204,
+          "who": "tim"
+        },
+        {
+          "word": "just",
+          "start": 2.204,
+          "end": 2.344,
+          "who": "tim"
+        },
+        {
+          "word": "shoot",
+          "start": 2.344,
+          "end": 2.624,
+          "who": "tim"
+        },
+        {
+          "word": "him?",
+          "start": 2.624,
+          "end": 2.924,
+          "who": "tim"
+        },
+        {
+          "word": "Let's",
+          "start": 3.609,
+          "end": 4.009,
+          "who": "pip"
+        },
+        {
+          "word": "try",
+          "start": 4.009,
+          "end": 4.289,
+          "who": "pip"
+        },
+        {
+          "word": "it.",
+          "start": 4.289,
+          "end": 4.569,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 4.508,
+      "words": [
+        {
+          "word": "is",
+          "start": 0.06,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "roll,",
+          "start": 0.22,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 0.9,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "swings",
+          "start": 1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 1.3,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "sword.",
+          "start": 1.44,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "Draw",
+          "start": 2.459,
+          "end": 2.959,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-14.wav",
+      "duration": 3.491,
+      "words": [
+        {
+          "word": "Weeks",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 0.42,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "training.",
+          "start": 0.46,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "One",
+          "start": 1.706,
+          "end": 1.886,
+          "who": "narrator"
+        },
+        {
+          "word": "second",
+          "start": 1.886,
+          "end": 2.206,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 2.206,
+          "end": 2.386,
+          "who": "narrator"
+        },
+        {
+          "word": "screen.",
+          "start": 2.386,
+          "end": 2.646,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-15.wav",
+      "duration": 3.579,
+      "words": [
+        {
+          "word": "stomach",
+          "start": 0.48,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "burns.",
+          "start": 0.76,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 1.946,
+          "end": 2.086,
+          "who": "narrator"
+        },
+        {
+          "word": "raises",
+          "start": 2.086,
+          "end": 2.406,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 2.406,
+          "end": 2.606,
+          "who": "narrator"
+        },
+        {
+          "word": "sword.",
+          "start": 2.606,
+          "end": 2.906,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
