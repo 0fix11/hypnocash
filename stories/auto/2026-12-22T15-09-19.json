@@ -1,0 +1,1523 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Matrix",
+  "year": 1999,
+  "hook": "They blew ten million on three minutes.",
+  "scenes": [
+    {
+      "narration": "Chicago. 1998. You are Lana Wachowski.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "CHICAGO · 1998",
+      "extras": [],
+      "counter": {
+        "value": "$10M",
+        "label": "TEST BUDGET",
+        "source": "The Art of The Matrix (Newmarket Press, 2000)"
+      },
+      "key": "Lana",
+      "shots": [
+        {
+          "cue": "Chicago",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Lana",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Chicago"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Chicago. 1998. You are Lana Wachowski."
+        }
+      ],
+      "caption": "1998",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Warner Bros hands you ten million. For a test. Just a camera test.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "$10M",
+        "label": "TEST BUDGET",
+        "source": "The Art of The Matrix (Newmarket Press, 2000)"
+      },
+      "key": "test",
+      "shots": [
+        {
+          "cue": "Warner",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "ten",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        },
+        {
+          "cue": "test",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "test"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Warner Bros hands you ten million. For a test."
+        },
+        {
+          "who": "bruno",
+          "text": "Just a camera test."
+        }
+      ],
+      "caption": "CAMERA TEST",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Test Budget",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "hands"
+        }
+      ]
+    },
+    {
+      "narration": "You stare at the storyboard. Trinity. Rooftops. Agents. Impossible shot.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "3 MIN",
+        "label": "OPENING SEQUENCE",
+        "source": "The Matrix Revisited (DVD, 2001)"
+      },
+      "key": "storyboard",
+      "shots": [
+        {
+          "cue": "stare",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "storyboard",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Trinity",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Rooftops"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You stare at the storyboard. Trinity. Rooftops. Agents."
+        },
+        {
+          "who": "pip",
+          "text": "Impossible shot."
+        }
+      ],
+      "caption": "STORYBOARD",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Trinity Chase",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "storyboard"
+        }
+      ]
+    },
+    {
+      "narration": "Studio rule. Test footage only. No story. No effects. No story. No effects.",
+      "beat": "rule",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "0 FX",
+        "label": "ALLOWED",
+        "source": "The Art of The Matrix (Newmarket Press, 2000)"
+      },
+      "key": "rule",
+      "shots": [
+        {
+          "cue": "Studio",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "high"
+        },
+        {
+          "cue": "rule",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "effects",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "rule"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Studio rule. Test footage only. No story. No effects."
+        },
+        {
+          "who": "bruno",
+          "text": "No story. No effects."
+        }
+      ],
+      "caption": "NO EFFECTS",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Day one. Helicopter. Wire rigs. Rain towers. Money burns. Budget disappearing.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "ROOFTOP SET · DAY 1",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "$10M",
+        "label": "SPENT",
+        "source": "The Matrix Revisited (DVD, 2001)"
+      },
+      "key": "burns",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Helicopter",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Money",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Rain"
+        },
+        {
+          "sfx": "camera",
+          "cue": "Day"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one. Helicopter. Wire rigs. Rain towers. Money burns."
+        },
+        {
+          "who": "pip",
+          "text": "Budget disappearing."
+        }
+      ],
+      "caption": "DAY 1",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Day"
+        },
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "burns"
+        }
+      ]
+    },
+    {
+      "narration": "Week two. The suit arrives. He sees dailies. He sees red. Ten million. Three minutes.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "ROOFTOP SET · WEEK 2",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "$10M",
+        "label": "GONE",
+        "source": "The Art of The Matrix (Newmarket Press, 2000)"
+      },
+      "key": "red",
+      "shots": [
+        {
+          "cue": "Week",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "suit",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "red",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "arrives"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "red"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Week two. The suit arrives. He sees dailies. He sees red."
+        },
+        {
+          "who": "bruno",
+          "text": "Ten million. Three minutes."
+        }
+      ],
+      "caption": "WEEK 2",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Dailies",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "dailies"
+        }
+      ]
+    },
+    {
+      "narration": "You hit play. Trinity flies. The camera bends. He smiles. Now you have a movie.",
+      "beat": "turn",
+      "delivery": "loud",
+      "where": "SCREENING ROOM",
+      "extras": [],
+      "counter": {
+        "value": "3 MIN",
+        "label": "FOOTAGE",
+        "source": "The Matrix Revisited (DVD, 2001)"
+      },
+      "key": "play",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Trinity",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "smiles",
+          "kind": "close",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "play"
+        },
+        {
+          "sfx": "swoosh",
+          "cue": "bends"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You hit play. Trinity flies. The camera bends. He smiles."
+        },
+        {
+          "who": "tim",
+          "text": "Now you have a movie."
+        }
+      ],
+      "caption": "GREENLIGHT",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "Dailies",
+          "action": "switch_on",
+          "place": "ground",
+          "holder": "bruno",
+          "cue": "play"
+        }
+      ]
+    },
+    {
+      "narration": "Sixty three million approved. The Matrix begins. We're making it.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "WARNER BROS LOT",
+      "extras": [],
+      "counter": {
+        "value": "$63M",
+        "label": "FULL BUDGET",
+        "source": "The Art of The Matrix (Newmarket Press, 2000)"
+      },
+      "key": "approved",
+      "shots": [
+        {
+          "cue": "Sixty",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "approved",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Matrix",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "approved"
+        },
+        {
+          "sfx": "bells",
+          "cue": "Matrix"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Sixty three million approved. The Matrix begins."
+        },
+        {
+          "who": "pip",
+          "text": "We're making it."
+        }
+      ],
+      "caption": "$63M",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "That test sequence? It opens the movie.",
+      "beat": "twist",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "1 SHOT",
+        "label": "TEST = FINAL",
+        "source": "The Matrix Revisited (DVD, 2001)"
+      },
+      "key": "opens",
+      "shots": [
+        {
+          "cue": "That",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "test",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "opens",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "opens"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "That test sequence? It opens the movie."
+        }
+      ],
+      "caption": "OPENING = TEST",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Lana Wachowski",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Trinity Chase",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "test"
+        }
+      ]
+    }
+  ],
+  "outro": "Ten million. Three minutes. The Matrix begins.",
+  "sources": [
+    "The Art of The Matrix, by Andy and Larry Wachowski, Newmarket Press, 2000",
+    "The Matrix Revisited, documentary directed by Josh Oreck, Warner Home Video, 2001"
+  ],
+  "youtube": {
+    "title": "The Matrix: They Blew $10M on the Opening to Force a Greenlight #shorts",
+    "description": "The Wachowskis were given $10 million for a camera test. They spent it all on Trinity's three-minute rooftop chase, forcing Warner Bros to approve the full $63 million budget. That test footage became the movie's iconic opening. Would The Matrix exist if they'd followed the rules? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Matrix",
+      "Wachowskis",
+      "Keanu Reeves",
+      "behind the scenes",
+      "movie facts",
+      "Warner Bros",
+      "film budget",
+      "greenlight"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.744,
+      "words": [
+        {
+          "word": "They",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "blew",
+          "start": 0.54,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "10",
+          "start": 0.72,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 1.08,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1.34,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "three",
+          "start": 1.52,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "minutes.",
+          "start": 1.74,
+          "end": 2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.265,
+      "words": [
+        {
+          "word": "Chicago,",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "1998.",
+          "start": 1.12,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.8,
+          "end": 3.16,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.16,
+          "end": 3.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Lana",
+          "start": 3.46,
+          "end": 3.8,
+          "who": "narrator"
+        },
+        {
+          "word": "Wachowski.",
+          "start": 3.8,
+          "end": 4.4,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.342,
+      "words": [
+        {
+          "word": "Warner",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Bros.",
+          "start": 0.28,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "hands",
+          "start": 0.74,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.92,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "10",
+          "start": 1.14,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "million.",
+          "start": 1.48,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 2.772,
+          "end": 2.872,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.872,
+          "end": 2.992,
+          "who": "narrator"
+        },
+        {
+          "word": "test.",
+          "start": 2.992,
+          "end": 3.412,
+          "who": "narrator"
+        },
+        {
+          "word": "just",
+          "start": 4.193,
+          "end": 4.453,
+          "who": "bruno"
+        },
+        {
+          "word": "a",
+          "start": 4.453,
+          "end": 4.633,
+          "who": "bruno"
+        },
+        {
+          "word": "camera",
+          "start": 4.633,
+          "end": 5.013,
+          "who": "bruno"
+        },
+        {
+          "word": "test.",
+          "start": 5.013,
+          "end": 5.433,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 8.714,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "stare",
+          "start": 0.56,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 0.88,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.08,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "storyboard.",
+          "start": 1.16,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Trinity,",
+          "start": 3.215,
+          "end": 3.555,
+          "who": "narrator"
+        },
+        {
+          "word": "rooftops,",
+          "start": 4.195,
+          "end": 4.755,
+          "who": "narrator"
+        },
+        {
+          "word": "agents.",
+          "start": 5.135,
+          "end": 5.395,
+          "who": "narrator"
+        },
+        {
+          "word": "Impossible",
+          "start": 6.621,
+          "end": 7.601,
+          "who": "pip"
+        },
+        {
+          "word": "shot.",
+          "start": 7.601,
+          "end": 7.981,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 10.33,
+      "words": [
+        {
+          "word": "Studio",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "rule.",
+          "start": 0.8,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "Test",
+          "start": 1.7,
+          "end": 2.1,
+          "who": "narrator"
+        },
+        {
+          "word": "footage",
+          "start": 2.1,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "only.",
+          "start": 2.38,
+          "end": 2.86,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 4.457,
+          "end": 4.637,
+          "who": "narrator"
+        },
+        {
+          "word": "story,",
+          "start": 4.637,
+          "end": 5.037,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 5.397,
+          "end": 5.697,
+          "who": "narrator"
+        },
+        {
+          "word": "effects.",
+          "start": 5.697,
+          "end": 6.017,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 7.339,
+          "end": 7.699,
+          "who": "bruno"
+        },
+        {
+          "word": "story,",
+          "start": 7.699,
+          "end": 8.339,
+          "who": "bruno"
+        },
+        {
+          "word": "no",
+          "start": 8.639,
+          "end": 8.899,
+          "who": "bruno"
+        },
+        {
+          "word": "effects.",
+          "start": 8.899,
+          "end": 9.319,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 9.383,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "1.",
+          "start": 0.18,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Helicopter.",
+          "start": 1.04,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Wire",
+          "start": 2.389,
+          "end": 2.649,
+          "who": "narrator"
+        },
+        {
+          "word": "rigs,",
+          "start": 2.649,
+          "end": 3.169,
+          "who": "narrator"
+        },
+        {
+          "word": "rain",
+          "start": 3.589,
+          "end": 3.769,
+          "who": "narrator"
+        },
+        {
+          "word": "towers.",
+          "start": 3.769,
+          "end": 4.189,
+          "who": "narrator"
+        },
+        {
+          "word": "Money",
+          "start": 5.157,
+          "end": 5.497,
+          "who": "narrator"
+        },
+        {
+          "word": "burns.",
+          "start": 5.497,
+          "end": 5.917,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 6.993,
+          "end": 7.353,
+          "who": "pip"
+        },
+        {
+          "word": "disappearing.",
+          "start": 7.353,
+          "end": 8.333,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 11.845,
+      "words": [
+        {
+          "word": "Week",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "2.",
+          "start": 0.56,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.38,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "suit",
+          "start": 1.5,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "arrives.",
+          "start": 1.76,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 3.832,
+          "end": 3.972,
+          "who": "narrator"
+        },
+        {
+          "word": "sees",
+          "start": 3.972,
+          "end": 4.272,
+          "who": "narrator"
+        },
+        {
+          "word": "dailies.",
+          "start": 4.272,
+          "end": 4.892,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 6.396,
+          "end": 6.456,
+          "who": "narrator"
+        },
+        {
+          "word": "sees",
+          "start": 6.456,
+          "end": 6.736,
+          "who": "narrator"
+        },
+        {
+          "word": "red.",
+          "start": 6.736,
+          "end": 6.976,
+          "who": "narrator"
+        },
+        {
+          "word": "10",
+          "start": 8.111,
+          "end": 8.571,
+          "who": "bruno"
+        },
+        {
+          "word": "million,",
+          "start": 8.571,
+          "end": 9.271,
+          "who": "bruno"
+        },
+        {
+          "word": "three",
+          "start": 9.731,
+          "end": 10.351,
+          "who": "bruno"
+        },
+        {
+          "word": "minutes.",
+          "start": 10.351,
+          "end": 10.831,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 8.394,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "hit",
+          "start": 0.24,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "play.",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Trinity",
+          "start": 1.511,
+          "end": 1.851,
+          "who": "narrator"
+        },
+        {
+          "word": "flies,",
+          "start": 1.851,
+          "end": 2.291,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.791,
+          "end": 2.971,
+          "who": "narrator"
+        },
+        {
+          "word": "camera",
+          "start": 2.971,
+          "end": 3.351,
+          "who": "narrator"
+        },
+        {
+          "word": "bends.",
+          "start": 3.351,
+          "end": 3.691,
+          "who": "narrator"
+        },
+        {
+          "word": "Whoah,",
+          "start": 4.636,
+          "end": 5.136,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 5.416,
+          "end": 5.576,
+          "who": "narrator"
+        },
+        {
+          "word": "smiles.",
+          "start": 5.576,
+          "end": 5.916,
+          "who": "narrator"
+        },
+        {
+          "word": "Now",
+          "start": 6.791,
+          "end": 6.991,
+          "who": "tim"
+        },
+        {
+          "word": "you",
+          "start": 6.991,
+          "end": 7.091,
+          "who": "tim"
+        },
+        {
+          "word": "have",
+          "start": 7.091,
+          "end": 7.231,
+          "who": "tim"
+        },
+        {
+          "word": "a",
+          "start": 7.231,
+          "end": 7.331,
+          "who": "tim"
+        },
+        {
+          "word": "movie.",
+          "start": 7.331,
+          "end": 7.591,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 7.174,
+      "words": [
+        {
+          "word": "63",
+          "start": 0,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 0.7,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "approved.",
+          "start": 1.58,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 3.259,
+          "end": 3.379,
+          "who": "narrator"
+        },
+        {
+          "word": "Matrix",
+          "start": 3.379,
+          "end": 3.819,
+          "who": "narrator"
+        },
+        {
+          "word": "begins.",
+          "start": 3.819,
+          "end": 4.359,
+          "who": "narrator"
+        },
+        {
+          "word": "We're",
+          "start": 5.472,
+          "end": 5.832,
+          "who": "pip"
+        },
+        {
+          "word": "making",
+          "start": 5.832,
+          "end": 6.132,
+          "who": "pip"
+        },
+        {
+          "word": "it.",
+          "start": 6.132,
+          "end": 6.412,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.051,
+      "words": [
+        {
+          "word": "that",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "test",
+          "start": 0.58,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "sequence.",
+          "start": 0.9,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 3.008,
+          "end": 3.128,
+          "who": "narrator"
+        },
+        {
+          "word": "opens",
+          "start": 3.128,
+          "end": 3.368,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.368,
+          "end": 3.568,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 3.568,
+          "end": 3.848,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 4.539,
+      "words": [
+        {
+          "word": "million.",
+          "start": 0.48,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "3",
+          "start": 1.36,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "minutes.",
+          "start": 1.76,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.82,
+          "end": 3.06,
+          "who": "narrator"
+        },
+        {
+          "word": "matrix",
+          "start": 3.06,
+          "end": 3.34,
+          "who": "narrator"
+        },
+        {
+          "word": "begins.",
+          "start": 3.34,
+          "end": 3.7,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
