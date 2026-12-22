@@ -246,6 +246,36 @@ export function qualityIssues(s: Story): string[] {
   return q;
 }
 
+/** Ist die KI-Antwort überhaupt eine ganze Story? Wirft, dann nimmt der Router das nächste Modell. */
+export function checkShape(s: any) {
+  if (!s?.hook || !s.outro || !s.movie || !s.youtube?.title || !Array.isArray(s.scenes) || s.scenes.filter((x: any) => x?.narration || x?.lines?.length).length < 5) throw new Error("Story unvollständig");
+}
+
+/** Ersatzmodelle halten das Schema nicht sicher ein: fehlende Felder auffüllen, halbe Einträge streichen, damit die Prüfung nicht abstürzt. */
+export function cleanStory(s: Story): Story {
+  const arr = <T,>(a: T[] | undefined, ok: (x: T) => unknown) => (Array.isArray(a) ? a.filter((x) => x && ok(x)) : []);
+  s.scenes = arr(s.scenes, (sc) => sc.narration || sc.lines?.length);
+  for (const sc of s.scenes) {
+    if (sc.lines) sc.lines = arr(sc.lines, (l) => l.who && l.text);
+    if (!sc.lines?.length) delete sc.lines;
+    sc.narration ||= (sc.lines ?? []).map((l) => l.text.trim()).join(" ");
+    sc.caption ??= "";
+    if (![...SETTINGS, ...GEN_SET_NAMES].includes(sc.setting)) sc.setting = "film_set";
+    sc.cast = arr(sc.cast, (c) => WHO.includes(c.who));
+    sc.cast.forEach((c) => { if (!HATS.includes(c.hat)) c.hat = "none"; if (!ACTIONS.includes(c.action)) c.action = "talk"; });
+    if (!sc.cast.length) sc.cast = [{ who: "tim", role: "", hat: "none", action: "talk" }];
+    sc.props = arr(sc.props, (p) => ((PROPS as readonly string[]).includes(p.kind) || p.kind in GEN) && p.action && p.place && p.cue);
+    if (sc.shots) sc.shots = arr(sc.shots, (x) => x.cue && x.kind);
+    if (sc.sounds) sc.sounds = arr(sc.sounds, (x) => x.sfx && x.cue);
+    if (sc.extras) sc.extras = arr(sc.extras, (x) => x.kind && x.look);
+    if (sc.counter && (sc.counter.value == null || !sc.counter.label)) delete sc.counter;
+    else if (sc.counter) sc.counter.value = String(sc.counter.value);
+  }
+  s.sources = arr(s.sources, (x) => typeof x === "string");
+  s.youtube.description ??= ""; s.youtube.tags = arr(s.youtube.tags, (x) => typeof x === "string");
+  return s;
+}
+
 /** Was die KI nach der Reparatur noch offen lässt, im Code ergänzen, damit kein Lauf daran scheitert (ohne neue KI-Anfrage). */
 export function polishStory(s: Story): Story {
   if (s.mode !== "you" && s.mode !== undefined) return s;
@@ -256,6 +286,36 @@ export function polishStory(s: Story): Story {
   const top = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
   s.scenes.forEach((sc) => { if (!top.slice(0, 2).includes(sc.setting) && !sc.props.some((p) => p.place === "water")) sc.setting = top[0] as Scene["setting"]; });
   if (!s.scenes[0].where) s.scenes[0].where = `${s.movie.toUpperCase().slice(0, 20).trim()} · ${s.year}`;
+  // Ungültige Beigaben streichen statt den Lauf scheitern zu lassen (Text und Fakten bleiben unberührt)
+  s.scenes.forEach((sc) => {
+    if (sc.lines?.length) {
+      sc.lines.forEach((l) => { if (l.who !== "narrator" && !sc.cast.some((c) => c.who === l.who)) l.who = "narrator"; });
+      sc.narration = sc.lines.map((l) => l.text.trim()).join(" ");
+    }
+    const said = sc.narration.toLowerCase().split(WORD_SPLIT), inText = (w: string) => said.includes(cueWord(w));
+    sc.cast = sc.cast.filter((c, i, a) => a.findIndex((x) => x.who === c.who) === i).slice(0, 3);
+    sc.cast.forEach((c) => { if (c.outfit && !OUTFITS.includes(c.outfit)) c.outfit = "default"; });
+    sc.props = sc.props.filter((p) => {
+      const rule = PROP_RULES[p.kind], wet = ["sink", "surface", "swim"].includes(p.action);
+      return inText(p.cue) && (p.place !== "hand" || sc.cast.some((c) => c.who === p.holder)) && (!rule || (rule.actions.includes(p.action) && rule.places.includes(p.place)))
+        && (!wet || p.place === "water") && (p.place !== "water" || sc.setting === "ocean");
+    }).slice(0, 2);
+    sc.shots = (sc.shots ?? []).filter((x) => inText(x.cue) && SHOT_KINDS.includes(x.kind) && (x.kind !== "insert" || x.on?.startsWith("prop"))
+      && (!x.on || sc.cast.some((c) => c.who === x.on) || (x.on === "prop0" && sc.props[0]) || (x.on === "prop1" && sc.props[1])));
+    sc.shots.forEach((x) => { if (x.act && !ACTIONS.includes(x.act)) delete x.act; });
+    if (sc.sounds) sc.sounds = sc.sounds.filter((x) => SFX.includes(x.sfx) && inText(x.cue));
+    if (sc.extras) sc.extras = sc.extras.filter((x) => EXTRA_KINDS.includes(x.kind) && EXTRA_LOOKS.includes(x.look)).map((x) => ({ ...x, n: Math.min(4, Math.max(1, Math.round(x.n) || 1)) }));
+    if (sc.key && !inText(sc.key)) delete sc.key;
+    if (sc.delivery && !DELIVERY.includes(sc.delivery)) delete sc.delivery;
+    if (sc.beat && !BEATS.includes(sc.beat)) delete sc.beat;
+    if (sc.counter && (sc.counter.value.length > 10 || sc.counter.label.length > 20)) delete sc.counter;
+    if ((sc.where?.length ?? 0) > 28) sc.where = sc.where!.slice(0, 28).trim();
+    if (sc.caption.length > 28) sc.caption = "";
+  });
+  const y = s.youtube, dis = DISCLAIMER[s.lang ?? "en"];
+  y.title = `${y.title.replace(/#shorts/gi, "").trim().slice(0, 81).trim()} #shorts`;
+  if (dis && !y.description.trim().endsWith(dis)) y.description = `${y.description.replace(dis, "").trim()} ${dis}`;
+  y.tags = y.tags.slice(0, 10);
   const cycle = ANGLES;
   let k = 0, last = "";
   s.scenes.forEach((sc, i) => {

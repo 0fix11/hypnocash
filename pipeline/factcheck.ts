@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { writeStory } from "./gemini.ts";
 import { addRules, audience, lessons } from "./lessons.ts";
-import { genPropPrompt, polishStory, qualityIssues, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
+import { checkShape, cleanStory, genPropPrompt, polishStory, qualityIssues, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
 export type Check = { verdict: "pass" | "fix"; issues: Issue[]; rules?: string[] };
@@ -45,11 +45,11 @@ export async function checkFacts(story: Story): Promise<Check> {
 }
 
 export async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
-  return JSON.parse(await ask("story",
+  return cleanStory(JSON.parse(await ask("story",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `The validator found these form problems. Fix only these, change as few words as possible, ` +
       `and keep everything else word for word (facts, story arc, hook, loop, props, cast).\n- ${problems.join("\n- ")}`,
-    { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, think: "low" }));
+    { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, think: "low", check: checkShape })));
 }
 
 // Felder, die nur Technik sind: dort wird nie ersetzt

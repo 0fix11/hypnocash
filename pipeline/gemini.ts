@@ -22,7 +22,7 @@ export async function writeRanking(topic: string): Promise<Ranking> {
 }
 
 export async function writeStory(topic: string): Promise<import("./story-schema.ts").Story> {
-  const { storyJsonSchema, genPropPrompt } = await import("./story-schema.ts");
+  const { storyJsonSchema, genPropPrompt, checkShape, cleanStory } = await import("./story-schema.ts");
   const system = readFileSync(new URL("../agents/story-autor.md", import.meta.url), "utf8") + genPropPrompt() + lessons("facts") + audience("story");
-  return JSON.parse(await ask("story", `Movie story: ${topic}`, { system, json: true, schema: storyJsonSchema, think: "low" }));
+  return cleanStory(JSON.parse(await ask("story", `Movie story: ${topic}`, { system, json: true, schema: storyJsonSchema, think: "low", check: checkShape })));
 }

@@ -18,3 +18,5 @@
 - Avoid claiming a movie beat a massive blockbuster like Star Wars in total earnings unless it is a a single-weekend same-year release.
 - Avoid absolute claims like 'zero' or 'no' when minor exceptions exist.
 - Distinguish between 'no script' and 'partial script' in secrecy descriptions.
+- Verify an actor's annual film count from reliable filmography data before stating a specific number.
+- Avoid 'almost died' unless medical sources confirm a life-threatening condition; use 'hospitalized' or 'seriously ill' instead.

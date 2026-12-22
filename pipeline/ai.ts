@@ -7,7 +7,7 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 export type Part = { text: string } | { image: string }; // image = PNG als base64
 // think "low": kurz nachdenken (Story schreiben dauerte mit voller Denkzeit 5–9 min)
-export type AskOpts = { system?: string; json?: boolean; schema?: object; temperature?: number; think?: "low" };
+export type AskOpts = { system?: string; json?: boolean; schema?: object; temperature?: number; think?: "low"; check?: (j: any) => void }; // check: wirft bei unbrauchbarem JSON -> nächstes Modell
 
 const cfg = JSON.parse(readFileSync(new URL("../config/ai.json", import.meta.url), "utf8")) as Record<string, string[]>;
 export const PAUSE = "data/ki-pause"; // existiert = letzter Ausfall war Kontingent/Überlastung (siehe ask)
@@ -94,7 +94,7 @@ export async function ask(task: string, input: string | Part[], o: AskOpts = {})
       try {
         const out = clean(await withoutThink((oo) => (p === "gemini" ? gemini(model, ps, oo) : openai(p, model, ps, oo)), o), o.json);
         if (!out) throw new Error("leere Antwort");
-        if (o.json) JSON.parse(out);
+        if (o.json) { const j = JSON.parse(out); o.check?.(j); }
         log({ task, use, ok: true, ms: Date.now() - t0 });
         if (use !== list.find((u) => hasKey(u.slice(0, u.indexOf(":"))))) console.log(`   (${task}: Ausweich ${use})`);
         rmSync(PAUSE, { force: true }); // KI liefert wieder: ein früherer Kontingent-Ausfall zählt nicht mehr
