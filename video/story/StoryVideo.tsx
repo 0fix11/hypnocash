@@ -645,7 +645,7 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   // Du-Form-Prototyp ohne Roulette: keine Namens-Enthüllung, das Spannungsbild steht den ganzen Hook (ofix 21.12.)
-  const cut = story.mode === "you" && story.roulette === false ? Infinity : Math.round(0.85 * fps);
+  const cut = story.mode === "you" ? Infinity : Math.round(0.85 * fps); // Du-Form: der Filmname kam schon im Roulette, kein zweites Enthüllen
   const ps = story.scenes.find((s) => (s.props ?? []).length) ?? story.scenes[0];
   const hookProp = (ps.props ?? [])[0];
   const hookScene: Scene = { ...ps, props: hookProp ? [{ ...hookProp, cue: "" }] : [] }; // Spannungsbild: nur die Haupt-Requisite, Handlung sofort
@@ -660,7 +660,7 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      {you && story.roulette === false ? (
+      {you ? (
         // Du-Form: starker erster Shot am Drehort. "Du" von tief unten, Augen unter der Hutkrempe, Kamera kriecht ran (Spannung)
         <HeatHaze on={set2.startsWith("desert")}>
           <Camera setting={set2} shot={{ kind: "extreme", from: 0, who: "tim", pitch: -14, yaw: -8, snap: true }} next={4 * fps} cast={tim} bg={<Background setting={set2} />}>
