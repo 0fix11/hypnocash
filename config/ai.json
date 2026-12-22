@@ -41,6 +41,16 @@
     "gemini:gemma-4-31b-it",
     "gemini:gemini-3.5-flash-lite"
   ],
+  "set_code": [
+    "openrouter:z-ai/glm-5.3:free",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "cerebras:qwen-3.8-27b",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemma-4-31b-it"
+  ],
   "prop_review": [
     "openrouter:google/gemma-4-31b-it:free",
     "openrouter:nvidia/nemotron-3.5-super-vl:free",

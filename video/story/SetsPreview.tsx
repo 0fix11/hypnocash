@@ -198,3 +198,14 @@ export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number;
     </Use3D.Provider>
   );
 };
+
+/** Kontaktbogen eines Drehorts: eye, side, reverse, high nebeneinander (pipeline/build-set.ts, Bildprüfung) */
+export const SetSheet: React.FC<{ setting?: string }> = ({ setting = "desert_location" }) => (
+  <AbsoluteFill style={{ flexDirection: "row", background: "#000" }}>
+    {([[0, 0], [22, 4], [168, 4], [10, 32]] as const).map(([yaw, pitch], i) => (
+      <div key={i} style={{ position: "relative", width: 1080, height: 1920, flexShrink: 0 }}>
+        <LocationViews setting={setting as Scene["setting"]} yaw={yaw} pitch={pitch} />
+      </div>
+    ))}
+  </AbsoluteFill>
+);

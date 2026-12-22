@@ -7,6 +7,7 @@
     "reel": "tsx pipeline/make-reel.ts",
     "story": "tsx pipeline/make-story.ts",
     "prop": "tsx pipeline/build-prop.ts",
+    "set": "tsx pipeline/build-set.ts",
     "studio": "remotion studio video/index.ts",
     "analyst": "tsx pipeline/analyst.ts",
     "yt:login": "tsx pipeline/yt-cli.ts login",
