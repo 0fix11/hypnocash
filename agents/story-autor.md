@@ -39,6 +39,9 @@ The text is read by a text-to-speech voice that changes melody by punctuation:
 - The counter must show exactly the number the text says in that scene (text "Two films this year" → counter "2"), never a different one.
 - key: the one word of this scene's narration that matters most (shown red in the subtitles).
 
+## Background people (per scene "extras", optional)
+extras: [{"kind": lying (ill or exhausted on a cot/ground) | sit | bucket (sick, over a bucket) | watch | recoil (step back in fear) | amazed (arms up) | point, "look": crew (film crew) | locals (townspeople, market) | winter (people in winter coats), "n": 1–4}]. Show what happens at the location: sick crew lying, passers-by recoiling from the elf, a crowd amazed after the shot. Use it in about half the scenes, matching the text.
+
 ## Camera plan (per scene "shots", required: 2–4 per scene)
 shots: [{"cue": first word of the moment (from this scene's narration), "kind": establish|wide|medium|close|extreme|insert|ots|reaction|pov, "on": tim|bruno|pip|prop0|prop1 (empty for establish), "act": talk|point|shocked|celebrate|idle|sick, "angle": eye|low|high|side|reverse}].
 The set is a real 3D location: change the angle almost every shot (low = from below, heroic or threatening; high = from above, overview or helpless; side; reverse = the other side of the set, e.g. the film crew behind you; eye = straight). Use at least 4 different angles per video, never the same angle twice in a row. act "sick" = greenish face, sweat (the moment someone gets ill).

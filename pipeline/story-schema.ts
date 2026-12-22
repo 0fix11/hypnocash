@@ -49,7 +49,11 @@ export type Sound = { sfx: (typeof SFX)[number]; cue: string };
 export type Counter = { value: string; label: string; source?: string };
 /** veraltet, durch where/counter ersetzt; bleibt, bis StoryVideo umgestellt ist */
 export type Hud = { place?: string; counter?: string };
-export type Scene = { hud?: Hud; where?: string; counter?: Counter; key?: string; delivery?: (typeof DELIVERY)[number]; sounds?: Sound[]; narration: string; caption: string; setting: (typeof SETTINGS)[number]; cast: CastInScene[]; props: PropInScene[]; shots?: ScriptedShot[]; beat?: (typeof BEATS)[number]; lines?: Line[] };
+/** Statisten dieser Szene (Szenerie zeichnet sie in jedem Set): was die Leute am Drehort gerade tun */
+export const EXTRA_KINDS = ["lying", "sit", "bucket", "watch", "recoil", "amazed", "point"] as const;
+export const EXTRA_LOOKS = ["crew", "locals", "winter"] as const;
+export type Extra = { kind: (typeof EXTRA_KINDS)[number]; look: (typeof EXTRA_LOOKS)[number]; n: number };
+export type Scene = { extras?: Extra[]; hud?: Hud; where?: string; counter?: Counter; key?: string; delivery?: (typeof DELIVERY)[number]; sounds?: Sound[]; narration: string; caption: string; setting: (typeof SETTINGS)[number]; cast: CastInScene[]; props: PropInScene[]; shots?: ScriptedShot[]; beat?: (typeof BEATS)[number]; lines?: Line[] };
 /** Erzählstimme eines Abschnitts (aus pipeline/tts.py): Datei relativ zum Run-Ordner, Wort-Zeiten in Sekunden */
 export type VoiceClip = { file: string; duration: number; words: { word: string; start: number; end: number; who?: "narrator" | (typeof WHO)[number] }[] }; // who fehlt = narrator
 export const LANGS = ["en", "de"] as const;
@@ -95,6 +99,7 @@ export const storyJsonSchema = {
           beat: { type: "string", enum: BEATS },
           delivery: { type: "string", enum: DELIVERY },
           where: str(28),
+          extras: { type: "array", items: { type: "object", properties: { kind: { type: "string", enum: EXTRA_KINDS }, look: { type: "string", enum: EXTRA_LOOKS }, n: { type: "integer" } }, required: ["kind", "look", "n"] } },
           counter: { type: "object", properties: { value: str(10), label: str(20), source: str(30) }, required: ["value", "label"] },
           key: str(20),
           shots: {
@@ -167,6 +172,7 @@ export function validateStory(s: Story): string[] {
     if (sc.narration.length > 140) e.push(`Szene ${i + 1}: Erzähltext zu lang`);
     if (sc.caption.length > 28) e.push(`Szene ${i + 1}: Caption zu lang`);
     if (sc.beat && !BEATS.includes(sc.beat)) e.push(`Szene ${i + 1}: beat "${sc.beat}" unbekannt (${BEATS.join(", ")})`);
+    (sc.extras ?? []).forEach((x) => { if (!EXTRA_KINDS.includes(x.kind) || !EXTRA_LOOKS.includes(x.look) || !(x.n >= 1 && x.n <= 4)) e.push(`Szene ${i + 1}: extras {kind ${EXTRA_KINDS.join("|")}, look ${EXTRA_LOOKS.join("|")}, n 1–4}`); });
     if ((sc.where?.length ?? 0) > 28) e.push(`Szene ${i + 1}: where zu lang (max 28)`);
     if (sc.counter && (sc.counter.value.length > 10 || sc.counter.label.length > 20)) e.push(`Szene ${i + 1}: counter zu lang (value 10, label 20)`);
     if (sc.key && !sc.narration.toLowerCase().split(WORD_SPLIT).includes(cueWord(sc.key))) e.push(`Szene ${i + 1}: key "${sc.key}" kommt im Erzähltext nicht vor`);
