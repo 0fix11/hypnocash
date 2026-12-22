@@ -12,12 +12,10 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 21.12.–27.12. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 22.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 21.12. | 16:00 | Raiders of the Lost Ark | Klassiker, Video schon gebaut |
-| 21.12. | 21:00 | Jurassic Park | Klassiker, jeder kennt ihn |
 | 22.12. | 16:00 | Elf | Weihnachten, Familienklassiker |
 | 22.12. | 21:00 | E.T. | Klassiker, jeder kennt ihn |
 | 23.12. | 16:00 | The Polar Express | Weihnachten, Familienklassiker |
@@ -30,6 +28,20 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Titanic | Klassiker, Ferienzeit |
 | 27.12. | 21:00 | Star Wars | Klassiker |
+| 28.12. | 16:00 | Back to the Future | Klassiker |
+| 28.12. | 21:00 | The Matrix | Starke Story 21:00 |
+| 29.12. | 16:00 | The Lion King | Klassiker |
+| 29.12. | 21:00 | Avatar | Starke Story 21:00 |
+| 30.12. | 16:00 | Finding Nemo | Klassiker |
+| 30.12. | 21:00 | The Terminator | Starke Story 21:00 |
+| 31.12. | 16:00 | Ghostbusters | Silvester |
+| 31.12. | 21:00 | The Lord of the Rings: The Fellowship of the Ring | Silvester-Highlight |
+| 01.01. | 16:00 | Forrest Gump | Neujahr |
+| 01.01. | 21:00 | The Dark Knight | Neujahr-Highlight |
+| 02.01. | 16:00 | Pirates of the Caribbean: The Curse of the Black Pearl | Klassiker |
+| 02.01. | 21:00 | Shrek | Starke Story 21:00 |
+| 03.01. | 16:00 | Men in Black | Klassiker |
+| 03.01. | 21:00 | Guardians of the Galaxy | Starke Story 21:00 |
 
 ## Ideenkarten
 
@@ -176,6 +188,84 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** Studiochef Darryl Zanuck brachte den Film im Mai heraus, weil im Sommer mehr Leute ins Kino gingen. Die Werbung verschwieg deshalb, dass es ein Weihnachtsfilm ist. Die Parade-Szenen wurden bei der echten Macy's-Parade gedreht, mit dem Schauspieler als echtem Weihnachtsmann.
 - **Requisite:** Kalenderblatt springt auf Mai, Weihnachtsmütze wird vom Plakat übermalt, Parade-Ballon schwebt vorbei.
 - **Thema:** `Miracle on 34th Street: the studio released the Christmas movie in May and hid that it was about Christmas, parade scenes were shot at the real Macy's parade`
+
+### 25. Back to the Future (1985): Der Titel-Fehlschlag
+- **Hook-Idee:** "A studio exec tried to rename this film Space Man from Pluto."
+- **Kern:** Universal-Chef Sid Sheinberg hielt den Titel 'Back to the Future' für unverkäuflich und verlangte die Umbenennung in 'Space Man from Pluto'. Steven Spielberg bedankte sich sarkastisch für den 'tollen Scherz-Memo', wodurch Sheinberg beschämt nachgab.
+- **Requisite:** Ein Memo-Zettel wird zerknüllt und fällt in den Müll.
+- **Thema:** `Back to the Future: Universal executive Sid Sheinberg wanted to rename the movie Space Man from Pluto until Steven Spielberg embarrassed him`
+
+### 26. The Matrix (1999): Das 10-Millionen-All-In
+- **Hook-Idee:** "They spent their entire $10M budget on just 10 minutes."
+- **Kern:** Warner Bros. verweigerte den Wachowskis das geforderte Budget von 80 Millionen Dollar und gab ihnen nur 10 Millionen. Die Regisseure gaben das gesamte Geld für die Eröffnungsszene aus, um das Studio zu überzeugen – und bekamen die restlichen 70 Millionen bewilligt.
+- **Requisite:** Ein Koffer voll Geld klappt zu und fällt vom Tisch.
+- **Thema:** `The Matrix: The Wachowskis spent their entire $10 million initial budget on the opening sequence to force Warner Bros to approve the rest`
+
+### 27. The Lion King (1994): Das verschmähte B-Projekt
+- **Hook-Idee:** "Disney thought this movie would flop and bet on Pocahontas."
+- **Kern:** Disney-Führungskräfte hielten Der König der Löwen für ein Risikoprojekt und schickten ihre besten Animatoren zu Pocahontas. Überraschend spielte Der König der Löwen über 900 Millionen Dollar ein und wurde der erfolgreichste Zeichentrickfilm seiner Zeit.
+- **Requisite:** Ein Stapel Zeichnungen rutscht ab und stürzt zu Boden.
+- **Thema:** `The Lion King: Disney considered it a B-movie project compared to Pocahontas before it became a record-breaking success`
+
+### 28. Avatar (2009): Der Ultimatum-Sieg
+- **Hook-Idee:** "James Cameron refused to cut a single minute of Avatar."
+- **Kern:** Fox-Studios forderten James Cameron auf, die Laufzeit von Avatar deutlich zu kürzen. Cameron erinnerte die Studiobosse daran, dass Titanic ihr Studiogebäude finanziert hatte, und drohte mit dem Abbruch – das Studio gab nach.
+- **Requisite:** Ein lange Kinoschnitt-Folie zerschneidet sich und fällt ab.
+- **Thema:** `Avatar: James Cameron shut down studio execs wanting to trim the runtime by reminding them Titanic bought their headquarters`
+
+### 29. Finding Nemo (2003): Die prophezeite Pleite
+- **Hook-Idee:** "Execs predicted Finding Nemo would be Pixar’s first flop."
+- **Kern:** Nach der ersten internen Testvorführung war die Disney-Führung überzeugt, dass Findet Nemo an den Kinokassen scheitern würde, weil die Handlung zu traurig sei. Der Film brach daraufhin den damaligen Startrekord für Animationsfilme.
+- **Requisite:** Ein roter Korrekturstift bricht entzwei.
+- **Thema:** `Finding Nemo: Disney executives predicted it would be Pixar's first box office failure after an early test screening`
+
+### 30. The Terminator (1984): Der getauschte Bösewicht
+- **Hook-Idee:** "Arnold Schwarzenegger was cast as the hero, not Terminator."
+- **Kern:** Arnold Schwarzenegger war ursprünglich für die Rolle des menschlichen Helden Kyle Reese vorgesehen. Beim Mittagessen mit James Cameron sprach er so fasziniert über die Mechanik des Killers, dass Cameron ihn sofort als Terminator besetzte.
+- **Requisite:** Ein Drehbuchblatt fängt Feuer und verbrennt.
+- **Thema:** `The Terminator: Arnold Schwarzenegger was originally auditioning for Kyle Reese before James Cameron recast him as the villain`
+
+### 31. Ghostbusters (1984): Der 10-Monate-Sprint
+- **Hook-Idee:** "Ghostbusters had only 10 months from script to release."
+- **Kern:** Columbia Pictures gab dem Team genau zehn Monate Zeit, um das gesamte Drehbuch zu verfassen und Spezialeffekte fertigzustellen. Das Effekt-Team baute den Stay-Puft-Marshmallow-Mann aus echten Schaumstoffschichten, die unter Studioseinwerfern schmolzen.
+- **Requisite:** Ein Schaumstoff-Kopf schmilzt langsam zusammen.
+- **Thema:** `Ghostbusters: The film went from greenlight to theatres in just 10 months, forcing extreme rush tactics on physical effects`
+
+### 32. The Lord of the Rings: The Fellowship of the Ring (2001): Der Rettungs-Deal
+- **Hook-Idee:** "Studio execs wanted to cram all 3 books into one movie."
+- **Kern:** Miramax verlangte von Peter Jackson, alle drei Herr-der-Ringe-Bücher in einen einzigen Zweistundenfilm zu stauchen. Jackson weigerte sich, pitchte das Projekt bei New Line Cinema, deren Chef darauf bestand, drei eigene Filme daraus zu machen.
+- **Requisite:** Drei Skript-Ordner fallen nacheinander um.
+- **Thema:** `The Lord of the Rings: Miramax demanded the trilogy be merged into a single film before New Line Cinema saved the 3-movie plan`
+
+### 33. Forrest Gump (1994): Die privat bezahlte Szene
+- **Hook-Idee:** "Tom Hanks paid for Forrest Gump's running scenes himself."
+- **Kern:** Paramount verweigerte das Budget für die berühmte Marathon-Laufszene quer durch Amerika. Tom Hanks und Regisseur Robert Zemeckis bezahlten die Drehgenehmigungen aus eigener Tasche und handelten dafür Beteiligungen am Gesamterlös aus.
+- **Requisite:** Ein Bündel Geldscheine weht weg und löst sich auf.
+- **Thema:** `Forrest Gump: Tom Hanks and Robert Zemeckis personally funded the cross-country running scene when the studio cut the budget`
+
+### 34. The Dark Knight (2008): Die umstrittene Besetzung
+- **Hook-Idee:** "Warner Bros feared Heath Ledger as Joker would ruin the film."
+- **Kern:** Die Besetzung von Heath Ledger als Joker löste im Internet heftige Kritik aus, und Studiobosse bezweifelten die Entscheidung. Christopher Nolan verteidigte seine Wahl – Ledger gewann posthum den Oscar und verhalf dem Film zu über 1 Milliarde Dollar.
+- **Requisite:** Eine weiße Maske bricht entzwei und fällt.
+- **Thema:** `The Dark Knight: Warner Bros faced massive fan backlash over casting Heath Ledger as the Joker before his iconic performance`
+
+### 35. Pirates of the Caribbean: The Curse of the Black Pearl (2003): Der fast gefeuerte Pirat
+- **Hook-Idee:** "Disney executives thought Johnny Depp was ruining their movie."
+- **Kern:** Disney-Vorstand Michael Eisner war entsetzt über Johnny Depps lispelnde Darstellung von Jack Sparrow und befürchtete ein Desaster. Depp weigerte sich, seine Rolle anzupassen, und schuf den erfolgreichsten Charakter der Reihe.
+- **Requisite:** Ein Kündigungsschreiben zerreißt und fällt zu Boden.
+- **Thema:** `Pirates of the Caribbean: Disney CEO Michael Eisner believed Johnny Depp's eccentric acting choices were ruining the film`
+
+### 36. Men in Black (1997): Der abgelehnte Anruf
+- **Hook-Idee:** "Will Smith rejected Men in Black until Spielberg called."
+- **Kern:** Will Smith lehnte die Hauptrolle in Men in Black ab, weil er nach Independence Day nicht erneut in einem Science-Fiction-Film mitspielen wollte. Produzent Steven Spielberg rief ihn persönlich an und überredete ihn in einem kurzen Telefonat.
+- **Requisite:** Ein Telefonhörer fällt von der Station.
+- **Thema:** `Men in Black: Will Smith initially turned down the role to avoid sci-fi typecasting until Steven Spielberg directly phoned him`
+
+### 37. Guardians of the Galaxy (2014): Das belächelte Risiko
+- **Hook-Idee:** "Marvel execs thought a talking raccoon film would flop."
+- **Kern:** Guardians of the Galaxy galt intern als Marvels größtes Flop-Risiko, da die Figuren weitgehend unbekannt waren. Regisseur James Gunn setzte auf 80er-Jahre-Musik und Humor – der Film spielte überraschend 773 Millionen Dollar ein.
+- **Requisite:** Ein Comic-Heft klappt zu und fällt vom Tisch.
+- **Thema:** `Guardians of the Galaxy: Marvel expected their first major financial failure due to obscure characters like Rocket Raccoon`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
