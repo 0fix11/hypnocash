@@ -1,0 +1,549 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "three": true,
+  "movie": "Elf",
+  "year": 2003,
+  "music": "christmas",
+  "hook": "Would you walk New York dressed as an elf?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "New York. Winter.",
+      "caption": "NEW YORK",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "New",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Winter",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "where": "NEW YORK · WINTER",
+      "key": "Winter"
+    },
+    {
+      "beat": "setup",
+      "narration": "You are Will Ferrell.",
+      "caption": "YOU = WILL FERRELL",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Ferrell",
+          "kind": "close",
+          "on": "tim",
+          "act": "point"
+        }
+      ],
+      "key": "Ferrell"
+    },
+    {
+      "beat": "setup",
+      "narration": "Yellow tights. Pointy hat. Real streets.",
+      "caption": "YELLOW TIGHTS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Yellow",
+          "kind": "pov",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "Real",
+          "kind": "wide",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "key": "Real",
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "streets"
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "narration": "Across the street, a van. Just walk. I'll film.",
+      "caption": "THE VAN",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "director Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "car",
+          "label": "camera van",
+          "action": "drive",
+          "place": "ground",
+          "cue": "van"
+        },
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "hand",
+          "cue": "film",
+          "holder": "pip"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Across",
+          "kind": "wide",
+          "angle": "side"
+        },
+        {
+          "cue": "Just",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Across the street, a van."
+        },
+        {
+          "who": "pip",
+          "text": "Just walk. I'll film."
+        }
+      ],
+      "key": "van"
+    },
+    {
+      "beat": "rule",
+      "narration": "Hardly any extras. Real New Yorkers.",
+      "caption": "REAL NEW YORKERS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "New Yorker",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Hardly",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Real",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "key": "Real"
+    },
+    {
+      "beat": "complication",
+      "narration": "You wave. Nice tights, pal.",
+      "caption": "HONEST REACTIONS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "New Yorker",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Nice",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You wave."
+        },
+        {
+          "who": "bruno",
+          "text": "Nice tights, pal."
+        }
+      ],
+      "key": "wave"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Some smile. Some stare. Nobody knows it's a movie.",
+      "caption": "SOME STARE",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "New Yorker",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Some",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "Nobody",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "reverse"
+        }
+      ],
+      "key": "movie"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Next stop: the Lincoln Tunnel. An elf. On foot.",
+      "caption": "LINCOLN TUNNEL",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Next",
+          "kind": "establish",
+          "angle": "low"
+        },
+        {
+          "cue": "elf",
+          "kind": "wide",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "where": "LINCOLN TUNNEL",
+      "key": "Tunnel"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Drivers stare at you... Reportedly, cars bump.",
+      "caption": "DRIVERS STARE",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "car",
+          "label": "car",
+          "action": "drive",
+          "place": "ground",
+          "cue": "Drivers"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Drivers",
+          "kind": "pov",
+          "on": "tim",
+          "angle": "eye"
+        },
+        {
+          "cue": "bump",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "bump"
+        }
+      ],
+      "counter": {
+        "value": "A FEW",
+        "label": "FENDER BENDERS",
+        "source": "AMC"
+      },
+      "delivery": "low",
+      "key": "bump"
+    },
+    {
+      "beat": "turn",
+      "narration": "Keep going! It's gold! In yellow tights?!",
+      "caption": "KEEP GOING",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "director Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Keep",
+          "kind": "close",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "In",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Keep going! It's gold!"
+        },
+        {
+          "who": "tim",
+          "text": "In yellow tights?!"
+        }
+      ],
+      "key": "gold"
+    },
+    {
+      "beat": "payoff",
+      "narration": "The van keeps rolling. Every stare is real.",
+      "caption": "IT'S ALL REAL",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "New Yorker",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "rolling"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "van",
+          "kind": "wide",
+          "angle": "reverse"
+        },
+        {
+          "cue": "Every",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "key": "real"
+    },
+    {
+      "beat": "twist",
+      "narration": "Some passersby got paid... Right there. To be in the movie.",
+      "caption": "PAID ON THE SPOT",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "New Yorker",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "elf",
+          "action": "celebrate"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Some",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side"
+        },
+        {
+          "cue": "Right",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        }
+      ],
+      "counter": {
+        "value": "CASH",
+        "label": "PAID ON THE SPOT",
+        "source": "Tyla"
+      },
+      "key": "paid"
+    }
+  ],
+  "outro": "Yellow tights. Real streets. Your move.",
+  "sources": [
+    "https://www.cheatsheet.com/news/elf-star-will-ferrell-secretly-filmed-these-classic-scenes-with-real-new-yorkers.html",
+    "https://tyla.com/tv-and-film/elf-will-ferrell-unscripted-scenes-056506-20221226",
+    "https://amc.com/blogs/10-things-about-elf-you-might-not-know--2812",
+    "https://en.wikipedia.org/wiki/Elf_(film)"
+  ],
+  "youtube": {
+    "title": "Would You Walk New York Dressed as an Elf? #shorts",
+    "description": "Many of Buddy's first New York scenes in Elf were shot on real streets with real New Yorkers reacting to Will Ferrell in costume. Director Jon Favreau used hardly any extras, and in the Lincoln Tunnel the elf reportedly caused a few minor fender benders. Would you have kept walking? Characters are cartoon dramatizations.",
+    "tags": [
+      "Elf",
+      "Will Ferrell",
+      "Jon Favreau",
+      "Buddy the Elf",
+      "Christmas movie",
+      "behind the scenes",
+      "movie facts"
+    ]
+  }
+}
