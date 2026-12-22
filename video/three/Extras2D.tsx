@@ -266,3 +266,26 @@ export const WINTER: ExtraLook[] = [
   { a: ANIMALS[4], shirt: "#2E6DB4", coat: true, beanie: "#F4F1EA", scarf: "#C0392B" },
   { a: ANIMALS[5], shirt: "#6B4A3A", coat: true, scarf: "#2E8B57" },
 ];
+
+/** Statisten pro Szene (scene.extras aus der Story). Schnitt legt den Provider um die Kamera der Szene. */
+export type SceneExtra = { kind: ExtraKind; look: "crew" | "locals" | "winter"; n: number };
+export const ExtrasCtx = React.createContext<SceneExtra[] | undefined>(undefined);
+// Plätze im Hochformat sichtbar (Bildbreite bei z −2 nur etwa ±2 m), aber außerhalb des Kameragangs |x| < 1,2 bei z 0 bis −2,8:
+// am Bildrand neben den Figuren (vor Rückwänden ab z −3), dann mittig dahinter, hinter der Gegenschuss-Kamera (nur draußen sichtbar)
+const SLOTS: V3[] = [[-1.8, 0, -2.0], [1.85, 0, -2.2], [-0.35, 0, -3.9], [0.5, 0, -4.1], [-1.75, 0, -2.9], [1.8, 0, -3.0], [-1.3, 0, -4.7], [1.4, 0, -4.9]];
+const LOOKS = { crew: CREW, locals: LOCALS, winter: WINTER };
+
+/** Zeichnet die Statisten der Szene in jedes 3D-Set (Sets3D hängt das an alle Orte an). Höchstens 8. */
+export const SceneExtras: React.FC<{ f: number }> = ({ f }) => {
+  const list = React.useContext(ExtrasCtx);
+  if (!list?.length) return null;
+  const people = list.flatMap((x) => Array.from({ length: Math.max(1, Math.min(4, x.n | 0)) }, () => x)).slice(0, SLOTS.length);
+  return (
+    <>
+      {people.map((x, i) => {
+        const l = LOOKS[x.look] ?? LOCALS;
+        return <Extra key={i} p={SLOTS[i]} kind={x.kind} l={l[(i * 3 + 1) % l.length]} f={f} i={80 + i} />;
+      })}
+    </>
+  );
+};

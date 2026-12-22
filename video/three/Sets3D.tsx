@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { useCurrentFrame, useDelayRender } from "remotion";
 import type { Scene } from "../../pipeline/story-schema";
 import { MORE_SETS } from "./Sets3Db";
+import { SceneExtras } from "./Extras2D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
 export const Use3D = createContext(false);
@@ -696,7 +697,7 @@ const Office: React.FC<{ f: number }> = ({ f }) => (
 );
 
 // lean: Neigung des Bodenschattens (negativ = nach links), passend zur Hauptlichtrichtung des Sets
-const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing: number; lean: number }>> = {
+const RAW_SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing: number; lean: number }>> = {
   living_room_xmas: { C: LivingRoom, swing: 0.1, lean: -1.6 },
   snowy_street: { C: SnowyStreet, swing: 0.08, lean: -1.4 },
   studio: { C: StudioStage, swing: 0.06, lean: -0.9 },
@@ -705,6 +706,12 @@ const SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing
   office: { C: Office, swing: 0.1, lean: -1.4 },
   ...MORE_SETS, // alle übrigen Orte (Sets3Db.tsx)
 };
+/** Jedes Set zeichnet zusätzlich die Statisten der Szene (scene.extras über ExtrasCtx) */
+const SETS = Object.fromEntries(Object.entries(RAW_SETS).map(([k, v]) => {
+  const Set = v!.C;
+  const C: React.FC<{ f: number }> = ({ f }) => <><Set f={f} /><SceneExtras f={f} /></>;
+  return [k, { ...v!, C }];
+})) as typeof RAW_SETS;
 export const has3D = (setting: Scene["setting"]) => !!SETS[setting];
 
 /** Kamera: schaut auf den Stage-Punkt look (px) mit Zoom wie die 2D-Kamera, kreist dabei langsam um diesen Punkt */

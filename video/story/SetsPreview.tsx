@@ -38,6 +38,7 @@ export const PropsSheet: React.FC = () => (
 import { Bruno, Pip, Tim } from "../characters/Cast";
 import { FEET_Y, LAYOUT } from "./Camera";
 import type { CastInScene, PropInScene, Scene } from "../../pipeline/story-schema";
+import { ExtrasCtx, type SceneExtra } from "../three/Extras2D";
 
 const CHAR = { tim: Tim, bruno: Bruno, pip: Pip };
 type Demo = { title: string; setting: Scene["setting"]; p: Omit<PropInScene, "label" | "cue">; cast?: CastInScene["who"][] };
@@ -182,11 +183,12 @@ export const GenPropTest: React.FC<GenTestProps> = ({ kind, setting = "office" }
 /* Drehort aus verschiedenen Blickwinkeln (3D): yaw/pitch wie bei Schnitt (Camera Shot) */
 import { Use3D } from "./Backgrounds";
 import { Camera } from "./Camera";
-export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number; pitch?: number; sick?: boolean }> = ({ setting = "desert_location", yaw = 0, pitch = 0, sick = false }) => {
+export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number; pitch?: number; sick?: boolean; extras?: SceneExtra[] }> = ({ setting = "desert_location", yaw = 0, pitch = 0, sick = false, extras }) => {
   const { x, size } = LAYOUT[2], h = (size * 680) / 440;
   const cast = [{ who: "tim", outfit: "explorer", sick }, { who: "pip", hat: "beret" }] as const;
   return (
     <Use3D.Provider value>
+      <ExtrasCtx.Provider value={extras}>
       <AbsoluteFill>
         <Camera setting={setting} shot={{ kind: "wide", from: 0, who: "tim", yaw, pitch }} next={120} cast={cast as never} bg={null}>
           {cast.map((c, i) => {
@@ -195,6 +197,7 @@ export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number;
           })}
         </Camera>
       </AbsoluteFill>
+      </ExtrasCtx.Provider>
     </Use3D.Provider>
   );
 };
