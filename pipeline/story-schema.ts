@@ -1,5 +1,6 @@
 // Datenformat für "The true stories behind famous movies": Gemini liefert Geschichte + Storyboard.
 import { GEN } from "../video/story/gen/index.ts"; // KI-Requisiten (pipeline/build-prop.ts)
+import { GEN_SET_NAMES } from "../video/three/gen/names.ts"; // KI-Drehorte (pipeline/build-set.ts)
 import { PROP_RULES } from "../video/story/Props.tsx"; // erlaubte Aktion/Ort je Requisite (Szenerie pflegt die Liste)
 export const WHO = ["tim", "bruno", "pip"] as const;
 export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa", "fedora", "bush_hat", "head_wrap", "elf_hat"] as const;
@@ -106,7 +107,7 @@ export const storyJsonSchema = {
             items: { type: "object", properties: { who: { type: "string", enum: [...WHO, "narrator"] }, text: str(140) }, required: ["who", "text"] },
           },
           caption: str(28),
-          setting: { type: "string", enum: SETTINGS },
+          setting: { type: "string", enum: [...SETTINGS, ...GEN_SET_NAMES] },
           cast: {
             type: "array",
             items: {
@@ -232,6 +233,8 @@ export function qualityIssues(s: Story): string[] {
   if (!beats.includes("payoff")) q.push("eine Szene mit beat payoff fehlt");
   if (s.scenes.flatMap((sc) => sc.sounds ?? []).length < 3) q.push("mindestens 3 Geräusche (sounds)");
   if (s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "bruno" || l.who === "pip").length < 2) q.push("Bruno/Pip brauchen mindestens 2 eigene kurze Zeilen (lines)");
+  const timLines = s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "tim").length;
+  if (timLines > 2) q.push(`höchstens 2 tim-Zeilen (du sprichst laut), sind ${timLines}; sonst erzählt der narrator in der Du-Form`);
   const words = [s.hook, ...s.scenes.map((sc) => sc.narration), s.outro].join(" ").split(/\s+/).length;
   if (words < 90 || words > 160) q.push(`100–150 gesprochene Wörter (sind ${words})`);
   return q;
