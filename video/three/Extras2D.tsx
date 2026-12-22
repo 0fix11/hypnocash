@@ -196,6 +196,22 @@ const svgOf = (kind: ExtraKind, l: ExtraLook) => {
 };
 
 const CACHE = new Map<string, THREE.Texture>();
+const LOADING = new Map<string, Promise<THREE.Texture>>();
+/** Jede Figur (Aussehen + Haltung) nur einmal zeichnen, auch wenn viele gleichzeitig darauf warten */
+const load = (svg: string) => {
+  if (!LOADING.has(svg)) LOADING.set(svg, new Promise<THREE.Texture>((ok, bad) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      c.getContext("2d")!.drawImage(img, 0, 0);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1;
+      CACHE.set(svg, t); ok(t);
+    };
+    img.onerror = bad;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }));
+  return LOADING.get(svg)!;
+};
 
 /** Statist als Bildkarte. h = Höhe in Metern (Figur ≈ 1,3 m, liegend ≈ 0,75 m). */
 export const Extra: React.FC<{ p: V3; kind: ExtraKind; l: ExtraLook; h?: number; f: number; i: number }> = ({ p, kind, l, h, f, i }) => {
@@ -210,15 +226,7 @@ export const Extra: React.FC<{ p: V3; kind: ExtraKind; l: ExtraLook; h?: number;
   useLayoutEffect(() => {
     if (CACHE.has(svg)) { setTex(CACHE.get(svg)!); return; }
     const handle = delayRender("Statist zeichnen");
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
-      c.getContext("2d")!.drawImage(img, 0, 0);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-      CACHE.set(svg, t); pending.current = handle; setTex(t);
-    };
-    img.onerror = () => { console.error("Statist konnte nicht gezeichnet werden"); continueRender(handle); };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    load(svg).then((t) => { pending.current = handle; setTex(t); }, () => { console.error("Statist konnte nicht gezeichnet werden"); continueRender(handle); });
   }, [svg, delayRender, continueRender]);
   // erst weitermachen, wenn die Karte mit Textur einmal gezeichnet ist (sonst fehlt sie im Bild)
   useEffect(() => { if (tex && pending.current !== null) { advance(performance.now()); continueRender(pending.current); pending.current = null; } }, [tex, advance, continueRender]);
@@ -233,7 +241,7 @@ export const Extra: React.FC<{ p: V3; kind: ExtraKind; l: ExtraLook; h?: number;
       </mesh>
       {tex && (
         <sprite position={[0, H / 2 + bob, 0]} scale={[W, H * breathe, 1]}>
-          <spriteMaterial map={tex} transparent alphaTest={0.2} />
+          <spriteMaterial map={tex} alphaTest={0.5} /> {/* ohne transparent: Mischen kostet mit Software-GL (GitHub) ~0,8 s pro Bild */}
         </sprite>
       )}
     </group>
