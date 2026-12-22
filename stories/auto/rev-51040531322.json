@@ -1,0 +1,1679 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Elf",
+  "year": 2003,
+  "hook": "Will Ferrell's epic burp wasn't his.",
+  "scenes": [
+    {
+      "narration": "New York, 2002. You are Will Ferrell. Yellow tights. Green tunic. It is freezing. A bottle.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "NYC STREET WINTER · 2002",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "2 LITERS",
+        "label": "SODA CHUGGED",
+        "source": "DVD commentary"
+      },
+      "key": "freezing",
+      "shots": [
+        {
+          "cue": "New",
+          "kind": "establish",
+          "angle": "high",
+          "on": "",
+          "act": "idle"
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "tights",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "act": "idle"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "freezing"
+        },
+        {
+          "sfx": "traffic",
+          "cue": "New"
+        }
+      ],
+      "caption": "NYC 2002",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "soda_bottle",
+          "label": "Coke",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "bottle"
+        }
+      ]
+    },
+    {
+      "narration": "Act natural. They are real. Hidden cameras. Jon watches. You nod. The bottle feels heavy.",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "NYC STREET WINTER · 2002",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "0",
+        "label": "HIRED EXTRAS",
+        "source": "DVD commentary"
+      },
+      "key": "hidden",
+      "shots": [
+        {
+          "cue": "Jon",
+          "kind": "medium",
+          "angle": "side",
+          "on": "bruno",
+          "act": "talk"
+        },
+        {
+          "cue": "cameras",
+          "kind": "close",
+          "angle": "eye",
+          "on": "prop0",
+          "act": "idle"
+        },
+        {
+          "cue": "Real",
+          "kind": "wide",
+          "angle": "reverse",
+          "on": "",
+          "act": "idle"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "cameras"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Act natural. They are real."
+        },
+        {
+          "who": "narrator",
+          "text": "Hidden cameras."
+        },
+        {
+          "who": "narrator",
+          "text": "Jon watches."
+        },
+        {
+          "who": "narrator",
+          "text": "You nod. The bottle feels heavy."
+        }
+      ],
+      "caption": "HIDDEN CAMERAS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Hidden cam",
+          "action": "appear",
+          "place": "ground",
+          "holder": "",
+          "cue": "cameras"
+        }
+      ]
+    },
+    {
+      "narration": "Two liters. Go. You tilt the bottle. Glug. Glug. Glug. Legendary.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "NYC STREET WINTER · 2002",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "TAKE 1",
+        "label": "BURP ATTEMPT",
+        "source": "DVD commentary"
+      },
+      "key": "legendary",
+      "shots": [
+        {
+          "cue": "Two",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "tilt",
+          "kind": "close",
+          "angle": "low",
+          "on": "prop0",
+          "act": "idle"
+        },
+        {
+          "cue": "Glug",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Two liters. Go."
+        },
+        {
+          "who": "narrator",
+          "text": "You tilt the bottle. Glug. Glug. Glug. Legendary."
+        }
+      ],
+      "caption": "2 LITERS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "soda_bottle",
+          "label": "Coke",
+          "action": "chugs",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "tilt"
+        }
+      ]
+    },
+    {
+      "narration": "Again. Bigger. You groan. The crew laughs. Rebels.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "NYC STREET WINTER · 2002",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "TAKE 3",
+        "label": "BURP ATTEMPT",
+        "source": "DVD commentary"
+      },
+      "key": "rebels",
+      "shots": [
+        {
+          "cue": "Again",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "act": "sick"
+        },
+        {
+          "cue": "groan",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "sick"
+        },
+        {
+          "cue": "crew",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "sick"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "burp",
+          "cue": "groan"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Again. Bigger."
+        },
+        {
+          "who": "narrator",
+          "text": "You groan. The crew laughs. Rebels."
+        }
+      ],
+      "caption": "TAKE THREE",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "soda_bottle",
+          "label": "Coke",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Again"
+        }
+      ]
+    },
+    {
+      "narration": "Favreau nods. Rule. We keep the real faces. The burp can wait. The people cannot. Practical.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "NYC STREET WINTER · 2002",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "REAL ONLY",
+        "label": "REACTION RULE",
+        "source": "DVD commentary"
+      },
+      "key": "practical",
+      "shots": [
+        {
+          "cue": "Favreau",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "talk"
+        },
+        {
+          "cue": "Rule",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "faces",
+          "kind": "wide",
+          "angle": "reverse",
+          "on": "",
+          "act": "idle"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Favreau nods."
+        },
+        {
+          "who": "narrator",
+          "text": "Rule."
+        },
+        {
+          "who": "bruno",
+          "text": "We keep the real faces."
+        },
+        {
+          "who": "narrator",
+          "text": "The burp can wait. The people cannot. Practical."
+        }
+      ],
+      "caption": "REAL REACTIONS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Who is that? Cameras catch every flinch. Stare.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "GIMBELS · DAY",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "winter",
+          "n": 3
+        },
+        {
+          "kind": "amazed",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "100+",
+        "label": "REAL NEW YORKERS",
+        "source": "DVD commentary"
+      },
+      "key": "stare",
+      "shots": [
+        {
+          "cue": "Who",
+          "kind": "establish",
+          "angle": "high",
+          "on": "",
+          "act": "idle"
+        },
+        {
+          "cue": "Cameras",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "flinch",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "shocked"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Cameras"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Who is that?"
+        },
+        {
+          "who": "narrator",
+          "text": "Cameras catch every flinch. Stare."
+        }
+      ],
+      "caption": "REAL FACES",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Passerby",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Maurice enters. We need twelve seconds. Consider it done. That's not me. Legend made.",
+      "beat": "turn",
+      "delivery": "whisper",
+      "where": "STUDIO · 2003",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "VOICE ACTOR",
+        "source": "DVD commentary"
+      },
+      "key": "legend",
+      "shots": [
+        {
+          "cue": "Maurice",
+          "kind": "establish",
+          "angle": "high",
+          "on": "",
+          "act": "idle"
+        },
+        {
+          "cue": "seconds",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "talk"
+        },
+        {
+          "cue": "Maurice",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip",
+          "act": "idle"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Maurice enters."
+        },
+        {
+          "who": "bruno",
+          "text": "We need twelve seconds."
+        },
+        {
+          "who": "pip",
+          "text": "Consider it done."
+        },
+        {
+          "who": "tim",
+          "text": "That's not me."
+        },
+        {
+          "who": "narrator",
+          "text": "Legend made."
+        }
+      ],
+      "caption": "DUBBED",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Maurice LaMarche",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "microphone",
+          "label": "Studio mic",
+          "action": "appear",
+          "place": "ground",
+          "holder": "",
+          "cue": "Maurice"
+        }
+      ]
+    },
+    {
+      "narration": "Maurice inhales. BURRRRRRRRP. The crew applauds. You watch, amazed. thunder.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "STUDIO · 2003",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "12 SEC",
+        "label": "FINAL BURP",
+        "source": "DVD commentary"
+      },
+      "key": "thunder",
+      "shots": [
+        {
+          "cue": "Maurice",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "inhales",
+          "kind": "close",
+          "angle": "side",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "thunder",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "prop0",
+          "act": "idle"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "burp",
+          "cue": "thunder"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "applauds"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Maurice inhales."
+        },
+        {
+          "who": "pip",
+          "text": "BURRRRRRRRP."
+        },
+        {
+          "who": "narrator",
+          "text": "The crew applauds. You watch, amazed. thunder."
+        }
+      ],
+      "caption": "12 SECONDS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Maurice LaMarche",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Jon Favreau",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "microphone",
+          "label": "Studio mic",
+          "action": "vibrate",
+          "place": "ground",
+          "holder": "",
+          "cue": "applauds"
+        }
+      ]
+    },
+    {
+      "narration": "Best burp ever. You smile. The legend belongs to Maurice. Genuine.",
+      "beat": "twist",
+      "delivery": "low",
+      "where": "STUDIO · 2003",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "$220M",
+        "label": "WORLDWIDE GROSS",
+        "source": "Box Office Mojo"
+      },
+      "key": "genuine",
+      "shots": [
+        {
+          "cue": "Best",
+          "kind": "establish",
+          "angle": "high",
+          "on": "",
+          "act": "idle"
+        },
+        {
+          "cue": "burp",
+          "kind": "insert",
+          "angle": "eye",
+          "on": "prop0",
+          "act": "idle"
+        },
+        {
+          "cue": "smile",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "smile"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Best burp ever."
+        },
+        {
+          "who": "narrator",
+          "text": "You smile. The legend belongs to Maurice. Genuine."
+        }
+      ],
+      "caption": "NOT YOU",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Audience",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Will Ferrell",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "Movie screen",
+          "action": "switch_on",
+          "place": "ground",
+          "holder": "",
+          "cue": "Best"
+        }
+      ]
+    }
+  ],
+  "outro": "The burp echoes. The crowd was real.",
+  "sources": [
+    "DVD commentary: Elf (2003), Jon Favreau and Will Ferrell",
+    "The Hollywood Reporter: \"Elf at 20: Jon Favreau Reveals Will Ferrell's Burp Was Dubbed by Maurice LaMarche\" (2023)"
+  ],
+  "youtube": {
+    "title": "Elf: Will Ferrell's 12-Second Burp Was Dubbed & NYC Reactions Were Real #shorts",
+    "description": "Will Ferrell chugged two liters of soda for Elf's famous burp scene, but the 12-second masterpiece was actually performed by voice actor Maurice LaMarche. Meanwhile, Jon Favreau used hidden cameras to capture real New Yorkers' genuine reactions to a man in an elf suit. The result: a holiday classic built on practical chaos. Characters are cartoon dramatizations.",
+    "tags": [
+      "Elf",
+      "Will Ferrell",
+      "Jon Favreau",
+      "Maurice LaMarche",
+      "behind the scenes",
+      "movie facts",
+      "Christmas movies",
+      "voice acting"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.262,
+      "words": [
+        {
+          "word": "Will",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Ferrell's",
+          "start": 0.6,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "epic",
+          "start": 1.08,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "burp",
+          "start": 1.28,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "wasn't",
+          "start": 1.66,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "his.",
+          "start": 2.3,
+          "end": 2.52,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 11.123,
+      "words": [
+        {
+          "word": "New",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "York,",
+          "start": 0.2,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "2000",
+          "start": 0.86,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 1.54,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "2.",
+          "start": 2.04,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.257,
+          "end": 3.537,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.537,
+          "end": 3.997,
+          "who": "narrator"
+        },
+        {
+          "word": "Will",
+          "start": 3.997,
+          "end": 4.317,
+          "who": "narrator"
+        },
+        {
+          "word": "Farrell.",
+          "start": 4.317,
+          "end": 4.957,
+          "who": "narrator"
+        },
+        {
+          "word": "Yellow",
+          "start": 5.718,
+          "end": 5.938,
+          "who": "narrator"
+        },
+        {
+          "word": "Tights.",
+          "start": 5.938,
+          "end": 6.398,
+          "who": "narrator"
+        },
+        {
+          "word": "Green",
+          "start": 6.938,
+          "end": 7.178,
+          "who": "narrator"
+        },
+        {
+          "word": "Tunic.",
+          "start": 7.178,
+          "end": 7.738,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 8.466,
+          "end": 8.546,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 8.546,
+          "end": 8.706,
+          "who": "narrator"
+        },
+        {
+          "word": "freezing.",
+          "start": 8.706,
+          "end": 9.066,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 9.913,
+          "end": 10.053,
+          "who": "narrator"
+        },
+        {
+          "word": "bottle.",
+          "start": 10.053,
+          "end": 10.333,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 10.964,
+      "words": [
+        {
+          "word": "natural,",
+          "start": 0.06,
+          "end": 0.54,
+          "who": "bruno"
+        },
+        {
+          "word": "they",
+          "start": 1.02,
+          "end": 1.14,
+          "who": "bruno"
+        },
+        {
+          "word": "are",
+          "start": 1.14,
+          "end": 1.3,
+          "who": "bruno"
+        },
+        {
+          "word": "real.",
+          "start": 1.3,
+          "end": 1.6,
+          "who": "bruno"
+        },
+        {
+          "word": "hidden",
+          "start": 2.951,
+          "end": 3.131,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras.",
+          "start": 3.131,
+          "end": 3.651,
+          "who": "narrator"
+        },
+        {
+          "word": "phone",
+          "start": 5.339,
+          "end": 5.619,
+          "who": "narrator"
+        },
+        {
+          "word": "watches.",
+          "start": 5.619,
+          "end": 6.059,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 7.722,
+          "end": 7.882,
+          "who": "narrator"
+        },
+        {
+          "word": "nod.",
+          "start": 7.882,
+          "end": 8.162,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 8.742,
+          "end": 8.982,
+          "who": "narrator"
+        },
+        {
+          "word": "bottle",
+          "start": 8.982,
+          "end": 9.222,
+          "who": "narrator"
+        },
+        {
+          "word": "feels",
+          "start": 9.222,
+          "end": 9.562,
+          "who": "narrator"
+        },
+        {
+          "word": "heavy.",
+          "start": 9.562,
+          "end": 9.902,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 8.245,
+      "words": [
+        {
+          "word": "Two",
+          "start": 0,
+          "end": 0.28,
+          "who": "pip"
+        },
+        {
+          "word": "leaders,",
+          "start": 0.28,
+          "end": 0.78,
+          "who": "pip"
+        },
+        {
+          "word": "go!",
+          "start": 1.3,
+          "end": 1.54,
+          "who": "pip"
+        },
+        {
+          "word": "You",
+          "start": 2.587,
+          "end": 2.747,
+          "who": "narrator"
+        },
+        {
+          "word": "tilt",
+          "start": 2.747,
+          "end": 2.927,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.927,
+          "end": 3.107,
+          "who": "narrator"
+        },
+        {
+          "word": "bottle.",
+          "start": 3.107,
+          "end": 3.387,
+          "who": "narrator"
+        },
+        {
+          "word": "Glug.",
+          "start": 4.214,
+          "end": 4.674,
+          "who": "narrator"
+        },
+        {
+          "word": "Glug.",
+          "start": 4.994,
+          "end": 5.634,
+          "who": "narrator"
+        },
+        {
+          "word": "Glug.",
+          "start": 6.034,
+          "end": 6.514,
+          "who": "narrator"
+        },
+        {
+          "word": "Legendary.",
+          "start": 6.794,
+          "end": 7.534,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.522,
+      "words": [
+        {
+          "word": "Again,",
+          "start": 0,
+          "end": 0.38,
+          "who": "pip"
+        },
+        {
+          "word": "bigger.",
+          "start": 0.98,
+          "end": 1.24,
+          "who": "pip"
+        },
+        {
+          "word": "You",
+          "start": 2.695,
+          "end": 2.835,
+          "who": "narrator"
+        },
+        {
+          "word": "grown",
+          "start": 2.835,
+          "end": 3.135,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.135,
+          "end": 3.775,
+          "who": "narrator"
+        },
+        {
+          "word": "crew",
+          "start": 3.775,
+          "end": 4.015,
+          "who": "narrator"
+        },
+        {
+          "word": "laughs.",
+          "start": 4.015,
+          "end": 4.355,
+          "who": "narrator"
+        },
+        {
+          "word": "Rebels.",
+          "start": 5.075,
+          "end": 5.355,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 13.092,
+      "words": [
+        {
+          "word": "Favreaux",
+          "start": 0.42,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "nods.",
+          "start": 1.08,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "one,",
+          "start": 3.023,
+          "end": 3.243,
+          "who": "narrator"
+        },
+        {
+          "word": "Black.",
+          "start": 3.283,
+          "end": 3.483,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 4.639,
+          "end": 4.799,
+          "who": "bruno"
+        },
+        {
+          "word": "keep",
+          "start": 4.799,
+          "end": 5.159,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 5.159,
+          "end": 5.419,
+          "who": "bruno"
+        },
+        {
+          "word": "real",
+          "start": 5.419,
+          "end": 5.699,
+          "who": "bruno"
+        },
+        {
+          "word": "faces.",
+          "start": 5.699,
+          "end": 6.239,
+          "who": "bruno"
+        },
+        {
+          "word": "The",
+          "start": 7.668,
+          "end": 7.768,
+          "who": "narrator"
+        },
+        {
+          "word": "burp",
+          "start": 7.768,
+          "end": 8.068,
+          "who": "narrator"
+        },
+        {
+          "word": "can",
+          "start": 8.068,
+          "end": 8.188,
+          "who": "narrator"
+        },
+        {
+          "word": "wait.",
+          "start": 8.188,
+          "end": 8.428,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 9.971,
+          "end": 10.111,
+          "who": "narrator"
+        },
+        {
+          "word": "people",
+          "start": 10.111,
+          "end": 10.351,
+          "who": "narrator"
+        },
+        {
+          "word": "cannot.",
+          "start": 10.351,
+          "end": 10.711,
+          "who": "narrator"
+        },
+        {
+          "word": "Practical.",
+          "start": 11.491,
+          "end": 12.031,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.099,
+      "words": [
+        {
+          "word": "Who",
+          "start": 0,
+          "end": 0.74,
+          "who": "pip"
+        },
+        {
+          "word": "is",
+          "start": 0.74,
+          "end": 1.16,
+          "who": "pip"
+        },
+        {
+          "word": "that?",
+          "start": 1.16,
+          "end": 1.36,
+          "who": "pip"
+        },
+        {
+          "word": "Cameras",
+          "start": 2.01,
+          "end": 2.41,
+          "who": "narrator"
+        },
+        {
+          "word": "catch",
+          "start": 2.41,
+          "end": 2.61,
+          "who": "narrator"
+        },
+        {
+          "word": "every",
+          "start": 2.61,
+          "end": 2.93,
+          "who": "narrator"
+        },
+        {
+          "word": "flinch.",
+          "start": 2.93,
+          "end": 3.43,
+          "who": "narrator"
+        },
+        {
+          "word": "Stair.",
+          "start": 3.79,
+          "end": 4.29,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 11.335,
+      "words": [
+        {
+          "word": "Maurice",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "enters.",
+          "start": 0.76,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 2.54,
+          "end": 2.7,
+          "who": "bruno"
+        },
+        {
+          "word": "need",
+          "start": 2.7,
+          "end": 2.9,
+          "who": "bruno"
+        },
+        {
+          "word": "12",
+          "start": 2.9,
+          "end": 3.24,
+          "who": "bruno"
+        },
+        {
+          "word": "seconds.",
+          "start": 3.24,
+          "end": 3.82,
+          "who": "bruno"
+        },
+        {
+          "word": "Consider",
+          "start": 4.643,
+          "end": 5.263,
+          "who": "pip"
+        },
+        {
+          "word": "it",
+          "start": 5.263,
+          "end": 5.523,
+          "who": "pip"
+        },
+        {
+          "word": "done.",
+          "start": 5.523,
+          "end": 5.923,
+          "who": "pip"
+        },
+        {
+          "word": "that's",
+          "start": 6.978,
+          "end": 7.558,
+          "who": "tim"
+        },
+        {
+          "word": "not",
+          "start": 7.558,
+          "end": 7.698,
+          "who": "tim"
+        },
+        {
+          "word": "me.",
+          "start": 7.698,
+          "end": 7.958,
+          "who": "tim"
+        },
+        {
+          "word": "Legend",
+          "start": 9.233,
+          "end": 9.633,
+          "who": "narrator"
+        },
+        {
+          "word": "made.",
+          "start": 9.633,
+          "end": 10.053,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 10.966,
+      "words": [
+        {
+          "word": "Maurice",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "E.",
+          "start": 0.3,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Inhales.",
+          "start": 0.76,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Burrer",
+          "start": 1.975,
+          "end": 2.775,
+          "who": "pip"
+        },
+        {
+          "word": "Fair",
+          "start": 2.775,
+          "end": 3.435,
+          "who": "pip"
+        },
+        {
+          "word": "P",
+          "start": 3.435,
+          "end": 4.675,
+          "who": "pip"
+        },
+        {
+          "word": "The",
+          "start": 5.912,
+          "end": 6.032,
+          "who": "narrator"
+        },
+        {
+          "word": "crew",
+          "start": 6.032,
+          "end": 6.312,
+          "who": "narrator"
+        },
+        {
+          "word": "applause.",
+          "start": 6.312,
+          "end": 6.692,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 7.713,
+          "end": 7.973,
+          "who": "narrator"
+        },
+        {
+          "word": "watch",
+          "start": 7.973,
+          "end": 8.453,
+          "who": "narrator"
+        },
+        {
+          "word": "Amazed",
+          "start": 8.453,
+          "end": 9.393,
+          "who": "narrator"
+        },
+        {
+          "word": "Thunder.",
+          "start": 9.393,
+          "end": 10.173,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 7.708,
+      "words": [
+        {
+          "word": "Best",
+          "start": 0,
+          "end": 0.52,
+          "who": "pip"
+        },
+        {
+          "word": "burp",
+          "start": 0.52,
+          "end": 1.18,
+          "who": "pip"
+        },
+        {
+          "word": "ever!",
+          "start": 1.18,
+          "end": 1.76,
+          "who": "pip"
+        },
+        {
+          "word": "You",
+          "start": 3.149,
+          "end": 3.269,
+          "who": "narrator"
+        },
+        {
+          "word": "smile.",
+          "start": 3.269,
+          "end": 3.589,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 4.069,
+          "end": 4.389,
+          "who": "narrator"
+        },
+        {
+          "word": "legend",
+          "start": 4.389,
+          "end": 4.669,
+          "who": "narrator"
+        },
+        {
+          "word": "belongs",
+          "start": 4.669,
+          "end": 4.969,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 4.969,
+          "end": 5.269,
+          "who": "narrator"
+        },
+        {
+          "word": "Maurice.",
+          "start": 5.269,
+          "end": 5.509,
+          "who": "narrator"
+        },
+        {
+          "word": "Genuine.",
+          "start": 6.249,
+          "end": 6.629,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.445,
+      "words": [
+        {
+          "word": "the",
+          "start": 0.48,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "burp",
+          "start": 0.58,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "echoes.",
+          "start": 0.82,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.85,
+          "end": 1.99,
+          "who": "narrator"
+        },
+        {
+          "word": "crowd",
+          "start": 1.99,
+          "end": 2.23,
+          "who": "narrator"
+        },
+        {
+          "word": "was",
+          "start": 2.23,
+          "end": 2.47,
+          "who": "narrator"
+        },
+        {
+          "word": "real.",
+          "start": 2.47,
+          "end": 2.73,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
