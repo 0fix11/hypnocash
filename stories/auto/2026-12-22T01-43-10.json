@@ -1,0 +1,797 @@
+{
+  "lang": "en",
+  "movie": "Avengers: Endgame",
+  "year": 2019,
+  "hook": "Tom Holland filmed Endgame blind with only partial script.",
+  "scenes": [
+    {
+      "narration": "Day one. The Russo brothers hand out scripts. Fake ones.",
+      "caption": "FAKE SCRIPTS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Joe Russo",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Anthony Russo",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Fake Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "hand"
+        }
+      ]
+    },
+    {
+      "narration": "Most actors get partial pages. Tom Holland gets... almost nothing.",
+      "caption": "HOLLAND: BLIND",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "AD",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Partial Pages",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "pages"
+        },
+        {
+          "kind": "question",
+          "label": "Confusion",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "nothing"
+        }
+      ]
+    },
+    {
+      "narration": "He stands in a motion-capture suit. Punches air. No clue who the villain is.",
+      "caption": "PUNCHING AIR",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "VFX Supervisor",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Stunt Coordinator",
+          "hat": "cowboy",
+          "outfit": "default",
+          "glasses": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Mo-Cam",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "motion-capture"
+        }
+      ]
+    },
+    {
+      "narration": "Robert Downey Jr. reads the real ending alone. The snap. The line. Sealed.",
+      "caption": "RDJ ONLY ONE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Security",
+          "hat": "police",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Producer",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Real Ending",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "reads"
+        }
+      ]
+    },
+    {
+      "narration": "Premiere night. Holland sees the movie for the first time... with the audience.?!",
+      "caption": "FIRST VIEWING",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Fan",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Fan",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "popcorn",
+          "label": "Popcorn",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "premiere"
+        }
+      ]
+    },
+    {
+      "narration": "Almost no major leaks. The fake scripts worked. Spider-Man saved the secret.",
+      "caption": "NO LEAKS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Joe Russo",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Anthony Russo",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "Approved",
+          "action": "stamp",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "worked"
+        }
+      ]
+    }
+  ],
+  "outro": "Next time Spidey swings, remember he fought blind:",
+  "sources": [
+    "The Art of Avengers: Endgame by Eleni Roussos, Marvel 2019",
+    "Avengers: Endgame commentary track, Disney+ 2019",
+    "Tom Holland interview, Ace Comic Con Seattle 2019"
+  ],
+  "youtube": {
+    "title": "Avengers Endgame: Tom Holland Filmed Blind — No Script #shorts",
+    "description": "To prevent leaks, the Russo brothers gave most actors fake or partial scripts. Tom Holland barely knew the plot — he punched air on a motion-capture stage without knowing who he was fighting. Robert Downey Jr. was the only one who read the real ending alone. The secrecy held: zero major leaks before premiere. Would Endgame have worked if Holland knew the whole story? Characters are cartoon dramatizations.",
+    "tags": [
+      "Avengers Endgame",
+      "Tom Holland",
+      "Russo Brothers",
+      "Robert Downey Jr",
+      "Marvel",
+      "Behind the Scenes",
+      "Movie Facts",
+      "No Spoilers"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.507,
+      "words": [
+        {
+          "word": "Tom",
+          "start": 0.42,
+          "end": 0.64
+        },
+        {
+          "word": "Holland",
+          "start": 0.64,
+          "end": 0.96
+        },
+        {
+          "word": "filmed",
+          "start": 0.96,
+          "end": 1.32
+        },
+        {
+          "word": "Endgame",
+          "start": 1.32,
+          "end": 1.76
+        },
+        {
+          "word": "Blind",
+          "start": 1.76,
+          "end": 2.12
+        },
+        {
+          "word": "with",
+          "start": 2.12,
+          "end": 2.68
+        },
+        {
+          "word": "only",
+          "start": 2.68,
+          "end": 3.02
+        },
+        {
+          "word": "partial",
+          "start": 3.02,
+          "end": 3.42
+        },
+        {
+          "word": "script.",
+          "start": 3.42,
+          "end": 3.82
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.206,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "the",
+          "start": 2.772,
+          "end": 2.872
+        },
+        {
+          "word": "Russo",
+          "start": 2.872,
+          "end": 3.212
+        },
+        {
+          "word": "Brothers",
+          "start": 3.212,
+          "end": 3.492
+        },
+        {
+          "word": "hand",
+          "start": 3.492,
+          "end": 3.812
+        },
+        {
+          "word": "out",
+          "start": 3.812,
+          "end": 4.032
+        },
+        {
+          "word": "scripts.",
+          "start": 4.032,
+          "end": 4.352
+        },
+        {
+          "word": "Fake",
+          "start": 4.972,
+          "end": 5.212
+        },
+        {
+          "word": "ones.",
+          "start": 5.212,
+          "end": 5.452
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.635,
+      "words": [
+        {
+          "word": "Most",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": "actors",
+          "start": 0.6,
+          "end": 0.92
+        },
+        {
+          "word": "get",
+          "start": 0.92,
+          "end": 1.12
+        },
+        {
+          "word": "partial",
+          "start": 1.12,
+          "end": 1.4
+        },
+        {
+          "word": "pages.",
+          "start": 1.4,
+          "end": 1.78
+        },
+        {
+          "word": "Tom",
+          "start": 2.34,
+          "end": 2.52
+        },
+        {
+          "word": "Holland",
+          "start": 2.52,
+          "end": 2.76
+        },
+        {
+          "word": "gets",
+          "start": 2.76,
+          "end": 2.98
+        },
+        {
+          "word": "almost",
+          "start": 2.98,
+          "end": 3.56
+        },
+        {
+          "word": "nothing.",
+          "start": 3.56,
+          "end": 3.96
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.148,
+      "words": [
+        {
+          "word": "He",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "stands",
+          "start": 0.52,
+          "end": 0.84
+        },
+        {
+          "word": "in",
+          "start": 0.84,
+          "end": 1.02
+        },
+        {
+          "word": "a",
+          "start": 1.02,
+          "end": 1.12
+        },
+        {
+          "word": "motion",
+          "start": 1.12,
+          "end": 1.38
+        },
+        {
+          "word": "capture",
+          "start": 1.38,
+          "end": 1.7
+        },
+        {
+          "word": "suit,",
+          "start": 1.7,
+          "end": 2.08
+        },
+        {
+          "word": "punches",
+          "start": 2.78,
+          "end": 3
+        },
+        {
+          "word": "air.",
+          "start": 3,
+          "end": 3.4
+        },
+        {
+          "word": "No",
+          "start": 4.155,
+          "end": 4.335
+        },
+        {
+          "word": "clue",
+          "start": 4.335,
+          "end": 4.655
+        },
+        {
+          "word": "who",
+          "start": 4.655,
+          "end": 4.835
+        },
+        {
+          "word": "the",
+          "start": 4.835,
+          "end": 4.955
+        },
+        {
+          "word": "villain",
+          "start": 4.955,
+          "end": 5.155
+        },
+        {
+          "word": "is.",
+          "start": 5.155,
+          "end": 5.455
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.456,
+      "words": [
+        {
+          "word": "Robert",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "Downey",
+          "start": 0.7,
+          "end": 1.1
+        },
+        {
+          "word": "Jr.",
+          "start": 1.1,
+          "end": 1.34
+        },
+        {
+          "word": "reads",
+          "start": 1.68,
+          "end": 1.68
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.9
+        },
+        {
+          "word": "real",
+          "start": 1.9,
+          "end": 2.14
+        },
+        {
+          "word": "ending",
+          "start": 2.14,
+          "end": 2.42
+        },
+        {
+          "word": "alone.",
+          "start": 2.42,
+          "end": 2.8
+        },
+        {
+          "word": "The",
+          "start": 3.34,
+          "end": 3.58
+        },
+        {
+          "word": "snap.",
+          "start": 3.58,
+          "end": 3.86
+        },
+        {
+          "word": "The",
+          "start": 4.5,
+          "end": 4.6
+        },
+        {
+          "word": "line.",
+          "start": 4.6,
+          "end": 4.92
+        },
+        {
+          "word": "Sealed.",
+          "start": 5.42,
+          "end": 5.78
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.71,
+      "words": [
+        {
+          "word": "Lu,",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "word": "premiere",
+          "start": 1.04,
+          "end": 1.5
+        },
+        {
+          "word": "night.",
+          "start": 1.5,
+          "end": 1.84
+        },
+        {
+          "word": "Holland",
+          "start": 2.558,
+          "end": 2.818
+        },
+        {
+          "word": "sees",
+          "start": 2.818,
+          "end": 3.098
+        },
+        {
+          "word": "the",
+          "start": 3.098,
+          "end": 3.318
+        },
+        {
+          "word": "movie",
+          "start": 3.318,
+          "end": 3.538
+        },
+        {
+          "word": "for",
+          "start": 3.538,
+          "end": 3.698
+        },
+        {
+          "word": "the",
+          "start": 3.698,
+          "end": 3.818
+        },
+        {
+          "word": "first",
+          "start": 3.818,
+          "end": 4.018
+        },
+        {
+          "word": "time,",
+          "start": 4.018,
+          "end": 4.418
+        },
+        {
+          "word": "with",
+          "start": 4.758,
+          "end": 4.918
+        },
+        {
+          "word": "the",
+          "start": 4.918,
+          "end": 5.098
+        },
+        {
+          "word": "audience?",
+          "start": 5.098,
+          "end": 5.538
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 6.164,
+      "words": [
+        {
+          "word": "Almost",
+          "start": 0.42,
+          "end": 0.72
+        },
+        {
+          "word": "no",
+          "start": 0.72,
+          "end": 1
+        },
+        {
+          "word": "major",
+          "start": 1,
+          "end": 1.3
+        },
+        {
+          "word": "leaks.",
+          "start": 1.3,
+          "end": 1.56
+        },
+        {
+          "word": "The",
+          "start": 2.282,
+          "end": 2.402
+        },
+        {
+          "word": "fake",
+          "start": 2.402,
+          "end": 2.602
+        },
+        {
+          "word": "scripts",
+          "start": 2.602,
+          "end": 3.042
+        },
+        {
+          "word": "worked.",
+          "start": 3.042,
+          "end": 3.482
+        },
+        {
+          "word": "Spider",
+          "start": 4.216,
+          "end": 4.496
+        },
+        {
+          "word": "-Man",
+          "start": 4.496,
+          "end": 4.676
+        },
+        {
+          "word": "saved",
+          "start": 4.676,
+          "end": 5.016
+        },
+        {
+          "word": "the",
+          "start": 5.016,
+          "end": 5.196
+        },
+        {
+          "word": "secret.",
+          "start": 5.196,
+          "end": 5.436
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.479,
+      "words": [
+        {
+          "word": "Next",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "time,",
+          "start": 0.7,
+          "end": 0.98
+        },
+        {
+          "word": "Spidey",
+          "start": 1.08,
+          "end": 1.5
+        },
+        {
+          "word": "Swings,",
+          "start": 1.5,
+          "end": 1.86
+        },
+        {
+          "word": "remember",
+          "start": 2.36,
+          "end": 2.7
+        },
+        {
+          "word": "he",
+          "start": 2.7,
+          "end": 3.04
+        },
+        {
+          "word": "fought",
+          "start": 3.04,
+          "end": 3.34
+        },
+        {
+          "word": "blind?",
+          "start": 3.34,
+          "end": 3.72
+        }
+      ]
+    }
+  ]
+}

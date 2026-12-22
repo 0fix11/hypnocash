@@ -12,7 +12,9 @@
 - Ensure theatricalatrical release performance is accurately represented compared to its long-term legacy.
 - Verify the specific physical and mental techniques used by actors to cope with discomfort during filming.
 - Verify the exact author and title when citing film companion books.
-- Verify that 'live' filming of a crowd scene is not actually the use of stock footage.
-- Ensure sources are specific, single works like books or documentaries rather than general archives.
-- Verify box office rankings and total earnings totals against official sources like Box Office Mojo.
-- Avoid using superlatives like 'beat' or 'outperforming' when comparing movie earnings totals unless the total is over the same period.
+- Always provide a real, specific published book, article, or documentary with author and year as a source instead of generic archival descriptions.
+- Ensure all historical release strategies and behind-the-scenes production facts are cross-referenced with established film history literature.
+- Verify box office totals for a single movie versus the total franchise earnings.
+- Avoid claiming a movie beat a massive blockbuster like Star Wars in total earnings unless it is a a single-weekend same-year release.
+- Avoid absolute claims like 'zero' or 'no' when minor exceptions exist.
+- Distinguish between 'no script' and 'partial script' in secrecy descriptions.
