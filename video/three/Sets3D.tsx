@@ -10,6 +10,7 @@ import { useCurrentFrame, useDelayRender } from "remotion";
 import type { Scene } from "../../pipeline/story-schema";
 import { MORE_SETS } from "./Sets3Db";
 import { SceneExtras } from "./Extras2D";
+import { BACKS, Backside } from "./Backside3D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
 export const Use3D = createContext(false);
@@ -706,10 +707,10 @@ const RAW_SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; s
   office: { C: Office, swing: 0.1, lean: -1.4 },
   ...MORE_SETS, // alle übrigen Orte (Sets3Db.tsx)
 };
-/** Jedes Set zeichnet zusätzlich die Statisten der Szene (scene.extras über ExtrasCtx) */
+/** Jedes Set zeichnet zusätzlich die Statisten der Szene (scene.extras über ExtrasCtx), ältere Sets dazu eine Rückseite (Backside3D) */
 const SETS = Object.fromEntries(Object.entries(RAW_SETS).map(([k, v]) => {
-  const Set = v!.C;
-  const C: React.FC<{ f: number }> = ({ f }) => <><Set f={f} /><SceneExtras f={f} /></>;
+  const Set = v!.C, back = BACKS[k];
+  const C: React.FC<{ f: number }> = ({ f }) => <><Set f={f} />{back && <Backside back={back} f={f} />}<SceneExtras f={f} /></>;
   return [k, { ...v!, C }];
 })) as typeof RAW_SETS;
 export const has3D = (setting: Scene["setting"]) => !!SETS[setting];
