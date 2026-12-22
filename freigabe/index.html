@@ -337,8 +337,8 @@ function phase(it) {
   if (st === "changes") return { busy:"revising", failed:"failed", done:"claude" }[job(it).state];
   return "new";
 }
-const GROUPS = [["new", "Neu für dich"], ["claude", "Braucht Claude"], ["busy", "Läuft auf GitHub"], ["scheduled", "Geplant"]];
-const groupOf = (it) => ({ failed:"new", revising:"busy", uploading:"busy" })[phase(it)] ?? phase(it);
+const GROUPS = [["new", "Neu für dich"], ["claude", "Braucht Claude"], ["busy", "Wird hochgeladen"], ["scheduled", "Geplant"]];
+const groupOf = (it) => ({ failed:"new", revising:"work", uploading:"busy" })[phase(it)] ?? phase(it); // work: steht unter „In Arbeit“, nicht in der Freigabe
 const groups = () => GROUPS.map(([k, label]) => [label, A.S.items.filter((it) => groupOf(it) === k).sort((x, y) => Date.parse(y.created) - Date.parse(x.created))]).filter(([, l]) => l.length);
 const ordered = () => groups().flatMap(([, l]) => l);
 const waiting = () => A.S.items.filter((it) => groupOf(it) === "new");
@@ -377,18 +377,18 @@ function runLine() {
   return "";
 }
 // Videos in Arbeit (Worker: work), nur Anzeige; ein laufender Bau verlinkt auf GitHub
-const WORK = { running:"wird gebaut", paused:"pausiert, KI-Kontingent leer", reserved:"startet gleich" };
+const WORK = { running:"wird gebaut", paused:"pausiert, KI-Kontingent leer", reserved:"startet gleich", revising:"deine Notizen werden umgesetzt" };
 function workItem(w) {
   const info = w.state === "running" ? [w.step && `Schritt „${w.step}“`, w.since && ago(w.since).replace("vor ", "seit ")]
-    : w.state === "paused" ? ["geht nach dem Reset weiter"] : [];
-  const line = [WORK[w.state], `für ${w.date} ${w.time}`, ...info].filter(Boolean).map(esc).join(", ");
-  const tile = `<span class="wtile ${w.state}" aria-hidden="true">${w.state === "running" ? '<span class="dot"></span>' : w.state === "paused" ? ICON.pause : ""}</span>`;
+    : w.state === "revising" ? [ago(w.since).replace("vor ", "seit ")] : w.state === "paused" ? ["geht nach dem Reset weiter"] : [];
+  const line = [WORK[w.state], w.date && `für ${w.date} ${w.time}`, ...info].filter(Boolean).map(esc).join(", ");
+  const tile = `<span class="wtile ${w.state}" aria-hidden="true">${["running", "revising"].includes(w.state) ? '<span class="dot"></span>' : w.state === "paused" ? ICON.pause : ""}</span>`;
   const body = `${tile}<span><b>${esc(w.film ?? "Plan-Eintrag")}</b><small>${line}</small></span>`;
   return w.url ? `<a class="qitem" href="${esc(w.url)}" target="_blank" rel="noopener">${body}</a>` : `<div class="qitem">${body}</div>`;
 }
 function itemLine(it) {
   const ph = phase(it), n = rv(it).notes?.length ?? 0;
-  const st = { failed:"<em>fehlgeschlagen</em>", revising:"wird überarbeitet", uploading:"wird hochgeladen", claude:"wartet auf Claude",
+  const st = { failed:"<em>fehlgeschlagen</em>", uploading:"wird hochgeladen", claude:"wartet auf Claude",
     scheduled:it.youtube?.publishAt ? `online ${when(it.youtube.publishAt)}` : "angehalten" }[ph];
   return [st, it.movie, ph === "new" ? ago(it.created) : "", n && ph === "new" ? `${n} Notiz${n > 1 ? "en" : ""}` : ""].filter(Boolean).join(", ");
 }
@@ -424,7 +424,7 @@ function drawRail(list) {
       qe.append(b);
     }
   }
-  const W = A.S.work ?? [];
+  const W = [...A.S.items.filter((it) => phase(it) === "revising").map((it) => ({ state:"revising", film:it.movie ?? clean(it.title), date:it.date, time:it.time, since:rv(it).statusAt, url:job(it).run?.url })), ...(A.S.work ?? [])];
   if (!list.length && !W.length) qe.append($(`<p class="qempty">Keine Videos zur Freigabe.</p>`));
   if (W.length) qe.append($(`<div class="qhead"><span>In Arbeit</span><span>${W.length}</span></div>`));
   for (const w of W) qe.append($(workItem(w)));
@@ -500,12 +500,11 @@ function banner(it, ph) {
   const j = job(it), link = j.run ? ` <a href="${esc(j.run.url)}" target="_blank" rel="noopener">Auf GitHub ansehen</a>` : "";
   const list = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   if (ph === "failed") return `<div class="banner bad">${rv(it).status === "approving" ? "Der Upload zu YouTube hat nicht geklappt." : "Die Überarbeitung hat nicht geklappt."}${link}</div>`;
-  if (ph === "revising") return `<div class="banner">Gemini setzt deine Notizen um und rendert neu. Das dauert etwa eine Stunde, das neue Video erscheint dann oben.${link}</div>`;
   if (ph === "uploading") return `<div class="banner">Wird zu YouTube hochgeladen, geplant für ${when(rv(it).publishAt)}.${link}</div>`;
   if (ph === "claude") return `<div class="banner">Das geht nicht über die Story, dafür braucht es Claude. Sag im Chat: „Arbeite die Freigabe-Wünsche ab.“${list(it.needsClaude ?? [])}</div>`;
   if (ph === "scheduled") {
     const y = it.youtube, busy = ["scheduling", "stopping"].includes(rv(it).status) && j.state === "busy";
-    return `<div class="banner done">${y.publishAt ? `Hochgeladen, geht ${when(y.publishAt)} online (${until(y.publishAt)}).` : "Angehalten: liegt privat auf YouTube."}
+    return `<div class="banner done">${y.publishAt ? `Hochgeladen, geht ${when(y.publishAt)} online (${until(y.publishAt)}).${it.newer ? " Es gibt schon eine neuere Fassung. Stoppe diese hier, dann kannst du die neue freigeben." : ""}` : "Angehalten: liegt privat auf YouTube."}
       <a href="${esc(y.url)}" target="_blank" rel="noopener">Auf YouTube öffnen</a>${busy ? "<br>Die Änderung läuft gerade auf GitHub." : ""}</div>`;
   }
   if (it.needsClaude?.length) return `<div class="banner">Gemini hat den Rest umgesetzt, das hier braucht noch Claude:${list(it.needsClaude)}</div>`;
@@ -567,7 +566,7 @@ function drawInspector(it) {
 
 function drawActions(it, dateVal) {
   const box = document.querySelector(".actions"), ph = phase(it), notes = rv(it).notes?.length ?? 0, ar = A.armed?.tag === it.tag ? A.armed : null;
-  if (["revising", "uploading"].includes(ph)) { box.innerHTML = ""; return; }
+  if (ph === "uploading") { box.innerHTML = ""; return; }
   if (ar) {
     const text = { approve:`Auf <b>${esc(acct().name)}</b> hochladen und <b>${when(ar.when)}</b> veröffentlichen?`, schedule:`Termin auf <b>${when(ar.when)}</b> ändern?`, stop:"Veröffentlichung stoppen? Das Video bleibt privat auf YouTube." }[ar.action];
     const yes = { approve:"Ja, hochladen", schedule:"Ja, Termin ändern", stop:"Ja, stoppen" }[ar.action];
@@ -597,7 +596,7 @@ function drawActions(it, dateVal) {
     </div>
     <div class="err" role="alert"></div>`;
   box.querySelector("[data-a=approve]").onclick = () => arm(it, "approve");
-  box.querySelector("[data-a=changes]").onclick = () => act(it, "changes", {}, "Überarbeitung gestartet. Das neue Video erscheint hier in etwa einer Stunde.");
+  box.querySelector("[data-a=changes]").onclick = () => act(it, "changes", {}, "Überarbeitung gestartet, das Video steht jetzt unter „In Arbeit“. Die neue Fassung kommt danach hierher.");
   box.querySelector("[data-a=reject]").onclick = () => act(it, "reject", {}, "Video verworfen.", true);
 }
 
@@ -757,7 +756,7 @@ function planPage() {
     if (A.edit === i) return wbox.append(editRow(i));
     const it = A.S.items.find((x) => x.movie && norm(x.movie) === norm(p.film) && phase(x) !== "gone"), g = it && groupOf(it);
     const status = p.done ? `<span class="pill go">online oder geplant</span>` : g === "new" ? `<span class="pill pop">Video wartet auf dich</span>`
-      : g === "busy" ? `<span class="pill">läuft auf GitHub</span>` : g === "scheduled" ? `<span class="pill go">geplant</span>` : `<span class="pill">noch kein Video</span>`;
+      : g === "work" ? `<span class="pill">in Arbeit</span>` : g === "busy" ? `<span class="pill">wird hochgeladen</span>` : g === "scheduled" ? `<span class="pill go">geplant</span>` : `<span class="pill">noch kein Video</span>`;
     const isToday = +d === +today;
     const row = $(`<article class="day ${d < today ? "past" : ""} ${isToday ? "today" : ""}">
       <div class="date"><b>${p.date.slice(0, 2)}</b><span>${isToday ? "heute" : d.toLocaleDateString("de-AT", { weekday:"long" })}</span></div>

@@ -56,8 +56,25 @@ const store = async (env, a) => (await env.DATA.get(`review:${a.id}`, "json")) ?
 function meta(r) {
   let b = {};
   try { b = JSON.parse(r.body); } catch { /* Release ohne Daten */ }
-  return { ...b, tag: r.tag_name, created: r.created_at, video: r.assets.find((x) => x.name === "final.mp4.enc")?.id };
+  return { ...b, tag: r.tag_name, created: r.published_at ?? r.created_at, video: r.assets.find((x) => x.name === "final.mp4.enc")?.id };
 }
+const norm = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+export const filmKey = (m) => m.movie ? `${norm(m.movie)}-${m.year ?? ""}` : m.tag;
+// Pro Film zählt nur eine Version: die auf YouTube geplante oder veröffentlichte, sonst die neueste. Alle anderen gelten als ersetzt.
+// Eine geplante bleibt sichtbar, auch wenn sie schon einen Nachfolger hat (newer): erst stoppen, dann die neue freigeben.
+export function onlyLatest(items) {
+  const best = new Map();
+  for (const m of [...items].sort((x, y) => Date.parse(x.created) - Date.parse(y.created))) {
+    const k = filmKey(m), b = best.get(k);
+    if (!b || m.youtube?.publishAt || !b.youtube?.publishAt) best.set(k, m);
+  }
+  return items.map((m) => {
+    if (m.youtube?.publishAt) return { ...m, replacedBy: null, newer: items.some((x) => !x.youtube && filmKey(x) === filmKey(m) && Date.parse(x.created) > Date.parse(m.created)) };
+    const b = best.get(filmKey(m));
+    return m === b || m.replacedBy ? m : { ...m, replacedBy: b.tag };
+  });
+}
+const reviews = (rels) => onlyLatest(rels.filter((r) => r.tag_name.startsWith("review-")).map(meta));
 // Plan-Tabelle in docs/IDEEN.md: | 16.12. | 21:00 | Die Hard | Warum | (Spalte Zeit darf fehlen)
 export function planRows(md) {
   const done = md.slice(md.indexOf("## Erledigt")).toLowerCase();
@@ -78,13 +95,15 @@ export function replacePlan(md, lines) {
 // In Arbeit: Plan-Einträge mit Tag claim-/pause-<JJJJ-MM-TT>-<HHMM>, die noch kein Release haben. Läuft gerade ein Bau
 // (Job heißt wie der claim-Tag, siehe video.yml), kommen Schritt und Link dazu.
 export function work(tags, jobs, items, plan) {
-  const built = new Set(items.map((i) => `${i.date} ${i.time}`)), out = new Map();
+  const built = new Set(items.flatMap((i) => [`${i.date} ${i.time}`, norm(i.movie)])), out = new Map();
   for (const t of tags) {
     const m = /^(claim|pause)-(\d{4}-(\d\d)-(\d\d)-(\d\d)(\d\d))/.exec(t);
     if (!m) continue;
     const date = `${m[4]}.${m[3]}.`, time = `${m[5]}:${m[6]}`, key = `${date} ${time}`;
     if (built.has(key)) continue;
-    const e = out.get(key) ?? { date, time, film: plan.find((p) => p.date === date && p.time === time)?.film ?? null, state: "reserved" };
+    const film = plan.find((p) => p.date === date && p.time === time)?.film ?? null;
+    if (film && built.has(norm(film))) continue;
+    const e = out.get(key) ?? { date, time, film, state: "reserved" };
     if (m[1] === "pause" && e.state === "reserved") e.state = "paused";
     const j = jobs.find((x) => x.name === `claim-${m[2]}` && x.status !== "completed");
     if (j) Object.assign(e, { state: "running", step: j.steps?.find((s) => s.status === "in_progress")?.name ?? null, since: j.started_at, url: j.html_url });
@@ -105,7 +124,7 @@ async function state(env, a) {
   ]);
   const live = runs.workflow_runs.filter((r) => r.name === "Video bauen" && r.status !== "completed").slice(0, 6);
   const jobs = (await Promise.all(live.map((r) => ghJson(env, a.repo, `/actions/runs/${r.id}/jobs`).then((j) => j.jobs).catch(() => [])))).flat();
-  const tags = refs.map((r) => r.ref.replace("refs/tags/", "")), items = rels.filter((r) => r.tag_name.startsWith("review-")).map(meta);
+  const tags = refs.map((r) => r.ref.replace("refs/tags/", "")), items = reviews(rels);
   return {
     accounts: ACCOUNTS.map(({ repo, ...x }) => x), // Repo bleibt auf dem Server
     items: items.map((m) => ({ ...m, rv: kv[m.tag] ?? {} })),
@@ -122,6 +141,9 @@ async function act(env, a, tag, { action, text, t, index, publishAt }) {
   if (!/^review-[\w.-]+$/.test(tag)) throw fail("Unbekanntes Video", 404);
   const all = await store(env, a), e = (all[tag] ??= {}), at = new Date().toISOString();
   const busy = (st) => e.status === st && Date.now() - Date.parse(e.statusAt) < 2 * 3600e3;
+  const youtube = ["approve", "schedule", "stop"].includes(action);
+  const items = youtube ? reviews(await ghJson(env, a.repo, "/releases?per_page=100")) : [], me = items.find((m) => m.tag === tag);
+  if (youtube && !me) throw fail("Unbekanntes Video", 404);
   if (action === "note") {
     const s = String(text ?? "").trim().slice(0, 2000);
     if (!s) throw fail("Die Notiz ist leer.");
@@ -138,11 +160,14 @@ async function act(env, a, tag, { action, text, t, index, publishAt }) {
     const when = Date.parse(publishAt);
     if (!(when > Date.now() + 15 * 6e4)) throw fail("Der Termin muss mindestens 15 Minuten in der Zukunft liegen.");
     if (busy("approving")) throw fail("Der Upload läuft schon.");
+    if (me.replacedBy) throw fail("Von diesem Film gibt es eine neuere oder schon geplante Version. Bitte neu laden.", 409);
+    const rival = (m) => m !== me && filmKey(m) === filmKey(me) && (m.youtube?.publishAt || (all[m.tag]?.status === "approving" && Date.now() - Date.parse(all[m.tag].statusAt) < 30 * 6e4));
+    if (!me.youtube?.publishAt && items.some(rival)) throw fail("Eine andere Version dieses Films ist schon geplant oder wird gerade hochgeladen.", 409);
     const iso = new Date(when).toISOString();
-    await dispatch(env, a, "upload.yml", { tag, action: action === "approve" ? "upload" : "schedule", publish_at: iso });
+    await dispatch(env, a, "upload.yml", { tag, action: action === "approve" ? "upload" : "schedule", publish_at: iso, film: filmKey(me) });
     Object.assign(e, { status: action === "approve" ? "approving" : "scheduling", statusAt: at, publishAt: iso });
   } else if (action === "stop") {
-    await dispatch(env, a, "upload.yml", { tag, action: "stop", publish_at: "private" });
+    await dispatch(env, a, "upload.yml", { tag, action: "stop", publish_at: "private", film: filmKey(me) });
     Object.assign(e, { status: "stopping", statusAt: at });
   } else throw fail("Unbekannte Aktion");
   await env.DATA.put(`review:${a.id}`, JSON.stringify(all));
@@ -201,9 +226,10 @@ async function cleanup(env, a) {
   const [rels, all] = await Promise.all([ghJson(env, a.repo, "/releases?per_page=100"), store(env, a)]);
   const old = (d) => !!d && Date.now() - Date.parse(d) > 14 * DAY;
   let n = 0;
+  const items = reviews(rels);
   for (const r of rels.filter((x) => x.tag_name.startsWith("review-"))) {
-    const m = meta(r), st = all[r.tag_name] ?? {};
-    if (!(m.replacedBy && old(r.created_at)) && !old(m.youtube?.publishAt) && !(st.status === "rejected" && old(st.statusAt))) continue;
+    const m = items.find((x) => x.tag === r.tag_name), st = all[r.tag_name] ?? {};
+    if (!(m.replacedBy && old(m.created)) && !old(m.youtube?.publishAt) && !(st.status === "rejected" && old(st.statusAt))) continue;
     await gh(env, a.repo, `/releases/${r.id}`, { method: "DELETE" });
     await gh(env, a.repo, `/git/refs/tags/${r.tag_name}`, { method: "DELETE" });
     delete all[r.tag_name];

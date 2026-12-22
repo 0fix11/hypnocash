@@ -17,11 +17,14 @@ on:
         description: "Veröffentlichung, z. B. 2026-12-24T20:00:00Z (bei stop: private)"
         required: true
         default: private
+      film:
+        description: "Setzt die Freigabe-Seite: gleiche Filme warten aufeinander"
+        required: false
 
 permissions:
   contents: write # Ergebnis ins Release schreiben, Erledigt-Liste in docs/IDEEN.md
 
-concurrency: upload-${{ inputs.tag }} # nie zwei Läufe für dasselbe Video gleichzeitig
+concurrency: upload-${{ inputs.film || inputs.tag }} # nie zwei Läufe für denselben Film gleichzeitig
 
 jobs:
   upload:
@@ -53,6 +56,11 @@ jobs:
           VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
         run: |
           if jq -e .youtube body.json > /dev/null; then echo "Schon hochgeladen: $(jq -r .youtube.url body.json)"; exit 1; fi
+          # Kein Film zweimal: andere Version desselben Films schon geplant oder veröffentlicht?
+          other=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -r --arg t "$TAG" --slurpfile me body.json '
+            def key: "\(.movie // "" | ascii_downcase | gsub("[^a-z0-9]"; ""))-\(.year)";
+            [.[] | select((.tag_name | startswith("review-")) and .tag_name != $t) | .body | fromjson? | select(.movie and .youtube.publishAt and key == ($me[0] | key)) | .youtube.url][0] // empty')
+          if [ -n "$other" ]; then echo "::error::Dieser Film ist schon geplant oder veröffentlicht: $other"; exit 1; fi
           mkdir -p "runs/$TAG" && gh release download "$TAG" -D "runs/$TAG" -p '*.enc'
           for f in runs/$TAG/*.enc; do bash pipeline/seal.sh dec "$f" "${f%.enc}"; done
           npx tsx pipeline/yt-cli.ts upload "runs/$TAG" "$PUBLISH_AT" | tee up.log
