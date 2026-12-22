@@ -55,8 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BIS: ${{ inputs.bis }}
-          DATE: ${{ needs.pick.outputs.date }}
-          SLOT: ${{ needs.pick.outputs.slot }}
+          DATE: ${{ inputs.date }}
+          SLOT: ${{ inputs.slot }}
         run: |
           if [ -z "$BIS" ]; then printf 'go=true\ndate=%s\nslot=%s\n' "$DATE" "$SLOT" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$(date +%s)" -ge "$(date -d "$BIS" +%s)" ]; then echo "Die Nacht ist vorbei ($BIS)"; echo go=false >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -141,8 +141,8 @@ jobs:
           NEU: ${{ inputs.neu }}
           REVISE: ${{ inputs.revise }}
           NOTES: ${{ inputs.notes }}
-          DATE: ${{ inputs.date }}
-          SLOT: ${{ inputs.slot }}
+          DATE: ${{ needs.pick.outputs.date }}
+          SLOT: ${{ needs.pick.outputs.slot }}
           GH_TOKEN: ${{ github.token }}
           VIDEO_KEY: ${{ secrets.VIDEO_KEY }}
         run: |
