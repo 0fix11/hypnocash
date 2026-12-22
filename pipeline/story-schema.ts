@@ -2,16 +2,16 @@
 import { GEN } from "../video/story/gen/index.ts"; // KI-Requisiten (pipeline/build-prop.ts)
 import { PROP_RULES } from "../video/story/Props.tsx"; // erlaubte Aktion/Ort je Requisite (Szenerie pflegt die Liste)
 export const WHO = ["tim", "bruno", "pip"] as const;
-export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa", "fedora", "bush_hat", "head_wrap"] as const;
+export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa", "fedora", "bush_hat", "head_wrap", "elf_hat"] as const;
 /** Kostüm pro Figur und Szene (video/characters/Cast.tsx): winter = Mütze + Schal, suit = Anzug + Krawatte, santa = Weihnachtsmann */
-export const OUTFITS = ["default", "winter", "suit", "santa", "cardigan", "artist", "explorer", "swordsman"] as const;
+export const OUTFITS = ["default", "winter", "suit", "santa", "cardigan", "artist", "explorer", "swordsman", "elf"] as const;
 export const ACTIONS = ["talk", "point", "shocked", "celebrate", "idle", "sick"] as const; // sick = grünlich-blass mit Schweiß (Schnitt)
 export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "clock", "calendar", "trophy", "robot", "popcorn", "explosion", "script", "question", "music", "stamp", "paint_can", "bill", "computer", "car", "toy", "air_cushion", "tv", "storyboard_book", "stopwatch", "armor", "cereal_box", "snow_machine"] as const;
 /** Was die Requisite tut: startet, wenn Tim das Stichwort (cue) sagt. Zeichnung in video/story/Props.tsx (Szenerie). */
 export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup", "drop", "switch_on", "slam", "count", "deny", "assemble", "spray"] as const;
 /** Wo die Requisite ist: im Wasser, auf dem Boden, in der Hand einer Figur (holder) oder frei (nur explosion/question/music) */
 export const PLACES = ["water", "ground", "hand", "air"] as const;
-export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location"] as const;
+export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location", "nyc_street_winter"] as const;
 
 export type CastInScene = {
   who: (typeof WHO)[number];

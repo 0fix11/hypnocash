@@ -44,11 +44,11 @@ const Paw: React.FC<{ x: number; y: number; fill: string; point?: boolean }> = (
 );
 
 /* ================= Kostüme (eigene Rig-Teile "costume" über dem Körper, "scarf" unter dem Kopf) ================= */
-const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25";
+const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25", ELF = "#2E7D4F";
 /** Ärmelfarbe passend zum Kostüm */
-const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : base);
+const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : pose.outfit === "elf" ? ELF : base);
 /** Hut: ausdrücklicher Hut gewinnt, sonst bringt das Kostüm seine Mütze mit */
-const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : pose.outfit === "explorer" ? "bush_hat" : pose.outfit === "swordsman" ? "head_wrap" : "none");
+const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : pose.outfit === "explorer" ? "bush_hat" : pose.outfit === "swordsman" ? "head_wrap" : pose.outfit === "elf" ? "elf_hat" : "none");
 
 type Fit = { torso: string; neck: [number, number]; bottom: number; w: number };
 const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: { torso, neck: [nx, ny], bottom, w }, base }) => {
@@ -68,6 +68,26 @@ const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: 
         </g>
         <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
         <path d={`M${nx - w * 0.4} ${ny} Q${nx} ${ny + 16} ${nx + w * 0.4} ${ny}`} fill="none" stroke={pose.outfit === "explorer" ? "#C0392B" : darken(main, 0.7)} strokeWidth={pose.outfit === "explorer" ? 14 : 8} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (pose.outfit === "elf") {
+    // Weihnachtselfe (eigene Gestaltung): waldgrüner Kittel mit roter Zackenkante, rote Zackenkragen
+    // mit goldenen Glöckchen, braunes Gürtelband, Knöpfe
+    const hem = bottom + h * 0.18;
+    return (
+      <g>
+        <path d={`M${nx - w * 1.05} ${bottom - 30} L${nx - w * 1.15} ${hem} ${Array.from({ length: 7 }, (_, i) => `L${nx - w * 1.15 + ((i + 0.5) * w * 2.3) / 7} ${hem + (i % 2 ? -4 : 26)}`).join(" ")} L${nx + w * 1.15} ${hem} L${nx + w * 1.05} ${bottom - 30} Z`} fill="#C0392B" stroke={OUT} strokeWidth={SW} />
+        <Part d={torso} fill={ELF} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <rect x={nx - w * 1.3} y={bottom - 40} width={w * 2.6} height={20} fill="#6B4422" />
+          <rect x={nx - 14} y={bottom - 44} width={28} height={28} rx={4} fill="none" stroke="#E8B730" strokeWidth={5} />
+          {[0.3, 0.5, 0.7].map((k) => <circle key={k} cx={nx} cy={ny + h * k} r={7} fill="#E8B730" stroke={OUT} strokeWidth={3} />)}
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+        <path d={`M${nx - w * 0.8} ${ny + 2} L${nx - w * 0.62} ${ny + 46} L${nx - w * 0.36} ${ny + 14} L${nx - w * 0.14} ${ny + 52} L${nx} ${ny + 16} L${nx + w * 0.14} ${ny + 52} L${nx + w * 0.36} ${ny + 14} L${nx + w * 0.62} ${ny + 46} L${nx + w * 0.8} ${ny + 2} Q${nx} ${ny - 14} ${nx - w * 0.8} ${ny + 2} Z`} fill="#C0392B" stroke={OUT} strokeWidth={5} />
+        {[-0.62, -0.14, 0.14, 0.62].map((k) => <circle key={k} cx={nx + k * w} cy={ny + (Math.abs(k) > 0.5 ? 52 : 58)} r={8} fill="#E8B730" stroke={OUT} strokeWidth={3} />)}
       </g>
     );
   }

@@ -100,7 +100,7 @@ export const ActionsSheet: React.FC = () => (
 );
 
 /* Kostümblatt: jede Figur in jedem Kostüm (Prüfung der Rig-Teile costume/scarf und der Mützen) */
-const OUTFIT_LIST = ["default", "winter", "suit", "santa", "cardigan", "explorer", "swordsman"] as const;
+const OUTFIT_LIST = ["default", "winter", "suit", "santa", "cardigan", "explorer", "swordsman", "elf"] as const;
 export const OutfitSheet: React.FC = () => (
   <AbsoluteFill style={{ background: "#FFF6E5", flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start" }}>
     {(["tim", "bruno", "pip"] as const).flatMap((who) =>

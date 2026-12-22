@@ -1138,6 +1138,31 @@ const DEFS: Record<Scene["setting"], Def> = {
   },
 
   // 2D-Fassung des Wüsten-Drehorts (3D-Set: video/three/DesertLocation3D.tsx): Lehmhäuser, Sonnensegel, Filmkamera
+  // 2D-Fassung der New Yorker Winterstraße (3D: video/three/NycStreetWinter3D.tsx)
+  nyc_street_winter: {
+    sky: ["#4E6E9E", "#D8E0EA"],
+    ground: "#D9DEE6",
+    mid: () => (
+      <g>
+        {[[-20, 560, 300, "#8E4A36"], [270, 470, 260, "#6E4A3E"], [520, 600, 300, "#9C5A40"], [810, 500, 290, "#7A3E30"]].map(([x, y, w, c], i) => (
+          <g key={i}>
+            <rect x={x as number} y={y as number} width={w as number} height={1340 - (y as number)} fill={c as string} {...o} />
+            {Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, k) => <rect key={`${r}${k}`} x={(x as number) + 30 + k * ((w as number) / 3)} y={(y as number) + 40 + r * 140} width={50} height={80} fill={(r + k + i) % 3 ? "#2C3A52" : "#FFD98A"} {...thin} />))}
+            <rect x={(x as number) + 20} y={1120} width={(w as number) - 40} height={160} fill="#FFD98A" {...thin} />
+            <path d={`M${(x as number) + 10} 1110 L${(x as number) + (w as number) - 10} 1110 L${(x as number) + (w as number) - 30} 1060 L${(x as number) + 30} 1060 Z`} fill={["#2E6B4A", "#8E2A2A", "#2E4E8C", "#C9A050"][i]} {...thin} />
+            <rect x={x as number} y={(y as number) - 16} width={w as number} height={20} fill="#F2F6FB" {...thin} />
+          </g>
+        ))}
+        {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={40 + i * 75} cy={1040 + (i % 2) * 14} r={9} fill={["#FF4A4A", "#4AFF7A", "#FFD24A", "#4AA8FF"][i % 4]} />)}
+      </g>
+    ),
+    floor: () => (
+      <g>
+        <rect x={-20} y={1360} width={1120} height={60} fill="#B8BDC6" {...thin} />
+        <g transform="translate(860 1330)"><rect x={-18} y={-80} width={36} height={80} rx={10} fill="#C0392B" {...thin} /><ellipse cx={0} cy={-84} rx={22} ry={12} fill="#F2F6FB" {...thin} /></g>
+      </g>
+    ),
+  },
   desert_location: {
     sky: ["#8CC2EC", "#F6C48A"],
     ground: "#D29E62",

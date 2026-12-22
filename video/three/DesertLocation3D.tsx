@@ -10,6 +10,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { B, Ball, Cyl, Key, rnd, type V3 } from "./Sets3D";
 import { Blob, Glow, Orb, Palm, Seg, Tube } from "./Dioramas";
+import { Crate, DirectorChair, DollyCamera, Dust, FilmLight, Jerry, Reflector, SkyDome } from "./Crew3D";
 import { CREW, Extra, LOCALS, type ExtraKind } from "./Extras2D";
 
 const MUD = ["#D9A66B", "#CF9A5E", "#E2B47C", "#C98F55"];
@@ -81,43 +82,6 @@ const RoofLife: React.FC<{ p: V3; seed: number; f: number }> = ({ p, seed, f }) 
 );
 
 
-/** Filmscheinwerfer auf Stativ, zur Spielfläche gedreht */
-const FilmLight: React.FC<{ p: V3; ry: number; h?: number }> = ({ p, ry, h = 2 }) => (
-  <group position={p} rotation={[0, ry, 0]}>
-    {[0, 2.1, 4.2].map((a) => <Seg key={a} a={[Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3]} b={[0, 0.8, 0]} r={0.02} c="#1E1E26" />)}
-    <Cyl p={[0, h / 2 + 0.4, 0]} r={0.025} h={h - 0.8} c="#1E1E26" seg={6} />
-    <B p={[0, h, 0]} s={[0.5, 0.4, 0.32]} c="#2A2A30" />
-    <B p={[0, h, -0.17]} s={[0.42, 0.32, 0.02]} c="#FFF6DA" e="#FFF0C0" ei={2.2} shadow={false} />
-    {[-1, 1].map((sd) => <B key={sd} p={[sd * 0.32, h, -0.2]} s={[0.02, 0.36, 0.2]} c="#2A2A30" ry={sd * 0.5} />)}
-  </group>
-);
-
-/** Reflektor (silberne Tafel auf Ständer) */
-const Reflector: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => (
-  <group position={p} rotation={[0, ry, 0]}>
-    <Cyl p={[0, 0.5, 0]} r={0.02} h={1} c="#1E1E26" seg={6} />
-    <B p={[0, 1.3, 0]} s={[1, 0.9, 0.03]} c="#E8ECF0" e="#CFD8E0" ei={0.35} />
-  </group>
-);
-
-/** Wasserkanister (Jerrycan) */
-const Jerry: React.FC<{ p: V3; ry: number; c: string }> = ({ p, ry, c }) => (
-  <group position={p} rotation={[0, ry, 0]}>
-    <B p={[0, 0.22, 0]} s={[0.3, 0.44, 0.16]} c={c} />
-    <B p={[0, 0.47, 0]} s={[0.14, 0.06, 0.08]} c={c} />
-    <B p={[0, 0.22, 0.085]} s={[0.22, 0.02, 0.01]} c="#000" shadow={false} />
-  </group>
-);
-
-/** Ausrüstungskiste mit Beschlägen */
-const Crate: React.FC<{ p: V3; ry: number; s?: number }> = ({ p, ry, s = 1 }) => (
-  <group position={p} rotation={[0, ry, 0]} scale={s}>
-    <B p={[0, 0.25, 0]} s={[0.7, 0.5, 0.45]} c="#3A3A42" />
-    {[-0.3, 0.3].map((x) => <B key={x} p={[x, 0.25, 0]} s={[0.04, 0.52, 0.47]} c="#9AA0A8" />)}
-    <B p={[0, 0.25, 0.23]} s={[0.3, 0.12, 0.01]} c="#E8C547" shadow={false} />
-  </group>
-);
-
 /** Hitzeflimmern: halbdurchsichtige, wabernde Bänder über dem Boden in der Ferne (beide Richtungen) */
 const Haze: React.FC<{ f: number }> = ({ f }) => (
   <>
@@ -130,33 +94,11 @@ const Haze: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
-/** Schwebender Staub im Gegenlicht */
-const Dust: React.FC<{ f: number }> = ({ f }) => {
-  const g = useMemo(() => {
-    const a = new Float32Array(120 * 3);
-    for (let i = 0; i < 120; i++) { a[i * 3] = (rnd(i) - 0.5) * 12; a[i * 3 + 1] = rnd(i + 7) * 3; a[i * 3 + 2] = (rnd(i + 13) - 0.5) * 12; }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(a, 3)); return geo;
-  }, []);
-  return <points geometry={g} position={[Math.sin(f / 80) * 0.3, Math.sin(f / 50) * 0.05, 0]} rotation={[0, f * 0.0008, 0]}><pointsMaterial color="#FFF0D0" size={0.03} transparent opacity={0.7} /></points>;
-};
-
-/** Himmel rundum (Kuppel), damit jede Blickrichtung Himmel hat */
-const SkyDome: React.FC = () => {
-  const t = useMemo(() => {
-    const c = document.createElement("canvas"); c.width = 4; c.height = 256;
-    const g = c.getContext("2d")!, gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, "#7FB8E8"); gr.addColorStop(0.55, "#F2D6A8"); gr.addColorStop(1, "#F6C48A");
-    g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
-    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
-  }, []);
-  return <mesh><sphereGeometry args={[95, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshBasicMaterial map={t} side={THREE.BackSide} fog={false} /></mesh>;
-};
-
 export const DesertLocation: React.FC<{ f: number }> = ({ f }) => (
   <>
     <color attach="background" args={["#F2D6A8"]} />
     <fog attach="fog" args={["#F4D2A0", 14, 70]} />
-    <SkyDome />
+    <SkyDome stops={["#7FB8E8", "#F2D6A8", "#F6C48A"]} />
     <hemisphereLight args={["#FFE8C4", "#B07848", 1.0]} />
     <Key c="#FFE4B8" i={2.4} />
     <Orb p={[18, 22, -60]} r={4} c="#FFF6D0" e="#FFE7A0" ei={1.6} />
@@ -224,30 +166,11 @@ export const DesertLocation: React.FC<{ f: number }> = ({ f }) => (
     {/* Kameraschienen und Kamera auf Dolly, Blick zur Spielfläche (−z) */}
     {[-0.25, 0.25].map((dz) => <B key={dz} p={[0.3, 0.04, 3.6 + dz]} s={[4.5, 0.05, 0.05]} c="#9AA0A8" />)}
     {Array.from({ length: 10 }, (_, i) => <B key={i} p={[-1.8 + i * 0.47, 0.02, 3.6]} s={[0.08, 0.04, 0.7]} c="#6B4422" />)}
-    <group position={[0.6, 0, 3.6]} rotation={[0, Math.PI, 0]}>
-      <B p={[0, 0.25, 0]} s={[0.8, 0.2, 0.6]} c="#2A2A30" />
-      <Cyl p={[0, 0.75, 0]} r={0.06} h={0.8} c="#1E1E26" seg={8} />
-      <B p={[0, 1.25, 0]} s={[0.32, 0.32, 0.55]} c="#2A2A30" />
-      <Cyl p={[0, 1.25, 0.38]} r={0.1} r2={0.12} h={0.25} c="#111" rx={Math.PI / 2} />
-      {[-0.18, 0.18].map((z, i) => <Cyl key={i} p={[0, 1.58, z]} r={0.18} h={0.07} c="#3A3A42" rz={Math.PI / 2} seg={14} />)}
-      <B p={[0.1, 1.3, 0.1]} s={[0.04, 0.04, 0.04]} c="#FF3030" e="#FF2020" ei={Math.sin(f / 6) > 0 ? 3 : 0.3} />
-      <B p={[-0.3, 1.6, -0.1]} s={[0.9, 0.04, 0.9]} c="#1E1E26" />
-      <Cyl p={[-0.3, 1.1, -0.1]} r={0.02} h={1} c="#1E1E26" seg={6} />
-    </group>
+    <DollyCamera p={[0.6, 0, 3.6]} ry={Math.PI} f={f} />
     <FilmLight p={[2.2, 0, 2.2]} ry={Math.PI - 0.6} h={2.2} />
     <FilmLight p={[3.4, 0, 0.4]} ry={Math.PI - 1.1} h={2.0} />
     <Reflector p={[2.8, 0, 3.0]} ry={Math.PI + 0.5} />
-    {/* Regiestuhl */}
-    <group position={[1.6, 0, 2.6]} rotation={[0, Math.PI + 0.4, 0]}>
-      {[-1, 1].map((sd) => <group key={sd}>
-        <B p={[sd * 0.25, 0.25, 0]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" rz={0.5} />
-        <B p={[sd * 0.25, 0.25, 0]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" rz={-0.5} />
-        <B p={[sd * 0.25, 0.75, -0.2]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" />
-      </group>)}
-      <B p={[0, 0.5, 0]} s={[0.5, 0.03, 0.4]} c="#2A2A30" />
-      <B p={[0, 0.88, -0.2]} s={[0.52, 0.22, 0.02]} c="#2A2A30" />
-      <B p={[0, 0.88, -0.19]} s={[0.36, 0.05, 0.01]} c="#F2E6C8" shadow={false} />
-    </group>
+    <DirectorChair p={[1.6, 0, 2.6]} ry={Math.PI + 0.4} />
     {/* Sonnensegel-Zelt mit kranker Crew im Schatten */}
     <group position={[-2.6, 0, 2.7]} rotation={[0, Math.PI / 2, 0]}>
       {[[-1.0, -1.1], [1.0, -1.1], [-1.0, 1.1], [1.0, 1.1]].map(([x, z], i) => <Cyl key={i} p={[x, 1.1, z]} r={0.04} h={2.2} c="#8A6B4A" seg={6} />)}

@@ -6,9 +6,9 @@ export const OUT = "#161616";
 export const SW = 7;
 
 export type Expr = "smug" | "happy" | "shocked";
-export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora" | "bush_hat" | "head_wrap";
+export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora" | "bush_hat" | "head_wrap" | "elf_hat";
 /** Kostüm über der Grundkleidung (eigene Rig-Teile "costume" und "scarf") */
-export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist" | "explorer" | "swordsman";
+export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist" | "explorer" | "swordsman" | "elf";
 
 const line = { stroke: OUT, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 export const outlined = (fill: string) => ({ fill, ...line });
@@ -155,6 +155,17 @@ export const HatShape: React.FC<{ hat: Hat }> = ({ hat }) => {
           <path d="M-30 -60 Q0 -90 40 -88" stroke="#E0574F" strokeWidth={8} fill="none" strokeLinecap="round" />
           <rect x={-70} y={-30} width={140} height={34} rx={16} {...outlined("#FFFFFF")} />
           <circle cx={92} cy={-36} r={20} {...outlined("#FFFFFF")} />
+        </g>
+      );
+    case "elf_hat": // Elfenmütze (eigene Gestaltung): rot-grün gestreifter Spitzhut, zur Seite geknickt, goldenes Glöckchen
+      return (
+        <g>
+          <path d="M-62 -6 Q-56 -70 -10 -104 Q30 -130 92 -112 Q60 -96 44 -70 Q60 -40 62 -6 Z" {...outlined("#2E7D4F")} />
+          <path d="M-40 -60 Q0 -76 50 -62 M-18 -94 Q20 -104 60 -100" stroke="#C0392B" strokeWidth={12} fill="none" />
+          <rect x={-68} y={-24} width={136} height={26} rx={8} {...outlined("#C0392B")} />
+          <path d="M-58 -10 h16 M-28 -10 h16 M2 -10 h16 M32 -10 h16" stroke="#2E7D4F" strokeWidth={6} />
+          <circle cx={98} cy={-108} r={14} {...outlined("#E8B730")} />
+          <path d="M92 -104 Q98 -96 104 -104" stroke="#7A5A10" strokeWidth={3} fill="none" />
         </g>
       );
     case "head_wrap": // dunkles Tuch, mehrfach um den Kopf gewickelt, Zipfel hängt seitlich (eigene Gestaltung)

@@ -25,9 +25,9 @@ const SICK = "#8DBA5A";
 
 type Eyes = "open" | "wide" | "half" | "closed";
 type Mouth = "flat" | "o" | "wavy" | "smile";
-type HeadProps = { x: number; y: number; r: number; a: Animal; sick?: boolean; eyes: Eyes; mouth: Mouth; cap?: string; phones?: boolean; towel?: boolean; cloth?: string; tilt?: number };
+type HeadProps = { x: number; y: number; r: number; a: Animal; sick?: boolean; eyes: Eyes; mouth: Mouth; cap?: string; phones?: boolean; towel?: boolean; cloth?: string; beanie?: string; tilt?: number };
 
-const Head: React.FC<HeadProps> = ({ x, y, r, a, sick, eyes, mouth, cap, phones, towel, cloth, tilt = 0 }) => {
+const Head: React.FC<HeadProps> = ({ x, y, r, a, sick, eyes, mouth, cap, phones, towel, cloth, beanie, tilt = 0 }) => {
   const ex = r * 0.38, ey = y - r * 0.05;
   const ear = darken(a.fur, 0.8);
   return (
@@ -75,6 +75,13 @@ const Head: React.FC<HeadProps> = ({ x, y, r, a, sick, eyes, mouth, cap, phones,
           <path d={`M${x - r * 0.8} ${y - r * 0.55} Q${x} ${y - r * 0.8} ${x + r * 0.8} ${y - r * 0.55}`} stroke={darken(cloth, 0.7)} strokeWidth={8} fill="none" />
         </g>
       )}
+      {beanie && (
+        <g>
+          <path d={`M${x - r * 0.95} ${y - r * 0.3} Q${x - r * 0.95} ${y - r * 1.2} ${x} ${y - r * 1.2} Q${x + r * 0.95} ${y - r * 1.2} ${x + r * 0.95} ${y - r * 0.3} Z`} fill={beanie} {...L} />
+          <rect x={x - r} y={y - r * 0.5} width={r * 2} height={r * 0.32} rx={r * 0.12} fill={darken(beanie, 0.8)} {...L} strokeWidth={5} />
+          <circle cx={x} cy={y - r * 1.25} r={r * 0.2} fill="#FFFFFF" {...L} strokeWidth={4} />
+        </g>
+      )}
       {phones && (
         <g>
           <path d={`M${x - r * 0.95} ${y - r * 0.1} Q${x - r * 0.95} ${y - r * 1.25} ${x} ${y - r * 1.25} Q${x + r * 0.95} ${y - r * 1.25} ${x + r * 0.95} ${y - r * 0.1}`} fill="none" stroke={OUT} strokeWidth={9} />
@@ -103,12 +110,12 @@ const Bucket: React.FC<{ x: number; y: number; c?: string; s?: number }> = ({ x,
 );
 
 export type ExtraKind = "lying" | "sit" | "bucket" | "watch" | "recoil" | "amazed" | "point";
-export type ExtraLook = { a: Animal; shirt: string; crew?: boolean; cap?: string; phones?: boolean; cloth?: string; blanket?: string };
+export type ExtraLook = { a: Animal; shirt: string; crew?: boolean; cap?: string; phones?: boolean; cloth?: string; blanket?: string; coat?: boolean; beanie?: string; scarf?: string };
 
 /** Stehende/sitzende Figur, viewBox 0 0 240 340, Füße bei y = 335 */
 const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ k, l }) => {
   const sick = k === "bucket" || k === "sit";
-  const long = !l.crew; // Marktleute: langes Gewand
+  const long = !l.crew && !l.coat; // Marktleute: langes Gewand; Wintermantel endet am Knie
   const lean = k === "recoil" ? -9 : k === "bucket" ? 14 : 0;
   const headY = k === "sit" ? 150 : k === "bucket" ? 108 : 82;
   const eyes: Eyes = sick ? (k === "sit" ? "half" : "closed") : k === "watch" || k === "point" ? "open" : "wide";
@@ -116,6 +123,7 @@ const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ 
   const bodyTop = headY + 40, feet = 335;
   const torso = k === "sit"
     ? `M78 ${bodyTop} Q70 ${bodyTop + 60} 76 ${bodyTop + 105} H164 Q170 ${bodyTop + 60} 162 ${bodyTop} Q120 ${bodyTop - 14} 78 ${bodyTop} Z`
+    : l.coat ? `M80 ${bodyTop} Q68 ${bodyTop + 90} 70 ${bodyTop + 150} H170 Q172 ${bodyTop + 90} 160 ${bodyTop} Q120 ${bodyTop - 14} 80 ${bodyTop} Z`
     : `M80 ${bodyTop} Q${long ? 64 : 72} ${bodyTop + 90} ${long ? 62 : 76} ${long ? feet - 30 : bodyTop + 120} H${long ? 178 : 164} Q${long ? 176 : 168} ${bodyTop + 90} 160 ${bodyTop} Q120 ${bodyTop - 14} 80 ${bodyTop} Z`;
   const sh = { l: [86, bodyTop + 16], r: [154, bodyTop + 16] };
   const arms: Record<string, [string, string, [number, number], [number, number]]> = {
@@ -144,6 +152,8 @@ const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ 
       <path d={torso} fill={l.shirt} {...L} />
       {l.crew && k !== "sit" && <text x={120} y={bodyTop + 66} textAnchor="middle" fontFamily="Arial Black, Arial" fontWeight={900} fontSize={22} fill="#FFFFFF" stroke={OUT} strokeWidth={2}>CREW</text>}
       {long && <path d={`M86 ${bodyTop + 70} H154`} stroke={darken(l.shirt, 0.7)} strokeWidth={12} />}
+      {l.coat && k !== "sit" && <g><path d={`M120 ${bodyTop + 4} V${bodyTop + 148}`} stroke={darken(l.shirt, 0.65)} strokeWidth={4} />{[30, 62, 94, 126].map((y) => <circle key={y} cx={130} cy={bodyTop + y} r={5} fill={darken(l.shirt, 0.6)} />)}</g>}
+      {l.scarf && <g><path d={`M84 ${bodyTop - 2} Q120 ${bodyTop + 18} 156 ${bodyTop - 2} L156 ${bodyTop + 14} Q120 ${bodyTop + 34} 84 ${bodyTop + 14} Z`} fill={l.scarf} {...L} strokeWidth={5} /><path d={`M138 ${bodyTop + 16} L146 ${bodyTop + 78} L128 ${bodyTop + 80} L124 ${bodyTop + 20} Z`} fill={l.scarf} {...L} strokeWidth={5} /><path d={`M128 ${bodyTop + 66} H146`} stroke="#FFFFFF" strokeWidth={5} /></g>}
       {l.blanket && <path d={`M70 ${bodyTop - 4} Q120 ${bodyTop - 22} 170 ${bodyTop - 4} L178 ${bodyTop + 100} Q120 ${bodyTop + 116} 62 ${bodyTop + 100} Z`} fill={l.blanket} {...L} />}
       {l.blanket && [0, 1, 2].map((i) => <path key={i} d={`M${66 + i * 2} ${bodyTop + 20 + i * 30} H${174 - i * 2}`} stroke="#F4EAD5" strokeWidth={6} />)}
       <Arm d={al} c={l.blanket ?? l.shirt} />
@@ -151,7 +161,7 @@ const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ 
       {k === "bucket" && <Bucket x={122} y={bodyTop + 150} />}
       <Hand x={hl[0]} y={hl[1]} a={l.a} />
       <Hand x={hr[0]} y={hr[1]} a={l.a} />
-      <Head x={120} y={headY} r={44} a={l.a} sick={sick} eyes={eyes} mouth={mouth} cap={l.cap} phones={l.phones} towel={sick} cloth={l.cloth} tilt={k === "sit" ? -10 : 0} />
+      <Head x={120} y={headY} r={44} a={l.a} sick={sick} eyes={eyes} mouth={mouth} cap={l.cap} phones={l.phones} towel={sick} cloth={l.cloth} beanie={l.beanie} tilt={k === "sit" ? -10 : 0} />
     </g>
   );
 };
@@ -245,4 +255,14 @@ export const LOCALS: ExtraLook[] = [
   { a: ANIMALS[0], shirt: "#5E7A8A" },
   { a: ANIMALS[1], shirt: "#E07B39", cloth: "#7A3E8C" },
   { a: ANIMALS[2], shirt: "#EDE6D6", cloth: "#C0392B" },
+];
+
+/** Winterkleidung: Passanten, Kinder, Crew im Schnee */
+export const WINTER: ExtraLook[] = [
+  { a: ANIMALS[0], shirt: "#8E2A2A", coat: true, beanie: "#2E6DB4", scarf: "#E8C547" },
+  { a: ANIMALS[1], shirt: "#2F3A4A", coat: true, scarf: "#C0392B" },
+  { a: ANIMALS[2], shirt: "#4E7A3E", coat: true, beanie: "#C0392B", scarf: "#F4F1EA" },
+  { a: ANIMALS[3], shirt: "#C8A27A", coat: true, beanie: "#7A3E8C" },
+  { a: ANIMALS[4], shirt: "#2E6DB4", coat: true, beanie: "#F4F1EA", scarf: "#C0392B" },
+  { a: ANIMALS[5], shirt: "#6B4A3A", coat: true, scarf: "#2E8B57" },
 ];

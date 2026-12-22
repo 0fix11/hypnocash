@@ -50,6 +50,6 @@ export const Root: React.FC = () => (
     <Composition id="ActionsSheet" component={ActionsSheet} width={1080} height={5280} fps={30} durationInFrames={150} />
     <Composition id="GenPropTest" component={GenPropTest} width={1350} height={750} fps={30} durationInFrames={300} defaultProps={{ kind: "", setting: "office" as const }} />
     <Composition id="LocationViews" component={LocationViews} width={1080} height={1920} fps={30} durationInFrames={120} defaultProps={{ setting: "desert_location" as const, yaw: 0, pitch: 0, sick: false }} />
-    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={3100} fps={30} durationInFrames={1} />
+    <Composition id="OutfitSheet" component={OutfitSheet} width={1080} height={3500} fps={30} durationInFrames={1} />
   </>
 );
