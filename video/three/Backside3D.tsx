@@ -41,7 +41,7 @@ const Room: React.FC<{ floor: string; wall: string; trim: string }> = ({ floor, 
   <>
     <B p={[0, -0.04, 6]} s={[12, 0.08, 8]} c={floor} floor={0} />
     <B p={[0, 1.7, 8.2]} s={[11, 3.4, 0.2]} c={wall} />
-    {[-5.4, 5.4].map((x) => <B key={x} p={[x, 1.7, 2.6]} s={[0.2, 3.4, 11.4]} c={wall} />)}
+    {[-5.4, 5.4].map((x) => <B key={x} p={[x, 1.7, 5.7]} s={[0.2, 3.4, 5.2]} c={wall} />)}
     <B p={[0, 0.07, 8.08]} s={[11, 0.14, 0.04]} c={trim} />
     {/* Tür mit Rahmen und Klinke */}
     <B p={[-2.6, 1.05, 8.08]} s={[1.0, 2.1, 0.05]} c={trim} />

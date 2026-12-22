@@ -622,15 +622,15 @@ const Office: React.FC<{ f: number }> = ({ f }) => (
     <Key c="#FFF0DA" i={1.4} />
     <B p={[0, -0.05, -2]} s={[12, 0.1, 14]} c="#7B8FA6" floor={0} />
     {Array.from({ length: 14 }, (_, i) => <B key={i} p={[-5 + i * 0.8, 0.0, -2]} s={[0.01, 0.01, 14]} c="#6E8299" shadow={false} floor={1} />)}
-    {/* Wände */}
-    <B p={[0, 1.6, -3.2]} s={[10, 3.2, 0.2]} c="#E4D9C6" />
-    {Array.from({ length: 20 }, (_, i) => <B key={i} p={[-4.75 + i * 0.5, 1.7, -3.09]} s={[0.22, 2.9, 0.01]} c="#DDD0B8" shadow={false} />)}
-    <B p={[0, 0.07, -3.07]} s={[10, 0.14, 0.04]} c="#8A7A62" />
-    <B p={[-4.3, 1.6, 0]} s={[0.2, 3.2, 9]} c="#D6C8B0" />
-    <B p={[0, 3.2, -0.5]} s={[10, 0.1, 6]} c="#EFE8DA" />
+    {/* Wände: Rückwand bei z −4,4, damit die Gegenschuss-Kamera (z ≈ −3,3) im Raum steht; Schreibtisch außerhalb des Kameragangs */}
+    <B p={[0, 1.6, -4.4]} s={[10, 3.2, 0.2]} c="#E4D9C6" />
+    {Array.from({ length: 20 }, (_, i) => <B key={i} p={[-4.75 + i * 0.5, 1.7, -4.29]} s={[0.22, 2.9, 0.01]} c="#DDD0B8" shadow={false} />)}
+    <B p={[0, 0.07, -4.27]} s={[10, 0.14, 0.04]} c="#8A7A62" />
+    <B p={[-4.3, 1.6, -3.4]} s={[0.2, 3.2, 2.0]} c="#D6C8B0" /> {/* kurz, sonst steht sie im Gegenschuss im Bild */}
+    <B p={[0, 3.2, -1.1]} s={[10, 0.1, 6.6]} c="#EFE8DA" />
     {[-1.6, 1.4].map((x) => <B key={x} p={[x, 3.14, -1.2]} s={[1.2, 0.04, 0.5]} c="#FFFFFF" e="#FFFFFF" ei={1.2} shadow={false} />)}
     {/* Fenster mit Stadt und Jalousie */}
-    <group position={[-0.6, 0, -3.1]}>
+    <group position={[-0.6, 0, -4.3]}>
       <mesh position={[0, 1.85, -0.05]}><planeGeometry args={[1.8, 1.5]} /><meshBasicMaterial color="#A9CBEA" /></mesh>
       {Array.from({ length: 9 }, (_, i) => {
         const h = 0.4 + rnd(i + 2) * 0.9, x = -0.85 + i * 0.21;
@@ -648,32 +648,32 @@ const Office: React.FC<{ f: number }> = ({ f }) => (
     </group>
     <directionalLight position={[-3, 4, -9]} intensity={0.6} color="#FFF4DC" />
     {/* Wanduhr */}
-    <group position={[1.15, 2.45, -3.07]}>
+    <group position={[1.15, 2.45, -4.27]}>
       <Cyl p={[0, 0, 0]} r={0.26} h={0.06} c="#2A2A2A" rx={Math.PI / 2} seg={24} />
       <Cyl p={[0, 0, 0.035]} r={0.22} h={0.01} c="#FFFDF6" rx={Math.PI / 2} seg={24} />
       <B p={[0, 0, 0.05]} s={[0.025, 0.16, 0.01]} c="#111" rz={-f * 0.02} shadow={false} />
       <B p={[0, 0, 0.055]} s={[0.02, 0.11, 0.01]} c="#111" rz={-f * 0.002} shadow={false} />
     </group>
     {/* Filmplakat */}
-    <group position={[2.2, 1.85, -3.07]}>
+    <group position={[2.2, 1.85, -4.27]}>
       <B p={[0, 0, 0]} s={[0.75, 1.05, 0.04]} c="#1A1A1A" />
       <B p={[0, 0, 0.025]} s={[0.66, 0.96, 0.01]} c="#E0B33A" shadow={false} />
       <B p={[0, 0.1, 0.032]} s={[0.4, 0.4, 0.01]} c="#7A1E2A" shadow={false} />
       <B p={[0, -0.32, 0.032]} s={[0.5, 0.08, 0.01]} c="#1A1A1A" shadow={false} />
     </group>
     {/* Aktenschrank rechts mit Pflanze, Pflanze links */}
-    <group position={[2.3, 0, -2.5]}>
+    <group position={[3.0, 0, -3.9]}>
       <B p={[0, 0.7, 0]} s={[0.55, 1.4, 0.6]} c="#8C96A3" />
       {[0, 1, 2, 3].map((i) => <group key={i}><B p={[0, 0.2 + i * 0.33, 0.305]} s={[0.5, 0.29, 0.01]} c="#9AA4B0" shadow={false} /><B p={[0, 0.27 + i * 0.33, 0.32]} s={[0.14, 0.03, 0.03]} c="#444" /></group>)}
       <Cyl p={[0, 1.5, 0]} r={0.12} r2={0.15} h={0.2} c="#B5562E" />
       {Array.from({ length: 7 }, (_, i) => <Cone key={i} p={[Math.sin(i * 0.9) * 0.08, 1.75, Math.cos(i * 0.9) * 0.08]} r={0.05} h={0.4} c="#3E8E4A" rx={Math.cos(i * 0.9) * 0.4} rz={-Math.sin(i * 0.9) * 0.4} seg={5} />)}
     </group>
-    <group position={[-2.3, 0, -2.3]}>
+    <group position={[-2.6, 0, -3.7]}>
       <Cyl p={[0, 0.25, 0]} r={0.22} r2={0.28} h={0.5} c="#C96F3E" seg={10} />
       {Array.from({ length: 11 }, (_, i) => { const a = i * 0.57, t = 0.3 + (i % 3) * 0.25; return <Cone key={i} p={[Math.sin(a) * t * 0.5, 0.95 + (i % 3) * 0.12, Math.cos(a) * t * 0.5]} r={0.08} h={0.9} c={["#2E7D3A", "#3B9447", "#276B33"][i % 3]} rx={Math.cos(a) * t} rz={-Math.sin(a) * t} seg={4} />; })}
     </group>
     {/* Schreibtisch hinter den Figuren mit Röhrenmonitor, Papier, Telefon, Lampe */}
-    <group position={[0.4, 0, -1.7]}>
+    <group position={[1.9, 0, -2.0]}>
       <B p={[0, 0.74, 0]} s={[2.2, 0.06, 0.85]} c="#8A5A33" />
       <B p={[-0.98, 0.37, 0]} s={[0.12, 0.74, 0.8]} c="#7A4E2C" />
       <B p={[0.98, 0.37, 0]} s={[0.12, 0.74, 0.8]} c="#7A4E2C" />
