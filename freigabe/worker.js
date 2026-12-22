@@ -74,13 +74,27 @@ export function onlyLatest(items) {
     return m === b || m.replacedBy ? m : { ...m, replacedBy: b.tag };
   });
 }
+// Gleicher Film, auch wenn der Plan ihn kürzer nennt („E.T.“ und „E.T. the Extra-Terrestrial“), aber nicht „Toy Story“ und „Toy Story 2“
+const words = (s) => String(s ?? "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9\s-]/g, "").replace(/[\s-]+/g, " ").trim();
+export function sameFilm(a, b) {
+  const [x, y] = [words(a), words(b)].sort((p, q) => p.length - q.length);
+  return !!x && (x === y || (y.startsWith(`${x} `) && !/^\d/.test(y.slice(x.length + 1))));
+}
 const reviews = (rels) => onlyLatest(rels.filter((r) => r.tag_name.startsWith("review-")).map(meta));
+// Uhrzeit in der Zeitzone des Kanals: „2026-12-24 16:00:00“
+const local = (t, zone) => new Date(t).toLocaleString("sv-SE", { timeZone: zone });
+// Plan-Datum ohne Jahr + Zeit → Zeitpunkt (Jahr: das nächstliegende)
+export function slotAt(date, time, zone, now = Date.now()) {
+  const [d, m] = date.split(".").map(Number), [h, min] = time.split(":").map(Number), y = new Date(now).getUTCFullYear();
+  const t = [y - 1, y, y + 1].map((x) => Date.UTC(x, m - 1, d, h, min)).sort((p, q) => Math.abs(p - now) - Math.abs(q - now))[0];
+  return new Date(2 * t - Date.parse(`${local(t, zone).replace(" ", "T")}Z`)).toISOString();
+}
 // Plan-Tabelle in docs/IDEEN.md: | 16.12. | 21:00 | Die Hard | Warum | (Spalte Zeit darf fehlen)
-export function planRows(md) {
-  const done = md.slice(md.indexOf("## Erledigt")).toLowerCase();
+export function planRows(md, zone = "Europe/Vienna") {
+  const done = md.slice(md.indexOf("## Erledigt")).split(/\r?\n/).map((l) => /^- .*?: ([^→(]+)/.exec(l)?.[1]).filter(Boolean);
   return md.split(/\r?\n/).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
     .filter((c) => (c.length === 3 || c.length === 4) && /^\d\d\.\d\d\.$/.test(c[0]))
-    .map((c) => { const [date, time, film, why] = c.length === 4 ? c : [c[0], "", c[1], c[2]]; return { date, time, film, why, done: done.includes(film.toLowerCase()) }; });
+    .map((c) => { const [date, t, film, why] = c.length === 4 ? c : [c[0], "", c[1], c[2]], time = t || "21:00"; return { date, time, film, why, at: slotAt(date, time, zone), done: done.some((f) => sameFilm(f, film)) }; });
 }
 export function replacePlan(md, lines) {
   const eol = md.includes("\r\n") ? "\r\n" : "\n", L = md.split(eol);
@@ -92,47 +106,64 @@ export function replacePlan(md, lines) {
   return L.join(eol);
 }
 
-// In Arbeit: Plan-Einträge mit Tag claim-/pause-<JJJJ-MM-TT>-<HHMM>, die noch kein Release haben. Läuft gerade ein Bau
-// (Job heißt wie der claim-Tag, siehe video.yml), kommen Schritt und Link dazu.
-export function work(tags, jobs, items, plan) {
-  const built = new Set(items.flatMap((i) => [`${i.date} ${i.time}`, norm(i.movie)])), out = new Map();
+// In Arbeit: Plan-Einträge mit Tag claim-/pause-<JJJJ-MM-TT>-<HHMM>, an denen gerade gebaut wird (Job heißt wie der claim-Tag, siehe video.yml)
+// oder die nach einer Pause weitergehen, dazu laufende Überarbeitungen. Fertigzeit = Beginn + mittlere Dauer der letzten gelungenen Läufe.
+export function work(tags, jobs, items, plan, runs, now = Date.now()) {
+  const revised = (r) => /^Überarbeiten (\S+)/.exec(r.display_title)?.[1];
+  const took = (l) => l.filter((r) => r.conclusion === "success").map((r) => Date.parse(r.updated_at) - Date.parse(r.run_started_at)).filter((t) => t > 15 * 6e4).slice(0, 10).sort((x, y) => x - y);
+  const usual = (rev) => { const own = took(runs.filter((r) => !!revised(r) === rev)), l = own.length < 3 ? took(runs) : own; return l[Math.floor(l.length / 2)] ?? 90 * 6e4; };
+  const eta = (since, rev = false) => new Date(Date.parse(since) + usual(rev)).toISOString();
+  const live = runs.filter((r) => r.status !== "completed"), out = new Map();
+  const picking = live.filter((r) => r.display_title === "Produktion").length > jobs.filter((j) => j.name.startsWith("claim-")).length; // ein Lauf sucht sich gerade seinen Film
   for (const t of tags) {
     const m = /^(claim|pause)-(\d{4}-(\d\d)-(\d\d)-(\d\d)(\d\d))/.exec(t);
     if (!m) continue;
-    const date = `${m[4]}.${m[3]}.`, time = `${m[5]}:${m[6]}`, key = `${date} ${time}`;
-    if (built.has(key)) continue;
-    const film = plan.find((p) => p.date === date && p.time === time)?.film ?? null;
-    if (film && built.has(norm(film))) continue;
-    const e = out.get(key) ?? { date, time, film, state: "reserved" };
-    if (m[1] === "pause" && e.state === "reserved") e.state = "paused";
+    const date = `${m[4]}.${m[3]}.`, time = `${m[5]}:${m[6]}`, key = `${date} ${time}`, film = plan.find((p) => p.date === date && p.time === time)?.film ?? null;
     const j = jobs.find((x) => x.name === `claim-${m[2]}` && x.status !== "completed");
-    if (j) Object.assign(e, { state: "running", step: j.steps?.find((s) => s.status === "in_progress")?.name ?? null, since: j.started_at, url: j.html_url });
-    out.set(key, e);
+    if (j) out.set(key, { date, time, film, state: "running", since: j.started_at, eta: eta(j.started_at) });
+    else if (out.get(key)?.state === "running" || items.some((i) => film ? sameFilm(i.movie, film) : i.date === date && i.time === time)) continue;
+    else if (m[1] === "pause") {
+      const la = new Date(`${local(now, "America/Los_Angeles").replace(" ", "T")}Z`), reset = now + DAY - (la % DAY); // Gemini-Kontingent: neu um Mitternacht Pazifikzeit
+      out.set(key, { date, time, film, state: "paused", resume: new Date(reset).toISOString(), eta: eta(new Date(reset).toISOString()) });
+    } else if (!out.has(key) && picking) out.set(key, { date, time, film, state: "reserved", eta: eta(new Date(now).toISOString()) });
+  }
+  for (const j of jobs.filter((x) => x.name === "Bau" && x.status !== "completed")) out.set(`job ${j.id}`, { film: null, state: "running", since: j.started_at, eta: eta(j.started_at) });
+  for (const r of live) {
+    const it = items.find((i) => i.tag === revised(r)), key = it && `film ${filmKey(it)}`;
+    if (it && !out.has(key)) out.set(key, { tag: it.tag, film: it.movie ?? it.title, state: "revising", since: r.run_started_at, eta: eta(r.run_started_at, true) });
   }
   return [...out.values()];
 }
 
-async function state(env, a) {
-  const [rels, runs, plan, schedule, analyst, kv, refs] = await Promise.all([
+// Gemeinsame Grundlage für Anzeige und Plan-Änderung
+async function base(env, a) {
+  const wf = (f, n) => ghJson(env, a.repo, `/actions/workflows/${f}/runs?per_page=${n}`).then((j) => j.workflow_runs);
+  const [rels, builds, uploads, md, schedule, kv, refs] = await Promise.all([
     ghJson(env, a.repo, "/releases?per_page=100"),
-    ghJson(env, a.repo, "/actions/runs?per_page=30"),
+    wf("video.yml", 60),
+    wf("upload.yml", 20),
     text(env, a.repo, "docs/IDEEN.md"),
     text(env, a.repo, "config/schedule.json").then(JSON.parse).catch(() => null),
-    text(env, a.repo, "data/analyst.json").then(JSON.parse).catch(() => null),
     store(env, a),
-    ghJson(env, a.repo, "/git/matching-refs/tags/").catch(() => []),
+    ghJson(env, a.repo, "/git/matching-refs/tags/"),
   ]);
-  const live = runs.workflow_runs.filter((r) => r.name === "Video bauen" && r.status !== "completed").slice(0, 6);
+  const zone = schedule?.zeitzone ?? "Europe/Vienna", items = reviews(rels), plan = planRows(md, zone);
+  const live = builds.filter((r) => r.status !== "completed" && !r.display_title.startsWith("Überarbeiten")).slice(0, 6);
   const jobs = (await Promise.all(live.map((r) => ghJson(env, a.repo, `/actions/runs/${r.id}/jobs`).then((j) => j.jobs).catch(() => [])))).flat();
-  const tags = refs.map((r) => r.ref.replace("refs/tags/", "")), items = reviews(rels);
+  return { rels, items, kv, refs, schedule, zone, plan, runs: [...builds, ...uploads], work: work(refs.map((r) => r.ref.replace("refs/tags/", "")), jobs, items, plan, builds) };
+}
+// Das Video zu einem Plan-Eintrag (nicht ersetzt, nicht verworfen)
+const videoOf = (items, kv, film) => items.find((i) => !i.replacedBy && kv[i.tag]?.status !== "rejected" && sameFilm(i.movie, film));
+
+async function state(env, a) {
+  const [b, analyst] = await Promise.all([base(env, a), text(env, a.repo, "data/analyst.json").then(JSON.parse).catch(() => null)]);
   return {
     accounts: ACCOUNTS.map(({ repo, ...x }) => x), // Repo bleibt auf dem Server
-    items: items.map((m) => ({ ...m, rv: kv[m.tag] ?? {} })),
-    work: work(tags, jobs, items, planRows(plan)),
-    quota: tags.filter((t) => t.startsWith("quota-")).sort().at(-1) ?? null,
-    runs: runs.workflow_runs.map((r) => ({ name: r.display_title, workflow: r.name, status: r.status, conclusion: r.conclusion, created: r.created_at, url: r.html_url })),
-    plan: planRows(plan),
-    schedule,
+    items: b.items.map((m) => ({ ...m, rv: b.kv[m.tag] ?? {} })),
+    work: b.work,
+    runs: b.runs.map((r) => ({ name: r.display_title, workflow: r.name, status: r.status, conclusion: r.conclusion, created: r.created_at, url: r.html_url })),
+    plan: b.plan.map((p) => ({ ...p, tag: videoOf(b.items, b.kv, p.film)?.tag ?? null })),
+    schedule: { zeiten: b.schedule?.zeiten ?? ["16:00", "21:00"], zone: b.zone },
     analyst,
   };
 }
@@ -174,24 +205,90 @@ async function act(env, a, tag, { action, text, t, index, publishAt }) {
   return e;
 }
 
-async function savePlan(env, a, { rows }) {
-  if (!Array.isArray(rows) || !rows.length) throw fail("Der Plan ist leer.");
+// Eine Änderung am Plan: move (belegter Platz = tauschen), add, set (Film ändern), drop. from/to: { date, time, film } wie auf der Seite gezeigt.
+export function applyPlan(rows, { op, from, to, film, why }, zone) {
+  const stale = () => fail("Der Plan wurde gerade woanders geändert. Bitte neu laden.", 409);
   const clean = (s) => String(s ?? "").replace(/[|\s]+/g, " ").trim().slice(0, 140);
-  for (const r of rows) {
-    if (!/^\d\d\.\d\d\.$/.test(r.date)) throw fail(`Datum „${clean(r.date)}“ bitte als TT.MM. schreiben, z. B. 24.12.`);
-    if (r.time && !/^\d\d:\d\d$/.test(r.time)) throw fail(`Zeit „${clean(r.time)}“ bitte als HH:MM schreiben, z. B. 16:00.`);
-    if (!clean(r.film)) throw fail("Ein Tag hat keinen Film.");
+  const find = (s) => { const i = rows.findIndex((r) => r.date === s?.date && r.time === s?.time); if ((rows[i]?.film ?? null) !== (s?.film ?? null)) throw stale(); return i; };
+  const next = rows.map((r) => ({ ...r }));
+  if (op === "move" || op === "add") {
+    if (!/^\d\d\.\d\d\.$/.test(to?.date) || !/^\d\d:\d\d$/.test(to?.time)) throw fail("Diesen Platz gibt es nicht.");
   }
-  const lines = (withTime) => rows.map((r) => withTime ? `| ${r.date} | ${r.time || "21:00"} | ${clean(r.film)} | ${clean(r.why) || "–"} |` : `| ${r.date} | ${clean(r.film)} | ${clean(r.why) || "–"} |`);
-  for (let i = 0; i < 2; i++) {
-    const f = await ghJson(env, a.repo, "/contents/docs/IDEEN.md");
-    const md = replacePlan(fromB64(f.content), lines);
-    if (env.DRY) return { md };
-    const r = await gh(env, a.repo, "/contents/docs/IDEEN.md", { method: "PUT", body: JSON.stringify({ message: "Plan geändert (Freigabe-Seite)", content: toB64(md), sha: f.sha }) });
-    if (r.ok) return { ok: true };
+  if (op === "move") {
+    const i = find(from), j = find(to);
+    if (i < 0) throw stale();
+    if (j >= 0) Object.assign(next[j], { date: from.date, time: from.time });
+    Object.assign(next[i], { date: to.date, time: to.time });
+  } else if (op === "add" || op === "set") {
+    const i = find(op === "add" ? to : from), f = clean(film);
+    if ((i < 0) !== (op === "add")) throw stale();
+    if (!f) throw fail("Bitte einen Film eintragen.");
+    const twin = rows.find((r, k) => k !== i && sameFilm(r.film, f));
+    if (twin) throw fail(`${twin.film} steht schon im Plan, am ${twin.date} um ${twin.time}.`);
+    if (op === "add") next.push({ date: to.date, time: to.time, film: f, why: clean(why) }); else Object.assign(next[i], { film: f, why: clean(why) });
+  } else if (op === "drop") {
+    const i = find(from);
+    if (i < 0) throw stale();
+    next.splice(i, 1);
+  } else throw fail("Unbekannte Aktion");
+  for (const r of next) r.at = slotAt(r.date, r.time, zone);
+  return next.sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
+}
+// Film → Platz; slot = Nummer am Tag, so finden auto.ts und next-slot.mjs den Eintrag
+function places(rows) {
+  const out = new Map();
+  for (const r of rows) out.set(r.film, { date: r.date, time: r.time, slot: rows.filter((x) => x.date === r.date && x.time <= r.time).length, publishAt: r.at });
+  return out;
+}
+
+// Plan ändern und alles mitziehen, was am Platz hängt: Reservierung (claim-Tag), Sendezeit im Release, Termin auf YouTube
+async function editPlan(env, a, change) {
+  const b = await base(env, a), now = Date.now();
+  let rows, next, was, will, moved;
+  for (let i = 0; ; i++) {
+    const f = await ghJson(env, a.repo, "/contents/docs/IDEEN.md"), md = fromB64(f.content);
+    rows = planRows(md, b.zone); next = applyPlan(rows, change, b.zone); was = places(rows); will = places(next);
+    const key = (p) => p && `${p.date} ${p.time} ${p.slot}`;
+    moved = [...will].filter(([film, p]) => was.has(film) && key(p) !== key(was.get(film)));
+    for (const w of b.work.filter((x) => x.date && x.film)) if (key(will.get(w.film)) !== key(was.get(w.film))) throw fail(`${w.film} wird gerade gebaut. Sobald das Video fertig ist, kannst du es verschieben.`, 409);
+    for (const [film] of was) if (!will.has(film) && videoOf(b.items, b.kv, film)) throw fail(`Von ${film} gibt es schon ein Video.`, 409);
+    if (change.op === "add" && Date.parse(slotAt(change.to.date, change.to.time, b.zone)) < now) throw fail("Diese Zeit ist schon vorbei.");
+    for (const [film, p] of moved) {
+      const it = videoOf(b.items, b.kv, film), kv = b.kv[it?.tag];
+      if (p.publishAt === was.get(film).publishAt) continue; // nur die Nummer am Tag ändert sich
+      if (it?.youtube?.publishAt && Date.parse(it.youtube.publishAt) < now) throw fail(`${film} ist schon online.`, 409);
+      if (!it?.youtube && kv?.status === "approving" && now - Date.parse(kv.statusAt) < 30 * 6e4) throw fail(`${film} wird gerade hochgeladen. Versuch es in ein paar Minuten nochmal.`, 409);
+      if (Date.parse(p.publishAt) < now + 15 * 6e4) throw fail("Diese Zeit ist schon vorbei.");
+    }
+    const lines = (withTime) => next.map((r) => withTime ? `| ${r.date} | ${r.time} | ${r.film} | ${r.why || "–"} |` : `| ${r.date} | ${r.film} | ${r.why || "–"} |`);
+    const out = replacePlan(md, lines);
+    if (env.DRY) return { md: out };
+    const r = await gh(env, a.repo, "/contents/docs/IDEEN.md", { method: "PUT", body: JSON.stringify({ message: "Plan geändert (Freigabe-Seite)", content: toB64(out), sha: f.sha }) });
+    if (r.ok) break;
     if (r.status !== 409) throw fail(`GitHub antwortet ${r.status}`, 502);
+    if (i) throw fail("Der Plan wurde gerade woanders geändert. Bitte neu laden.", 409);
   }
-  throw fail("Der Plan wurde gerade woanders geändert. Bitte neu laden.", 409);
+  try {
+    // Reservierungen wandern mit dem Film, sonst baut die Produktion ihn doppelt oder nie
+    const tagOf = (p) => `refs/tags/claim-${local(p.publishAt, b.zone).slice(0, 10)}-${p.time.replace(":", "")}`;
+    const claims = new Map(b.refs.filter((r) => r.ref.startsWith("refs/tags/claim-")).map((r) => [r.ref, r.object.sha]));
+    const from = [...was].filter(([, p]) => claims.has(tagOf(p))), to = new Map(from.filter(([film]) => will.has(film)).map(([film, p]) => [tagOf(will.get(film)), claims.get(tagOf(p))]));
+    for (const [ref, sha] of to) if (!claims.has(ref)) await ghJson(env, a.repo, "/git/refs", { method: "POST", body: JSON.stringify({ ref, sha }) });
+    for (const [, p] of from) if (!to.has(tagOf(p))) await ghJson(env, a.repo, `/git/${tagOf(p)}`, { method: "DELETE" });
+    for (const [film, p] of moved) {
+      for (const m of b.items.filter((x) => sameFilm(x.movie, film) && !(Date.parse(x.youtube?.publishAt) < now))) {
+        const id = b.rels.find((r) => r.tag_name === m.tag).id, r = await ghJson(env, a.repo, `/releases/${id}`);
+        await ghJson(env, a.repo, `/releases/${id}`, { method: "PATCH", body: JSON.stringify({ body: JSON.stringify({ ...JSON.parse(r.body), ...p }) }) });
+      }
+      const it = videoOf(b.items, b.kv, film);
+      if (!it?.youtube?.publishAt || p.publishAt === was.get(film).publishAt) continue;
+      await dispatch(env, a, "upload.yml", { tag: it.tag, action: "schedule", publish_at: p.publishAt, film: filmKey(it) });
+      const all = await store(env, a);
+      Object.assign(all[it.tag] ??= {}, { status: "scheduling", statusAt: new Date().toISOString(), publishAt: p.publishAt });
+      await env.DATA.put(`review:${a.id}`, JSON.stringify(all));
+    }
+  } catch (e) { throw fail(`Der Plan ist gespeichert, aber nicht alles wurde mitgezogen (${e.message}). Sag Claude Bescheid.`, 502); }
+  return { ok: true };
 }
 
 // Video aus dem Release (pipeline/seal.sh: 16 Byte IV + AES-256-CTR, Key = SHA-256(VIDEO_KEY)). GitHub leitet auf eine kurzlebige
@@ -278,7 +375,7 @@ export default {
       if (p.startsWith("/video/")) return await video(req, env, a, p.slice(7));
       if (p === "/api/state") return Response.json(await state(env, a));
       if (p.startsWith("/api/item/") && req.method === "POST") return Response.json(await act(env, a, decodeURIComponent(p.slice(10)), await req.json()));
-      if (p === "/api/plan" && req.method === "POST") return Response.json(await savePlan(env, a, await req.json()));
+      if (p === "/api/plan" && req.method === "POST") return Response.json(await editPlan(env, a, await req.json()));
       if (p === "/api/analyst" && req.method === "POST") return Response.json((await dispatch(env, a, "analyst.yml", {})) ?? { ok: true });
       throw fail("Nicht gefunden", 404);
     } catch (e) {

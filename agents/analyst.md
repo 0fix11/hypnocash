@@ -39,6 +39,7 @@ Bad: "Use stronger hooks." / "Try more close-ups."
 JSON only, with this shape. German (`de`) texts are for ofix, the channel owner, short and clear, no jargon. English (`en`) texts go into the departments' prompts: the same concrete observation in English.
 {
   "summary_de": "2–4 sentences: how the channel is doing and the single most important finding",
+  "short_de": { "good": "what goes down well", "bad": "what does not", "next": "what the next videos try" },
   "working_de": ["what works, with numbers", ...],
   "not_working_de": ["what does not work, with numbers", ...],
   "experiment_de": "one concrete test for the next videos",
@@ -48,4 +49,6 @@ JSON only, with this shape. German (`de`) texts are for ofix, the channel owner,
     "story": [], "voice": [], "video": [], "music": []
   }
 }
+`short_de` is the only text ofix sees at a glance: one everyday German sentence each, at most 12 words, no numbers, no jargon (never "Retention", "Hook", "avgPct", "Views"). Good: "Bekannte Filme mit Streit um die Besetzung." Leave a field empty ("") if the numbers show nothing.
+`why_de` is for ofix too: plain German without jargon, say "Zuschauer" and "angesehen" instead of "Retention".
 At most 5 items per department, the strongest first. Write "de" as a natural German sentence like "Der Kamera-Zoom auf … bei 0:24 war sehr gut, da …" or "Bei 0:12 sind viele abgesprungen, da …".

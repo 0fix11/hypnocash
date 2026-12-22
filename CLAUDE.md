@@ -27,7 +27,7 @@ Phase 0, noch nicht begonnen. Die Strategie steht (KONZEPT §5): erst ein Shorts
 - Erledigte Aufgaben im Arbeitsplan abhaken.
 
 ## Analyst (Zuschauer-Rückmeldung)
-`pipeline/analyst.ts` läuft täglich über GitHub, bewertet die Videos mit echten YouTube-Zahlen und schreibt pro Abteilung `agents/audience/<abteilung>.md` (ideas, story, voice, video, music). Der Story-Autor bekommt seine Datei automatisch im Prompt. **Jede Sitzung liest vor der Arbeit die Datei ihrer Abteilung** (Ideengeber → ideas, Stimme → voice, Schnitt/Animation → video, Musik → music) und richtet sich danach, solange es keiner Regel hier widerspricht. Bericht für ofix: Freigabe-Seite, „Analyst“.
+`pipeline/analyst.ts` läuft täglich über GitHub, bewertet die Videos mit echten YouTube-Zahlen und schreibt pro Abteilung `agents/audience/<abteilung>.md` (ideas, story, voice, video, music). Der Story-Autor bekommt seine Datei automatisch im Prompt. **Jede Sitzung liest vor der Arbeit die Datei ihrer Abteilung** (Ideengeber → ideas, Stimme → voice, Schnitt/Animation → video, Musik → music) und richtet sich danach, solange es keiner Regel hier widerspricht. Bericht für ofix: Freigabe-Seite, „Auswertung“.
 
 ## Freigabe-Seite
 (Adresse im Vault: `Hypnocash/Freigabe-Seite.md`, nicht ins Repo) (Passwort hat ofix, am Handy als App). Jedes fertige Video aus `video.yml` landet dort als Release `review-<lauf>`. ofix schreibt Notizen mit Zeitstempel, lässt sie von Gemini umsetzen (neu rendern) oder gibt mit Termin frei (`upload.yml`), ändert den Plan (Commit auf `docs/IDEEN.md`). Aufbau, Ändern und Testen: `docs/FREIGABE-SEITE.md`.

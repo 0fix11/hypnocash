@@ -75,7 +75,9 @@ jobs:
           npx tsx pipeline/yt-cli.ts schedule "$id" "$PUBLISH_AT"
           jq --arg at "$PUBLISH_AT" '.youtube.publishAt = (if $at == "private" then null else $at end)' body.json > new.json
       - name: Ergebnis an die Freigabe-Seite
-        run: gh release edit "$TAG" --notes-file new.json
+        run: | # Stand frisch holen: der Plan kann den Eintrag inzwischen verschoben haben
+          gh release view "$TAG" --json body -q .body | jq --slurpfile n new.json '. + {youtube: $n[0].youtube}' > body-neu.json
+          gh release edit "$TAG" --notes-file body-neu.json
       - name: In docs/IDEEN.md unter Erledigt eintragen
         if: inputs.action == 'upload'
         run: |

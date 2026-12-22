@@ -1,6 +1,6 @@
 // Analyst:  npm run analyst   (täglich über GitHub, .github/workflows/analyst.yml)
 // Holt pro öffentlichem Short die Zahlen (Data API + Analytics API inkl. Zuschauerbindung), lässt die KI sie bewerten
-// und gibt jeder Abteilung Rückmeldung. Ergebnis: data/analyst.json (Freigabe-Seite, „Analyst“)
+// und gibt jeder Abteilung Rückmeldung. Ergebnis: data/analyst.json (Freigabe-Seite, „Auswertung“)
 // und agents/audience/<abteilung>.md (Story-Autor liest es im Prompt, Ideengeber/Stimme/Schnitt/Musik laut CLAUDE.md).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ask } from "./ai.ts";
@@ -121,7 +121,7 @@ for (const v of Object.values(videos)) { delete v.story; delete v.raw; }
 
 writeFileSync(OUT, JSON.stringify({
   updated: now.toISOString(), subs: +(ch.statistics?.subscriberCount ?? 0),
-  summary: ai.summary_de, working: ai.working_de ?? [], notWorking: ai.not_working_de ?? [], experiment: ai.experiment_de, feedback, videos,
+  short: ai.short_de, summary: ai.summary_de, working: ai.working_de ?? [], notWorking: ai.not_working_de ?? [], experiment: ai.experiment_de, feedback, videos,
 }, null, 1));
 
 // ---------- 6. Rückmeldung an die Abteilungen ----------
