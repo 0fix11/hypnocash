@@ -183,9 +183,9 @@ export const GenPropTest: React.FC<GenTestProps> = ({ kind, setting = "office" }
 /* Drehort aus verschiedenen Blickwinkeln (3D): yaw/pitch wie bei Schnitt (Camera Shot) */
 import { Use3D } from "./Backgrounds";
 import { Camera } from "./Camera";
-export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number; pitch?: number; sick?: boolean; extras?: SceneExtra[] }> = ({ setting = "desert_location", yaw = 0, pitch = 0, sick = false, extras }) => {
+export const LocationViews: React.FC<{ setting?: Scene["setting"]; yaw?: number; pitch?: number; sick?: boolean; extras?: SceneExtra[]; outfit?: string }> = ({ setting = "desert_location", yaw = 0, pitch = 0, sick = false, extras, outfit = "explorer" }) => {
   const { x, size } = LAYOUT[2], h = (size * 680) / 440;
-  const cast = [{ who: "tim", outfit: "explorer", sick }, { who: "pip", hat: "beret" }] as const;
+  const cast = [{ who: "tim", outfit, sick }, { who: "pip", hat: "beret" }] as const;
   return (
     <Use3D.Provider value>
       <ExtrasCtx.Provider value={extras}>

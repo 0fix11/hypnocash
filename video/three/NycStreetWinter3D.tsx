@@ -186,6 +186,23 @@ const Steam: React.FC<{ p: V3; f: number }> = ({ p, f }) => (
   </group>
 );
 
+/** Fußspuren im Schnee: zwei Spuren quer über den Gehsteig, als Instanzen (eine Zeichnung) */
+const Prints: React.FC = () => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const pts = useMemo(() => {
+    const out: [number, number, number][] = [];
+    for (let i = 0; i < 18; i++) out.push([-4 + i * 0.45, 2.0 + (i % 2) * 0.16 + Math.sin(i / 3) * 0.2, -0.1]);
+    for (let i = 0; i < 14; i++) out.push([3.6 - i * 0.42, 0.6 + (i % 2) * 0.15 - i * 0.05, 0.25]);
+    return out;
+  }, []);
+  useLayoutEffect(() => {
+    const m = ref.current!; const o = new THREE.Object3D();
+    pts.forEach(([x, z, r], i) => { o.position.set(x, 0.009, z); o.rotation.set(-Math.PI / 2, 0, r + Math.PI / 2); o.scale.set(0.13, 0.07, 1); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    m.instanceMatrix.needsUpdate = true;
+  }, [pts]);
+  return <instancedMesh ref={ref} args={[undefined, undefined, pts.length]}><circleGeometry args={[1, 10]} /><meshStandardMaterial color="#A9B2C0" roughness={1} /></instancedMesh>;
+};
+
 const Hydrant: React.FC<{ p: V3 }> = ({ p }) => (
   <group position={p}>
     <Cyl p={[0, 0.3, 0]} r={0.13} h={0.6} c="#C0392B" seg={10} />
@@ -217,7 +234,30 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
       {[-1.6, -8.4].map((z) => <B key={z} p={[0, 0.06, z]} s={[140, 0.12, 0.2]} c="#B8BDC6" />)}
       {Array.from({ length: 14 }, (_, i) => <B key={i} p={[-30 + i * 4.6, 0.002, -5]} s={[2.2, 0.01, 0.14]} c="#E8C547" floor={2} shadow={false} />)}
       {[-3.4, -6.6].map((z) => <B key={z} p={[0, 0.003, z]} s={[140, 0.01, 0.5]} c="#5C5E66" floor={2} shadow={false} />)}
-      {Array.from({ length: 20 }, (_, i) => <B key={`g${i}`} p={[-14 + i * 1.4, 0.003, 0.8 + (i % 3) * 1.6]} s={[1.38, 0.01, 0.02]} c="#C3C9D2" floor={2} shadow={false} />)}
+      {/* Gehsteigplatten (Fugen längs und quer) */}
+      {Array.from({ length: 22 }, (_, i) => <B key={`gx${i}`} p={[-15.4 + i * 1.4, 0.004, 1.2]} s={[0.03, 0.01, 5.6]} c="#AEB4BE" floor={2} shadow={false} />)}
+      {Array.from({ length: 5 }, (_, i) => <B key={`gz${i}`} p={[0, 0.004, -1.0 + i * 1.4]} s={[30, 0.01, 0.03]} c="#AEB4BE" floor={2} shadow={false} />)}
+      {/* festgetretener, grauer Schnee, Eisflecken, Streusalz */}
+      {[[-0.8, 1.2, 2.2, 1.6], [1.4, 2.6, 1.6, 1.2], [-2.6, 0.2, 1.8, 1.1], [2.9, -0.4, 1.5, 0.9], [0.2, -0.6, 1.4, 0.7]].map(([x, z, w, d], i) => (
+        <mesh key={`ps${i}`} position={[x, 0.006, z]} rotation={[-Math.PI / 2, 0, i * 0.7]} scale={[w, d, 1]}><circleGeometry args={[0.5, 14]} /><meshStandardMaterial color={i % 2 ? "#C8CED8" : "#E6EBF2"} roughness={0.95} /></mesh>
+      ))}
+      {[[0.9, 0.5, 0.9, 0.5], [-1.9, 2.4, 1.1, 0.6]].map(([x, z, w, d], i) => (
+        <mesh key={`ice${i}`} position={[x, 0.008, z]} rotation={[-Math.PI / 2, 0, i]} scale={[w, d, 1]}><circleGeometry args={[0.5, 12]} /><meshStandardMaterial color="#CFE6F5" roughness={0.15} metalness={0.2} /></mesh>
+      ))}
+      <Prints />
+      {/* am Rand: Schaufel im Schneehaufen, Streusalz-Sack, Fahrradständer, Pfosten */}
+      <group position={[-3.3, 0, 1.6]}>
+        <Blob p={[0, 0, 0]} s={[0.8, 0.35, 0.6]} c="#EEF3F9" />
+        <Seg a={[0.1, 0.1, 0]} b={[0.25, 1.0, 0.1]} r={0.02} c="#7A5A3A" />
+        <B p={[0.08, 0.12, 0]} s={[0.22, 0.04, 0.26]} c="#C0392B" rz={0.2} />
+      </group>
+      <group position={[3.4, 0, 2.2]}>
+        <B p={[0, 0.22, 0]} s={[0.4, 0.44, 0.28]} c="#D8C9A0" ry={0.3} />
+        <B p={[0, 0.3, 0.15]} s={[0.24, 0.12, 0.01]} c="#2E6DB4" ry={0.3} shadow={false} />
+      </group>
+      {[-4.4, -3.9].map((x) => <Cyl key={x} p={[x, 0.4, -0.4]} r={0.025} h={0.8} c="#3A3A42" seg={6} />)}
+      <B p={[-4.15, 0.8, -0.4]} s={[0.55, 0.04, 0.04]} c="#3A3A42" />
+      {[4.6, 5.4].map((x) => <Cyl key={x} p={[x, 0.45, -1.3]} r={0.07} h={0.9} c="#2A2A30" seg={8} />)}
       <SnowBank x0={-30} x1={-1.8} z={-1.85} seed={1} />
       <SnowBank x0={2.2} x1={30} z={-1.85} seed={5} />
       <SnowBank x0={-30} x1={30} z={-8.15} seed={9} />
@@ -275,22 +315,22 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
         </group>
       ))}
       {/* Passanten auf dem eigenen Gehsteig, außerhalb des Kameragangs */}
-      {([[-1.45, -1.35, "amazed"], [-2.6, -0.9, "watch"], [1.5, -1.45, "point"], [2.8, -0.6, "recoil"], [-5.0, 0.4, "watch"], [5.4, 0.6, "amazed"]] as [number, number, ExtraKind][]).map(([x, z, k], i) => (
+      {([[-1.75, -1.9, "amazed"], [-3.0, -0.9, "watch"], [1.8, -2.0, "point"], [3.1, -0.6, "recoil"], [-5.0, 0.4, "watch"], [5.4, 0.6, "amazed"]] as [number, number, ExtraKind][]).map(([x, z, k], i) => (
         <Extra key={`pn${i}`} p={[x, 0, z]} kind={k} l={WINTER[(i + 3) % WINTER.length]} f={f} i={10 + i} />
       ))}
 
       {/* ---------- hinten (Gegenschuss): Lieferwagen, dahinter das Filmteam, eigene Häuserzeile ---------- */}
       <Van p={[2.9, 0, 4.4]} ry={0} />
-      <DollyCamera p={[0.9, 0, 4.9]} ry={Math.PI - 0.15} f={f} />
-      <FilmLight p={[3.6, 0, 5.4]} ry={Math.PI + 0.4} h={2.6} />
-      <FilmLight p={[-2.8, 0, 5.2]} ry={Math.PI - 0.5} h={2.2} />
-      <DirectorChair p={[-2.2, 0, 4.3]} ry={Math.PI - 0.3} />
+      <DollyCamera p={[-1.3, 0, 4.4]} ry={Math.PI + 0.15} f={f} rails={3} />
+      <FilmLight p={[2.0, 0, 5.4]} ry={Math.PI + 0.4} h={2.6} />
+      <FilmLight p={[-1.7, 0, 5.3]} ry={Math.PI - 0.5} h={2.2} />
+      <DirectorChair p={[-2.5, 0, 4.6]} ry={Math.PI - 0.3} />
       <Crate p={[2.6, 0, 5.6]} ry={0.2} />
       <Crate p={[2.9, 0.5, 5.7]} ry={-0.1} s={0.7} />
-      <Extra p={[-0.3, 0, 5.4]} kind="point" l={CREW_W[0]} f={f} i={30} />
-      <Extra p={[0.6, 0, 5.6]} kind="watch" l={CREW_W[1]} f={f} i={31} />
-      <Extra p={[-1.9, 0, 5.5]} kind="amazed" l={CREW_W[2]} f={f} i={32} />
-      <Seg a={[3.6, 0.02, 5.4]} b={[1.2, 0.02, 4.9]} r={0.02} c="#111" />
+      <Extra p={[-0.4, 0, 4.9]} kind="point" l={CREW_W[0]} f={f} i={30} />
+      <Extra p={[1.3, 0, 5.0]} kind="watch" l={CREW_W[1]} f={f} i={31} />
+      <Extra p={[-1.0, 0, 5.6]} kind="amazed" l={CREW_W[2]} f={f} i={32} />
+      <Seg a={[2.0, 0.02, 5.4]} b={[-1.1, 0.02, 4.5]} r={0.02} c="#111" />
       {Array.from({ length: 9 }, (_, i) => {
         const w = 3.0 + rnd(i + 60) * 1.4, x = -16 + i * 4.1;
         return <Brownstone key={`b${i}`} p={[x, 0, 8.6]} w={w} h={6.5 + rnd(i + 61) * 5} d={3} seed={i + 3} face={-1} f={f} />;
