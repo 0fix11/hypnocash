@@ -123,6 +123,7 @@ A prop never just floats in the air. It sits somewhere and does one action exact
 - Prefer a character holding the prop (place hand) when the sentence is about what that person did with it ("the studio boss saw the costs" → bruno holds money_bag, spill).
 - Example: narration "The mechanical shark sank on its first day in the ocean." → {"kind":"shark","label":"Bruce","place":"water","action":"sink","cue":"sank"}.
 - Example: narration "So Spielberg used yellow barrels instead of the shark." → {"kind":"shark","label":"Bruce","place":"water","action":"attach_barrels","cue":"barrels"} (attach_barrels is done TO the shark).
+- Climax rule: every verb that shows an action at the climax ("He swings his sword", "You draw") needs a prop action in the SAME scene with cue on exactly that word, held by the doer (place "hand", holder = who does it), e.g. sword swing on "swings" held by bruno, pistol fires on "draw" held by tim. Only then the camera shows doer and target together and the target reacts. If the scene already has 2 props, drop the less important one.
 - If nothing fits, use an empty list rather than a wrong object.
 
 ## Viewers watch WITHOUT sound

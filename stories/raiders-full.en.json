@@ -618,11 +618,12 @@
           "cue": "draw"
         },
         {
-          "kind": "film_camera",
-          "label": "camera",
-          "action": "roll",
-          "place": "ground",
-          "cue": "roll"
+          "kind": "sword",
+          "label": "saber",
+          "action": "swing",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "swings"
         }
       ],
       "shots": [
