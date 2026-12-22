@@ -5,6 +5,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { B, Ball, Cone, Cyl, Key, Planks, Roof, Snow, Spot, rnd, type V3 } from "./Sets3D";
 import { Blob, Glow, House, Orb, Palm, Pine, Seg, Tube } from "./Dioramas";
+import { DesertLocation } from "./DesertLocation3D";
 
 type SetC = React.FC<{ f: number }>;
 
@@ -524,6 +525,7 @@ const Workshop: SetC = ({ f }) => (
 
 export const MORE_SETS: Record<string, { C: SetC; swing: number; lean: number }> = {
   desert: { C: Desert, swing: 0.1, lean: -1.4 },
+  desert_location: { C: DesertLocation, swing: 0.1, lean: -1.4 }, // Drehort in Wüstenstadt, rundum bespielbar
   city_night: { C: CityNight, swing: 0.08, lean: -1.4 },
   space: { C: Space, swing: 0.1, lean: -1.4 },
   ocean: { C: Ocean, swing: 0.06, lean: -1.4 },

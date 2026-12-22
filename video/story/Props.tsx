@@ -1362,11 +1362,11 @@ const GenActor: React.FC<PropActorProps> = ({ p, slot, setting = "studio", cast 
   const popAt = act === "appear" ? start : 4 + slot * 6;
   const pop = interpolate(t, [popAt, popAt + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP });
   const y = p.place === "hand" ? Math.sin(t / 10) * 4 : p.place === "air" ? Math.sin(t / 14) * 14 : 0;
-  const S = sp.s * pop;
+  const S = sp.s * pop * (p.place === "hand" ? g.hand ?? 1 : 1);
   return (
     <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       {p.place === "ground" && <ellipse cx={sp.x} cy={FLOOR_Y - 6} rx={150 * S} ry={20 * S} fill="#000" opacity={0.22 * pop} />}
-      <g transform={`translate(${sp.x} ${sp.y}) scale(${S}) translate(0 ${y})`}>{g.art(t, act, t < start ? 0 : k)}</g>
+      <g transform={`translate(${sp.x} ${sp.y}) scale(${S}) translate(0 ${y})`}>{g.art(t, act, t < start ? 0 : k, p.place)}</g>
     </svg>
   );
 };

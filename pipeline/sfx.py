@@ -338,6 +338,141 @@ def coins():
     return lowpass(out, 7000)
 
 
+# Spannungs-Geräusche (Storytelling, 21.12.): für "Geräusch-Sätze" (story.scenes[].sounds), mit viel Hall = Raum/Draußen
+def _hall(x, wet=0.4, sec=2.4):
+    return x + wet * np.convolve(x, reverb_ir(sec))[: len(x)]
+
+
+def bells():
+    """schwere Kuhglocken im Sturm: blecherne, unharmonische Schläge, unregelmäßig, mit Hall"""
+    sec = 2.6
+    out = np.zeros(int(sec * SR))
+    t = t_(0.9)
+    for k, at in enumerate((0.0, 0.42, 0.7, 1.15, 1.5)):
+        f = 420 * (1 + 0.04 * rng.standard_normal())
+        x = sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, d in ((1, 5), (1.52, 6), (2.31, 9), (3.4, 14))) / 3
+        x = x + lowpass(rng.standard_normal(len(t)), 3000) * env(len(t), 0.0005, 90) * 0.5  # Klöppel
+        i = int(at * SR)
+        out[i:i + len(x)] += x[: len(out) - i] * (1 - 0.12 * k)
+    return _hall(out, 0.5)
+
+
+def knock():
+    """drei Schläge an eine Holztür: dumpf, mit Holzresonanz"""
+    sec = 1.4
+    out = np.zeros(int(sec * SR))
+    for at in (0.0, 0.33, 0.66):
+        h = sweep(180, 110, 0.12, 0.5) * env(int(0.12 * SR), 0.0008, 40) + lowpass(rng.standard_normal(int(0.12 * SR)), 1200) * env(int(0.12 * SR), 0.0005, 120) * 0.6
+        i = int(at * SR)
+        out[i:i + len(h)] += h
+    return _hall(out, 0.25, 1.2)
+
+
+def chains():
+    """Ketten rasseln: viele kleine Metall-Klicks in Wellen"""
+    sec = 1.6
+    out = np.zeros(int(sec * SR))
+    for k in range(60):
+        at = rng.random() * (sec - 0.1)
+        wave = np.sin(np.pi * at / sec) ** 1.5
+        c = clink(rng.uniform(1800, 3600)) * 0.35 * wave
+        i = int(at * SR)
+        out[i:i + len(c)] += c[: len(out) - i]
+    return _hall(out, 0.3)
+
+
+def wind():
+    """Sturm: tiefes Rauschen, das langsam an- und abschwillt und pfeift"""
+    sec = 3.5
+    t = t_(sec)
+    gust = 0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t) * np.sin(2 * np.pi * 0.13 * t + 1)
+    n = rng.standard_normal(len(t))
+    body = lowpass(n, 300 + 700 * gust)
+    whistle = lowpass(n - lowpass(n, 900), 1400) * gust ** 2 * 0.3
+    return (body + whistle) * np.minimum(1, t / 0.6) * np.minimum(1, (sec - t) / 0.8)
+
+
+def door():
+    """Tür knarrt auf und fällt zu"""
+    sec = 1.6
+    t = t_(1.0)
+    f = 180 + 120 * np.sin(2 * np.pi * 0.8 * t) + 40 * rng.standard_normal(len(t)).cumsum() / 400
+    creak = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * (rng.random(len(t)) < 0.3))
+    creak = lowpass(creak, 1500) * np.sin(np.pi * t) ** 2 * 0.35
+    out = np.zeros(int(sec * SR))
+    out[: len(creak)] += creak
+    s2 = slam()[: int(0.5 * SR)]
+    out[int(1.05 * SR): int(1.05 * SR) + len(s2)] += s2
+    return _hall(out, 0.3, 1.5)
+
+
+def glass():
+    """Glas klirrt und zerbricht: heller Schlag, dann viele Splitter"""
+    sec = 1.4
+    out = np.zeros(int(sec * SR))
+    hit = lowpass(rng.standard_normal(int(0.05 * SR)), 6000) * env(int(0.05 * SR), 0.0003, 80)
+    out[: len(hit)] += hit
+    t = t_(0.3)
+    for k in range(45):
+        at = 0.02 + rng.random() ** 2 * 1.1
+        f = rng.uniform(3000, 8000)
+        sp = np.sin(2 * np.pi * f * t) * np.exp(-t * rng.uniform(20, 60)) * (1 - at / 1.2) * 0.4
+        i = int(at * SR)
+        out[i:i + len(sp)] += sp[: len(out) - i]
+    return _hall(out, 0.3, 1.5)
+
+
+def heartbeat():
+    """Herzschlag: zwei dumpfe Schläge (lub-dub), dreimal, wird etwas schneller"""
+    sec = 2.4
+    out = np.zeros(int(sec * SR))
+    at = 0.0
+    for k in range(3):
+        for off, g in ((0, 1.0), (0.18, 0.7)):
+            b = sweep(60, 38, 0.18, 0.5) * env(int(0.18 * SR), 0.01, 18) * g
+            i = int((at + off) * SR)
+            out[i:i + len(b)] += b
+        at += 0.85 - 0.1 * k
+    return out
+
+
+def lights_out():
+    """Licht geht aus: Schalter-Klack, Brummen bricht ab, tiefer Abfall"""
+    sec = 1.2
+    t = t_(sec)
+    click = lowpass(rng.standard_normal(len(t)), 3000) * env(len(t), 0.0003, 200)
+    hum = np.sin(2 * np.pi * 100 * t) * 0.15 * (t < 0.02)
+    drop = sweep(90, 30, sec, 0.5) * np.exp(-t * 3) * np.minimum(1, t / 0.03) * 0.6
+    return click + hum + drop
+
+
+
+def gunshot():
+    """Revolverschuss: harter Knall, kurzer Nachhall draußen (Film-Duell), ohne zu verzerren"""
+    sec = 1.6
+    t = t_(sec)
+    crack = lowpass(rng.standard_normal(len(t)), 5000) * env(len(t), 0.0002, 60)
+    boom_ = sweep(120, 40, 0.4, 0.4) * env(int(0.4 * SR), 0.001, 9)
+    out = crack * 0.9
+    out[: len(boom_)] += boom_ * 0.8
+    return _hall(out, 0.45, 2.0)
+
+
+def crowd():
+    """Menge raunt/lacht: viele leise, gefilterte Stimm-Formanten, schwillt an und ab"""
+    sec = 2.5
+    t = t_(sec)
+    out = np.zeros(len(t))
+    for k in range(14):
+        f0 = rng.uniform(110, 260)
+        ph = np.cumsum(f0 * (1 + 0.05 * np.sin(2 * np.pi * rng.uniform(2, 5) * t))) / SR
+        voice_ = lowpass(np.sign(np.sin(2 * np.pi * ph)), rng.uniform(700, 1600))
+        out += voice_ * (0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(1.5, 4) * t + rng.uniform(0, 6))) ** 2
+    shape = np.sin(np.pi * t / sec) ** 1.2
+    return _hall(out / 14 * shape + lowpass(rng.standard_normal(len(t)), 2000) * shape * 0.05, 0.4)
+
+
+
 # ---------- Musik (Brief: agents/music-brief.md): "Soft Secret", 90 BPM, d-Moll mit Septimen, 16 Takte, nahtlos ----------
 # ofix 09.12.: Musik "nicht so eckig" -> keine gezupften/harten Anschläge mehr, nur runde Klänge (E-Piano, Fläche, Sinus-Bass, Mallet).
 # Zwei Spuren gleicher Länge: "full" (mit Mallet-Motiv) und "bed" (ohne Motiv, läuft im Video).
@@ -706,7 +841,10 @@ if __name__ == "__main__":
                      ("rattle", rattle), ("swirl", swirl), ("tada", tada), ("sting", sting), ("button", button),
                      ("stamp", stamp), ("tear_off", tear_off), ("swing", swing), ("fly", fly),
                      ("delete", delete), ("vanish", vanish), ("wrap", wrap), ("drive", drive),
-                     ("drop", drop), ("switch_on", switch_on), ("slam", slam), ("count", count), ("assemble", assemble), ("spray", spray), ("spill", spill), ("coins", coins)]:
+                     ("drop", drop), ("switch_on", switch_on), ("slam", slam), ("count", count), ("assemble", assemble), ("spray", spray), ("spill", spill), ("coins", coins),
+                     ("bells", bells), ("knock", knock), ("chains", chains), ("wind", wind), ("door", door), ("glass", glass),
+                     ("heartbeat", heartbeat), ("lights_out", lights_out),
+                     ("swoosh", whoosh), ("gunshot", gunshot), ("crowd", crowd)]:
         sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
         print("sfx", name)
     import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen

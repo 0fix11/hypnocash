@@ -6,9 +6,9 @@ export const OUT = "#161616";
 export const SW = 7;
 
 export type Expr = "smug" | "happy" | "shocked";
-export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora";
+export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora" | "bush_hat" | "head_wrap";
 /** Kostüm über der Grundkleidung (eigene Rig-Teile "costume" und "scarf") */
-export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist";
+export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist" | "explorer" | "swordsman";
 
 const line = { stroke: OUT, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 export const outlined = (fill: string) => ({ fill, ...line });
@@ -155,6 +155,25 @@ export const HatShape: React.FC<{ hat: Hat }> = ({ hat }) => {
           <path d="M-30 -60 Q0 -90 40 -88" stroke="#E0574F" strokeWidth={8} fill="none" strokeLinecap="round" />
           <rect x={-70} y={-30} width={140} height={34} rx={16} {...outlined("#FFFFFF")} />
           <circle cx={92} cy={-36} r={20} {...outlined("#FFFFFF")} />
+        </g>
+      );
+    case "head_wrap": // dunkles Tuch, mehrfach um den Kopf gewickelt, Zipfel hängt seitlich (eigene Gestaltung)
+      return (
+        <g>
+          <path d="M58 -20 Q96 10 88 70 Q76 76 70 66 Q76 20 46 -6 Z" {...outlined("#2B2833")} />
+          <path d="M-64 -4 Q-70 -86 0 -92 Q70 -86 64 -4 Q0 12 -64 -4 Z" {...outlined("#34303D")} />
+          <path d="M-62 -24 Q0 -2 62 -30 M-56 -50 Q0 -30 58 -58 M-40 -74 Q4 -58 44 -80" stroke="#1C1A22" strokeWidth={5} fill="none" />
+          <path d="M-64 -4 Q0 14 64 -4" stroke="#8E2A20" strokeWidth={6} fill="none" />
+        </g>
+      );
+    case "bush_hat": // Buschhut (eigene Gestaltung): sandfarben, eine Krempe hochgeklappt, Kinnband
+      return (
+        <g>
+          <path d="M-34 4 Q-40 40 -20 70 M34 4 Q40 40 20 70" stroke="#6B4E2E" strokeWidth={4} fill="none" />
+          <path d="M-112 6 Q-60 -14 0 -14 Q60 -14 96 -40 Q112 -30 104 0 Q60 18 0 16 Q-60 18 -112 6 Z" {...outlined("#CDB78A")} />
+          <path d="M-56 -8 Q-60 -64 0 -70 Q60 -64 56 -8 Q0 4 -56 -8 Z" {...outlined("#D8C496")} />
+          <path d="M-56 -22 Q0 -10 56 -22 L56 -8 Q0 4 -56 -8 Z" fill="#7A5A36" />
+          <circle cx={74} cy={-26} r={7} {...outlined("#B8862E")} />
         </g>
       );
     case "fedora": // Filzhut mit Delle und Band (60er-Star)

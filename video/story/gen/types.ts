@@ -8,5 +8,7 @@ export type GenProp = {
   places: ("ground" | "hand" | "air")[];
   actions: Record<string, number>; // Aktion → Länge in Frames (30 fps); "appear" immer dabei
   /** Zeichnung um (0,0), ca. 400 px breit, Sticker-Stil. t = Frame, act = Aktion, k = Fortschritt 0..1 (1 = fertig) */
-  art: (t: number, act: string, k: number) => React.ReactNode;
+  art: (t: number, act: string, k: number, place?: string) => React.ReactNode;
+  /** optional: Größe in der Hand relativ zur Bodengröße (z. B. 2 = doppelt so groß), Standard 1 */
+  hand?: number;
 };

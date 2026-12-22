@@ -70,7 +70,7 @@ def mood(s: str) -> str:
     return "up" if w & UP else "down" if w & DOWN else "plain"  # "Flop wurde zum Hit" ist eine gute Nachricht
 
 
-def auto_direct(text: str, role: str = "scene", human: bool = False) -> list[dict]:
+def auto_direct(text: str, role: str = "scene", human: bool = False, story: bool = False) -> list[dict]:
     """Pipeline-Text ohne Regie: in Sätze teilen, Intensität aus Satzzeichen und Rolle (Hook packt zu, Outro lädt ein).
     human: Stimmung je Satz statt nur Satzzeichen, längere Pausen, Pause vor der Pointe (performance-direction)."""
     out = []
@@ -86,6 +86,8 @@ def auto_direct(text: str, role: str = "scene", human: bool = False) -> list[dic
             # "!" steht im Skript fast überall: nicht jeder Satz darf gleich aufgedreht klingen
             i = {"down": 1, "up": 4}.get(m, min(i, 3))
             pause = {"down": 0.7, "up": 0.45}.get(m, 0.4) if not s.endswith(("...", "…")) else 0.8
+        if story and s.endswith("."):
+            pause = max(pause, 0.55)  # Erzählen statt Berichten: nach jedem Punkt durchatmen (Vorbild Horror-Geschichte)
         if role == "hook":
             i = max(i, 4 if not human or m != "down" else 2)  # erster Satz muss das Wischen stoppen
         b = {"text": s, "i": i, "pause": pause, "mood": m}
@@ -98,9 +100,18 @@ def auto_direct(text: str, role: str = "scene", human: bool = False) -> list[dic
                 out.append({"text": head + ",", "i": 2, "pause": 0.3, "mood": "plain"})
                 b["text"] = tail.strip()
         out.append(b)
+    if story:  # Einzelwort ("Hot.", "Today...") an den NÄCHSTEN Satz hängen: "Today... so are you." bleibt ein Gedanke
+        fw = []
+        for j, b in enumerate(out):
+            if len(b["text"].split()) < 3 and j + 1 < len(out):  # auch Zweiwort-Sätze: "Your whip." allein erfindet Chatterbox (Raiders 21.12.)
+                out[j + 1]["text"] = b["text"] + " " + out[j + 1]["text"]
+                out[j + 1]["i"] = max(out[j + 1]["i"], b["i"])
+            else:
+                fw.append(b)
+        out = fw
     merged = []  # zu kurze Sätze an den vorigen hängen (Chatterbox ist bei Einzelwörtern unzuverlässig)
     for b in out:
-        if merged and len(b["text"].split()) < 4:
+        if merged and len(b["text"].split()) < (2 if story else 4):  # Story: nur Einzelwörter anhängen, kurze Sätze bleiben eigene Beats
             merged[-1]["text"] += " " + b["text"]
             merged[-1]["i"] = max(merged[-1]["i"], b["i"])
         else:
@@ -215,14 +226,36 @@ def key_words(text: str, lang: str) -> set:
     return (nums | (set(norm_words(text)) & DOWN)) - {"and", "und"}
 
 
+# ---------- Spannung (ofix 21.12., Vorbild Horror-Geschichte): Flüstern bis voll ----------
+# delivery -> (Intensität, Pause danach, Lautstärke dB). Flüstern kann Chatterbox nicht: wird nachträglich umgerechnet.
+DELIVERY = {"whisper": (1, 0.9, -4.0), "low": (1, 0.8, -2.0), "normal": (None, None, 0.0), "loud": (4, 0.5, 2.0)}
+
+
+def whisperize(w: np.ndarray, sr: int, dry: float = 0.15) -> np.ndarray:
+    """Flüstern: Klangfarbe (Spektral-Hülle) behalten, Stimmton durch Rauschen ersetzen (Zufallsphase), Tiefen raus"""
+    from scipy.signal import stft, istft, butter, sosfilt
+    from scipy.ndimage import uniform_filter1d
+    _, _, Z = stft(w, sr, nperseg=1024, noverlap=768)
+    env_ = uniform_filter1d(np.abs(Z), 7, axis=0)  # Obertöne glätten -> nur die Hülle (Vokalfarbe) bleibt
+    ph = np.exp(2j * np.pi * np.random.default_rng(len(w)).random(Z.shape))
+    _, x = istft(env_ * ph, sr, nperseg=1024, noverlap=768)
+    x = sosfilt(butter(2, 300, "highpass", fs=sr, output="sos"), x[: len(w)])
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * np.sqrt(np.mean(w ** 2))
+    return ((1 - dry) * x + dry * w).astype(np.float32)
+
+
 def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: bool = False):
     sr = model.sr
     audio, words, t = [], [], 0.0
     for n_b, b in enumerate(beats):
-        if human and (n_b == 0 or b.get("mood") == "down"):  # Atemzug vor dem Satzblock und vor schlechten Nachrichten
+        tense = b.get("delivery") in ("low", "whisper")
+        if human and ((n_b == 0 and not b.get("story")) or b.get("mood") == "down" or tense):  # Atemzug vor dem Satzblock, vor schlechten Nachrichten, vor leisen Spannungssätzen (Story: kurze Szenen, sonst zu langsam)
             br = breath(sr, seed=n_b + len(b["text"])) * 10 ** (-30 / 20) / 0.3
             audio.append(br); t += len(br) / sr
         text = spell_numbers(b["text"], lang)
+        dl = DELIVERY.get(b.get("delivery", "normal"), DELIVERY["normal"])
+        if dl[0] is not None:
+            b["i"] = dl[0]
         # Deutsch (Multilingual) wird ab exaggeration ~0.7 undeutlich und erfindet Wörter: 2 Stufen ruhiger (Test 09.12.2026)
         ex, cfg = KNOBS[max(1, min(6, b.get("i", 2) + boost - (2 if lang != "en" else 0)))]
         if lang != "en" and ref:
@@ -233,10 +266,14 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
         for k in range(TRIES):
             torch.manual_seed(7 + k)
             kw = {"language_id": lang} if lang != "en" else {}
-            w = model.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, **kw).squeeze(0).cpu().numpy()
+            w = model.generate(text, audio_prompt_path=b.get("ref") or ref, exaggeration=ex, cfg_weight=cfg, **kw).squeeze(0).cpu().numpy()
             w = trim(w, sr)
             ws, heard = listen(asr, w, sr, lang)
             w, ws = cut_tail(w, sr, ws, spell_numbers(text, lang))
+            if len(ws) > 1 and ws[0]["end"] - ws[0]["start"] < 0.35 and not set(norm_words(ws[0]["word"])) & set(norm_words(spell_numbers(text, lang))):
+                # erfundene Silbe am Anfang ("Lee Tunisia"): bis kurz vor dem ersten echten Wort abschneiden
+                c = max(0, int((ws[1]["start"] - 0.06) * sr))
+                w, ws = w[c:], [{**x, "start": x["start"] - c / sr, "end": x["end"] - c / sr} for x in ws[1:]]
             heard = " ".join(x["word"] for x in ws)
             match = difflib.SequenceMatcher(None, norm_words(text), norm_words(spell_numbers(heard, lang))).ratio()  # Whisper schreibt Zahlen als Ziffern
             if best is None or match > best[0]:
@@ -246,18 +283,59 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
         match, w, ws, heard = best
         if match < MIN_MATCH:
             print(f"  WARNUNG ({match:.2f}): '{text}' klang wie '{heard.strip()}'")
-        words += [{"word": x["word"].strip(), "start": round(t + x["start"], 3), "end": round(t + x["end"], 3)} for x in ws]
-        pause = np.zeros(int(b.get("pause", 0.25) * sr), dtype=np.float32)
+        if b.get("delivery") == "whisper":
+            w = whisperize(w, sr)  # erst nach der Whisper-Prüfung, die geflüsterte Fassung versteht ASR schlechter
+        w = w * 10 ** (dl[2] / 20)
+        who = {"who": b.get("who", "narrator")}  # Schnitt: wer spricht (narrator = Erzähler, sonst tim/bruno/pip mit Dialogzeile)
+        words += [{"word": x["word"].strip(), "start": round(t + x["start"], 3), "end": round(t + x["end"], 3), **who} for x in ws]
+        pause = np.zeros(int((dl[1] if dl[1] is not None and b.get("delivery") != "normal" else b.get("pause", 0.25)) * sr), dtype=np.float32)
         audio += [w, pause]
         b["match"] = round(match, 2)
         t += (len(w) + len(pause)) / sr
     a = np.concatenate(audio)
     if human:
         a = close_mic(a, sr)
-        a = emphasize(a, sr, words, set().union(*(key_words(b["text"], lang) for b in beats)))
+        a = emphasize(a, sr, words, set().union(*(key_words(b["text"], lang) | set(b.get("keys", [])) for b in beats)))
     a = a / (np.sqrt(np.mean(a ** 2)) + 1e-9) * 10 ** (-19 / 20)  # gleiche Lautheit wie tts.py (RMS -19 dBFS)
     a = np.tanh(a * 1.3) / 1.3
     return a.astype(np.float32), words
+
+
+VOICES = Path(__file__).resolve().parent / "voices"
+
+
+def segment_beats(x, role: str, human: bool, lang: str) -> list[dict]:
+    """ein Pipeline-Segment -> Beats. Text (alt), {"text", "story", "delivery", "line"} oder {"lines": [{"who", "text"}]} (Storytelling 21.12.)."""
+    if isinstance(x, str):
+        return auto_direct(x, role, human)
+    story = bool(x.get("story") or x.get("lines"))
+    lines = list(x.get("lines") or [])
+    if x.get("text"):
+        lines.insert(0, {"who": "narrator", "text": x["text"], "delivery": x.get("delivery")})
+    if x.get("line"):
+        lines.append(x["line"])
+    beats = []
+    for ln in lines:
+        who = ln.get("who") or "narrator"
+        ref = VOICES / f"{who}-ref{'' if lang == 'en' else '-' + lang}.wav"
+        for b in auto_direct(ln["text"], role, human, story):
+            b["who"] = who
+            if who in ("bruno", "pip") and ref.exists():
+                b["ref"] = str(ref)
+            # Rollen-Ton: Figuren spielen (eine Stufe mehr als der Erzähler), Bruno laut und groß
+            if who != "narrator":
+                b["i"] = min(4, b["i"] + 1)
+            if x.get("keys"):
+                b["keys"] = [k for k in x["keys"]]  # Schlüsselwörter aus der Einblendung (caption) zusätzlich betonen
+            if story:
+                b["story"] = True
+            dlv = ln.get("delivery") or (x.get("delivery") if who == "narrator" else None)  # Szenen-Stufe gilt für den Erzähler, Figuren spielen normal
+            if dlv:
+                b["delivery"] = dlv
+            beats.append(b)
+        if beats and who != (lines[lines.index(ln) + 1].get("who") if lines.index(ln) + 1 < len(lines) else who):
+            beats[-1]["pause"] = max(beats[-1]["pause"], 0.45)  # Sprecherwechsel: kurz Luft
+    return beats
 
 
 def main():
@@ -285,12 +363,13 @@ def main():
 
     src = Path(a.script)
     data = json.loads(src.read_text(encoding="utf-8")) if src.suffix == ".json" and src.exists() else a.script
-    if isinstance(data, list) and data and isinstance(data[0], str):  # Pipeline-Segmente: Hook, Szenen, Outro
-        jobs = [(f"seg-{i}", auto_direct(s, "hook" if i == 0 else "outro" if i == len(data) - 1 else "scene", a.human)) for i, s in enumerate(data)]
+    if isinstance(data, list) and data and isinstance(data[0], (str, dict)) and not (isinstance(data[0], dict) and "i" in data[0]):
+        # Pipeline-Segmente: Hook, Szenen, Outro. Text oder {"text", "delivery", "line": {"who", "text"}} (Storytelling, 21.12.)
+        jobs = [(f"seg-{i}", segment_beats(x, "hook" if i == 0 else "outro" if i == len(data) - 1 else "scene", a.human, a.lang)) for i, x in enumerate(data)]
     else:
         jobs = [("voice", data if isinstance(data, list) else auto_direct(data, human=a.human))]
 
-    texts = data if isinstance(data, list) and data and isinstance(data[0], str) else [None] * len(jobs)
+    texts = [json.dumps(x, ensure_ascii=False, sort_keys=True) if isinstance(x, dict) else x for x in data] if jobs and jobs[0][0].startswith("seg-") else [None] * len(jobs)
     for (name, beats), text in zip(jobs, texts):
         meta_p = out / ("words.json" if name == "voice" else f"{name}.json")
         # Zwischenstand: fertiger Satz mit gleichem Text bleibt (Fehlerbehebung spricht nur Neues/Geändertes)
@@ -306,6 +385,8 @@ def main():
 
 if __name__ == "__main__":
     assert spell_numbers("$250,000 and $9 million in 1975, 55 days", "en") == "two hundred and fifty thousand dollars and nine million dollars in nineteen seventy-five, fifty-five days", spell_numbers("$250,000 and $9 million in 1975, 55 days", "en")
+    sb = segment_beats({"lines": [{"who": "narrator", "text": "Take one."}, {"who": "bruno", "text": "Hyah! Hyah!"}, {"who": "narrator", "text": "The blade twirls. So does Ford's stomach."}]}, "scene", True, "en")
+    assert [b["who"] for b in sb] == ["narrator", "bruno", "narrator", "narrator"] and sb[1].get("ref", "").endswith("bruno-ref.wav"), sb
     d = auto_direct("Then the film came out. Despite five Oscar nominations, it lost $525,000 for its distributor, RKO!", human=True)
     assert [b["mood"] for b in d] == ["plain", "plain", "down"] and d[2]["text"].startswith("it lost"), d
     main()

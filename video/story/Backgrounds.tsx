@@ -1136,6 +1136,47 @@ const DEFS: Record<Scene["setting"], Def> = {
       </g>
     ),
   },
+
+  // 2D-Fassung des Wüsten-Drehorts (3D-Set: video/three/DesertLocation3D.tsx): Lehmhäuser, Sonnensegel, Filmkamera
+  desert_location: {
+    sky: ["#8CC2EC", "#F6C48A"],
+    ground: "#D29E62",
+    far: () => (
+      <g>
+        <circle cx={860} cy={300} r={90} fill="#FFF2A8" {...o} />
+        <path d="M-20 1000 Q200 900 420 980 Q680 880 1100 960 V1100 H-20 Z" fill="#C28860" {...o} opacity={0.7} />
+        {[[40, 760, 300, 540, "#D9A66B"], [360, 820, 260, 480, "#E2B47C"], [640, 740, 300, 560, "#CF9A5E"], [920, 800, 220, 500, "#D9A66B"]].map(([x, y, w, h, c], i) => (
+          <g key={i}>
+            <rect x={x as number} y={y as number} width={w as number} height={h as number} fill={c as string} {...o} />
+            {Array.from({ length: 5 }, (_, k) => <rect key={k} x={(x as number) + 10 + k * ((w as number) / 5)} y={(y as number) - 22} width={(w as number) / 10} height={24} fill={c as string} {...thin} />)}
+            <rect x={(x as number) + (w as number) * 0.2} y={(y as number) + (h as number) - 170} width={70} height={170} rx={34} fill={i % 2 ? "#2E6DB4" : "#6B3E1E"} {...thin} />
+            <rect x={(x as number) + (w as number) * 0.6} y={(y as number) + 90} width={56} height={64} fill="#3A2A1E" {...thin} />
+          </g>
+        ))}
+      </g>
+    ),
+    mid: (t) => (
+      <g>
+        <path d={`M120 900 L960 ${930 + drift(t, 8, 30)} L940 990 L140 960 Z`} fill="#C0392B" {...o} />
+        {[0, 1, 2].map((k) => <path key={k} d={`M${300 + k * 220} ${905 + k * 8} L${290 + k * 220} ${968 + k * 8}`} stroke="#F4EAD5" strokeWidth={30} />)}
+        <g transform="translate(860 1300)">
+          {[-1, 0, 1].map((d) => <path key={d} d={`M0 -240 L${d * 70} 0`} stroke={OUT} strokeWidth={8} />)}
+          <rect x={-60} y={-320} width={120} height={90} rx={10} fill="#2A2A30" {...o} />
+          <circle cx={-80} cy={-275} r={30} fill="#111" {...thin} />
+          <circle cx={-20} cy={-350} r={36} fill="#3A3A42" {...thin} /><circle cx={50} cy={-350} r={36} fill="#3A3A42" {...thin} />
+        </g>
+        <g transform="translate(160 1300)">
+          {[0, 1].map((k) => <rect key={k} x={-50 + k * 60} y={-90 - k * 10} width={56} height={90 + k * 10} rx={6} fill="#4E7A3E" {...thin} />)}
+          <rect x={-120} y={-60} width={110} height={60} fill="#3A3A42" {...thin} />
+        </g>
+      </g>
+    ),
+    floor: () => (
+      <g>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${-40 + (i % 2) * 120} ${1380 + i * 90} q120 -20 240 0 t240 0 t240 0 t240 0 t240 0`} fill="none" stroke="#B8844E" strokeWidth={6} />)}
+      </g>
+    ),
+  },
 };
 
 export const Background: React.FC<{ setting: Scene["setting"] }> = ({ setting }) => {

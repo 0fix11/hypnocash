@@ -28,11 +28,14 @@ const LEAD = 8; // Frames, bevor die Stimme einsetzt (Figuren springen erst ins 
 /** Abschnittslängen: mit Stimme = Sprechdauer + Atempause + Überblendung, ohne Stimme = geschätzte Lesezeit */
 const frames = (story: Story, fps: number) => {
   const silent = [HOOK_S, ...story.scenes.map(sceneSeconds), OUTRO_S];
+  const tight = story.mode === "you" || story.mode === "cast"; // Storytelling: Tempo, Pause am Segmentende kürzen (ab letztem Wort)
   return silent.map((s, i) => {
+    if (i === silent.length - 1 && !story.outro) return 0; // Prototyp ohne Outro
     const v = story.voice?.[i];
     if (!v) return Math.round(s * fps);
-    const voiced = LEAD + Math.round((v.duration + 0.45) * fps) + FADE;
-    return i === 0 || i === silent.length - 1 ? Math.max(Math.round(s * fps), voiced) : voiced;
+    const end = tight && v.words.length ? Math.min(v.duration, v.words[v.words.length - 1].end + 0.3) : v.duration + 0.45;
+    const voiced = LEAD + Math.round(end * fps) + FADE;
+    return !tight && (i === 0 || i === silent.length - 1) ? Math.max(Math.round(s * fps), voiced) : voiced;
   });
 };
 
@@ -47,11 +50,13 @@ const VoiceTrack: React.FC<{ clip?: VoiceClip }> = ({ clip }) =>
   ) : null;
 
 /** Mundform des Sprechers aus den Wort-Zeiten; null = Video hat Stimme, diese Figur schweigt */
-const useLip = (clip: VoiceClip | undefined, speaking: boolean): MouthShape | undefined | null => {
+/** Mund: Erzähltext (who fehlt/narrator) bewegt den Mund des Erzählers (speaking), Dialogzeilen nur den der Figur (who) */
+const useLip = (clip: VoiceClip | undefined, speaking: boolean, who?: CastInScene["who"]): MouthShape | undefined | null => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!clip) return undefined;
-  return speaking ? mouthAt(clip.words, (f - LEAD) / fps) : null;
+  const mine = clip.words.filter((w) => ((w.who ?? "narrator") === "narrator" ? speaking : w.who === who));
+  return mine.length ? mouthAt(mine, (f - LEAD) / fps) ?? null : null;
 };
 export const calculateStoryMetadata: CalculateMetadataFunction<{ story: Story }> = ({ props }) => {
   const f = frames(props.story, 30);
@@ -79,9 +84,10 @@ const PAW: Record<CastInScene["who"], Record<Side, [string, [number, number]]>> 
 const RIG = { tim: timRig, bruno: brunoRig, pip: pipRig };
 const sideOf = (x: number): Side => (x <= 540 ? "R" : "L"); // Arm zur Bildmitte heben, nie aus dem Bild
 
-const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | null, look?: Look): Pose => {
+const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | null, look?: Look, act0?: number): Pose => {
   const s = SEED[c.who];
-  const t0 = look ? look.t0 / fps : 0.3; // Schreck kommt beim Stichwort, nicht irgendwann
+  // Schreck kommt beim Stichwort, nicht irgendwann; mit Drehbuch-Shot (act) genau ab dessen Schnitt
+  const t0 = act0 !== undefined ? act0 / fps : look ? look.t0 / fps : 0.3;
   // ohne Stimme: zufällige Mundformen; mit Stimme: nur der Sprecher bewegt den Mund, synchron
   const talk = lip === undefined ? viseme(f, s) : lip ?? undefined;
   const inT = (sec: number, dur = 0.4) => interpolate(f, [sec * fps, (sec + dur) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP });
@@ -90,6 +96,8 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
     hat: c.hat,
     outfit: c.outfit,
     glasses: c.glasses,
+    sick: c.sick,
+    ...(c.outfit === "explorer" ? { prop: "none" as const } : {}), // in der Rolle kein Moderatoren-Mikro
     blink: blink(f, s),
     rot: { tail: swing(f, 12, 40, s), ear_l: swing(f, 6, 26, s), ear_r: -swing(f, 6, 26, s + 2), body: c.who === "bruno" ? swing(f, 2.5, 60) : 0 },
     shift: { head: [0, breathe(f, s)] },
@@ -116,6 +124,11 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
       const jump = -40 * Math.sin(Math.min(1, Math.max(0, f - t0 * fps) / (0.4 * fps)) * Math.PI);
       return { ...base, expr: "shocked", rot: { ...r, arm_l: 70 * p, forearm_l: 80 * p, arm_r: -70 * p, forearm_r: -80 * p, arm_back: -60 * p, ear_l: -25 * p, ear_r: 25 * p }, shift: { ...base.shift, body: [0, jump] } };
     }
+    case "sick": {
+      // übel: müde Lider, Kopf hängt und schwankt, leicht eingesunken (Tönung + Schweiß macht Actor)
+      const p = inT(t0, 0.5);
+      return { ...base, sick: true, expr: "smug", mouth: talk, rot: { ...r, head: (7 + swing(f, 3, 34, s)) * p, ear_l: -12 * p, ear_r: 12 * p }, shift: { ...base.shift, body: [0, 10 * p] } };
+    }
     case "celebrate": {
       const p = inT(0.3);
       return { ...base, expr: "happy", mouth: lip ?? "wide", prop: "none", rot: { ...r, arm_back: -150 * p, arm_front: 40 * p, arm_l: 150 * p, forearm_l: 30 * p, arm_r: -150 * p, forearm_r: -30 * p }, shift: { ...base.shift, body: [0, -Math.abs(Math.sin(f / 9)) * 24 * p] } };
@@ -126,8 +139,8 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
 };
 
 
-const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false }) => {
-  const lip = useLip(clip, speaking);
+const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn }) => {
+  const lip = useLip(clip, speaking, c.who);
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { x, size } = stage(n, gap);
@@ -140,13 +153,34 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
   const enter = still ? 1 : spring({ frame: f - 6 - i * 4, fps, config: { damping: 13, stiffness: 110 } }); // still: steht schon da (Hook)
   const h = (size * 680) / 440;
   const C = CHAR[c.who];
+  const sick = c.action === "sick" ? interpolate(f, [act0 ?? 0, (act0 ?? 0) + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0; // wird grün
   return (
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
-      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `0px ${(1 - enter) * 700}px` }}>
-        <C pose={posePlan(c, f, fps, lip, look)} size={size} />
+      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `0px ${(1 - enter) * 700}px`, filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
+        <C pose={{ ...posePlan(c, f, fps, lip, look, act0), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
     </>
+  );
+};
+
+/** Hitzeflimmern (Wüste): leichte Verzerrung der ganzen Einstellung per SVG-Turbulenz, wabert mit der Zeit */
+const HeatHaze: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, children }) => {
+  const f = useCurrentFrame();
+  if (!on) return <>{children}</>;
+  const id = "heat";
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <svg width={0} height={0} style={{ position: "absolute" }}>
+        <filter id={id} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves={2} seed={Math.floor(f / 2)} />
+          <feDisplacementMap in="SourceGraphic" scale={7} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <div style={{ position: "absolute", inset: 0, filter: `url(#${id})` }}>{children}</div>
+      {/* Sonnenglut von oben */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 70% 0%, rgba(255,220,140,0.35), transparent 55%)", mixBlendMode: "screen", pointerEvents: "none" }} />
+    </div>
   );
 };
 
@@ -204,6 +238,70 @@ const Captions: React.FC<{ text: string; seconds: number; clip?: VoiceClip }> = 
           {words[i]}{" "}
         </span>
       ))}
+    </div>
+  );
+};
+
+/** Du-Form (mode "you"): feste Einblendung oben wie bei Roulette-Storys. Format-Leiste, darunter Ort/Zeit-Badge
+ *  (bleibt stehen, bis eine Szene ein neues hud.place hat) und ein roter Zähler (hud.counter, z. B. "CREW SICK: 150+").
+ *  Ein neuer Wert springt kurz auf (Pop), damit man die Änderung sieht. */
+const lastHud = (story: Story, idx: number, key: "place" | "counter") => {
+  for (let i = idx; i >= 0; i--) {
+    const sc = story.scenes[i];
+    const v = key === "place" ? sc.where ?? sc.hud?.place : sc.counter ? `${sc.counter.label}: ${sc.counter.value}` : sc.hud?.counter;
+    if (v) return { v, fresh: i === idx, source: key === "counter" ? sc.counter?.source : undefined };
+  }
+  return undefined;
+};
+const RED = "#E8322B";
+const StoryHud: React.FC<{ story: Story; idx: number }> = ({ story, idx }) => {
+  const f = useCurrentFrame();
+  const pop = (fresh: boolean) => (fresh ? interpolate(f, [2, 12], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP }) : 1);
+  const place = lastHud(story, idx, "place"), counter = lastHud(story, idx, "counter");
+  const m = counter?.v.match(/^(.*?):\s*(.+)$/); // "CREW SICK: 150+" -> Zahl groß, Text klein
+  const pill: React.CSSProperties = { fontFamily: FONT, color: "#fff", background: "rgba(20,14,10,0.86)", border: "4px solid #FFD23F", borderRadius: 999, textAlign: "center" };
+  return (
+    <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+      <div style={{ ...pill, fontSize: 30, padding: "8px 26px", letterSpacing: 1 }}>MOVIE ROULETTE · {story.movie.split(/\s+/)[0].toUpperCase()}</div>
+      {place && <div style={{ ...pill, fontSize: 34, padding: "8px 24px", border: "none", background: "#FFD23F", color: OUT, scale: String(pop(place.fresh)) }}>{place.v}</div>}
+      {counter && (
+        <div style={{ marginTop: 10, background: "rgba(20,14,10,0.9)", border: `5px solid ${RED}`, borderRadius: 18, padding: "10px 28px", textAlign: "center", fontFamily: FONT, color: "#fff", scale: String(pop(counter.fresh)) }}>
+          <div style={{ fontSize: 76, lineHeight: 1, color: "#fff" }}><span style={{ color: RED }}>● </span>{m ? m[2] : counter.v}</div>
+          {m && <div style={{ fontSize: 28, marginTop: 4 }}>{m[1]}</div>}
+          {counter.source && <div style={{ fontSize: 18, marginTop: 4, opacity: 0.7, fontFamily: "Arial, sans-serif" }}>SOURCE: {counter.source.toUpperCase()}</div>}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/** Du-Form-Untertitel: 1–2 Wörter, groß, Großbuchstaben, mitten im unteren Bilddrittel; Schlüsselwörter rot
+ *  (Stichwörter der Requisiten/Geräusche/Shots, Zahlen). Wortzeiten der Stimme, sonst geschätzt. */
+const PunchCaptions: React.FC<{ scene: Scene; clip?: VoiceClip }> = ({ scene, clip }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const words = scene.narration.split(/\s+/).filter(Boolean);
+  const seconds = sceneSeconds(scene);
+  const cur = clip
+    ? Math.floor(((wordIndexAt(clip.words, (f - LEAD) / fps) + 1) * words.length) / Math.max(1, clip.words.length)) - 1
+    : Math.floor(interpolate(f, [0.3 * fps, (seconds - 0.8) * fps], [0, words.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  if (cur < 0) return null;
+  const k = Math.min(cur, words.length - 1);
+  // Paare: kurzes Wort zieht das nächste mit (YOU ARE / ON YOUR), nach Satzzeichen neu
+  const groups: number[][] = [[]];
+  words.forEach((w, i) => { const g = groups[groups.length - 1]; g.push(i); if (g.length >= 2 || /[.,!?;:…]$/.test(w) || w.length > 6) groups.push([]); });
+  const g = groups.find((x) => x.includes(k))!;
+  // rot: Schlüsselwort der Szene (key), sonst Stichwörter der Requisiten/Geräusche
+  const hot = new Set(scene.key ? [cueWord(scene.key)] : [...(scene.props ?? []).map((p) => cueWord(p.cue)), ...(scene.sounds ?? []).map((s) => cueWord(s.cue))]);
+  const since = f - (clip ? Math.round((clip.words[Math.floor((g[0] * clip.words.length) / words.length)]?.start ?? 0) * fps) + LEAD : 0);
+  const pop = clip ? interpolate(since, [0, 4], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP }) : 1;
+  return (
+    <div style={{ position: "absolute", top: 1180, left: 70, right: 70, textAlign: "center", fontFamily: "Impact, Arial Black, sans-serif", fontSize: 116, lineHeight: 1.02, color: "#fff", WebkitTextStroke: `16px ${OUT}`, paintOrder: "stroke fill", textShadow: `0 9px 0 ${OUT}`, scale: String(pop) }}>
+      {g.filter((i) => i <= k).map((i) => {
+        const w = words[i];
+        const red = hot.has(cueWord(w)) || (!scene.key && /\d/.test(w));
+        return <span key={i} style={{ color: red ? RED : "#fff" }}>{w.toUpperCase()} </span>;
+      })}
     </div>
   );
 };
@@ -422,7 +520,69 @@ const SceneProps: React.FC<{ scene: Scene; clip?: VoiceClip; layer: "bg" | "back
 /* ---------- Szenen ---------- */
 /** Wer ist in der Einstellung zu sehen? Totale: alle. Detail: niemand (nur die Requisite). Sonst nur die Figur im Fokus,
  *  damit keine angeschnittenen Nachbarn am Bildrand stören. */
-const inShot = (shot: Shot, who: CastInScene["who"]) => shot.kind === "wide" || (shot.kind !== "insert" && shot.who === who) || !!shot.show?.includes(who);
+const inShot = (shot: Shot, who: CastInScene["who"]) => shot.kind === "wide" || shot.kind === "establish" || (shot.kind !== "insert" && shot.who === who) || !!shot.show?.includes(who);
+
+/** Drehbuch-Shots der Szene (scene.shots): jede Zeile ein Moment, Schnitt 3 Frames vor dem Stichwort.
+ *  Zu dicht (< 0,8 s) folgende Shots ersetzen den vorigen, der erste beginnt immer bei 0. */
+const scriptedShots = (scene: Scene, clip: VoiceClip | undefined, fps: number, beats: Beat[]): Shot[] => {
+  const out: Shot[] = [];
+  const minLen = Math.round(0.8 * fps);
+  (scene.shots ?? []).forEach((s, k) => {
+    const from = out.length ? Math.max(0, cueFrame(scene, { cue: s.cue } as PropInScene, clip, fps) - 3) : 0;
+    const prop = s.on === "prop0" ? 0 : s.on === "prop1" ? 1 : undefined;
+    const who = prop === undefined ? (s.on as CastInScene["who"] | undefined) : undefined;
+    const b = beats.find((x) => x.prop === prop);
+    // pov: die eigene Pfote groß von oben (Blick an sich herunter), leicht gekippt
+    const sh: Shot = s.kind === "pov" && who
+      ? { kind: "pov", from, at: (() => { const k = (scene.props ?? []).findIndex((p) => placeOf(p) === "hand" && p.holder === who); if (k >= 0) return anchorOf(scene, scene.props[k], k) as [number, number]; const a = actorSpot(scene.cast, who, hasGap(scene)); const sz = (a.chest - a.head) / 0.15 * 440 / 680; const out = scene.cast.find((c) => c.who === who)?.outfit === "explorer"; return (out ? [a.x + 0.43 * sz - 175, a.chest + (a.chest - a.head) * 1.3 + 40] : [a.x, (a.chest + FEET_Y) / 2]) as [number, number]; })() /* explorer: Holster rechte Hüfte (Szenerie) */, show: [who], dutch: -6 }
+      : s.kind === "insert" && b
+      ? { kind: "insert", from, at: b.at, beat: prop, show: b.show, dutch: k % 2 ? -3 : 3 }
+      : { kind: s.kind === "insert" ? "wide" : s.kind, from, who: who ?? (s.kind === "establish" || s.kind === "wide" ? undefined : scene.cast[0].who), snap: s.kind === "extreme" || s.act === "shocked", dutch: s.kind === "extreme" ? 3 : 0 };
+    Object.assign(sh, angleOf(scene, s, k, sh));
+    const last = out[out.length - 1];
+    if (last && from - last.from < minLen) out[out.length - 1] = { ...sh, from: last.from };
+    else out.push(sh);
+  });
+  return out;
+};
+
+/** Blickwinkel im 3D-Set (shot-composition): nie dauernd frontal. angle aus dem Drehbuch, sonst je Einstellung:
+ *  Ort schräg von oben, Halbnah leicht von unten (Präsenz), Close/Reaktion seitlich im Wechsel, Spannung von unten, eigene Sicht steil von oben. */
+const angleOf = (scene: Scene, s: NonNullable<Scene["shots"]>[number], k: number, sh: Shot): { yaw: number; pitch: number } => {
+  const fx = sh.who ? actorSpot(scene.cast, sh.who, hasGap(scene)).x : 540;
+  const toward = fx < 540 ? 1 : -1; // seitlich von der Bildmitte her, Blickraum bleibt offen
+  const alt = k % 2 ? 1 : -1;
+  const total = sh.kind === "establish" || sh.kind === "wide"; // Totalen: flach, Horizont oben, Ort im Bild (nie steil auf den Sand)
+  switch (sh.kind === "pov" ? undefined : s.angle) {
+    case "reverse": return { yaw: (sh.who ? 170 * toward : 168), pitch: total ? -2 : 2 }; // Gegenschuss: andere Seite des Sets (z. B. Filmteam/kranke Crew)
+    case "eye": return { yaw: 0, pitch: 0 };
+    case "low": return { yaw: 8 * alt, pitch: -16 };
+    case "high": return total ? { yaw: 18 * alt, pitch: 6 } : { yaw: 10 * alt, pitch: 32 };
+    case "side": return total ? { yaw: 22, pitch: 4 } : { yaw: 60 * toward, pitch: 2 }; // Totale seitlich von rechts: kranke Crew links hinten frei (Szenerie)
+  }
+  switch (sh.kind) {
+    case "establish": return { yaw: -22, pitch: -2 };
+    case "wide": return { yaw: 16 * alt, pitch: -2 };
+    case "medium": return { yaw: 10 * alt, pitch: -10 };
+    case "close": return { yaw: 20 * toward, pitch: -4 };
+    case "reaction": return { yaw: 26 * toward, pitch: 0 };
+    case "extreme": return { yaw: 0, pitch: -9 };
+    case "ots": return { yaw: 165 * toward, pitch: 2 }; // Gegenschuss: zeigt die andere Seite des Sets
+    case "insert": return { yaw: 12 * alt, pitch: 24 };
+    case "pov": return { yaw: 28, pitch: 16 }; // vorne-seitlich auf das Holster (rechte Hüfte = Bildseite rechts)
+    default: return { yaw: 0, pitch: 0 };
+  }
+};
+
+/** Was tut die Figur gerade laut Drehbuch? Letzter Shot mit act auf sie, der schon läuft */
+const actOf = (scene: Scene, who: CastInScene["who"], shots: Shot[], f: number): { action: CastInScene["action"]; from: number } | undefined => {
+  let r: { action: CastInScene["action"]; from: number } | undefined;
+  (scene.shots ?? []).forEach((s, k) => {
+    const sh = shots[Math.min(k, shots.length - 1)];
+    if (s.act && s.on === who && sh && sh.from <= f) r = { action: s.act, from: sh.from };
+  });
+  return r;
+};
 
 const current = (shots: Shot[], f: number, dur: number) => {
   let k = 0;
@@ -436,28 +596,46 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
   const speaker = speakerOf(scene.cast);
   const beats = beatsOf(scene, clip, fps);
   const gap = hasGap(scene);
-  const cur = current(planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats), f, dur);
+  const scripted = scriptedShots(scene, clip, fps, beats);
+  const cur = current(scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats), f, dur);
   const follow = followAt(scene, cur.shot, f, clip, fps);
   const shot = follow ? { ...cur.shot, at: follow } : cur.shot;
   const next = cur.next;
-  const other = scene.cast.find((c) => c.who !== speaker);
-  const sx = speaker ? actorSpot(scene.cast, speaker, gap).x : 540;
+  // Über die Schulter: Kamera auf shot.who, im Vordergrund eine andere Figur
+  const focus = shot.who ?? speaker;
+  const other = scene.cast.find((c) => c.who !== focus);
+  const sx = focus ? actorSpot(scene.cast, focus, gap).x : 540;
   const O = other ? CHAR[other.who] : null;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
+      <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
-        {scene.cast.map((c, i) => inShot(shot, c.who) && <Actor key={c.who} c={c} i={i} n={scene.cast.length} clip={clip} speaking={c.who === speaker} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} />)}
+        {scene.cast.map((c, i) => {
+          if (!inShot(shot, c.who)) return null;
+          const act = actOf(scene, c.who, scripted, f);
+          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
+        })}
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
+      </HeatHaze>
       {shot.kind === "ots" && other && O && (
         <OtsForeground side={sx < 540 ? "right" : "left"} from={shot.from}>
-          <O pose={posePlan({ ...other, action: "idle" }, f, fps, clip ? null : undefined)} size={900} />
+          <O pose={{ ...posePlan({ ...other, action: "idle" }, f, fps, clip ? null : undefined), back: true }} size={900} />
         </OtsForeground>
       )}
-      {scene.caption && <SceneTag text={scene.caption} n={idx + 1} total={story.scenes.length} />}
-      <Captions text={scene.narration} seconds={sceneSeconds(scene)} clip={clip} />
+      {story.mode === "you" ? (
+        <>
+          <StoryHud story={story} idx={idx} />
+          <PunchCaptions scene={scene} clip={clip} />
+        </>
+      ) : (
+        <>
+          {scene.caption && <SceneTag text={scene.caption} n={idx + 1} total={story.scenes.length} />}
+          <Captions text={scene.narration} seconds={sceneSeconds(scene)} clip={clip} />
+        </>
+      )}
     </AbsoluteFill>
   );
 };
@@ -466,31 +644,53 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
 const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cut = Math.round(0.85 * fps);
+  // Du-Form-Prototyp ohne Roulette: keine Namens-Enthüllung, das Spannungsbild steht den ganzen Hook (ofix 21.12.)
+  const cut = story.mode === "you" && story.roulette === false ? Infinity : Math.round(0.85 * fps);
   const ps = story.scenes.find((s) => (s.props ?? []).length) ?? story.scenes[0];
   const hookProp = (ps.props ?? [])[0];
   const hookScene: Scene = { ...ps, props: hookProp ? [{ ...hookProp, cue: "" }] : [] }; // Spannungsbild: nur die Haupt-Requisite, Handlung sofort
   const holder = hookProp && placeOf(hookProp) === "hand" ? hookProp.holder : undefined; // Requisite in der Hand: Halbnah auf die Figur
-  const tim: CastInScene[] = [{ who: "tim", role: "Movie Meerkat", hat: "none", action: "talk" }];
-  const shake = f < cut ? Math.sin(f * 1.7) * 10 : 0;
+  // Du-Form: nach dem Spannungsbild steht "du" (Tim in seiner Rolle) am ersten Ort, kein Moderator im Studio
+  const you = story.mode === "you";
+  const first = story.scenes[0];
+  const role = you ? first.cast.find((c) => c.who === "tim") : undefined;
+  const tim: CastInScene[] = [role ? { ...role, action: "idle" } : { who: "tim", role: "Movie Meerkat", hat: "none", action: "talk" }];
+  const set2 = you ? first.setting : "studio";
+  const shake = f < Math.min(cut, Math.round(0.85 * fps)) ? Math.sin(f * 1.7) * 10 : 0;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      {f < cut ? (
+      {you && story.roulette === false ? (
+        // Du-Form: starker erster Shot am Drehort. "Du" von tief unten, Augen unter der Hutkrempe, Kamera kriecht ran (Spannung)
+        <HeatHaze on={set2.startsWith("desert")}>
+          <Camera setting={set2} shot={{ kind: "extreme", from: 0, who: "tim", pitch: -14, yaw: -8, snap: true }} next={4 * fps} cast={tim} bg={<Background setting={set2} />}>
+            <Actor c={tim[0]} i={0} n={1} clip={clip} still />
+          </Camera>
+        </HeatHaze>
+      ) : f < cut ? (
         <div style={{ position: "absolute", inset: 0, translate: `${shake}px ${shake * 0.6}px` }}>
-          <Camera setting={ps.setting} shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -5, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -5, snap: true }} next={cut} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
+          <Camera setting={ps.setting} shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -5, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -5, snap: true }} next={Number.isFinite(cut) ? cut : 4 * fps} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
             <SceneProps scene={hookScene} layer="back" start0 />
             {ps.cast.map((c, i) => c.who === holder && <Actor key={c.who} c={c} i={i} n={ps.cast.length} clip={clip} gap={hasGap(ps)} hold={[0, Infinity, 0]} still />)}
             <SceneProps scene={hookScene} layer="front" start0 />
           </Camera>
         </div>
       ) : (
-        <Camera setting="studio" shot={{ kind: "close", from: cut, who: "tim", snap: true }} next={cut + 3 * fps} cast={tim} bg={<Background setting="studio" />}>
-          <Actor c={tim[0]} i={0} n={1} clip={clip} speaking />
+        <Camera setting={set2} shot={{ kind: you ? "medium" : "close", from: cut, who: "tim", snap: true }} next={cut + 3 * fps} cast={tim} bg={<Background setting={set2} />}>
+          <Actor c={tim[0]} i={0} n={1} clip={clip} speaking={!you} />
         </Camera>
       )}
       <Slam text={story.hook} top={210} size={78} delay={3} />
-      {f >= cut && (
+      {f >= cut && you && (
+        // Enthüllung wie beim Roulette: der Name groß, rot/weiß, springt auf
+        <div style={{ position: "absolute", top: 1180, left: 70, right: 70, textAlign: "center", fontFamily: "Impact, Arial Black, sans-serif", lineHeight: 0.95, WebkitTextStroke: `16px ${OUT}`, paintOrder: "stroke fill", textShadow: `0 9px 0 ${OUT}`, scale: String(interpolate(f, [cut, cut + 10], [0.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP })) }}>
+          {(() => { const [a, ...rest] = story.movie.toUpperCase().split(/\s+/); return (<>
+            <div style={{ fontSize: 170, color: RED }}>{a}</div>
+            {rest.length > 0 && <div style={{ fontSize: Math.min(110, Math.floor(1500 / rest.join(" ").length)), color: "#fff" }}>{rest.join(" ")}</div>}
+          </>); })()}
+        </div>
+      )}
+      {f >= cut && !you && (
         <div
           style={{
             position: "absolute", top: 1330, left: 0, right: 0, textAlign: "center", fontFamily: FONT, color: "#FFD23F", fontSize: 44,
@@ -515,6 +715,30 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
   const wideAt = clip ? LEAD + Math.round(clip.duration * 0.55 * fps) : Math.round(dur * 0.5);
   const shots: Shot[] = [{ kind: "close", from: 0, who: "tim" }, { kind: "wide", from: wideAt }];
   const { shot, next } = current(shots, f, dur);
+  if (story.mode === "you") {
+    // Du-Form: kein Studio. Schleife zurück an den Anfang: am letzten Drehort, Tim krank (extreme), dann der Schwertkämpfer von unten
+    const last = story.scenes[story.scenes.length - 1];
+    const lc: CastInScene[] = last.cast.map((c) => ({ ...c, action: c.who === "tim" ? "sick" : "idle" }));
+    const foe = lc.find((c) => c.who !== "tim")?.who;
+    const ys: Shot[] = [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
+    const cs = current(ys, f, dur);
+    const sword = story.scenes.flatMap((x) => x.props ?? []).find((p) => (p.kind as string) === "sword" && placeOf(p) === "hand");
+    const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <VoiceTrack clip={clip} />
+        <HeatHaze on={last.setting.startsWith("desert")}>
+          <Camera setting={last.setting} shot={cs.shot} next={cs.next} cast={lc} gap={false} bg={<Background setting={last.setting} />}>
+            <SceneProps scene={sc} layer="back" start0 />
+            {lc.map((c, i) => inShot(cs.shot, c.who) && <Actor key={c.who} c={c} i={i} n={lc.length} clip={clip} still hold={sword && c.who === sword.holder ? [0, Infinity, 0] : undefined} />)}
+            <SceneProps scene={sc} layer="front" start0 />
+          </Camera>
+        </HeatHaze>
+        <StoryHud story={story} idx={story.scenes.length - 1} />
+        <PunchCaptions scene={sc} clip={clip} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
@@ -545,9 +769,11 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
             <StoryScene scene={s} story={story} idx={i} dur={rest[i]} clip={story.voice?.[i + 1]} />
           </Series.Sequence>
         ))}
-        <Series.Sequence durationInFrames={outroF} name="Outro">
-          <Outro story={story} clip={story.voice?.[story.scenes.length + 1]} dur={outroF} />
-        </Series.Sequence>
+        {outroF > 0 && (
+          <Series.Sequence durationInFrames={outroF} name="Outro">
+            <Outro story={story} clip={story.voice?.[story.scenes.length + 1]} dur={outroF} />
+          </Series.Sequence>
+        )}
       </Series>
       <FilmStrip story={story} />
       <SoundLayer story={story} segs={segs} lead={LEAD} />

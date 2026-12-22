@@ -1,0 +1,345 @@
+{
+  "lang": "en",
+  "movie": "Raiders of the Lost Ark",
+  "year": 1981,
+  "music": "adventure",
+  "hook": "This sword fight was cut for a very gross reason.",
+  "outro": "And all of that because",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Terry_Richards",
+    "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
+    "https://www.slashfilm.com/1187882/a-severe-illness-led-to-one-of-harrison-fords-most-memorable-indiana-jones-moments",
+    "https://cinemablend.com/movies/harrison-ford-reveals-the-funny-way-steven-spielberg-avoided-getting-dysentery-on-the-raiders-of-the-lost-ark-set"
+  ],
+  "youtube": {
+    "title": "Why Indiana Jones Shot the Swordsman #shorts",
+    "description": "While filming Raiders of the Lost Ark in Tunisia, Harrison Ford had dysentery, like many of the crew. Instead of the planned long whip-versus-sword fight with stuntman Terry Richards, who had trained for weeks, Ford and Steven Spielberg cut it down to a single gunshot. Would you have kept the fight? #IndianaJones #Raiders #MovieFacts Characters are cartoon dramatizations.",
+    "tags": [
+      "Indiana Jones",
+      "Raiders of the Lost Ark",
+      "Harrison Ford",
+      "Steven Spielberg",
+      "Terry Richards",
+      "behind the scenes",
+      "movie facts"
+    ]
+  },
+  "mode": "you",
+  "scenes": [
+    {
+      "narration": "Tunisia, 1980. You are Harrison Ford. You are Indiana Jones.",
+      "beat": "setup",
+      "caption": "TUNISIA, 1980",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The heat is brutal. Reportedly over 150 crew members are sick. Today... so are you.",
+      "beat": "setup",
+      "caption": "150 SICK",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "delivery": "low"
+    },
+    {
+      "narration": "Set rule: don't trust the local food. Spielberg eats only what he brought from England.",
+      "beat": "rule",
+      "caption": "SET RULE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "On your hip: Indy's revolver. Today's script won't need it.",
+      "beat": "plant",
+      "caption": "THE REVOLVER",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "revolver",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "revolver"
+        }
+      ],
+      "delivery": "low"
+    },
+    {
+      "narration": "Today's script needs a fight. A giant swordsman. He trained for weeks.",
+      "beat": "complication",
+      "caption": "WEEKS OF TRAINING",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "swing",
+          "place": "ground",
+          "cue": "trained"
+        }
+      ]
+    },
+    {
+      "narration": "The plan: a long duel. Your whip against his blade.",
+      "beat": "escalation",
+      "caption": "WHIP VS. SWORD",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "appear",
+          "place": "ground",
+          "cue": "blade"
+        }
+      ]
+    },
+    {
+      "narration": "Take one. He twirls the sword. Your stomach twirls with it.",
+      "beat": "escalation",
+      "caption": "TAKE ONE",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "sword",
+          "label": "saber",
+          "action": "swing",
+          "place": "ground",
+          "cue": "twirls"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "twirls"
+        }
+      ]
+    },
+    {
+      "narration": "Take two. Sweat. Cramps. Your trailer is very far away.",
+      "beat": "escalation",
+      "caption": "TAKE TWO",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "delivery": "low",
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Sweat"
+        }
+      ]
+    },
+    {
+      "narration": "Lunch break. You turn to Spielberg. Why don't I just shoot him?!",
+      "beat": "turn",
+      "caption": "JUST SHOOT HIM?!",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "delivery": "normal"
+    },
+    {
+      "narration": "Spielberg grins. Cameras roll. The swordsman shows off his blade... You draw. One shot.",
+      "beat": "payoff",
+      "caption": "ONE SHOT",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "roll"
+        },
+        {
+          "kind": "pistol",
+          "label": "revolver",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "draw"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "blade"
+        },
+        {
+          "sfx": "gunshot",
+          "cue": "draw"
+        }
+      ],
+      "delivery": "loud"
+    },
+    {
+      "narration": "Weeks of sword training. One second on screen. It became one of Indy's most famous moments!",
+      "beat": "twist",
+      "caption": "ONE SECOND",
+      "setting": "desert",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "swordsman",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Harrison Ford",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    }
+  ]
+}
