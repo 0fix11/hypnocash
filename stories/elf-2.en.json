@@ -38,7 +38,13 @@
         }
       ],
       "where": "NEW YORK · WINTER",
-      "key": "Winter"
+      "key": "Winter",
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "New"
+        }
+      ]
     },
     {
       "beat": "setup",
@@ -371,6 +377,10 @@
         }
       ],
       "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Drivers"
+        },
         {
           "sfx": "glass",
           "cue": "bump"
