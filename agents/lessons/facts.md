@@ -18,5 +18,5 @@
 - Avoid claiming a movie beat a massive blockbuster like Star Wars in total earnings unless it is a a single-weekend same-year release.
 - Avoid absolute claims like 'zero' or 'no' when minor exceptions exist.
 - Distinguish between 'no script' and 'partial script' in secrecy descriptions.
-- Always verify that cited sources directly support the specific claim they are attached to.
-- Use specific, citable works (e.g., 'DVD commentary') rather than general databases (e.g., 'Box Office Mojo') for qualitative claims.
+- Verify all cited podcasts, articles, and interviews exist and have the correct title and year.
+- Avoid absolute statements about production details unless directly confirmed by primary sources.
