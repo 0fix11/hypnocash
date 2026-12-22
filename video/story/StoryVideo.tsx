@@ -97,7 +97,7 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
     outfit: c.outfit,
     glasses: c.glasses,
     sick: c.sick,
-    ...(c.outfit === "explorer" ? { prop: "none" as const } : {}), // in der Rolle kein Moderatoren-Mikro
+    ...(c.outfit === "explorer" || (c.role && !/meerkat|host|presenter|moderator/i.test(c.role)) ? { prop: "none" as const } : {}), // in einer Filmrolle kein Moderatoren-Mikro
     blink: blink(f, s),
     rot: { tail: swing(f, 12, 40, s), ear_l: swing(f, 6, 26, s), ear_r: -swing(f, 6, 26, s + 2), body: c.who === "bruno" ? swing(f, 2.5, 60) : 0 },
     shift: { head: [0, breathe(f, s)] },
@@ -538,7 +538,7 @@ const scriptedShots = (scene: Scene, clip: VoiceClip | undefined, fps: number, b
       : s.kind === "insert" && b
       ? { kind: "insert", from, at: b.at, beat: prop, show: b.show, dutch: k % 2 ? -3 : 3 }
       : { kind: s.kind === "insert" ? "wide" : s.kind, from, who: who ?? (s.kind === "establish" || s.kind === "wide" ? undefined : scene.cast[0].who), snap: s.kind === "extreme" || s.act === "shocked", dutch: s.kind === "extreme" ? 3 : 0 };
-    Object.assign(sh, angleOf(scene, s, k, sh));
+    Object.assign(sh, angleOf(scene, s.angle, k, sh));
     const last = out[out.length - 1];
     if (last && from - last.from < minLen) out[out.length - 1] = { ...sh, from: last.from };
     else out.push(sh);
@@ -548,12 +548,12 @@ const scriptedShots = (scene: Scene, clip: VoiceClip | undefined, fps: number, b
 
 /** Blickwinkel im 3D-Set (shot-composition): nie dauernd frontal. angle aus dem Drehbuch, sonst je Einstellung:
  *  Ort schräg von oben, Halbnah leicht von unten (Präsenz), Close/Reaktion seitlich im Wechsel, Spannung von unten, eigene Sicht steil von oben. */
-const angleOf = (scene: Scene, s: NonNullable<Scene["shots"]>[number], k: number, sh: Shot): { yaw: number; pitch: number } => {
+const angleOf = (scene: Scene, angle: NonNullable<Scene["shots"]>[number]["angle"], k: number, sh: Shot): { yaw: number; pitch: number } => {
   const fx = sh.who ? actorSpot(scene.cast, sh.who, hasGap(scene)).x : 540;
   const toward = fx < 540 ? 1 : -1; // seitlich von der Bildmitte her, Blickraum bleibt offen
   const alt = k % 2 ? 1 : -1;
   const total = sh.kind === "establish" || sh.kind === "wide"; // Totalen: flach, Horizont oben, Ort im Bild (nie steil auf den Sand)
-  switch (sh.kind === "pov" ? undefined : s.angle) {
+  switch (sh.kind === "pov" ? undefined : angle) {
     case "reverse": return { yaw: (sh.who ? 170 * toward : 168), pitch: total ? -2 : 2 }; // Gegenschuss: andere Seite des Sets (z. B. Filmteam/kranke Crew)
     case "eye": return { yaw: 0, pitch: 0 };
     case "low": return { yaw: 8 * alt, pitch: -16 };
@@ -572,6 +572,22 @@ const angleOf = (scene: Scene, s: NonNullable<Scene["shots"]>[number], k: number
     case "pov": return { yaw: 28, pitch: 16 }; // vorne-seitlich auf das Holster (rechte Hüfte = Bildseite rechts)
     default: return { yaw: 0, pitch: 0 };
   }
+};
+
+/** Blickwinkel für Einstellungen ohne Vorgabe (z. B. von Gemini geschriebene Stories): nach Einstellungsgröße, im Wechsel,
+ *  je Szene versetzt, und nie zweimal fast gleich hintereinander (Raiders-Standard, ofix 22.12.). */
+/** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
+const ROUND_SETS = new Set<string>(["desert_location"]);
+const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
+  let prev: Shot | undefined;
+  return shots.map((sh, k) => {
+    let a = sh.yaw === undefined ? angleOf(scene, undefined, k + idx, sh) : { yaw: sh.yaw, pitch: sh.pitch ?? 0 };
+    if (prev && Math.abs((prev.yaw ?? 0) - a.yaw) < 12 && Math.abs((prev.pitch ?? 0) - a.pitch) < 8)
+      a = { yaw: a.yaw === 0 ? (k % 2 ? 24 : -24) : -a.yaw, pitch: a.pitch + (a.pitch > 10 ? -8 : 8) }; // Spiegelseite statt Wiederholung
+    if (!ROUND_SETS.has(scene.setting)) a = { yaw: Math.max(-35, Math.min(35, a.yaw)), pitch: a.pitch }; // Kulisse nur nach vorn gebaut: kein Blick auf die leere Rückseite
+    prev = { ...sh, ...a };
+    return prev;
+  });
 };
 
 /** Was tut die Figur gerade laut Drehbuch? Letzter Shot mit act auf sie, der schon läuft */
@@ -597,7 +613,8 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
   const beats = beatsOf(scene, clip, fps);
   const gap = hasGap(scene);
   const scripted = scriptedShots(scene, clip, fps, beats);
-  const cur = current(scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats), f, dur);
+  const plan = autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats));
+  const cur = current(plan, f, dur);
   const follow = followAt(scene, cur.shot, f, clip, fps);
   const shot = follow ? { ...cur.shot, at: follow } : cur.shot;
   const next = cur.next;
