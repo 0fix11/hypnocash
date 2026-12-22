@@ -1,0 +1,576 @@
+{
+  "lang": "en",
+  "movie": "Miracle on 34th Street",
+  "year": 1947,
+  "hook": "The studio released this Christmas classic in May.",
+  "scenes": [
+    {
+      "narration": "Day one. Studio bosses hid the Christmas theme completely in May...",
+      "caption": "RELEASED IN MAY!",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "may schedule",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "May"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: Fox marketed it as a sunny romance so nobody expected snow.",
+      "caption": "HIDDEN THEME",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "marketer",
+          "hat": "none",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "movie poster",
+          "action": "fall",
+          "place": "ground",
+          "cue": "romance"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: the opening Thanksgiving parade scenes were shot live at the real Macy's parade!",
+      "caption": "REAL PARADE",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "cameraman",
+          "hat": "none",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "parade"
+        }
+      ]
+    },
+    {
+      "narration": "Actors had to act while dodging thousands of real spectators?!",
+      "caption": "REAL SPECTATORS",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "actor",
+          "hat": "none",
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "But the trick worked, turning a summer gamble into a holiday legend.",
+      "caption": "HOLIDAY LEGEND",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "narrator",
+          "hat": "santa",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "gift_box",
+          "label": "surprise gift",
+          "action": "pop_open",
+          "place": "ground",
+          "cue": "worked"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch holiday movies in May, remember:",
+  "sources": [
+    "Miracle on 34th Street production history, 20th Century Fox archives",
+    "The Hollywood Reporter contemporary reviews, May 1947"
+  ],
+  "youtube": {
+    "title": "Why Miracle on 34th Street Was Released in May #shorts",
+    "description": "Discover the bizarre way 20th Century Fox released Miracle on 34th Street in May 1947 and hid its Christmas plot. Would you go see a Christmas movie in spring? Characters are cartoon dramatizations.",
+    "tags": [
+      "Miracle on 34th Street",
+      "Christmas movies",
+      "behind the scenes",
+      "movie facts",
+      "classic Hollywood"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.709,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "studio",
+          "start": 0.52,
+          "end": 0.94
+        },
+        {
+          "word": "released",
+          "start": 0.94,
+          "end": 1.32
+        },
+        {
+          "word": "this",
+          "start": 1.32,
+          "end": 1.58
+        },
+        {
+          "word": "Christmas",
+          "start": 1.58,
+          "end": 2.02
+        },
+        {
+          "word": "classic",
+          "start": 2.02,
+          "end": 2.48
+        },
+        {
+          "word": "in",
+          "start": 2.48,
+          "end": 2.74
+        },
+        {
+          "word": "May.",
+          "start": 2.74,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.785,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "Studio",
+          "start": 2.772,
+          "end": 3.112
+        },
+        {
+          "word": "Bosses",
+          "start": 3.112,
+          "end": 3.592
+        },
+        {
+          "word": "hid",
+          "start": 3.592,
+          "end": 3.812
+        },
+        {
+          "word": "the",
+          "start": 3.812,
+          "end": 3.992
+        },
+        {
+          "word": "Christmas",
+          "start": 3.992,
+          "end": 4.292
+        },
+        {
+          "word": "theme",
+          "start": 4.292,
+          "end": 4.612
+        },
+        {
+          "word": "completely",
+          "start": 4.612,
+          "end": 5.212
+        },
+        {
+          "word": "in",
+          "start": 5.212,
+          "end": 5.492
+        },
+        {
+          "word": "May.",
+          "start": 5.492,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.255,
+      "words": [
+        {
+          "word": "problem.",
+          "start": 0.42,
+          "end": 0.96
+        },
+        {
+          "word": "Fox",
+          "start": 1.52,
+          "end": 1.82
+        },
+        {
+          "word": "marketed",
+          "start": 1.82,
+          "end": 2.24
+        },
+        {
+          "word": "it",
+          "start": 2.24,
+          "end": 2.5
+        },
+        {
+          "word": "as",
+          "start": 2.5,
+          "end": 2.72
+        },
+        {
+          "word": "a",
+          "start": 2.72,
+          "end": 2.82
+        },
+        {
+          "word": "sunny",
+          "start": 2.82,
+          "end": 3.14
+        },
+        {
+          "word": "romance,",
+          "start": 3.14,
+          "end": 3.58
+        },
+        {
+          "word": "so",
+          "start": 3.94,
+          "end": 4.02
+        },
+        {
+          "word": "nobody",
+          "start": 4.02,
+          "end": 4.3
+        },
+        {
+          "word": "expected",
+          "start": 4.3,
+          "end": 4.84
+        },
+        {
+          "word": "snow.",
+          "start": 4.84,
+          "end": 5.18
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.65,
+      "words": [
+        {
+          "word": "worse,",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.32
+        },
+        {
+          "word": "opening",
+          "start": 1.32,
+          "end": 1.66
+        },
+        {
+          "word": "Thanksgiving",
+          "start": 1.66,
+          "end": 2.14
+        },
+        {
+          "word": "parade",
+          "start": 2.14,
+          "end": 2.58
+        },
+        {
+          "word": "scenes",
+          "start": 2.58,
+          "end": 2.96
+        },
+        {
+          "word": "were",
+          "start": 2.96,
+          "end": 3.1
+        },
+        {
+          "word": "shot",
+          "start": 3.1,
+          "end": 3.32
+        },
+        {
+          "word": "live",
+          "start": 3.32,
+          "end": 3.66
+        },
+        {
+          "word": "at",
+          "start": 3.66,
+          "end": 3.86
+        },
+        {
+          "word": "the",
+          "start": 3.86,
+          "end": 3.96
+        },
+        {
+          "word": "real",
+          "start": 3.96,
+          "end": 4.24
+        },
+        {
+          "word": "Macy's",
+          "start": 4.24,
+          "end": 4.66
+        },
+        {
+          "word": "parade.",
+          "start": 4.66,
+          "end": 4.98
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.314,
+      "words": [
+        {
+          "word": "Actors",
+          "start": 0.42,
+          "end": 0.78
+        },
+        {
+          "word": "head",
+          "start": 0.78,
+          "end": 0.98
+        },
+        {
+          "word": "to",
+          "start": 0.98,
+          "end": 1.14
+        },
+        {
+          "word": "act",
+          "start": 1.14,
+          "end": 1.34
+        },
+        {
+          "word": "while",
+          "start": 1.34,
+          "end": 1.52
+        },
+        {
+          "word": "dodging",
+          "start": 1.52,
+          "end": 1.88
+        },
+        {
+          "word": "thousands",
+          "start": 1.88,
+          "end": 2.3
+        },
+        {
+          "word": "of",
+          "start": 2.3,
+          "end": 2.62
+        },
+        {
+          "word": "real",
+          "start": 2.62,
+          "end": 2.84
+        },
+        {
+          "word": "spectators.",
+          "start": 2.84,
+          "end": 3.54
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.848,
+      "words": [
+        {
+          "word": "but",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "the",
+          "start": 0.52,
+          "end": 0.64
+        },
+        {
+          "word": "trick",
+          "start": 0.64,
+          "end": 0.86
+        },
+        {
+          "word": "worked,",
+          "start": 0.86,
+          "end": 1.36
+        },
+        {
+          "word": "turning",
+          "start": 1.82,
+          "end": 2.06
+        },
+        {
+          "word": "a",
+          "start": 2.06,
+          "end": 2.24
+        },
+        {
+          "word": "summer",
+          "start": 2.24,
+          "end": 2.5
+        },
+        {
+          "word": "gamble",
+          "start": 2.5,
+          "end": 2.86
+        },
+        {
+          "word": "into",
+          "start": 2.86,
+          "end": 3.16
+        },
+        {
+          "word": "a",
+          "start": 3.16,
+          "end": 3.32
+        },
+        {
+          "word": "holiday",
+          "start": 3.32,
+          "end": 3.68
+        },
+        {
+          "word": "legend.",
+          "start": 3.68,
+          "end": 4.12
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.973,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "next",
+          "start": 0.56,
+          "end": 0.76
+        },
+        {
+          "word": "time",
+          "start": 0.76,
+          "end": 0.98
+        },
+        {
+          "word": "you",
+          "start": 0.98,
+          "end": 1.1
+        },
+        {
+          "word": "watch",
+          "start": 1.1,
+          "end": 1.3
+        },
+        {
+          "word": "holiday",
+          "start": 1.3,
+          "end": 1.68
+        },
+        {
+          "word": "movies",
+          "start": 1.68,
+          "end": 2
+        },
+        {
+          "word": "in",
+          "start": 2,
+          "end": 2.22
+        },
+        {
+          "word": "May,",
+          "start": 2.22,
+          "end": 2.48
+        },
+        {
+          "word": "remember...",
+          "start": 2.8,
+          "end": 3.5
+        }
+      ]
+    }
+  ]
+}
