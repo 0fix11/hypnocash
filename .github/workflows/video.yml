@@ -150,7 +150,8 @@ jobs:
             d="runs/rev-${{ github.run_id }}"
             gh release download "$REVISE" -p story.json.enc -D quelle && bash pipeline/seal.sh dec quelle/story.json.enc quelle/story.json
             # Notizen leer ("[]"): nur neu rendern, z. B. nach einer Änderung an Ton oder Schnitt, ohne KI
-            if [ "${NOTES:-[]}" = "[]" ]; then mkdir -p "$d" && cp quelle/story.json "$d/"; else npx tsx pipeline/revise.ts quelle/story.json "$d"; fi
+            # Mit story: neue Fassung aus dem Repo ersetzt die alte, die Sendezeit bleibt
+            if [ -n "$STORY" ]; then mkdir -p "$d" && cp "$STORY" "$d/story.json"; elif [ "${NOTES:-[]}" = "[]" ]; then mkdir -p "$d" && cp quelle/story.json "$d/"; else npx tsx pipeline/revise.ts quelle/story.json "$d"; fi
             if [ -f "$d/story.json" ]; then npm run story -- --run "$d"; fi
           elif [ -n "$SLOT" ]; then npx tsx pipeline/auto.ts --date "$DATE" --slot "$SLOT"
           elif [ -n "$STORY" ]; then npm run story -- --story "$STORY"; else npx tsx pipeline/auto.ts "$TOPIC" $([ "$NEU" = "true" ] && echo --neu); fi
