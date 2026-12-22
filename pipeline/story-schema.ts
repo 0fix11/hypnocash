@@ -42,7 +42,7 @@ export type Line = { who: (typeof WHO)[number] | "narrator"; text: string };
 /** Spannungsstufe der Stimme (Ton-Sitzung, tts_cb.py); fehlt = Ton leitet sie selbst ab */
 export const DELIVERY = ["whisper", "low", "normal", "loud"] as const;
 /** Geräusche als Teil der Geschichte: SFX startet auf dem Stichwort (wie props.cue). Lautmalerei nie sprechen lassen, sondern hier. */
-export const SFX = ["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "swoosh", "gunshot", "crowd"] as const;
+export const SFX = ["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow"] as const;
 export type Sound = { sfx: (typeof SFX)[number]; cue: string };
 /** Einblendung (Schnitt): where = Ort/Zeit-Badge (bleibt, bis eine Szene ein neues hat), counter = roter Zähler-Kasten, key = Wort aus narration, im Untertitel rot */
 export type Counter = { value: string; label: string; source?: string };

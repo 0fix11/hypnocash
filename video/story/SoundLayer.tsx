@@ -35,7 +35,7 @@ const PROP_SFX: Record<string, { sfx: string; vol: number; off?: number }> = {
 };
 
 // Spannungs-Geräusche aus pipeline/sfx.py, die ein Skript per scene.sounds anfordern darf
-const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd"]);
+const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow"]);
 
 /** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
 export const planCues = (story: Story, segs: number[], fps: number, lead: number): Cue[] => {

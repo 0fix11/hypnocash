@@ -473,6 +473,134 @@ def crowd():
 
 
 
+# Film-Geräusche (22.12., Elf, Weihnachtsfilme): alles selbst erzeugt
+def traffic():
+    """New Yorker Straße: Rauschen, ein Auto fährt vorbei, zwei Hupen"""
+    sec = 3.5
+    t = t_(sec)
+    n = rng.standard_normal(len(t))
+    bed = lowpass(n, 500) * 0.35
+    pas = np.exp(-((t - 1.6) / 0.6) ** 2)  # Auto fährt vorbei
+    car = lowpass(rng.standard_normal(len(t)), 300 + 900 * pas) * pas * 0.9
+    out = bed + car
+    for at, d in ((0.5, 0.35), (2.3, 0.15)):
+        h = t_(d)
+        tone = np.sign(np.sin(2 * np.pi * 410 * h)) + np.sign(np.sin(2 * np.pi * 520 * h))
+        tone = lowpass(tone, 2200) * np.minimum(1, h / 0.01) * np.minimum(1, (d - h) / 0.02) * 0.35
+        i = int(at * SR)
+        out[i:i + len(tone)] += tone
+    return _hall(out, 0.25, 1.5)
+
+
+def burp():
+    """langer Cartoon-Rülpser: tiefer, rauer Ton, der wackelt und am Ende kippt"""
+    sec = 1.6
+    t = t_(sec)
+    f = 95 - 20 * (t / sec) + 8 * np.sin(2 * np.pi * 3.5 * t) + 4 * rng.standard_normal(len(t)).cumsum() / 300
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    rough = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 27 * t))  # Knarren (Stimmbänder flattern)
+    shape = np.minimum(1, t / 0.05) * np.minimum(1, (sec - t) / 0.15) * (1 - 0.3 * t / sec)
+    return lowpass(saw * rough, 900) * shape
+
+
+def camera():
+    """Filmklappe "klack", danach surrt die Kamera (Filmtransport ratternd)"""
+    sec = 1.8
+    out = np.zeros(int(sec * SR))
+    clack = lowpass(rng.standard_normal(int(0.06 * SR)), 4500) * env(int(0.06 * SR), 0.0002, 70)
+    clack[: int(0.02 * SR)] += sweep(900, 400, 0.02) * 0.6
+    out[: len(clack)] += clack
+    t = t_(1.3)
+    whir = (np.sin(2 * np.pi * 24 * t) > 0.6) * lowpass(rng.standard_normal(len(t)), 3000) * 0.25 + np.sin(2 * np.pi * 120 * t) * 0.05
+    whir *= np.minimum(1, t / 0.2) * np.minimum(1, (1.3 - t) / 0.2)
+    out[int(0.4 * SR): int(0.4 * SR) + len(whir)] += whir
+    return _hall(out, 0.2, 1.0)
+
+
+def phone():
+    """altes Telefon mit Glocken: Klöppel schlägt schnell zwischen zwei Glocken, zweimal"""
+    sec = 2.8
+    out = np.zeros(int(sec * SR))
+    t = t_(1.0)
+    bell = sum(np.sin(2 * np.pi * f * t) * g for f, g in ((1450, 1), (1460 * 2.7, 0.3), (1100, 0.6)))
+    strike = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 20 * t))
+    ring = bell * strike * np.minimum(1, t / 0.01) * np.minimum(1, (1.0 - t) / 0.08) * 0.35
+    for at in (0.0, 1.6):
+        i = int(at * SR)
+        out[i:i + len(ring)] += ring[: len(out) - i]
+    return _hall(out, 0.25, 1.2)
+
+
+def crickets():
+    """Grillen in der Nacht: zwei Grillen zirpen versetzt, leises Nachtrauschen"""
+    sec = 3.5
+    t = t_(sec)
+    out = lowpass(rng.standard_normal(len(t)), 400) * 0.03
+    for f, off, rate in ((4600, 0.0, 0.55), (4200, 0.27, 0.62)):
+        at = off
+        while at < sec - 0.2:
+            for k in range(3):  # ein Zirp = 3 schnelle Pulse
+                h = t_(0.025)
+                p_ = np.sin(2 * np.pi * f * h) * np.sin(np.pi * h / 0.025) * 0.25
+                i = int((at + k * 0.04) * SR)
+                out[i:i + len(p_)] += p_
+            at += rate
+    return out
+
+
+def train():
+    """Dampfzug: Pfiff (Akkord mit Luft) und rhythmisches Tschuk-Tschuk mit Schienenklacken"""
+    sec = 3.5
+    t = t_(sec)
+    out = np.zeros(len(t))
+    w = t_(1.3)
+    wh = sum(np.sin(2 * np.pi * f * w) for f in (440, 554, 659)) / 3
+    wh = (wh * 0.8 + lowpass(rng.standard_normal(len(w)), 3000) * 0.25) * np.minimum(1, w / 0.15) * np.minimum(1, (1.3 - w) / 0.3) * 0.5
+    out[: len(w)] += wh
+    at = 0.2
+    while at < sec - 0.2:
+        ch = lowpass(rng.standard_normal(int(0.12 * SR)), 1800) * env(int(0.12 * SR), 0.005, 25) * 0.5
+        i = int(at * SR)
+        out[i:i + len(ch)] += ch
+        at += 0.24
+    for at in np.arange(0.4, sec - 0.3, 0.96):
+        for d in (0, 0.12):
+            c = clink(900) * 0.4
+            i = int((at + d) * SR)
+            out[i:i + len(c)] += c[: len(out) - i]
+    return _hall(out, 0.3, 1.8)
+
+
+def ice():
+    """Eis knackt: scharfe Risse, dann knisternd, ein tiefes Ächzen darunter"""
+    sec = 1.6
+    out = np.zeros(int(sec * SR))
+    t = t_(sec)
+    out += sweep(70, 45, sec, 0.5) * np.sin(np.pi * t / sec) * 0.25  # Ächzen
+    for k in range(30):
+        at = rng.random() ** 1.5 * (sec - 0.1)
+        n_ = int(rng.uniform(0.004, 0.02) * SR)
+        c = (rng.standard_normal(n_) - lowpass(rng.standard_normal(n_), 1500)) * env(n_, 0.0002, rng.uniform(150, 400)) * rng.uniform(0.3, 1.0)
+        i = int(at * SR)
+        out[i:i + len(c)] += c
+    return _hall(out, 0.35, 1.5)
+
+
+def steps_snow():
+    """vier Schritte im Schnee: weiches Knirschen"""
+    sec = 2.4
+    out = np.zeros(int(sec * SR))
+    for k in range(4):
+        n_ = int(0.28 * SR)
+        grain = (rng.random(n_) < 0.08) * rng.standard_normal(n_)
+        c = lowpass(grain + rng.standard_normal(n_) * 0.15, 2600) * np.sin(np.pi * np.arange(n_) / n_) ** 0.7
+        i = int((0.05 + k * 0.55) * SR)
+        out[i:i + n_] += c * (0.9 if k % 2 else 1.0)
+    return out
+
+
+
 # ---------- Musik (Brief: agents/music-brief.md): "Soft Secret", 90 BPM, d-Moll mit Septimen, 16 Takte, nahtlos ----------
 # ofix 09.12.: Musik "nicht so eckig" -> keine gezupften/harten Anschläge mehr, nur runde Klänge (E-Piano, Fläche, Sinus-Bass, Mallet).
 # Zwei Spuren gleicher Länge: "full" (mit Mallet-Motiv) und "bed" (ohne Motiv, läuft im Video).
@@ -844,7 +972,9 @@ if __name__ == "__main__":
                      ("drop", drop), ("switch_on", switch_on), ("slam", slam), ("count", count), ("assemble", assemble), ("spray", spray), ("spill", spill), ("coins", coins),
                      ("bells", bells), ("knock", knock), ("chains", chains), ("wind", wind), ("door", door), ("glass", glass),
                      ("heartbeat", heartbeat), ("lights_out", lights_out),
-                     ("swoosh", whoosh), ("gunshot", gunshot), ("crowd", crowd)]:
+                     ("swoosh", whoosh), ("gunshot", gunshot), ("crowd", crowd),
+                     ("traffic", traffic), ("burp", burp), ("camera", camera), ("phone", phone), ("crickets", crickets),
+                     ("train", train), ("ice", ice), ("steps_snow", steps_snow)]:
         sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
         print("sfx", name)
     import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen
