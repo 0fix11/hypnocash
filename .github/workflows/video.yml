@@ -155,6 +155,7 @@ jobs:
               gh release view "$REVISE" --json body -q .body > alt.json
               npx tsx pipeline/auto.ts --neu --date "$(jq -er .date alt.json)" --slot "$(jq -er .slot alt.json)"
               mv "$(dirname "$(ls -t runs/*/final.mp4 | head -1)")" "$d"
+            elif [ -n "$STORY" ]; then mkdir -p "$d" && cp "$STORY" "$d/story.json" # fertige Story aus dem Repo ersetzt die alte
             elif [ "${NOTES:-[]}" = "[]" ]; then mkdir -p "$d" && cp quelle/story.json "$d/"; else npx tsx pipeline/revise.ts quelle/story.json "$d"; fi
             if [ -f "$d/story.json" ]; then npm run story -- --run "$d"; fi
           elif [ -n "$SLOT" ]; then npx tsx pipeline/auto.ts --date "$DATE" --slot "$SLOT"
