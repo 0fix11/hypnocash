@@ -5,7 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { applyFixes, checkFacts, reviseStory } from "./factcheck.ts";
 import { lessons } from "./lessons.ts";
-import { ACTIONS, genPropPrompt, HATS, MUSIC, OUTFITS, PLACES, PROP_ACTIONS, PROPS, SETTINGS, validateStory, WHO, type Story } from "./story-schema.ts";
+import { ACTIONS, ANGLES, BEATS, DELIVERY, genPropPrompt, HATS, MUSIC, OUTFITS, PLACES, polishStory, PROP_ACTIONS, PROPS, qualityIssues, SETTINGS, SFX, SHOT_KINDS, validateStory, WHO, type Story } from "./story-schema.ts";
+import { syncLines } from "./factcheck.ts";
 import { GEN } from "../video/story/gen/index.ts";
 
 const [src, dir] = process.argv.slice(2);
@@ -22,7 +23,7 @@ const timeline = old.voice?.length === parts.length
   : ["(no timings: map notes by their content)"];
 delete old.voice;
 
-const allowed = { who: WHO, hats: HATS, outfits: OUTFITS, actions: ACTIONS, props: [...PROPS, ...Object.keys(GEN)], prop_actions: PROP_ACTIONS, places: PLACES, settings: SETTINGS, music: MUSIC };
+const allowed = { who: WHO, hats: HATS, outfits: OUTFITS, actions: ACTIONS, props: [...PROPS, ...Object.keys(GEN)], prop_actions: PROP_ACTIONS, places: PLACES, settings: SETTINGS, music: MUSIC, beats: BEATS, shot_kinds: SHOT_KINDS, angles: ANGLES, sfx: SFX, delivery: DELIVERY };
 const system = readFileSync("agents/revisor.md", "utf8") + "\n\n# The story author's rules\n\n" + readFileSync("agents/story-autor.md", "utf8") + genPropPrompt() + lessons("facts");
 const r = JSON.parse(await ask("story",
   `Notes from the channel owner:\n${notes.map((n) => `- ${Number.isFinite(n.t) ? `at ${mmss(n.t!)}` : "whole video"}: ${n.text}`).join("\n")}\n\n` +
@@ -44,8 +45,12 @@ if (!story?.scenes?.length || JSON.stringify(story) === JSON.stringify(old)) {
     for (const i of fixed.missed) out.needsClaude.push(`Faktencheck: „${i.claim}“ → ${i.fix}`);
     console.log(`Faktencheck: ${check.issues.length} Punkte, ${fixed.applied.length} ersetzt`);
   }
+  story.scenes.forEach((sc, k) => syncLines(sc, old.scenes[k]?.narration ?? sc.narration)); // narration und lines passen zusammen
   let errs = validateStory(story);
-  if (errs.length) { story = await reviseStory(`${old.movie} (${old.year})`, story, errs); errs = validateStory(story); }
+  const quality = old.mode === "you" ? qualityIssues(story) : [];
+  if (errs.length || quality.length) story = await reviseStory(`${old.movie} (${old.year})`, story, [...errs, ...quality]);
+  if (old.mode === "you") story = polishStory(story);
+  errs = validateStory(story);
   if (errs.length) throw new Error(`Überarbeitete Story ist ungültig:\n- ${errs.join("\n- ")}`);
   writeFileSync(`${dir}/story.json`, JSON.stringify(story, null, 2));
   writeFileSync(`${dir}/revise.json`, JSON.stringify(out, null, 2));

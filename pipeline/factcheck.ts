@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
 import { writeStory } from "./gemini.ts";
 import { addRules, audience, lessons } from "./lessons.ts";
-import { genPropPrompt, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
+import { genPropPrompt, polishStory, qualityIssues, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
 export type Check = { verdict: "pass" | "fix"; issues: Issue[]; rules?: string[] };
@@ -77,7 +77,31 @@ export function applyFixes(story: Story, issues: Issue[]): { story: Story; appli
     walk(out as unknown as Record<string, unknown>);
     (hit ? applied : missed).push(i);
   }
+  out.scenes.forEach((sc, k) => syncLines(sc, story.scenes[k]?.narration ?? sc.narration));
   return { story: out, applied, missed };
+}
+
+/** Nach einer Korrektur müssen narration und lines wieder zusammenpassen (narration = alle lines hintereinander). */
+export function syncLines(sc: Story["scenes"][number], before: string) {
+  if (!sc.lines?.length) return;
+  const joined = sc.lines.map((l) => l.text.trim()).join(" ");
+  if (joined === sc.narration.trim()) return;
+  if (sc.narration.trim() === before.trim()) { sc.narration = joined; return; } // nur lines geändert
+  // narration geändert (Korrektur über eine Zeilengrenze): geänderten Bereich der Zeile zuordnen, in der er beginnt
+  const a = joined, b = sc.narration.trim();
+  let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+  const start = p, end = a.length - q, repl = b.slice(p, b.length - q);
+  let pos = 0;
+  const out = sc.lines.map((l) => {
+    const t = l.text.trim(), s0 = pos, e0 = pos + t.length; pos = e0 + 1;
+    const from = Math.max(start, s0), to = Math.min(end, e0);
+    if (from > to || (from === to && !(start === end && start >= s0 && start <= e0))) return l;
+    const isFirst = start >= s0 && start <= e0;
+    return { ...l, text: (t.slice(0, from - s0) + (isFirst ? repl : "") + t.slice(to - s0)).trim() };
+  }).filter((l) => l.text);
+  sc.lines = out;
+  sc.narration = out.map((l) => l.text).join(" ");
 }
 
 /** Story schreiben → Zahlen und Fakten einmal prüfen → nur die Fehler im Text ersetzen. */
@@ -87,14 +111,18 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
   const { story: fixed, applied, missed } = applyFixes(draft, check.issues);
   let story = fixed;
   let validation = validateStory(story);
+  const quality = qualityIssues(story);
   console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
-  // Nur wenn ein Ersatz eine Form-Regel bricht (z. B. Stichwort weg, zu lang): einmal gezielt nachbessern lassen
-  if (validation.length) {
-    console.log(`   ${validation.length} Formfehler nach dem Ersetzen, Autor bessert nach`);
-    story = await reviseStory(topic, story, validation);
-    validation = validateStory(story);
+  // Formfehler und Qualitätslücken (Du-Form) gesammelt in EINE Reparatur-Runde, keine weiteren KI-Anfragen
+  if (validation.length || quality.length) {
+    console.log(`   ${validation.length} Formfehler, ${quality.length} Qualitätslücken, Autor bessert nach`);
+    story = await reviseStory(topic, story, [...validation, ...quality]);
   }
-  const log: CheckLog = [{ round: 1, check, validation, applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`) }];
+  story = polishStory(story); // Rest im Code auffüllen (Winkel, Shots, Drehort, Ort-Badge)
+  validation = validateStory(story);
+  const left = qualityIssues(story);
+  if (left.length) console.log(`   Qualität offen (blockiert nicht): ${left.join("; ")}`);
+  const log: CheckLog = [{ round: 1, check, validation: [...validation, ...left.map((x) => `Qualität: ${x}`)], applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`) }];
   if (check.issues.length) addRules("facts", check.rules ?? []); // Regeln kommen gleich mit der Prüfung (keine eigene Lern-Anfrage)
   return { story, log, passed: !missed.length && !validation.length };
 }

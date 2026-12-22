@@ -79,7 +79,7 @@ export const storyJsonSchema = {
   type: "object",
   properties: {
     lang: { type: "string", enum: LANGS },
-    mode: { type: "string", enum: ["narrator", "you", "cast"] },
+    mode: { type: "string", enum: ["you"] }, // neue Stories immer Du-Form (ofix 22.12.2026)
     movie: str(40),
     year: { type: "integer" },
     hook: str(60),
@@ -98,7 +98,7 @@ export const storyJsonSchema = {
           key: str(20),
           shots: {
             type: "array",
-            items: { type: "object", properties: { cue: str(20), kind: { type: "string", enum: SHOT_KINDS }, on: { type: "string", enum: [...WHO, "prop0", "prop1"] }, act: { type: "string", enum: ACTIONS } }, required: ["cue", "kind"] },
+            items: { type: "object", properties: { cue: str(20), kind: { type: "string", enum: SHOT_KINDS }, on: { type: "string", enum: [...WHO, "prop0", "prop1"] }, act: { type: "string", enum: ACTIONS }, angle: { type: "string", enum: ANGLES } }, required: ["cue", "kind", "angle"] },
           },
           sounds: { type: "array", items: { type: "object", properties: { sfx: { type: "string", enum: SFX }, cue: str(20) }, required: ["sfx", "cue"] } },
           lines: {
@@ -139,7 +139,7 @@ export const storyJsonSchema = {
             },
           },
         },
-        required: ["narration", "caption", "setting", "cast", "props", "beat"],
+        required: ["narration", "caption", "setting", "cast", "props", "beat", "shots"],
       },
     },
     outro: str(80),
@@ -150,7 +150,7 @@ export const storyJsonSchema = {
       required: ["title", "description", "tags"],
     },
   },
-  required: ["movie", "year", "hook", "scenes", "outro", "sources", "youtube"],
+  required: ["mode", "movie", "year", "hook", "scenes", "outro", "sources", "youtube"],
 };
 
 /** Stichwort vergleichbar machen: klein, erstes Wortstück ("record-breaker" -> "record"); Umlaute zählen als Buchstaben (Deutsch) */
@@ -213,6 +213,62 @@ export function validateStory(s: Story): string[] {
   if (s.sources.length < 2) e.push("Mindestens 2 Quellen nötig");
   if (JSON.stringify(s).toLowerCase().includes("hypnocash")) e.push("Codename im Text");
   return e;
+}
+
+/** Qualität der Du-Form (Raiders-Niveau, ofix 22.12.2026). Geht mit in die eine Reparatur-Runde, blockiert aber keinen Lauf:
+ *  was danach noch fehlt, füllt polishStory() im Code auf, der Rest steht nur im Protokoll. */
+export function qualityIssues(s: Story): string[] {
+  if (s.mode !== "you") return [];
+  const q: string[] = [];
+  s.scenes.forEach((sc, i) => { if ((sc.shots ?? []).length < 2) q.push(`Szene ${i + 1}: mindestens 2 shots`); });
+  const angles = new Set(s.scenes.flatMap((sc) => (sc.shots ?? []).map((x) => x.angle).filter(Boolean)));
+  if (angles.size < 4) q.push(`mindestens 4 verschiedene angles im Video (sind ${angles.size})`);
+  const settings = new Set(s.scenes.map((sc) => sc.setting));
+  if (settings.size > 2) q.push(`höchstens 2 Settings, ein durchgehender Drehort (sind ${settings.size}: ${[...settings].join(", ")})`);
+  if (!s.scenes.some((sc) => sc.counter)) q.push("mindestens ein counter (Zähler, was auf dem Spiel steht)");
+  if (!s.scenes[0]?.where) q.push("Szene 1 braucht where (Ort · Zeit)");
+  const beats = s.scenes.map((sc) => sc.beat);
+  if (!beats.includes("plant")) q.push("eine Szene mit beat plant fehlt");
+  if (!beats.includes("payoff")) q.push("eine Szene mit beat payoff fehlt");
+  if (s.scenes.flatMap((sc) => sc.sounds ?? []).length < 3) q.push("mindestens 3 Geräusche (sounds)");
+  if (s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "bruno" || l.who === "pip").length < 2) q.push("Bruno/Pip brauchen mindestens 2 eigene kurze Zeilen (lines)");
+  const words = [s.hook, ...s.scenes.map((sc) => sc.narration), s.outro].join(" ").split(/\s+/).length;
+  if (words < 90 || words > 160) q.push(`100–150 gesprochene Wörter (sind ${words})`);
+  return q;
+}
+
+/** Was die KI nach der Reparatur noch offen lässt, im Code ergänzen, damit kein Lauf daran scheitert (ohne neue KI-Anfrage). */
+export function polishStory(s: Story): Story {
+  if (s.mode !== "you" && s.mode !== undefined) return s;
+  s.mode = "you";
+  // ein durchgehender Drehort: alles außer den 2 häufigsten Settings auf das häufigste
+  const n = new Map<string, number>();
+  s.scenes.forEach((sc) => n.set(sc.setting, (n.get(sc.setting) ?? 0) + 1));
+  const top = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+  s.scenes.forEach((sc) => { if (!top.slice(0, 2).includes(sc.setting) && !sc.props.some((p) => p.place === "water")) sc.setting = top[0] as Scene["setting"]; });
+  if (!s.scenes[0].where) s.scenes[0].where = `${s.movie.toUpperCase().slice(0, 20).trim()} · ${s.year}`;
+  const cycle = ANGLES;
+  let k = 0, last = "";
+  s.scenes.forEach((sc, i) => {
+    sc.shots ??= [];
+    const words = sc.narration.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}$']/gu, "")).filter((w) => cueWord(w));
+    if (!sc.shots.length && words.length) sc.shots.push(i === 0 || sc.setting !== s.scenes[i - 1].setting ? { cue: words[0], kind: "establish" } : { cue: words[0], kind: "medium", on: sc.cast[0].who });
+    if (sc.shots.length < 2 && words.length > 1) {
+      const used = new Set(sc.shots.map((x) => cueWord(x.cue)));
+      const cue = [...words].reverse().find((w) => !used.has(cueWord(w)));
+      const other = sc.cast.find((c) => c.who !== "tim");
+      if (cue) sc.shots.push(other ? { cue, kind: "reaction", on: other.who } : { cue, kind: "close", on: sc.cast[0].who });
+    }
+    // fehlende Winkel abwechselnd setzen, nie zweimal derselbe hintereinander
+    for (const sh of sc.shots) {
+      if (sh.angle && sh.angle !== last) { last = sh.angle; continue; }
+      if (sh.angle) continue;
+      let a = cycle[k++ % cycle.length];
+      if (a === last) a = cycle[k++ % cycle.length];
+      sh.angle = a; last = a;
+    }
+  });
+  return s;
 }
 
 /** Sekunden pro Szene: Lesetempo ohne Ton ca. 2,1 Wörter/s plus Zeit zum Hinschauen */

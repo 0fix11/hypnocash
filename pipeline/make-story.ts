@@ -8,7 +8,7 @@ import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { writeCheckedStory } from "./factcheck.ts";
-import { Story, validateStory } from "./story-schema.ts";
+import { polishStory, Story, validateStory } from "./story-schema.ts";
 
 // Python der venvs: Windows .venv-x/Scripts, Linux (GitHub Actions) .venv-x/bin
 const py = (v: string) => path.resolve(`.venv-${v}`, process.platform === "win32" ? "Scripts/python" : "bin/python");
@@ -36,6 +36,7 @@ if (from) {
   if (!r.passed) console.log("   ACHTUNG: Faktenprüfung nicht bestanden, offene Punkte in factcheck.json vor dem Upload prüfen!");
 }
 delete story.voice;
+if (story.mode === "you") story = polishStory(story); // fehlende Winkel/Shots im Code ergänzen
 writeFileSync(path.join(runDir, "story.json"), JSON.stringify(story, null, 2));
 const errs = validateStory(story);
 if (errs.length) { console.error("Prüfung fehlgeschlagen:\n- " + errs.join("\n- ")); process.exit(1); }
