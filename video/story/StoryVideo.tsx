@@ -4,6 +4,7 @@
 // jede Szene 2–3 Einstellungen auf Wortgrenzen (Totale/Halbnah/OTS/Detail/Reaktion), harte Schnitte, Parallaxe.
 // Bewegungs-Stil: Playful. Ebenen: Figuren/Requisiten (primär), Text (sekundär), Hintergrund-Treiben (ambient).
 import React from "react";
+import { ExtrasCtx } from "../three/Extras2D";
 import { AbsoluteFill, Easing, Sequence, Series, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from "remotion";
 import { Audio } from "@remotion/media";
 import { Bruno, Pip, Tim, brunoRig, pipRig, timRig } from "../characters/Cast";
@@ -670,6 +671,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
+      <ExtrasCtx.Provider value={scene.extras}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
@@ -681,6 +683,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
       </div>
+      </ExtrasCtx.Provider>
       </HeatHaze>
       {shot.kind === "ots" && other && O && (
         <OtsForeground side={sx < 540 ? "right" : "left"} from={shot.from}>
