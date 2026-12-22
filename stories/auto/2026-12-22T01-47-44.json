@@ -1,0 +1,807 @@
+{
+  "lang": "en",
+  "movie": "Avengers: Endgame",
+  "year": 2019,
+  "hook": "Tom Holland filmed Endgame blind.",
+  "scenes": [
+    {
+      "narration": "Day one on the battlefield. Tom Holland stares at empty air. He has no idea who he is fighting!",
+      "caption": "NO SCRIPT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Joe Russo",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Fake pages",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "fighting"
+        }
+      ]
+    },
+    {
+      "narration": "The Russo brothers handed out fake scripts. Fake endings. Fake weddings. Only three actors got the real pages.",
+      "caption": "FAKE SCRIPTS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Studio exec",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Anthony Russo",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Decoy stack",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "handed"
+        },
+        {
+          "kind": "stamp",
+          "label": "TOP SECRET",
+          "action": "stamp",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "handed"
+        }
+      ]
+    },
+    {
+      "narration": "Holland received his sides the morning of each shoot. No context. No villain name. Just \"you react\".",
+      "caption": "SIDES ONLY",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "PA",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Daily sides",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "sides"
+        }
+      ]
+    },
+    {
+      "narration": "On the final battle set Holland asked \"Who am I fighting?\" The director said \"Just act scared.\" So he did....?!",
+      "caption": "ACT SCARED",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Joe Russo",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "Who?",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "fighting"
+        }
+      ]
+    },
+    {
+      "narration": "The secrecy worked. Leaks stayed near zero. The audience gasped with the cast. Holland saw the movie at the premiere like everyone else.",
+      "caption": "PREMIERE REACTION",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Holland",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Moviegoer",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Moviegoer",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "popcorn",
+          "label": "Bucket",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "premiere"
+        }
+      ]
+    }
+  ],
+  "outro": "Next time Spidey swings, remember he flew blind.",
+  "sources": [
+    "The Art of Avengers: Endgame by Eleni Roussos, Marvel Publishing, 2019",
+    "https://www.indiewire.com/2019/04/avengers-endgame-tom-holland-fake-script-spoilers-1202138687/"
+  ],
+  "youtube": {
+    "title": "Avengers: Endgame — Tom Holland Filmed Blind #shorts",
+    "description": "To prevent leaks, the Russo brothers gave most actors fake scripts and only daily sides. Tom Holland, famous for spoiling movies, filmed the final battle without knowing who he was fighting. He saw the finished film at the premiere. Would Endgame feel different if the cast knew the ending? Characters are cartoon dramatizations.",
+    "tags": [
+      "Avengers Endgame",
+      "Tom Holland",
+      "Russo brothers",
+      "Marvel",
+      "behind the scenes",
+      "movie facts",
+      "fake scripts",
+      "spoilers"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.361,
+      "words": [
+        {
+          "word": "Tom",
+          "start": 0.42,
+          "end": 0.64
+        },
+        {
+          "word": "Holland",
+          "start": 0.64,
+          "end": 0.96
+        },
+        {
+          "word": "filmed",
+          "start": 0.96,
+          "end": 1.34
+        },
+        {
+          "word": "Endgame",
+          "start": 1.34,
+          "end": 2
+        },
+        {
+          "word": "Blind.",
+          "start": 2,
+          "end": 2.48
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.182,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "word": "1",
+          "start": 0.62,
+          "end": 0.98
+        },
+        {
+          "word": "on",
+          "start": 0.98,
+          "end": 1.28
+        },
+        {
+          "word": "the",
+          "start": 1.28,
+          "end": 1.38
+        },
+        {
+          "word": "battlefield.",
+          "start": 1.38,
+          "end": 1.76
+        },
+        {
+          "word": "Tom",
+          "start": 2.519,
+          "end": 2.719
+        },
+        {
+          "word": "Holland",
+          "start": 2.719,
+          "end": 3.079
+        },
+        {
+          "word": "stares",
+          "start": 3.079,
+          "end": 3.499
+        },
+        {
+          "word": "at",
+          "start": 3.499,
+          "end": 3.659
+        },
+        {
+          "word": "empty",
+          "start": 3.659,
+          "end": 3.939
+        },
+        {
+          "word": "air.",
+          "start": 3.939,
+          "end": 4.219
+        },
+        {
+          "word": "He",
+          "start": 4.896,
+          "end": 5.016
+        },
+        {
+          "word": "has",
+          "start": 5.016,
+          "end": 5.136
+        },
+        {
+          "word": "no",
+          "start": 5.136,
+          "end": 5.296
+        },
+        {
+          "word": "idea",
+          "start": 5.296,
+          "end": 5.616
+        },
+        {
+          "word": "who",
+          "start": 5.616,
+          "end": 5.876
+        },
+        {
+          "word": "he",
+          "start": 5.876,
+          "end": 6.016
+        },
+        {
+          "word": "is",
+          "start": 6.016,
+          "end": 6.156
+        },
+        {
+          "word": "fighting.",
+          "start": 6.156,
+          "end": 6.476
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 8.093,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "Russo",
+          "start": 0.52,
+          "end": 0.82
+        },
+        {
+          "word": "Brothers",
+          "start": 0.82,
+          "end": 1.08
+        },
+        {
+          "word": "handed",
+          "start": 1.08,
+          "end": 1.4
+        },
+        {
+          "word": "out",
+          "start": 1.4,
+          "end": 1.6
+        },
+        {
+          "word": "fake",
+          "start": 1.6,
+          "end": 1.86
+        },
+        {
+          "word": "scripts.",
+          "start": 1.86,
+          "end": 2.24
+        },
+        {
+          "word": "Fake",
+          "start": 2.96,
+          "end": 3.28
+        },
+        {
+          "word": "endings,",
+          "start": 3.28,
+          "end": 3.62
+        },
+        {
+          "word": "fake",
+          "start": 4.04,
+          "end": 4.28
+        },
+        {
+          "word": "weddings.",
+          "start": 4.28,
+          "end": 4.54
+        },
+        {
+          "word": "Only",
+          "start": 5.358,
+          "end": 5.578
+        },
+        {
+          "word": "three",
+          "start": 5.578,
+          "end": 5.858
+        },
+        {
+          "word": "actors",
+          "start": 5.858,
+          "end": 6.278
+        },
+        {
+          "word": "got",
+          "start": 6.278,
+          "end": 6.518
+        },
+        {
+          "word": "the",
+          "start": 6.518,
+          "end": 6.678
+        },
+        {
+          "word": "real",
+          "start": 6.678,
+          "end": 6.918
+        },
+        {
+          "word": "pages.",
+          "start": 6.918,
+          "end": 7.298
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 7.439,
+      "words": [
+        {
+          "word": "Holland",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "received",
+          "start": 0.7,
+          "end": 1.06
+        },
+        {
+          "word": "his",
+          "start": 1.06,
+          "end": 1.28
+        },
+        {
+          "word": "side",
+          "start": 1.28,
+          "end": 1.54
+        },
+        {
+          "word": "the",
+          "start": 1.54,
+          "end": 1.76
+        },
+        {
+          "word": "morning",
+          "start": 1.76,
+          "end": 1.98
+        },
+        {
+          "word": "of",
+          "start": 1.98,
+          "end": 2.16
+        },
+        {
+          "word": "each",
+          "start": 2.16,
+          "end": 2.3
+        },
+        {
+          "word": "shoot.",
+          "start": 2.3,
+          "end": 2.66
+        },
+        {
+          "word": "No",
+          "start": 3.02,
+          "end": 3.22
+        },
+        {
+          "word": "context,",
+          "start": 3.22,
+          "end": 3.64
+        },
+        {
+          "word": "no",
+          "start": 4.14,
+          "end": 4.28
+        },
+        {
+          "word": "villain",
+          "start": 4.28,
+          "end": 4.54
+        },
+        {
+          "word": "name.",
+          "start": 4.54,
+          "end": 4.88
+        },
+        {
+          "word": "Just",
+          "start": 5.26,
+          "end": 5.56
+        },
+        {
+          "word": "you,",
+          "start": 5.56,
+          "end": 6.1
+        },
+        {
+          "word": "react.",
+          "start": 6.42,
+          "end": 6.66
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 7.53,
+      "words": [
+        {
+          "word": "on",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "the",
+          "start": 0.52,
+          "end": 0.62
+        },
+        {
+          "word": "final",
+          "start": 0.62,
+          "end": 0.86
+        },
+        {
+          "word": "battle",
+          "start": 0.86,
+          "end": 1.08
+        },
+        {
+          "word": "set,",
+          "start": 1.08,
+          "end": 1.36
+        },
+        {
+          "word": "Holland",
+          "start": 1.46,
+          "end": 1.64
+        },
+        {
+          "word": "asked,",
+          "start": 1.64,
+          "end": 1.88
+        },
+        {
+          "word": "who",
+          "start": 2.28,
+          "end": 2.54
+        },
+        {
+          "word": "am",
+          "start": 2.54,
+          "end": 2.76
+        },
+        {
+          "word": "I",
+          "start": 2.76,
+          "end": 2.88
+        },
+        {
+          "word": "fighting?",
+          "start": 2.88,
+          "end": 3.22
+        },
+        {
+          "word": "The",
+          "start": 3.84,
+          "end": 4
+        },
+        {
+          "word": "director",
+          "start": 4,
+          "end": 4.18
+        },
+        {
+          "word": "said,",
+          "start": 4.18,
+          "end": 4.52
+        },
+        {
+          "word": "just",
+          "start": 4.86,
+          "end": 5.06
+        },
+        {
+          "word": "act",
+          "start": 5.06,
+          "end": 5.38
+        },
+        {
+          "word": "scared.",
+          "start": 5.38,
+          "end": 5.84
+        },
+        {
+          "word": "So",
+          "start": 6.44,
+          "end": 6.68
+        },
+        {
+          "word": "he",
+          "start": 6.68,
+          "end": 6.8
+        },
+        {
+          "word": "did.",
+          "start": 6.8,
+          "end": 6.98
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 10.65,
+      "words": [
+        {
+          "word": "Hello?",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "The",
+          "start": 1.2,
+          "end": 1.54
+        },
+        {
+          "word": "secrecy",
+          "start": 1.54,
+          "end": 2.06
+        },
+        {
+          "word": "worked.",
+          "start": 2.06,
+          "end": 2.4
+        },
+        {
+          "word": "Leaks",
+          "start": 3.129,
+          "end": 3.469
+        },
+        {
+          "word": "stayed",
+          "start": 3.469,
+          "end": 3.729
+        },
+        {
+          "word": "near",
+          "start": 3.729,
+          "end": 3.969
+        },
+        {
+          "word": "zero.",
+          "start": 3.969,
+          "end": 4.349
+        },
+        {
+          "word": "the",
+          "start": 5.093,
+          "end": 5.193
+        },
+        {
+          "word": "audience",
+          "start": 5.193,
+          "end": 5.513
+        },
+        {
+          "word": "gasped",
+          "start": 5.513,
+          "end": 6.173
+        },
+        {
+          "word": "with",
+          "start": 6.173,
+          "end": 6.353
+        },
+        {
+          "word": "the",
+          "start": 6.353,
+          "end": 6.493
+        },
+        {
+          "word": "cast.",
+          "start": 6.493,
+          "end": 6.773
+        },
+        {
+          "word": "Holland",
+          "start": 7.518,
+          "end": 7.798
+        },
+        {
+          "word": "saw",
+          "start": 7.798,
+          "end": 8.078
+        },
+        {
+          "word": "the",
+          "start": 8.078,
+          "end": 8.218
+        },
+        {
+          "word": "movie",
+          "start": 8.218,
+          "end": 8.458
+        },
+        {
+          "word": "at",
+          "start": 8.458,
+          "end": 8.598
+        },
+        {
+          "word": "the",
+          "start": 8.598,
+          "end": 8.698
+        },
+        {
+          "word": "premiere",
+          "start": 8.698,
+          "end": 8.998
+        },
+        {
+          "word": "like",
+          "start": 8.998,
+          "end": 9.198
+        },
+        {
+          "word": "everyone",
+          "start": 9.198,
+          "end": 9.598
+        },
+        {
+          "word": "else.",
+          "start": 9.598,
+          "end": 9.918
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.694,
+      "words": [
+        {
+          "word": "next",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "time",
+          "start": 0.7,
+          "end": 0.94
+        },
+        {
+          "word": "Spidey",
+          "start": 0.94,
+          "end": 1.46
+        },
+        {
+          "word": "swings.",
+          "start": 1.46,
+          "end": 1.82
+        },
+        {
+          "word": "Remember,",
+          "start": 2.4,
+          "end": 2.76
+        },
+        {
+          "word": "he",
+          "start": 3.08,
+          "end": 3.18
+        },
+        {
+          "word": "flew",
+          "start": 3.18,
+          "end": 3.48
+        },
+        {
+          "word": "blind.",
+          "start": 3.48,
+          "end": 3.88
+        }
+      ]
+    }
+  ]
+}
