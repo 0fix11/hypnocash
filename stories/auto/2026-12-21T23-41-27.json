@@ -1,0 +1,566 @@
+{
+  "lang": "en",
+  "movie": "Miracle on 34th Street",
+  "year": 1947,
+  "hook": "Fox hid that Miracle on 34th Street was about Christmas.",
+  "scenes": [
+    {
+      "narration": "Day one. Twentieth Century Fox drops a cozy holiday film in May?!",
+      "caption": "RELEASED IN MAY?!",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "narrator",
+          "hat": "none",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "tophat",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "gift_box",
+          "label": "Box",
+          "action": "open",
+          "place": "ground",
+          "cue": "film"
+        }
+      ]
+    },
+    {
+      "narration": "Problem: bosses thought summer audiences hated snow...",
+      "caption": "NO SNOW",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "May",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "snow"
+        }
+      ]
+    },
+    {
+      "narration": "So they completely erased Santa from every poster and trailer.",
+      "caption": "HIDING SANTA",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "beret",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Poster",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "poster"
+        }
+      ]
+    },
+    {
+      "narration": "Worse: the opening parade scenes were shot using stock footage of the real Macy's parade!",
+      "caption": "REAL PARADE",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "parade"
+        }
+      ]
+    },
+    {
+      "narration": "With zero second chances... the cameras just had to catch it.",
+      "caption": "ONE TAKE",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "Timer",
+          "action": "count",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "chances"
+        }
+      ]
+    }
+  ],
+  "outro": "So next time you watch a holiday classic, remember:",
+  "sources": [
+    "Miracle on 34th Street production history, Twentieth Century Fox archives",
+    "Macy's Thanksgiving Day Parade historical filming records, 1946"
+  ],
+  "youtube": {
+    "title": "Why Fox Released Miracle on 34th Street in May #shorts",
+    "description": "Twentieth Century Fox made a strange gamble releasing Miracle on 34th Street in May, even hiding Christmas from the posters. Characters are cartoon dramatizations.",
+    "tags": [
+      "Miracle on 34th Street",
+      "Christmas movies",
+      "behind the scenes",
+      "movie facts",
+      "classic Hollywood"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.954,
+      "words": [
+        {
+          "word": "Fox",
+          "start": 0.42,
+          "end": 0.72
+        },
+        {
+          "word": "hit",
+          "start": 0.72,
+          "end": 0.98
+        },
+        {
+          "word": "that.",
+          "start": 0.98,
+          "end": 1.24
+        },
+        {
+          "word": "Miracle",
+          "start": 1.78,
+          "end": 2.32
+        },
+        {
+          "word": "on",
+          "start": 2.32,
+          "end": 2.5
+        },
+        {
+          "word": "34th",
+          "start": 2.5,
+          "end": 3.14
+        },
+        {
+          "word": "Street",
+          "start": 3.14,
+          "end": 3.36
+        },
+        {
+          "word": "was",
+          "start": 3.36,
+          "end": 3.56
+        },
+        {
+          "word": "about",
+          "start": 3.56,
+          "end": 3.76
+        },
+        {
+          "word": "Christmas.",
+          "start": 3.76,
+          "end": 4.2
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.689,
+      "words": [
+        {
+          "word": "Ishikoto,",
+          "start": 0.42,
+          "end": 0.92
+        },
+        {
+          "word": "day",
+          "start": 1.4,
+          "end": 1.66
+        },
+        {
+          "word": "one.",
+          "start": 1.66,
+          "end": 2.06
+        },
+        {
+          "word": "20th",
+          "start": 2.772,
+          "end": 3.272
+        },
+        {
+          "word": "Century",
+          "start": 3.272,
+          "end": 3.612
+        },
+        {
+          "word": "Fox",
+          "start": 3.612,
+          "end": 3.912
+        },
+        {
+          "word": "drops",
+          "start": 3.912,
+          "end": 4.292
+        },
+        {
+          "word": "a",
+          "start": 4.292,
+          "end": 4.452
+        },
+        {
+          "word": "cozy",
+          "start": 4.452,
+          "end": 4.752
+        },
+        {
+          "word": "holiday",
+          "start": 4.752,
+          "end": 5.112
+        },
+        {
+          "word": "film",
+          "start": 5.112,
+          "end": 5.532
+        },
+        {
+          "word": "in",
+          "start": 5.532,
+          "end": 5.692
+        },
+        {
+          "word": "May.",
+          "start": 5.692,
+          "end": 5.972
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.676,
+      "words": [
+        {
+          "word": "Problem.",
+          "start": 0.42,
+          "end": 0.84
+        },
+        {
+          "word": "Bosses",
+          "start": 1.42,
+          "end": 1.76
+        },
+        {
+          "word": "thought",
+          "start": 1.76,
+          "end": 1.94
+        },
+        {
+          "word": "some",
+          "start": 1.94,
+          "end": 2.18
+        },
+        {
+          "word": "audiences",
+          "start": 2.18,
+          "end": 2.7
+        },
+        {
+          "word": "hated",
+          "start": 2.7,
+          "end": 3.18
+        },
+        {
+          "word": "snow.",
+          "start": 3.18,
+          "end": 3.54
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.054,
+      "words": [
+        {
+          "word": "so",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "they",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "word": "completely",
+          "start": 0.68,
+          "end": 1.16
+        },
+        {
+          "word": "erased",
+          "start": 1.16,
+          "end": 1.62
+        },
+        {
+          "word": "Santa",
+          "start": 1.62,
+          "end": 2.02
+        },
+        {
+          "word": "from",
+          "start": 2.02,
+          "end": 2.26
+        },
+        {
+          "word": "every",
+          "start": 2.26,
+          "end": 2.6
+        },
+        {
+          "word": "poster",
+          "start": 2.6,
+          "end": 2.94
+        },
+        {
+          "word": "in",
+          "start": 2.94,
+          "end": 3.1
+        },
+        {
+          "word": "trailer.",
+          "start": 3.1,
+          "end": 3.4
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.727,
+      "words": [
+        {
+          "word": "worse,",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "the",
+          "start": 1.22,
+          "end": 1.32
+        },
+        {
+          "word": "opening",
+          "start": 1.32,
+          "end": 1.64
+        },
+        {
+          "word": "parade",
+          "start": 1.64,
+          "end": 1.92
+        },
+        {
+          "word": "scenes",
+          "start": 1.92,
+          "end": 2.28
+        },
+        {
+          "word": "were",
+          "start": 2.28,
+          "end": 2.44
+        },
+        {
+          "word": "shot",
+          "start": 2.44,
+          "end": 2.68
+        },
+        {
+          "word": "using",
+          "start": 2.68,
+          "end": 2.96
+        },
+        {
+          "word": "stock",
+          "start": 2.96,
+          "end": 3.3
+        },
+        {
+          "word": "footage",
+          "start": 3.3,
+          "end": 3.6
+        },
+        {
+          "word": "of",
+          "start": 3.6,
+          "end": 3.84
+        },
+        {
+          "word": "the",
+          "start": 3.84,
+          "end": 3.96
+        },
+        {
+          "word": "real",
+          "start": 3.96,
+          "end": 4.28
+        },
+        {
+          "word": "Macy's",
+          "start": 4.28,
+          "end": 4.72
+        },
+        {
+          "word": "parade.",
+          "start": 4.72,
+          "end": 5.02
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.225,
+      "words": [
+        {
+          "word": "with",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "zero",
+          "start": 0.58,
+          "end": 0.96
+        },
+        {
+          "word": "second",
+          "start": 0.96,
+          "end": 1.4
+        },
+        {
+          "word": "chances.",
+          "start": 1.4,
+          "end": 1.92
+        },
+        {
+          "word": "the",
+          "start": 3.11,
+          "end": 3.21
+        },
+        {
+          "word": "camera",
+          "start": 3.21,
+          "end": 3.51
+        },
+        {
+          "word": "has",
+          "start": 3.51,
+          "end": 3.71
+        },
+        {
+          "word": "just",
+          "start": 3.71,
+          "end": 3.85
+        },
+        {
+          "word": "had",
+          "start": 3.85,
+          "end": 4.07
+        },
+        {
+          "word": "to",
+          "start": 4.07,
+          "end": 4.21
+        },
+        {
+          "word": "catch",
+          "start": 4.21,
+          "end": 4.47
+        },
+        {
+          "word": "it.",
+          "start": 4.47,
+          "end": 4.67
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.963,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "next",
+          "start": 0.58,
+          "end": 0.88
+        },
+        {
+          "word": "time",
+          "start": 0.88,
+          "end": 1.14
+        },
+        {
+          "word": "you",
+          "start": 1.14,
+          "end": 1.32
+        },
+        {
+          "word": "watch",
+          "start": 1.32,
+          "end": 1.54
+        },
+        {
+          "word": "a",
+          "start": 1.54,
+          "end": 1.68
+        },
+        {
+          "word": "holiday",
+          "start": 1.68,
+          "end": 1.94
+        },
+        {
+          "word": "classic,",
+          "start": 1.94,
+          "end": 2.38
+        },
+        {
+          "word": "remember...",
+          "start": 2.78,
+          "end": 3.48
+        }
+      ]
+    }
+  ]
+}

@@ -6,139 +6,110 @@ const cl = (v: number) => Math.min(1, Math.max(0, v));
 
 const prop: GenProp = {
   kind: "gift_box",
-  desc: "A Christmas gift box that pops open to reveal a spring-themed snow globe with a 'MAY' label.",
+  desc: "A wrapped gift box that pops open to reveal a spring-loaded May calendar",
   bottom: 150,
   places: ["ground"],
-  actions: { appear: 12, pop_open: 40 },
+  actions: { appear: 12, open: 40 },
   art: (t, act, k) => {
-    const isPop = act === "pop_open";
-    const progress = isPop ? k : 0;
-    
-    // Easing for the pop effect
-    const easeOutBack = (x: number) => {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-    };
-    const popVal = easeOutBack(progress);
-    const lidY = popVal * -250;
-    const lidRot = popVal * -15;
-    const globeScale = cl(progress * 1.2);
     const idle = Math.sin(t / 12) * 3;
+    const isOpening = act === "open";
+    
+    // Easing for the "pop" effect
+    const popK = isOpening ? 1 - (1 - k) ** 3 : 0;
+    const overshoot = Math.sin(popK * Math.PI * 2) * 10 * (1 - popK);
+    
+    const boxW = 240;
+    const boxH = 180;
+    const lidH = 40;
+    const bottomY = 0; // Relative to (0,0), but bottom prop value is 150
+    const topY = -boxH;
+    
+    const lidY = topY - (popK * 300) + overshoot;
+    const lidRot = popK * 15;
+    
+    // Calendar spring and card
+    const springH = popK * 160;
+    const cardY = topY - springH - 80;
+    const cardOpacity = cl((popK - 0.3) / 0.2);
 
     return (
       <g transform={`translate(0, ${idle})`}>
         {/* Shadow */}
-        <ellipse cx={0} cy={0} rx={140} ry={20} fill="#000" opacity={0.15} />
+        <ellipse cx={0} cy={bottomY + 10} rx={boxW / 2 + 20} ry={15} fill="#000" opacity={0.15} />
 
-        {/* Box Body */}
+        {/* Box Base */}
         <Part 
-          d={`M-120 0 H120 V-180 H-120 Z`} 
-          fill="#E63946" 
+          d={`M${-boxW / 2} ${bottomY} H${boxW / 2} V${topY} H${-boxW / 2} Z`} 
+          fill="#D7263D" 
         />
-        {/* Body Ribbon */}
+        {/* Base Ribbons */}
         <Part 
-          d={`M-30 0 V-180 H30 V0 Z`} 
-          fill="#FFD166" 
+          d={`M${-30} ${bottomY} V${topY} H${30} V${bottomY} Z`} 
+          fill="#FFD23F" 
         />
-        <path 
-          d="M-120 -100 H120" 
-          stroke="#FFD166" 
-          strokeWidth={12} 
-          strokeLinecap="round" 
-        />
-        <path 
-          d="M-100 -110 Q0 -120 100 -110" 
-          stroke="#fff" 
-          strokeWidth={6} 
-          opacity={0.4} 
-          fill="none" 
-        />
-
-        {/* Inside Content (Globe) - only shows when popping */}
-        {progress > 0 && (
-          <g transform={`translate(0, -180) scale(${globeScale})`} opacity={cl(progress * 2)}>
-            {/* Globe Base */}
-            <Part d={ell(0, 20, 60, 20)} fill="#5C3A1E" />
-            <Part d={`M-40 20 V0 H40 V20 Z`} fill="#8B5E3C" />
-            
-            {/* Globe Glass */}
-            <Part d={ell(0, -40, 70, 70)} fill="#A8DADC" />
-            
-            {/* Spring Scene Inside */}
-            <path d={`M-50 -20 Q0 -40 50 -20 Z`} fill="#70E000" stroke={OUT} strokeWidth={4} />
-            <circle cx={-20} cy={-30} r={6} fill="#FFB703" stroke={OUT} strokeWidth={3} />
-            <circle cx={15} cy={-35} r={6} fill="#FB8500" stroke={OUT} strokeWidth={3} />
-            <circle cx={0} cy={-25} r={5} fill="#FF006E" stroke={OUT} strokeWidth={3} />
-            
-            <text 
-              x={0} 
-              y={-10} 
-              textAnchor="middle" 
-              fontFamily="Arial Black" 
-              fontSize={28} 
-              fill="#fff" 
-              stroke={OUT} 
-              strokeWidth={4} 
-              paintOrder="stroke fill"
-            >
-              MAY
-            </text>
-            
-            {/* Glass Highlight */}
+        <path d={`M${-boxW / 2 + 10} ${topY + 90} H${boxW / 2 - 10}`} stroke={OUT} strokeWidth={8} strokeLinecap="round" opacity={0.2} />
+        
+        {/* Interior / Spring */}
+        {isOpening && popK > 0 && (
+          <g>
+            {/* Spring */}
             <path 
-              d="M-30 -70 Q-50 -70 -50 -40" 
-              stroke="#fff" 
+              d={`M0 ${topY} ${Array.from({length: 6}, (_, i) => `L${i % 2 ? 20 : -20} ${topY - (i + 1) * (springH / 6)}`).join(" ")}`} 
+              stroke="#888" 
               strokeWidth={8} 
-              strokeLinecap="round" 
-              opacity={0.5} 
               fill="none" 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
             />
+            {/* Calendar Card */}
+            <g transform={`translate(0, ${cardY}) opacity=${cardOpacity}`}>
+              <Part 
+                d={`M-70 -60 H70 V60 H-70 Z`} 
+                fill="#fff" 
+              />
+              {/* Calendar Header */}
+              <rect x={-70} y={-60} width={140} height={30} fill="#2E86DE" stroke={OUT} strokeWidth={5} />
+              <text x={0} y={-38} textAnchor="middle" fontFamily="Arial Black" fontSize={22} fill="#fff">MAY</text>
+              {/* Calendar Grid Dots */}
+              {Array.from({ length: 21 }).map((_, i) => (
+                <circle 
+                  key={i} 
+                  cx={-50 + (i % 5) * 25} 
+                  cy={-15 + Math.floor(i / 5) * 20} 
+                  r={4} 
+                  fill="#CCC" 
+                />
+              ))}
+              <path d="M-50 -15 H50" stroke="#2E86DE" strokeWidth={3} opacity={0.3} />
+              {/* Highlight */}
+              <path d="M-60 -50 Q-50 -55 -40 -50" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.55} />
+            </g>
           </g>
         )}
 
-        {/* Box Lid */}
+        {/* Lid */}
         <g transform={`translate(0, ${lidY}) rotate(${lidRot})`}>
           <Part 
-            d={`M-130 -20 H130 V20 H-130 Z`} 
-            fill="#E63946" 
+            d={`M${-boxW / 2 - 10} 0 H${boxW / 2 + 10} V${lidH} H${-boxW / 2 - 10} Z`} 
+            fill="#D7263D" 
           />
-          {/* Lid Ribbon */}
-          <Part d={`M-35 -20 V20 H35 V-20 Z`} fill="#FFD166" />
-          <Part d={`M-130 0 H130`} fill="#FFD166" />
-          
+          {/* Lid Ribbon Cross */}
+          <Part 
+            d={`M${-30} 0 V${lidH} H${30} V0 Z`} 
+            fill="#FFD23F" 
+          />
+          <Part 
+            d={`M${-boxW / 2 - 10} ${lidH / 2 - 10} H${boxW / 2 + 10} V${lidH / 2 + 10} H${-boxW / 2 - 10} Z`} 
+            fill="#FFD23F" 
+          />
           {/* Bow */}
-          <g transform="translate(0, 0)">
-            <Part d={ell(-40, -20, 30, 20)} fill="#FFD166" />
-            <Part d={ell(40, -20, 30, 20)} fill="#FFD166" />
-            <Part d={ell(0, -20, 15, 15)} fill="#FFD166" />
-            <path 
-              d="M-40 -20 Q-20 -40 0 -20" 
-              stroke="#fff" 
-              strokeWidth={6} 
-              opacity={0.4} 
-              fill="none" 
-            />
+          <g transform={`translate(0, 0)`}>
+            <Part d={ell(-40, -10, 30, 20)} fill="#FFD23F" />
+            <Part d={ell(40, -10, 30, 20)} fill="#FFD23F" />
+            <circle cx={0} cy={-10} r={15} fill="#FFD23F" stroke={OUT} strokeWidth={6} />
           </g>
-          
-          {/* Lid Highlight */}
-          <path 
-            d="M-110 -10 H110 -10" 
-            stroke="#fff" 
-            strokeWidth={6} 
-            opacity={0.3} 
-            fill="none" 
-          />
+          <path d="M-100 5 Q-80 -10 -60 5" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.55} />
         </g>
-
-        {/* Pop Effect Lines */}
-        {progress > 0 && progress < 0.6 && (
-          <g stroke={OUT} strokeWidth={8} strokeLinecap="round">
-            <line x1="-150" y1="-180" x2="-180" y2="-220" />
-            <line x1="150" y1="-180" x2="180" y2="-220" />
-            <line x1="0" y1="-200" x2="0" y2="-250" />
-          </g>
-        )}
       </g>
     );
   },
