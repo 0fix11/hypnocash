@@ -139,7 +139,7 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
 };
 
 
-const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn }) => {
+const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span; hit?: Reaction }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn, hit }) => {
   const lip = useLip(clip, speaking, c.who);
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -153,11 +153,12 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
   const enter = still ? 1 : spring({ frame: f - 6 - i * 4, fps, config: { damping: 13, stiffness: 110 } }); // still: steht schon da (Hook)
   const h = (size * 680) / 440;
   const C = CHAR[c.who];
+  const react = reactPose(hit, f, fps);
   const sick = c.action === "sick" ? interpolate(f, [act0 ?? 0, (act0 ?? 0) + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0; // wird grün
   return (
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
-      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `0px ${(1 - enter) * 700}px`, filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
+      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx}px ${(1 - enter) * 700 + react.dy}px`, rotate: `${react.rot}deg`, transformOrigin: "50% 92%", filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
         <C pose={{ ...posePlan(c, f, fps, lip, look, act0), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
     </>
@@ -576,6 +577,45 @@ const angleOf = (scene: Scene, angle: NonNullable<Scene["shots"]>[number]["angle
 
 /** Blickwinkel für Einstellungen ohne Vorgabe (z. B. von Gemini geschriebene Stories): nach Einstellungsgröße, im Wechsel,
  *  je Szene versetzt, und nie zweimal fast gleich hintereinander (Raiders-Standard, ofix 22.12.). */
+/* ---------- Höhepunkt (ofix 22.12.): Aktion und Reaktion in einem Bild, Kamerastoß, Gegner reagiert sichtbar ---------- */
+const IMPACT: Record<string, "fall" | "recoil"> = { fires: "fall", swing: "recoil", crack: "recoil", explode: "recoil", crash: "recoil" };
+type Hit = { frame: number; by?: CastInScene["who"]; kind: "fall" | "recoil" };
+type Reaction = Hit & { dir: number };
+const impactsOf = (scene: Scene, clip: VoiceClip | undefined, fps: number): Hit[] =>
+  (scene.props ?? []).flatMap((p) => {
+    const kind = IMPACT[p.action as string];
+    return kind ? [{ frame: cueFrame(scene, p, clip, fps), by: placeOf(p) === "hand" ? p.holder : undefined, kind }] : [];
+  });
+/** Treffer: Einstellung, die Täter und Ziel zusammen zeigt (Halbtotale, leicht von unten), ab kurz vor dem Stichwort ~1,3 s, ersetzt Schnitte darin */
+const withImpacts = (shots: Shot[], hits: Hit[], scene: Scene, fps: number): Shot[] => {
+  if (!hits.length || scene.cast.length < 2) return shots;
+  let out = shots;
+  for (const h of hits) {
+    const a = h.frame - 5, b = h.frame + Math.round(1.3 * fps);
+    const before = out.filter((s) => s.from < a), after = out.filter((s) => s.from >= b);
+    const resume = out.filter((s) => s.from < b).pop();
+    out = [...before, { kind: "wide", from: Math.max(0, a), yaw: 12, pitch: -6, snap: true } as Shot, ...(resume && !after.some((s) => s.from === b) ? [{ ...resume, from: b }] : []), ...after];
+  }
+  return out;
+};
+const reactionOf = (hits: Hit[], who: CastInScene["who"], cast: CastInScene[], gap: boolean): Reaction | undefined => {
+  const h = hits.find((x) => x.by && x.by !== who);
+  if (!h || !h.by) return undefined;
+  const dir = actorSpot(cast, who, gap).x >= actorSpot(cast, h.by, gap).x ? 1 : -1; // weg vom Täter
+  return { ...h, dir };
+};
+const reactPose = (hit: Reaction | undefined, f: number, fps: number) => {
+  if (!hit) return { dx: 0, dy: 0, rot: 0 };
+  const d = f - hit.frame - 2;
+  if (d < 0) return { dx: 0, dy: 0, rot: 0 };
+  if (hit.kind === "fall") {
+    const p = Math.min(1, (d / 12) ** 2); // fällt beschleunigt um
+    return { dx: hit.dir * 40 * p, dy: 30 * p, rot: hit.dir * 84 * p };
+  }
+  const s = spring({ frame: d, fps, config: { damping: 9, stiffness: 160 } }); // weicht zurück, federt
+  return { dx: hit.dir * 70 * s, dy: 0, rot: hit.dir * 9 * s };
+};
+
 /** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
 const ROUND_SETS = new Set<string>(["desert_location"]);
 const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
@@ -613,8 +653,10 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
   const beats = beatsOf(scene, clip, fps);
   const gap = hasGap(scene);
   const scripted = scriptedShots(scene, clip, fps, beats);
-  const plan = autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats));
+  const hits = impactsOf(scene, clip, fps);
+  const plan = withImpacts(autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats)), hits, scene, fps);
   const cur = current(plan, f, dur);
+  const kick = hits.reduce((k, h) => { const d = f - h.frame; return d >= 0 && d < 12 ? k + 22 * Math.exp(-d / 3.5) : k; }, 0); // Kamerastoß beim Treffer
   const follow = followAt(scene, cur.shot, f, clip, fps);
   const shot = follow ? { ...cur.shot, at: follow } : cur.shot;
   const next = cur.next;
@@ -627,15 +669,17 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
+      <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
         {scene.cast.map((c, i) => {
           if (!inShot(shot, c.who)) return null;
           const act = actOf(scene, c.who, scripted, f);
-          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
+          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} hit={reactionOf(hits, c.who, scene.cast, gap)} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
         })}
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
+      </div>
       </HeatHaze>
       {shot.kind === "ots" && other && O && (
         <OtsForeground side={sx < 540 ? "right" : "left"} from={shot.from}>
