@@ -157,13 +157,13 @@ export const HatShape: React.FC<{ hat: Hat }> = ({ hat }) => {
           <circle cx={92} cy={-36} r={20} {...outlined("#FFFFFF")} />
         </g>
       );
-    case "elf_hat": // Elfenmütze (eigene Gestaltung): rot-grün gestreifter Spitzhut, zur Seite geknickt, goldenes Glöckchen
+    case "elf_hat": // Elfenmütze (eigene Gestaltung): roter Spitzhut mit blauen Ringen, zur Seite geknickt, goldenes Glöckchen
       return (
         <g>
-          <path d="M-62 -6 Q-56 -70 -10 -104 Q30 -130 92 -112 Q60 -96 44 -70 Q60 -40 62 -6 Z" {...outlined("#2E7D4F")} />
-          <path d="M-40 -60 Q0 -76 50 -62 M-18 -94 Q20 -104 60 -100" stroke="#C0392B" strokeWidth={12} fill="none" />
-          <rect x={-68} y={-24} width={136} height={26} rx={8} {...outlined("#C0392B")} />
-          <path d="M-58 -10 h16 M-28 -10 h16 M2 -10 h16 M32 -10 h16" stroke="#2E7D4F" strokeWidth={6} />
+          <path d="M-62 -6 Q-56 -70 -10 -104 Q30 -130 92 -112 Q60 -96 44 -70 Q60 -40 62 -6 Z" {...outlined("#C0392B")} />
+          <path d="M-40 -60 Q0 -76 50 -62 M-18 -94 Q20 -104 60 -100" stroke="#2E4E9C" strokeWidth={12} fill="none" />
+          <rect x={-68} y={-24} width={136} height={26} rx={8} {...outlined("#2E4E9C")} />
+          <path d="M-58 -10 h16 M-28 -10 h16 M2 -10 h16 M32 -10 h16" stroke="#E8EEF8" strokeWidth={6} />
           <circle cx={98} cy={-108} r={14} {...outlined("#E8B730")} />
           <path d="M92 -104 Q98 -96 104 -104" stroke="#7A5A10" strokeWidth={3} fill="none" />
         </g>

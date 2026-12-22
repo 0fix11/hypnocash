@@ -44,7 +44,9 @@ const Paw: React.FC<{ x: number; y: number; fill: string; point?: boolean }> = (
 );
 
 /* ================= Kostüme (eigene Rig-Teile "costume" über dem Körper, "scarf" unter dem Kopf) ================= */
-const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25", ELF = "#2E7D4F";
+const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25", ELF = "#2E4E9C", TIGHTS = "#F2C230";
+/** Beinfarbe: Elfen tragen gelbe Strumpfhose */
+const legs = (pose: Pose, base: string) => (pose.outfit === "elf" ? TIGHTS : base);
 /** Ärmelfarbe passend zum Kostüm */
 const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : pose.outfit === "elf" ? ELF : base);
 /** Hut: ausdrücklicher Hut gewinnt, sonst bringt das Kostüm seine Mütze mit */
@@ -72,15 +74,16 @@ const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: 
     );
   }
   if (pose.outfit === "elf") {
-    // Weihnachtselfe (eigene Gestaltung): waldgrüner Kittel mit roter Zackenkante, rote Zackenkragen
-    // mit goldenen Glöckchen, braunes Gürtelband, Knöpfe
-    const hem = bottom + h * 0.18;
+    // Weihnachtselfe (eigene Gestaltung): blaue Jacke mit weißem Sternchen-Muster, rote Zackenkante,
+    // rote Zackenkragen mit goldenen Glöckchen, braunes Gürtelband, Knöpfe; dazu gelbe Strumpfhose (legs)
+    const hem = bottom - h * 0.02;
     return (
       <g>
         <path d={`M${nx - w * 1.05} ${bottom - 30} L${nx - w * 1.15} ${hem} ${Array.from({ length: 7 }, (_, i) => `L${nx - w * 1.15 + ((i + 0.5) * w * 2.3) / 7} ${hem + (i % 2 ? -4 : 26)}`).join(" ")} L${nx + w * 1.15} ${hem} L${nx + w * 1.05} ${bottom - 30} Z`} fill="#C0392B" stroke={OUT} strokeWidth={SW} />
         <Part d={torso} fill={ELF} dx={-16} />
         <clipPath id={id}><path d={torso} /></clipPath>
         <g clipPath={`url(#${id})`}>
+          {Array.from({ length: 18 }, (_, i) => <path key={i} d={`M${nx - w * 1.1 + (i % 6) * w * 0.44 + (Math.floor(i / 6) % 2) * w * 0.22} ${ny + 40 + Math.floor(i / 6) * h * 0.26} l0 -9 m-8 9 l16 0 m-8 0 l0 9`} stroke="#E8EEF8" strokeWidth={4} strokeLinecap="round" />)}
           <rect x={nx - w * 1.3} y={bottom - 40} width={w * 2.6} height={20} fill="#6B4422" />
           <rect x={nx - 14} y={bottom - 44} width={28} height={28} rx={4} fill="none" stroke="#E8B730" strokeWidth={5} />
           {[0.3, 0.5, 0.7].map((k) => <circle key={k} cx={nx} cy={ny + h * k} r={7} fill="#E8B730" stroke={OUT} strokeWidth={3} />)}
@@ -303,10 +306,10 @@ const timArt: PartArt = {
       <path d="M356 368 Q367 380 369 402 L349 398 Q346 378 356 368 Z" fill={PATCH} />
     </g>
   ),
-  body: () => (
+  body: ({ pose }) => (
     <g>
-      <Part d="M148 500 L150 592 L192 592 L196 528 L204 528 L208 592 L250 592 L252 500 Z" fill="#2A2A35" />
-      <Strokes d="M170 540 L172 586 M230 540 L228 586" w={3} color="#555" />
+      <Part d="M148 500 L150 592 L192 592 L196 528 L204 528 L208 592 L250 592 L252 500 Z" fill={legs(pose, "#2A2A35")} />
+      <Strokes d="M170 540 L172 586 M230 540 L228 586" w={3} color={pose.outfit === "elf" ? "#C9981E" : "#555"} />
       <Part d={ell(168, 600, 34, 14)} fill={FUR_D} />
       <Part d={ell(232, 600, 34, 14)} fill={FUR_D} />
       <Strokes d="M150 604 v-6 M162 606 v-7 M250 604 v-6 M238 606 v-7" w={3} />

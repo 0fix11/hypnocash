@@ -129,14 +129,15 @@ const Bulbs: React.FC<{ w: number; y: number; z: number; f: number; seed: number
   );
 };
 
-/** Gelbes Taxi (generisch): Karosserie, Fensterband, Karo-Streifen, Dachschild, Räder */
-const Taxi: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => (
+/** Auto (generisch): gelbes Taxi mit Dachschild oder Limousine in Farbe c; brake = rote Bremslichter */
+const Taxi: React.FC<{ p: V3; ry: number; c?: string; brake?: boolean }> = ({ p, ry, c = "#F2C230", brake }) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <B p={[0, 0.5, 0]} s={[2.6, 0.55, 1.15]} c="#F2C230" />
-    <B p={[-0.1, 0.95, 0]} s={[1.5, 0.45, 1.05]} c="#F2C230" />
+    <B p={[0, 0.5, 0]} s={[2.6, 0.55, 1.15]} c={c} />
+    <B p={[-0.1, 0.95, 0]} s={[1.5, 0.45, 1.05]} c={c} />
     <B p={[-0.1, 0.97, 0]} s={[1.38, 0.32, 1.07]} c="#2C3A52" />
     <B p={[0, 0.55, 0]} s={[2.62, 0.08, 1.17]} c="#1E1E22" />
-    <B p={[-0.1, 1.25, 0]} s={[0.45, 0.16, 0.2]} c="#FFF6DA" e="#FFF0C0" ei={1.2} />
+    {c === "#F2C230" && <B p={[-0.1, 1.25, 0]} s={[0.45, 0.16, 0.2]} c="#FFF6DA" e="#FFF0C0" ei={1.2} />}
+    {[-1, 1].map((sd) => <B key={`r${sd}`} p={[-1.31, 0.6, sd * 0.42]} s={[0.02, 0.12, 0.18]} c="#FF3A2A" e="#FF2A1A" ei={brake ? 2.5 : 0.4} shadow={false} />)}
     {[-0.85, 0.85].map((x) => [-1, 1].map((sd) => <mesh key={`${x}${sd}`} position={[x, 0.3, sd * 0.56]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.3, 0.3, 0.16, 12]} /><meshStandardMaterial color="#1E1E22" flatShading /></mesh>))}
     {[-1, 1].map((sd) => <B key={sd} p={[1.31, 0.55, sd * 0.38]} s={[0.02, 0.12, 0.2]} c="#FFF6DA" e="#FFF6DA" ei={1.5} shadow={false} />)}
     <B p={[-0.1, 1.2, 0]} s={[1.52, 0.04, 1.07]} c="#F2F6FB" />
@@ -223,9 +224,20 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
 
       {/* ---------- vorne: Straße und Häuserzeile gegenüber ---------- */}
       <Taxi p={[drive(0.07, 0), 0, -3.6]} ry={0} />
-      <Taxi p={[-drive(0.05, 25), 0, -6.4]} ry={Math.PI} />
+      {/* Stau: Autos dicht hintereinander, Bremslichter, ab und zu ruckt einer an */}
+      {Array.from({ length: 11 }, (_, i) => {
+        const x = -16 + i * 2.95 + Math.max(0, Math.sin(f / 23 + i * 1.9)) * 0.12;
+        return <Taxi key={`j${i}`} p={[x, 0, -6.2]} ry={Math.PI} c={["#F2C230", "#8E2A2A", "#F2C230", "#2E4E8C", "#D9DEE6", "#F2C230", "#3A5A3A"][i % 7]} brake={Math.sin(f / 15 + i) > -0.3} />;
+      })}
+      {/* Kamerawagen gegenüber: Seitentür offen, Kamera filmt heraus */}
+      <group position={[2.4, 0, -7.8]} rotation={[0, Math.PI, 0]}>
+        <Van p={[0, 0, 0]} ry={0} />
+        <B p={[-0.5, 1.05, -0.81]} s={[1.3, 1.5, 0.02]} c="#1E1E26" />
+        <B p={[-1.5, 1.05, -1.0]} s={[1.0, 1.5, 0.04]} c="#E8E8EC" />
+        <DollyCamera p={[-0.5, 0.35, -0.5]} ry={0} f={f} />
+      </group>
+      <Extra p={[3.4, 0, -8.9]} kind="point" l={CREW_W[1]} f={f} i={40} />
       <Taxi p={[-4.2, 0, -7.6]} ry={Math.PI} />
-      <Taxi p={[3.8, 0, -7.6]} ry={Math.PI} />
       <Steam p={[-0.6, 0, -4.6]} f={f} />
       {Array.from({ length: 9 }, (_, i) => {
         const w = 3.2 + rnd(i + 40) * 1.2, x = -16 + i * 4.1;
