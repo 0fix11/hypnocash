@@ -197,3 +197,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 22.12. 16:00: Elf (2003) → https://youtube.com/shorts/vj5E7mqN1N4
 - 21.12. 21:00: Jurassic Park (1993) → https://youtube.com/shorts/rSplMamg8io
 - 23.12. 16:00: The Polar Express (2004) → https://youtube.com/shorts/tIPXyXsQw4U
+- 22.12. 16:00: Elf (2003) → https://youtube.com/shorts/fMtZEv8VHDo
