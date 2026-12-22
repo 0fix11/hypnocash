@@ -1,0 +1,1516 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "E.T. the Extra-Terrestrial",
+  "year": 1982,
+  "hook": "M&M's said no. This candy said yes.",
+  "scenes": [
+    {
+      "narration": "Hershey's HQ. 1982. The phone rings. You answer. Jack Dowd speaking. Universal on line one.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "HERSHEY'S HQ · 1982",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "$1M",
+        "label": "MARKETING TIE-IN",
+        "source": "Hershey Archives"
+      },
+      "key": "rings",
+      "shots": [
+        {
+          "cue": "Hershey's",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "phone",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "rings"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hershey's HQ. 1982. The phone rings. You answer."
+        },
+        {
+          "who": "pip",
+          "text": "Jack Dowd speaking. Universal on line one."
+        }
+      ],
+      "caption": "1982 · THE CALL",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd, Hershey's brand manager",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "Reese's Pieces",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Hershey's"
+        }
+      ]
+    },
+    {
+      "narration": "Universal needs candy for an alien movie. The creature is ugly. But it has heart. No script to show us.",
+      "beat": "setup",
+      "delivery": "normal",
+      "extras": [],
+      "key": "creature",
+      "shots": [
+        {
+          "cue": "Universal",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "creature",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Universal needs candy for an alien movie. The creature is ugly. But it has heart. No script to show us."
+        }
+      ],
+      "caption": "NO SCRIPT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Universal producer",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Mars said no first. We don't do aliens. Their loss. You stare at the candy.",
+      "beat": "plant",
+      "delivery": "low",
+      "extras": [],
+      "key": "stare",
+      "shots": [
+        {
+          "cue": "Mars",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "side"
+        },
+        {
+          "cue": "stare",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "candy",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "stare"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Mars said no first. We don't do aliens."
+        },
+        {
+          "who": "bruno",
+          "text": "Their loss."
+        },
+        {
+          "who": "tim",
+          "text": "You stare at the candy."
+        }
+      ],
+      "caption": "MARS PASSED",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Mars executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "Reese's Pieces",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "candy"
+        }
+      ]
+    },
+    {
+      "narration": "Rule at Mars: protect the brand. No risk. Ever. We'll take it.",
+      "beat": "rule",
+      "delivery": "low",
+      "extras": [],
+      "key": "risk",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "high"
+        },
+        {
+          "cue": "risk",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rule at Mars: protect the brand. No risk. Ever."
+        },
+        {
+          "who": "pip",
+          "text": "We'll take it."
+        }
+      ],
+      "caption": "RULE: NO RISKS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Mars executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Marketing deal",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "risk"
+        }
+      ]
+    },
+    {
+      "narration": "June 1982. Premiere night. The theater goes dark. You wait. Please work.",
+      "beat": "complication",
+      "delivery": "whisper",
+      "where": "PREMIERE · JUNE 1982",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "dark",
+      "shots": [
+        {
+          "cue": "Premiere",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "dark",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "wait",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "dark"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "June 1982. Premiere night. The theater goes dark. You wait. Please work."
+        }
+      ],
+      "caption": "PREMIERE NIGHT",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The trail scene. E.T. follows the pieces. They love it. It's working.",
+      "beat": "turn",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "follows",
+      "shots": [
+        {
+          "cue": "trail",
+          "kind": "wide",
+          "angle": "side"
+        },
+        {
+          "cue": "follows",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        },
+        {
+          "cue": "working",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "follows"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The trail scene. E.T. follows the pieces. They love it. It's working."
+        }
+      ],
+      "caption": "THE TRAIL SCENE",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "Reese's Pieces",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "trail"
+        }
+      ]
+    },
+    {
+      "narration": "Sales jump sixty-five percent in two weeks. We need more boxes stocked! Best call I ever took.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "locals",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "65%",
+        "label": "SALES INCREASE",
+        "source": "Hershey Archives"
+      },
+      "key": "sixty-five",
+      "shots": [
+        {
+          "cue": "Sales",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "sixty-five",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "stocked",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "sixty-five"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Sales jump sixty-five percent in two weeks. We need more boxes stocked!"
+        },
+        {
+          "who": "tim",
+          "text": "Best call I ever took."
+        }
+      ],
+      "caption": "65% SPIKE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cereal_box",
+          "label": "Reese's Pieces",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "stocked"
+        }
+      ]
+    },
+    {
+      "narration": "Mars watched E.T. earn four hundred million on Earth. We passed on that? Your loss. Our gain.",
+      "beat": "twist",
+      "delivery": "low",
+      "extras": [],
+      "key": "Earth",
+      "shots": [
+        {
+          "cue": "Mars",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "high"
+        },
+        {
+          "cue": "Earth",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Mars watched E.T. earn four hundred million on Earth. We passed on that? Your loss. Our gain."
+        }
+      ],
+      "caption": "MARS MISSED OUT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jack Dowd",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Mars executive",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "The phone rings. You pick up. M&M's said no.",
+  "sources": [
+    "Gaines, Caseen. E.T. the Extra-Terrestrial: The Ultimate Visual History. Insight Editions, 2022.",
+    "Hershey Archives. \"Reese's Pieces and E.T.: The Partnership That Changed Product Placement.\" Hershey Community Archives, 2015.",
+    "Quinn, Patrick. Branded Entertainment: Product Placement & Brand Strategy in the Entertainment Business. Focal Press, 2011."
+  ],
+  "youtube": {
+    "title": "How Reese's Pieces Beat M&M's in E.T. #shorts",
+    "description": "Mars turned down E.T.'s candy placement in 1982. Hershey's said yes without a script. Reese's Pieces sales jumped 65% in two weeks. The rest is product placement history. Would you have taken the risk on an ugly alien? Characters are cartoon dramatizations.",
+    "tags": [
+      "E.T.",
+      "Reese's Pieces",
+      "M&M's",
+      "product placement",
+      "movie facts",
+      "Steven Spielberg",
+      "1982",
+      "behind the scenes",
+      "Hershey's",
+      "Mars"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 5.051,
+      "words": [
+        {
+          "word": "M",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "&W's",
+          "start": 0.54,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 0.96,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 1.36,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "Eee,",
+          "start": 2.5,
+          "end": 2.96,
+          "who": "narrator"
+        },
+        {
+          "word": "this",
+          "start": 3.2,
+          "end": 3.44,
+          "who": "narrator"
+        },
+        {
+          "word": "candy",
+          "start": 3.44,
+          "end": 3.76,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 3.76,
+          "end": 4.04,
+          "who": "narrator"
+        },
+        {
+          "word": "yes.",
+          "start": 4.04,
+          "end": 4.3,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 11.935,
+      "words": [
+        {
+          "word": "Hersheath",
+          "start": 0,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "HQ,",
+          "start": 0.48,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "1982.",
+          "start": 1.62,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.33,
+          "end": 3.43,
+          "who": "narrator"
+        },
+        {
+          "word": "phone",
+          "start": 3.43,
+          "end": 3.629,
+          "who": "narrator"
+        },
+        {
+          "word": "rings.",
+          "start": 3.629,
+          "end": 3.91,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.92,
+          "end": 5.02,
+          "who": "narrator"
+        },
+        {
+          "word": "answer?",
+          "start": 5.02,
+          "end": 5.341,
+          "who": "narrator"
+        },
+        {
+          "word": "Jack",
+          "start": 6.26,
+          "end": 6.501,
+          "who": "pip"
+        },
+        {
+          "word": "Dell",
+          "start": 6.501,
+          "end": 6.8,
+          "who": "pip"
+        },
+        {
+          "word": "speaking.",
+          "start": 6.8,
+          "end": 7.241,
+          "who": "pip"
+        },
+        {
+          "word": "Universal",
+          "start": 8.348,
+          "end": 9.548,
+          "who": "pip"
+        },
+        {
+          "word": "Online",
+          "start": 9.548,
+          "end": 10.488,
+          "who": "pip"
+        },
+        {
+          "word": "One",
+          "start": 10.488,
+          "end": 11.088,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 8.524,
+      "words": [
+        {
+          "word": "Universal",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "needs",
+          "start": 0.42,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "candy",
+          "start": 0.72,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.12,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 1.32,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "alien",
+          "start": 1.46,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 1.74,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.929,
+          "end": 3.029,
+          "who": "narrator"
+        },
+        {
+          "word": "creature",
+          "start": 3.029,
+          "end": 3.349,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 3.349,
+          "end": 3.769,
+          "who": "narrator"
+        },
+        {
+          "word": "ugly.",
+          "start": 3.769,
+          "end": 4.029,
+          "who": "narrator"
+        },
+        {
+          "word": "But",
+          "start": 4.864,
+          "end": 5.024,
+          "who": "narrator"
+        },
+        {
+          "word": "it",
+          "start": 5.024,
+          "end": 5.344,
+          "who": "narrator"
+        },
+        {
+          "word": "has",
+          "start": 5.344,
+          "end": 5.524,
+          "who": "narrator"
+        },
+        {
+          "word": "heart.",
+          "start": 5.524,
+          "end": 5.804,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 6.647,
+          "end": 6.807,
+          "who": "narrator"
+        },
+        {
+          "word": "script",
+          "start": 6.807,
+          "end": 7.107,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 7.107,
+          "end": 7.307,
+          "who": "narrator"
+        },
+        {
+          "word": "show",
+          "start": 7.307,
+          "end": 7.487,
+          "who": "narrator"
+        },
+        {
+          "word": "us.",
+          "start": 7.487,
+          "end": 7.727,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 10.654,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.42,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 1.16,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 1.46,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "first.",
+          "start": 1.62,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 3.43,
+          "end": 3.55,
+          "who": "narrator"
+        },
+        {
+          "word": "don't",
+          "start": 3.55,
+          "end": 3.81,
+          "who": "narrator"
+        },
+        {
+          "word": "do",
+          "start": 3.81,
+          "end": 3.97,
+          "who": "narrator"
+        },
+        {
+          "word": "aliens.",
+          "start": 3.97,
+          "end": 4.47,
+          "who": "narrator"
+        },
+        {
+          "word": "moors.",
+          "start": 5.725,
+          "end": 6.445,
+          "who": "bruno"
+        },
+        {
+          "word": "You",
+          "start": 8.675,
+          "end": 8.835,
+          "who": "tim"
+        },
+        {
+          "word": "stare",
+          "start": 8.835,
+          "end": 9.155,
+          "who": "tim"
+        },
+        {
+          "word": "at",
+          "start": 9.155,
+          "end": 9.375,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 9.375,
+          "end": 9.475,
+          "who": "tim"
+        },
+        {
+          "word": "candy.",
+          "start": 9.475,
+          "end": 9.815,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 8.37,
+      "words": [
+        {
+          "word": "Rule",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 0.7,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Mars.",
+          "start": 0.92,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Protect",
+          "start": 1.86,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.16,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "brand.",
+          "start": 2.5,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 4.324,
+          "end": 4.544,
+          "who": "narrator"
+        },
+        {
+          "word": "risk.",
+          "start": 4.544,
+          "end": 4.985,
+          "who": "narrator"
+        },
+        {
+          "word": "Ever.",
+          "start": 5.464,
+          "end": 5.725,
+          "who": "narrator"
+        },
+        {
+          "word": "We'll",
+          "start": 6.841,
+          "end": 7.041,
+          "who": "pip"
+        },
+        {
+          "word": "take",
+          "start": 7.041,
+          "end": 7.341,
+          "who": "pip"
+        },
+        {
+          "word": "it.",
+          "start": 7.341,
+          "end": 7.621,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 10.035,
+      "words": [
+        {
+          "word": "June,",
+          "start": 0.42,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "1982.",
+          "start": 1.22,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "Premiere",
+          "start": 2.7,
+          "end": 2.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Night.",
+          "start": 2.98,
+          "end": 3.36,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 4.981,
+          "end": 5.101,
+          "who": "narrator"
+        },
+        {
+          "word": "theater",
+          "start": 5.101,
+          "end": 5.401,
+          "who": "narrator"
+        },
+        {
+          "word": "goes",
+          "start": 5.401,
+          "end": 5.721,
+          "who": "narrator"
+        },
+        {
+          "word": "dark.",
+          "start": 5.721,
+          "end": 6.001,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 7.654,
+          "end": 7.814,
+          "who": "narrator"
+        },
+        {
+          "word": "wait.",
+          "start": 7.814,
+          "end": 8.034,
+          "who": "narrator"
+        },
+        {
+          "word": "Please",
+          "start": 8.374,
+          "end": 8.554,
+          "who": "narrator"
+        },
+        {
+          "word": "work.",
+          "start": 8.554,
+          "end": 8.814,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 7.375,
+      "words": [
+        {
+          "word": "the",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "trail",
+          "start": 0.18,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "scene.",
+          "start": 0.46,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "ET",
+          "start": 1.621,
+          "end": 1.981,
+          "who": "narrator"
+        },
+        {
+          "word": "follows",
+          "start": 1.981,
+          "end": 2.521,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.521,
+          "end": 2.741,
+          "who": "narrator"
+        },
+        {
+          "word": "pieces.",
+          "start": 2.741,
+          "end": 3.021,
+          "who": "narrator"
+        },
+        {
+          "word": "They",
+          "start": 4.017,
+          "end": 4.477,
+          "who": "narrator"
+        },
+        {
+          "word": "love",
+          "start": 4.477,
+          "end": 4.977,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 4.977,
+          "end": 5.217,
+          "who": "narrator"
+        },
+        {
+          "word": "It's",
+          "start": 5.999,
+          "end": 6.219,
+          "who": "narrator"
+        },
+        {
+          "word": "working.",
+          "start": 6.219,
+          "end": 6.499,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 8.197,
+      "words": [
+        {
+          "word": "Sales",
+          "start": 0,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "jumped",
+          "start": 0.54,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "65",
+          "start": 0.96,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "%",
+          "start": 1.5,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.98,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 2.28,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks.",
+          "start": 2.56,
+          "end": 2.88,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 3.704,
+          "end": 3.884,
+          "who": "narrator"
+        },
+        {
+          "word": "need",
+          "start": 3.884,
+          "end": 4.084,
+          "who": "narrator"
+        },
+        {
+          "word": "more",
+          "start": 4.084,
+          "end": 4.404,
+          "who": "narrator"
+        },
+        {
+          "word": "boxes",
+          "start": 4.404,
+          "end": 4.844,
+          "who": "narrator"
+        },
+        {
+          "word": "stocked.",
+          "start": 4.844,
+          "end": 5.444,
+          "who": "narrator"
+        },
+        {
+          "word": "Best",
+          "start": 6.101,
+          "end": 6.401,
+          "who": "tim"
+        },
+        {
+          "word": "call",
+          "start": 6.401,
+          "end": 6.661,
+          "who": "tim"
+        },
+        {
+          "word": "I",
+          "start": 6.661,
+          "end": 6.841,
+          "who": "tim"
+        },
+        {
+          "word": "ever",
+          "start": 6.841,
+          "end": 7.121,
+          "who": "tim"
+        },
+        {
+          "word": "took.",
+          "start": 7.121,
+          "end": 7.401,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 9.856,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.42,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "watched",
+          "start": 0.72,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "ET",
+          "start": 1.12,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "earn",
+          "start": 1.54,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "400",
+          "start": 1.82,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 2.44,
+          "end": 2.8,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 2.8,
+          "end": 3.04,
+          "who": "narrator"
+        },
+        {
+          "word": "Earth.",
+          "start": 3.04,
+          "end": 3.3,
+          "who": "narrator"
+        },
+        {
+          "word": "passed",
+          "start": 5.183,
+          "end": 5.443,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 5.443,
+          "end": 5.623,
+          "who": "narrator"
+        },
+        {
+          "word": "that.",
+          "start": 5.623,
+          "end": 5.803,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 7.236,
+          "end": 7.376,
+          "who": "narrator"
+        },
+        {
+          "word": "loss.",
+          "start": 7.376,
+          "end": 7.796,
+          "who": "narrator"
+        },
+        {
+          "word": "Our",
+          "start": 8.196,
+          "end": 8.456,
+          "who": "narrator"
+        },
+        {
+          "word": "gain.",
+          "start": 8.456,
+          "end": 8.756,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.139,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "phone",
+          "start": 0.52,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "rings.",
+          "start": 0.76,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.52,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "pick",
+          "start": 1.72,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "up",
+          "start": 1.92,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "M",
+          "start": 2.14,
+          "end": 2.64,
+          "who": "narrator"
+        },
+        {
+          "word": "&M's",
+          "start": 2.64,
+          "end": 3.08,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 3.08,
+          "end": 3.22,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 3.22,
+          "end": 3.42,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
