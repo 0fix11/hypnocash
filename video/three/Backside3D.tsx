@@ -163,6 +163,7 @@ export const Backside: React.FC<{ back: Back; f: number }> = ({ back, f }) => {
 /** Welche Sets eine Rückseite bekommen (die übrigen sind schon rundum gebaut) */
 export const BACKS: Record<string, Back> = {
   film_set: { kind: "stage", floor: "#4A3E48" },
+  studio: { kind: "stage", floor: "#1E1A1C" },
   office: { kind: "room", floor: "#7B8FA6", wall: "#E4D9C6", trim: "#8A7A62" },
   living_room_xmas: { kind: "room", floor: "#5E3B22", wall: "#6E2A26", trim: "#3A2014", cold: true },
   snowy_street: { kind: "street", floor: "#E8EDF3", night: true, snow: true },

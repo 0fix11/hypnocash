@@ -11,6 +11,7 @@ import type { Scene } from "../../pipeline/story-schema";
 import { MORE_SETS } from "./Sets3Db";
 import { SceneExtras } from "./Extras2D";
 import { BACKS, Backside } from "./Backside3D";
+import { StudioStage } from "./Studio3D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
 export const Use3D = createContext(false);
@@ -427,51 +428,6 @@ const Beam: React.FC<{ from: V3; to: V3; r: number; c: string; o?: number }> = (
     </mesh>
   );
 };
-
-/* ---------- Bühne mit rotem Vorhang (Tims Studio) ---------- */
-const StudioStage: React.FC<{ f: number }> = ({ f }) => (
-  <>
-    <color attach="background" args={["#14040a"]} />
-    <fog attach="fog" args={["#14040a", 7, 15]} />
-    <hemisphereLight args={["#ffd9d0", "#3a1a14", 0.6]} />
-    <Key c="#FFE6C8" i={1.6} />
-    <Planks cs={["#4A3226", "#553A2C", "#44301F", "#4E3628"]} />
-    {/* Bühnenkante mit Rampenlichtern */}
-    <B p={[0, -0.2, 1.45]} s={[10, 0.4, 0.12]} c="#2A160E" />
-    <B p={[0, 0.0, 1.45]} s={[10, 0.04, 0.16]} c="#C9A227" />
-    {Array.from({ length: 11 }, (_, i) => <Ball key={i} p={[-2.5 + i * 0.5, 0.04, 1.36]} r={0.03} c="#FFE7A0" e="#FFD27A" ei={2} d={0} />)}
-    {/* Hauptvorhang hinten: Falten */}
-    {Array.from({ length: 34 }, (_, i) => (
-      <Cyl key={i} p={[-5 + i * 0.3, 2.1, -2.6 + Math.sin(i * 1.3) * 0.06]} r={0.17} h={4.4} c={i % 2 ? "#8E1020" : "#A8162A"} seg={8} />
-    ))}
-    {/* Volant oben mit Goldkante und Fransen */}
-    <B p={[0, 3.45, -2.3]} s={[10, 0.7, 0.3]} c="#7A0E1A" />
-    <B p={[0, 3.08, -2.14]} s={[10, 0.06, 0.04]} c="#E0B33A" />
-    {Array.from({ length: 50 }, (_, i) => <Cone key={i} p={[-5 + i * 0.2, 2.98, -2.13]} r={0.03} h={0.16} c="#E0B33A" rx={Math.PI} seg={4} />)}
-    {/* Seitenvorhänge, gerafft, mit Kordel */}
-    {[-1, 1].map((sd) => (
-      <group key={sd} position={[sd * 2.35, 0, -1.7]}>
-        {Array.from({ length: 4 }, (_, i) => <Cyl key={i} p={[sd * i * 0.14, 2.0, i * 0.05]} r={0.12} r2={0.2} h={4.2} c={i % 2 ? "#8E1020" : "#B51B30"} seg={8} />)}
-        <mesh position={[sd * 0.2, 1.3, 0.15]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.32, 0.035, 6, 16]} /><Mat c="#E0B33A" /></mesh>
-        <Cone p={[sd * 0.45, 1.05, 0.2]} r={0.06} h={0.3} c="#E0B33A" rx={Math.PI} seg={6} />
-      </group>
-    ))}
-    {/* Absperrpfosten mit Samtseil */}
-    {[-1, 1].map((sd) => (
-      <group key={sd} position={[sd * 1.75, 0, -0.6]}>
-        <Cyl p={[0, 0.05, 0]} r={0.16} h={0.06} c="#C9A227" seg={12} />
-        <Cyl p={[0, 0.5, 0]} r={0.035} h={0.9} c="#E0B33A" seg={10} />
-        <Ball p={[0, 0.97, 0]} r={0.07} c="#E0B33A" />
-      </group>
-    ))}
-    {/* Spotlicht von oben: Kreis auf Boden und Vorhang, harte Figurenschatten */}
-    <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={80} distance={14} decay={1.3} color="#FFF1D6" />
-
-    <pointLight position={[-2.6, 2.6, -1.2]} intensity={7} distance={6} color="#FF6A7A" />
-    <pointLight position={[2.6, 2.6, -1.2]} intensity={7} distance={6} color="#FF8A5A" />
-    <pointLight position={[0, 0.4, 1.8]} intensity={4} distance={5} color="#FFD9A0" />
-  </>
-);
 
 /* ---------- Filmset (Halle mit Kulisse, Scheinwerfern, Kamera, Regiestuhl) ---------- */
 const Tripod: React.FC<{ h: number; c?: string }> = ({ h, c = "#1E1E26" }) => (

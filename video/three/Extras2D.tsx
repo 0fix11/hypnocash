@@ -109,17 +109,17 @@ const Bucket: React.FC<{ x: number; y: number; c?: string; s?: number }> = ({ x,
   </g>
 );
 
-export type ExtraKind = "lying" | "sit" | "bucket" | "watch" | "recoil" | "amazed" | "point";
+export type ExtraKind = "lying" | "sit" | "bucket" | "watch" | "recoil" | "amazed" | "point" | "run" | "cheer";
 export type ExtraLook = { a: Animal; shirt: string; crew?: boolean; cap?: string; phones?: boolean; cloth?: string; blanket?: string; coat?: boolean; beanie?: string; scarf?: string };
 
 /** Stehende/sitzende Figur, viewBox 0 0 240 340, Füße bei y = 335 */
 const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ k, l }) => {
   const sick = k === "bucket" || k === "sit";
   const long = !l.crew && !l.coat; // Marktleute: langes Gewand; Wintermantel endet am Knie
-  const lean = k === "recoil" ? -9 : k === "bucket" ? 14 : 0;
+  const lean = k === "recoil" ? -9 : k === "bucket" ? 14 : k === "run" ? 12 : 0;
   const headY = k === "sit" ? 150 : k === "bucket" ? 108 : 82;
-  const eyes: Eyes = sick ? (k === "sit" ? "half" : "closed") : k === "watch" || k === "point" ? "open" : "wide";
-  const mouth: Mouth = sick ? "wavy" : k === "watch" ? "flat" : k === "point" ? "smile" : "o";
+  const eyes: Eyes = sick ? (k === "sit" ? "half" : "closed") : k === "cheer" ? "closed" : k === "watch" || k === "point" ? "open" : "wide";
+  const mouth: Mouth = sick ? "wavy" : k === "watch" ? "flat" : k === "point" || k === "cheer" ? "smile" : "o";
   const bodyTop = headY + 40, feet = 335;
   const torso = k === "sit"
     ? `M78 ${bodyTop} Q70 ${bodyTop + 60} 76 ${bodyTop + 105} H164 Q170 ${bodyTop + 60} 162 ${bodyTop} Q120 ${bodyTop - 14} 78 ${bodyTop} Z`
@@ -130,6 +130,8 @@ const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ 
     watch: [`M${sh.l[0]} ${sh.l[1]} L104 ${bodyTop + 58} L150 ${bodyTop + 48}`, `M${sh.r[0]} ${sh.r[1]} L136 ${bodyTop + 62} L92 ${bodyTop + 54}`, [150, bodyTop + 48], [92, bodyTop + 54]],
     recoil: [`M${sh.l[0]} ${sh.l[1]} L60 ${bodyTop + 10} L52 ${bodyTop - 30}`, `M${sh.r[0]} ${sh.r[1]} L178 ${bodyTop + 6} L186 ${bodyTop - 32}`, [52, bodyTop - 30], [186, bodyTop - 32]],
     amazed: [`M${sh.l[0]} ${sh.l[1]} L50 ${bodyTop - 30} L44 ${bodyTop - 80}`, `M${sh.r[0]} ${sh.r[1]} L190 ${bodyTop - 30} L196 ${bodyTop - 80}`, [44, bodyTop - 80], [196, bodyTop - 80]],
+    run: [`M${sh.l[0]} ${sh.l[1]} L66 ${bodyTop + 44} L82 ${bodyTop + 84}`, `M${sh.r[0]} ${sh.r[1]} L180 ${bodyTop + 40} L200 ${bodyTop + 4}`, [82, bodyTop + 84], [200, bodyTop + 4]],
+    cheer: [`M${sh.l[0]} ${sh.l[1]} L62 ${bodyTop - 40} L76 ${bodyTop - 92}`, `M${sh.r[0]} ${sh.r[1]} L178 ${bodyTop - 40} L164 ${bodyTop - 92}`, [76, bodyTop - 92], [164, bodyTop - 92]],
     point: [`M${sh.l[0]} ${sh.l[1]} L70 ${bodyTop + 70} L74 ${bodyTop + 100}`, `M${sh.r[0]} ${sh.r[1]} L196 ${bodyTop + 2} L230 ${bodyTop - 10}`, [74, bodyTop + 100], [230, bodyTop - 10]],
     bucket: [`M${sh.l[0]} ${sh.l[1]} L96 ${bodyTop + 80} L112 ${bodyTop + 118}`, `M${sh.r[0]} ${sh.r[1]} L150 ${bodyTop + 80} L132 ${bodyTop + 118}`, [112, bodyTop + 118], [132, bodyTop + 118]],
     sit: [`M${sh.l[0]} ${sh.l[1]} L84 ${bodyTop + 70} L118 ${bodyTop + 96}`, `M${sh.r[0]} ${sh.r[1]} L156 ${bodyTop + 70} L124 ${bodyTop + 96}`, [118, bodyTop + 96], [124, bodyTop + 96]],
@@ -145,7 +147,7 @@ const Standing: React.FC<{ k: Exclude<ExtraKind, "lying">; l: ExtraLook }> = ({ 
           {[96, 144].map((x) => <g key={x}><rect x={x - 16} y={bodyTop + 90} width={32} height={feet - 70 - bodyTop - 90 + 40} rx={12} fill="#4A4A55" {...L} /><ellipse cx={x} cy={feet - 6} rx={22} ry={10} fill={darken(l.a.fur, 0.8)} {...L} strokeWidth={4} /></g>)}
         </>
       ) : !long ? (
-        [100, 140].map((x) => <g key={x}><rect x={x - 15} y={bodyTop + 110} width={30} height={feet - bodyTop - 118} rx={10} fill="#4A4A55" {...L} /><ellipse cx={x} cy={feet - 6} rx={22} ry={10} fill={darken(l.a.fur, 0.8)} {...L} strokeWidth={4} /></g>)
+        [100, 140].map((x) => <g key={x} transform={k === "run" ? `rotate(${x < 120 ? 28 : -24} ${x} ${bodyTop + 112})` : undefined}><rect x={x - 15} y={bodyTop + 110} width={30} height={feet - bodyTop - 118} rx={10} fill="#4A4A55" {...L} /><ellipse cx={x} cy={feet - 6} rx={22} ry={10} fill={darken(l.a.fur, 0.8)} {...L} strokeWidth={4} /></g>)
       ) : (
         [100, 140].map((x) => <ellipse key={x} cx={x} cy={feet - 8} rx={22} ry={10} fill={darken(l.a.fur, 0.8)} {...L} strokeWidth={4} />)
       )}
@@ -230,18 +232,25 @@ export const Extra: React.FC<{ p: V3; kind: ExtraKind; l: ExtraLook; h?: number;
   }, [svg, delayRender, continueRender]);
   // erst weitermachen, wenn die Karte mit Textur einmal gezeichnet ist (sonst fehlt sie im Bild)
   useEffect(() => { if (tex && pending.current !== null) { advance(performance.now()); continueRender(pending.current); pending.current = null; } }, [tex, advance, continueRender]);
-  // leichte Bewegung: Kranke atmen, Zuschauer wippen
-  const bob = lying ? 0 : Math.sin(f / (kind === "bucket" || kind === "sit" ? 26 : 9) + i * 1.7) * (kind === "amazed" || kind === "recoil" ? 0.03 : 0.012);
+  // leichte Bewegung: Kranke atmen, Zuschauer wippen. Reaktionen (f = Bild seit Szenenbeginn):
+  // recoil weicht in den ersten 0,6 s einen halben Meter zurück, run läuft vom Bildrand weg nach außen, cheer springt
+  const bob = lying ? 0 : kind === "cheer" ? Math.abs(Math.sin(f / 5 + i * 1.3)) * 0.14 : kind === "run" ? Math.abs(Math.sin(f / 2.6 + i)) * 0.06
+    : Math.sin(f / (kind === "bucket" || kind === "sit" ? 26 : 9) + i * 1.7) * (kind === "amazed" || kind === "recoil" ? 0.03 : 0.012);
   const breathe = 1 + Math.sin(f / 22 + i) * 0.012;
+  const out = p[0] < 0 ? -1 : 1; // nach außen
+  const back = kind === "recoil" ? 0.5 * (1 - Math.pow(1 - Math.min(1, Math.max(0, (f - 6) / 18)), 3)) : 0;
+  const run = kind === "run" ? Math.max(0, f - 4) * 0.045 : 0;
+  const pos: V3 = [p[0] + out * (run + back * 0.4), p[1], p[2] - back];
+  const flip = kind === "run" && out < 0 ? -1 : 1; // Läufer schaut in Laufrichtung
   return (
-    <group position={p}>
+    <group position={pos}>
       <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[W * 0.36, 20]} />
         <meshBasicMaterial color="#000" transparent opacity={0.22} depthWrite={false} />
       </mesh>
       {tex && (
-        <sprite position={[0, H / 2 + bob, 0]} scale={[W, H * breathe, 1]}>
-          <spriteMaterial map={tex} alphaTest={0.5} /> {/* ohne transparent: Mischen kostet mit Software-GL (GitHub) ~0,8 s pro Bild */}
+        <sprite position={[0, H / 2 + bob, 0]} scale={[W * flip, H * breathe, 1]}>
+          <spriteMaterial map={tex} alphaTest={0.5} transparent={false} /> {/* ohne transparent: Mischen kostet mit Software-GL (GitHub) ~0,8 s pro Bild */}
         </sprite>
       )}
     </group>
