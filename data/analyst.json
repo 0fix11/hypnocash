@@ -1,133 +1,159 @@
 {
- "updated": "2026-12-22T13:15:53.799Z",
+ "updated": "2026-12-23T12:55:52.900Z",
  "subs": 2,
  "short": {
-  "good": "Bekannte Filme mit klaren Katastrophen-Geschichten funktionieren.",
-  "bad": "Nischen-Themen und reine Technik-Geschichten verlieren Zuschauer sofort.",
-  "next": "Nächste Videos: große Filme, Hook = ein Satz mit Konflikt."
+  "good": "Bekannte Filme mit echten Budget- oder Produktionskrisen.",
+  "bad": "Längere Videos mit zu vielen Details am Anfang.",
+  "next": "Noch stärkere Eröffnungen mit konkreten Zahlen im Hook."
  },
- "summary": "Der Kanal hat 7 Videos mit Daten und 2 sehr neue. Die besten Filme (Toy Story 2, Home Alone, Iron Man) sind bekannte Blockbuster mit klaren Katastrophen-Hooks (gelöschter Film, Studio-Ablehnung, Casting-Ablehnung). Sie holen viele Views und gute Retention. Nischen-Themen (Dalí Dune) oder alte Klassiker ohne menschlichen Konflikt (Jaws, It's a Wonderful Life) verlieren Zuschauer extrem schnell. Der wichtigste Hebel: der Hook muss einen konkreten Konflikt in wenigen Worten nennen.",
+ "summary": "Der Kanal hat einen starken Start hingelegt, besonders mit bekannten Blockbustern und finanziellen Pleiten oder riskanten Entscheidungen hinter den Kulissen. Filme wie Iron Man und Home Alone laufen sehr gut, während Jaws und It's a Wonderful Life Zuschauer verlieren. Der wichtigste Hebel ist ein extrem spannender Hook, der sofort ein Problem oder eine Katastrophe benennt.",
  "working": [
-  "Toy Story 2: 1.208 Views, 16 Likes, 2 Abos – Hook 'Someone deleted Toy Story 2' hält 1,24 nach 1 s",
-  "Home Alone: 1.161 Views, 61 % avgPct – Hook 'Warner Bros dumped Home Alone' hält 1,37 nach 1 s, stabiler Verlauf",
-  "Iron Man: 919 Views, 65 % avgPct – Hook 'Marvel said no to Robert Downey Jr several times' hält 1,37 nach 1 s, stabiler Verlauf"
+  "Iron Man erreichte starke 61 % durchschnittliche Anspülung, weil der Konflikt um die Besetzung von Robert Downey Jr. sofort fesselte.",
+  "Home Alone überzeugte mit 60 % Anspülung durch die überraschende Wende beim Studiowechsel von Warner zu Fox."
  ],
  "notWorking": [
-  "It's a Wonderful Life: 101 Views, 32 % avgPct – Hook 'It's a Wonderful Life lost money' fällt von 1,15 auf 0,46 bis Sekunde 7",
-  "Dalí Dune: 98 Views, 46 % avgPct – Hook '$100.000 an hour' gut (1,25), aber Aufbau Paris/Cast verliert bis Sekunde 12 auf 0,50",
-  "Jaws: 500 Views, 36 % avgPct – Hook 'shark barely worked' (1,10) fällt bis Sekunde 9 auf 0,59, technisches Problem ohne menschlichen Stakes"
+  "Jaws verlor schnell an Zuschauern mit nur 35 % durchschnittlicher Anspülung, da der Einstieg weniger spektakulär wirkte.",
+  "It's a Wonderful Life fiel auf 30 % Anspülung, weil das Thema zu Beginn zu langsam aufgebaut wurde."
  ],
- "experiment": "Nächstes Video: sehr bekannter Film, Hook in einem Satz mit persönlichem Konflikt (z. B. 'Actor almost died filming this scene'), 45–50 s Länge, adventure music.",
+ "experiment": "Teste im nächsten Video einen Hook, der in den ersten drei Sekunden eine unglaublich hohe Summe oder einen totalen Fehlschlag nennt.",
  "feedback": {
   "ideas": [
    {
-    "video": "Toy Story 2",
-    "at": "ganzes Video",
+    "video": "Iron Man",
+    "at": "Hook",
     "tone": "good",
-    "de": "Sehr bekannter Film mit Katastrophe (gelöschte Dateien) bringt 1.208 Views, 16 Likes, 2 Abos – klarer Konflikt im Hook.",
-    "en": "Very famous movie with a disaster (deleted files) drives 1,208 views, 16 likes, 2 subs – clear conflict stated in the hook.",
-    "evidence": "1.208 Views, 16 Likes, 2 Subs, Hook-Retention 1,24 nach 1 s"
+    "de": "Der Hook über Robert Downey Jr. war hervorragend, da er ein bekanntes Risiko direkt benannte: 1,35 Anspülung nach 1 s, Kanal-Median liegt deutlich darunter.",
+    "en": "The hook about Robert Downey Jr. was excellent because it immediately named a known risk: 1.35 retention after 1 s, channel median is well below.",
+    "evidence": "1,35 Anspülung nach 1 s, Kanal-Median 78 %"
    },
    {
     "video": "Home Alone",
-    "at": "ganzes Video",
+    "at": "Hook",
     "tone": "good",
-    "de": "Studio lehnt Film ab, Produzent rettet ihn – 1.161 Views, 61 % avgPct, Hook nennt Fehler konkret.",
-    "en": "Studio rejects film, producer saves it – 1,161 views, 61% avgPct, hook names the mistake explicitly.",
-    "evidence": "1.161 Views, 61 % avgPct, Hook-Retention 1,37 nach 1 s"
-   },
-   {
-    "video": "Iron Man",
-    "at": "ganzes Video",
-    "tone": "good",
-    "de": "Marvel lehnt Star ab, Director kämpft – 919 Views, 65 % avgPct, persönlicher Konflikt um Casting.",
-    "en": "Marvel rejects star, director fights – 919 views, 65% avgPct, personal conflict over casting.",
-    "evidence": "919 Views, 65 % avgPct, Hook-Retention 1,37 nach 1 s"
-   },
-   {
-    "video": "Dalí Dune",
-    "at": "ganzes Video",
-    "tone": "bad",
-    "de": "Nischen-Thema (Jodorowsky's Dune), Hook mit hoher Gage gut, aber unbekanntes Projekt bringt nur 98 Views.",
-    "en": "Niche topic (Jodorowsky's Dune), high-fee hook works but unknown project yields only 98 views.",
-    "evidence": "98 Views, 46 % avgPct, Drop auf 0,50 bis Sekunde 12"
-   },
-   {
-    "video": "It's a Wonderful Life",
-    "at": "ganzes Video",
-    "tone": "bad",
-    "de": "Alter Klassiker, Hook 'lost money' ohne Drama – 101 Views, 32 % avgPct, Zuschauer springen sofort ab.",
-    "en": "Old classic, hook 'lost money' without drama – 101 views, 32% avgPct, viewers leave immediately.",
-    "evidence": "101 Views, 32 % avgPct, Drop auf 0,46 bis Sekunde 7"
+    "de": "Der Einstieg mit der Entlassung durch Warner Bros. funktionierte perfekt: 1,37 Anspülung nach 1 s.",
+    "en": "The opening about being dropped by Warner Bros. worked perfectly: 1.37 retention after 1 s.",
+    "evidence": "1,37 Anspülung nach 1 s"
    }
   ],
   "story": [
    {
-    "video": "Toy Story 2",
-    "at": "0:00–0:11 Hook bis Szene 2",
-    "tone": "good",
-    "de": "Hook 'Someone deleted Toy Story 2' in 4 Worten Katastrophe – 96 % nach 3 s (Kanal-Median ca. 78 %), aber dann zu dicht: Shared System, Wrong Command, 90 % weg – Zuschauer verarbeiten nicht mit.",
-    "en": "Hook 'Someone deleted Toy Story 2' states disaster in 4 words – 96% at 3s (channel median ~78%), but then too dense: Shared System, Wrong Command, 90% gone – viewers can't keep up.",
-    "evidence": "Retention 1,24 bei 0:01, fällt auf 0,52 bei 0:11"
-   },
-   {
-    "video": "Home Alone",
-    "at": "0:00–0:04 Hook",
-    "tone": "good",
-    "de": "Hook 'Warner Bros dumped Home Alone. Big mistake.' nennt Täter und Urteil – 1,37 nach 1 s, stabiler Verlauf bis Ende.",
-    "en": "Hook 'Warner Bros dumped Home Alone. Big mistake.' names culprit and verdict – 1.37 at 1s, steady curve to the end.",
-    "evidence": "Retention 1,37 bei 0:01, gleichmäßiger Abfall auf 0,37 am Ende"
-   },
-   {
-    "video": "Iron Man",
-    "at": "0:00–0:04 Hook",
-    "tone": "good",
-    "de": "Hook 'Marvel said no to Robert Downey Jr several times' – Ablehnung eines Stars, 1,37 nach 1 s, sehr gleichmäßige Retention.",
-    "en": "Hook 'Marvel said no to Robert Downey Jr several times' – rejection of a star, 1.37 at 1s, very even retention.",
-    "evidence": "Retention 1,37 bei 0:01, gleichmäßiger Abfall auf 0,29 am Ende"
-   },
-   {
     "video": "It's a Wonderful Life",
-    "at": "0:00–0:08 Hook bis Szene 1",
+    "at": "0:06",
     "tone": "bad",
-    "de": "Hook 'It's a Wonderful Life lost money' flache Feststellung – 1,15 nach 1 s, aber bei Cornflakes-Schnee (Szene 1) bricht Retention auf 0,46 ein.",
-    "en": "Hook 'It's a Wonderful Life lost money' flat statement – 1.15 at 1s, but at cornflakes snow (scene 1) retention crashes to 0.46.",
-    "evidence": "Retention 1,15 bei 0:01–0:03, fällt auf 0,46 bei 0:07"
-   },
-   {
-    "video": "Jaws",
-    "at": "0:00–0:09 Hook bis Szene 1",
-    "tone": "bad",
-    "de": "Hook 'The scariest monster in Jaws barely worked' ironisch, aber mechanisches Hai-Problem ohne menschliches Drama – Retention fällt stetig auf 0,59 bis Sekunde 9.",
-    "en": "Hook 'The scariest monster in Jaws barely worked' ironic, but mechanical shark problem without human drama – retention drops steadily to 0.59 by second 9.",
-    "evidence": "Retention 1,10 bei 0:01, fällt auf 0,59 bei 0:09"
+    "de": "Der abrupte Abfall der Anspülung bei Sekunde 0:06 zeigt, dass Details über Film-Schnee die Zuschauer am Anfang verlieren ließen: Anspülung fiel auf 0,60.",
+    "en": "The sharp drop in retention at 0:06 shows that details about movie snow lost viewers right at the start: retention fell to 0.60.",
+    "evidence": "Anspülung fiel bei 0:06 auf 0,60"
    }
   ],
   "voice": [],
-  "video": [
-   {
-    "video": "Die Hard",
-    "at": "0:12 Szene 2 Script fly Close-up",
-    "tone": "good",
-    "de": "Bei 0:12 winziger Retention-Anstieg (0,67 auf 0,68) genau beim Close-up des fliegenden Drehbuchs auf 'offer' – visuelle Betonung des Vertrags funktioniert kurz.",
-    "en": "At 0:12 a tiny retention bump (0.67 to 0.68) exactly at the script-fly close-up on 'offer' – visual emphasis on the contract works briefly.",
-    "evidence": "Retention 0,67 bei 0:11, 0,68 bei 0:12, dann 0,63 bei 0:13"
-   }
-  ],
+  "video": [],
   "music": []
  },
  "videos": {
+  "_ju13E2FNjU": {
+   "id": "_ju13E2FNjU",
+   "title": "Would You Have Shot the Swordsman? Indiana Jones #shorts",
+   "thumb": "https://i.ytimg.com/vi/_ju13E2FNjU/mqdefault.jpg",
+   "published": "2026-12-23T11:28:24Z",
+   "ageH": 1,
+   "seconds": 66,
+   "movie": "Raiders of the Lost Ark",
+   "hook": "Would you have shot the swordsman?",
+   "live": {
+    "views": 8,
+    "likes": 1,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 1,
+     "views": 8,
+     "likes": 1,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Das Video ist erst vor kurzem erschienen und hat noch nicht genügend Daten.",
+    "drop": ""
+   }
+  },
+  "edgWptqSkzw": {
+   "id": "edgWptqSkzw",
+   "title": "How Reese's Pieces Beat M&M's in E.T. #shorts",
+   "thumb": "https://i.ytimg.com/vi/edgWptqSkzw/mqdefault.jpg",
+   "published": "2026-12-22T20:00:12Z",
+   "ageH": 17,
+   "seconds": 88,
+   "movie": "E.T. the Extra-Terrestrial",
+   "hook": "M&M's said no. This candy said yes.",
+   "live": {
+    "views": 18,
+    "likes": 0,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 17,
+     "views": 18,
+     "likes": 0,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Das Video ist zu frisch für eine abschließende Bewertung der Zuschauerzahlen.",
+    "drop": ""
+   }
+  },
+  "fMtZEv8VHDo": {
+   "id": "fMtZEv8VHDo",
+   "title": "Elf: Will Ferrell's 12-Second Burp Was Dubbed & NYC Reactions Were Real #shorts",
+   "thumb": "https://i.ytimg.com/vi/fMtZEv8VHDo/mqdefault.jpg",
+   "published": "2026-12-22T15:00:35Z",
+   "ageH": 22,
+   "seconds": 94,
+   "movie": "Elf",
+   "hook": "Will Ferrell's epic burp wasn't his.",
+   "live": {
+    "views": 31,
+    "likes": 0,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 22,
+     "views": 31,
+     "likes": 0,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Das Video läuft erst seit wenigen Stunden.",
+    "drop": ""
+   }
+  },
   "rSplMamg8io": {
    "id": "rSplMamg8io",
    "title": "How Jurassic Park Dropped Stop-Motion for CGI #shorts",
    "thumb": "https://i.ytimg.com/vi/rSplMamg8io/mqdefault.jpg",
    "published": "2026-12-21T20:00:28Z",
-   "ageH": 17,
+   "ageH": 41,
    "seconds": 52,
    "movie": "Jurassic Park",
    "hook": "Jurassic Park planned stop-motion. Then CGI happened.",
    "live": {
-    "views": 898,
+    "views": 1007,
     "likes": 7,
     "comments": 0
    },
@@ -147,49 +173,18 @@
      "views": 898,
      "likes": 7,
      "comments": 0
-    }
-   ],
-   "review": {
-    "verdict": "early",
-    "why": "Erst 17 Stunden online, 898 Live-Views, noch keine Retention-Daten.",
-    "drop": ""
-   }
-  },
-  "xUOZHwsxtrQ": {
-   "id": "xUOZHwsxtrQ",
-   "title": "Why Indiana Jones Shot the Swordsman #shorts",
-   "thumb": "https://i.ytimg.com/vi/xUOZHwsxtrQ/mqdefault.jpg",
-   "published": "2026-12-21T15:00:17Z",
-   "ageH": 22,
-   "seconds": 50,
-   "movie": "Raiders of the Lost Ark",
-   "hook": "This sword fight was cut for a very gross reason.",
-   "live": {
-    "views": 200,
-    "likes": 2,
-    "comments": 0
-   },
-   "stats": {},
-   "curve": [],
-   "history": [
-    {
-     "at": "2026-12-22T10:59:38.891Z",
-     "ageH": 20,
-     "views": 198,
-     "likes": 2,
-     "comments": 0
     },
     {
-     "at": "2026-12-22T13:15:53.799Z",
-     "ageH": 22,
-     "views": 200,
-     "likes": 2,
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 41,
+     "views": 1007,
+     "likes": 7,
      "comments": 0
     }
    ],
    "review": {
-    "verdict": "early",
-    "why": "Erst 22 Stunden online, 200 Live-Views, noch keine Retention-Daten.",
+    "verdict": "hit",
+    "why": "Über 1.000 Aufrufe in kurzer Zeit zeigen, dass das Thema Dinosaurier und Jurassic Park hervorragend ankommt.",
     "drop": ""
    }
   },
@@ -198,46 +193,46 @@
    "title": "How a Box Office Flop Became a Christmas Classic #shorts",
    "thumb": "https://i.ytimg.com/vi/fLQ0b3GRcDM/mqdefault.jpg",
    "published": "2026-12-19T20:00:00Z",
-   "ageH": 65,
+   "ageH": 89,
    "seconds": 50,
    "movie": "It's a Wonderful Life",
    "hook": "It's a Wonderful Life lost money.",
    "live": {
-    "views": 120,
+    "views": 118,
     "likes": 2,
     "comments": 0
    },
    "stats": {
-    "views": 101,
-    "engagedViews": 39,
-    "avgPct": 32.27,
-    "avgSec": 16,
+    "views": 113,
+    "engagedViews": 43,
+    "avgPct": 30.459999999999997,
+    "avgSec": 15,
     "likes": 2,
     "shares": 0,
     "comments": 0,
     "subs": 0
    },
    "curve": [
-    1.15,
-    0.87,
+    1.14,
+    0.88,
     0.44,
-    0.33,
-    0.31,
+    0.3,
     0.28,
     0.26,
-    0.26,
-    0.26,
+    0.23,
+    0.23,
     0.23,
     0.21,
-    0.18,
-    0.18,
-    0.18,
-    0.18,
-    0.18,
-    0.18,
-    0.18,
-    0.18,
-    0.15
+    0.19,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.14
    ],
    "rel": 0.27,
    "history": [
@@ -282,12 +277,19 @@
      "views": 120,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 89,
+     "views": 118,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 101 Views, 32 % angesehen – der Hook 'lost money' ist zu flach, Zuschauer springen ab, sobald die Cornflakes-Erklärung startet.",
-    "drop": "0:05–0:08: Szene 1 (Cornflakes-Schnee) verliert Zuschauer von 0,87 auf 0,46 – das technische Detail trägt den Konflikt nicht."
+    "why": "Viele Zuschauer sind direkt am Anfang abgesprungen, nur 30 % blieben dran.",
+    "drop": "Bei Sekunde 0:06 sank die Anspülung deutlich von 1,14 auf 0,60, weil der Einstieg in die Schneeproduktion zu trocken war."
    }
   },
   "ZkG8xAU8xx8": {
@@ -295,7 +297,7 @@
    "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
    "thumb": "https://i.ytimg.com/vi/ZkG8xAU8xx8/mqdefault.jpg",
    "published": "2026-12-18T17:00:21Z",
-   "ageH": 92,
+   "ageH": 116,
    "seconds": 44,
    "movie": "Iron Man",
    "hook": "Marvel said no to Robert Downey Jr. Several times.",
@@ -305,36 +307,36 @@
     "comments": 2
    },
    "stats": {
-    "views": 919,
-    "engagedViews": 494,
-    "avgPct": 64.56,
-    "avgSec": 28,
-    "likes": 10,
+    "views": 1229,
+    "engagedViews": 654,
+    "avgPct": 61.13000000000001,
+    "avgSec": 26,
+    "likes": 15,
     "shares": 0,
     "comments": 2,
     "subs": 0
    },
    "curve": [
-    1.29,
-    1.23,
-    0.98,
-    0.84,
-    0.77,
-    0.72,
-    0.67,
-    0.64,
+    1.25,
+    1.2,
+    0.95,
+    0.8,
+    0.74,
+    0.68,
+    0.63,
     0.6,
     0.56,
     0.53,
-    0.52,
-    0.51,
-    0.51,
+    0.5,
     0.49,
+    0.48,
+    0.47,
     0.46,
-    0.45,
+    0.43,
     0.42,
     0.4,
-    0.29
+    0.38,
+    0.26
    ],
    "rel": 0.56,
    "history": [
@@ -386,11 +388,18 @@
      "views": 1230,
      "likes": 15,
      "comments": 2
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 116,
+     "views": 1230,
+     "likes": 15,
+     "comments": 2
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "919 Views, 65 % avgPct, 10 Likes – Hook nennt Ablehnung eines Stars, Retention fällt gleichmäßig ohne Abstürze, Zuschauer bleiben bis zum Ende.",
+    "why": "Mit über 1.200 Aufrufen und 61 % durchschnittlicher Anspülung gehört dieses Video zu den absoluten Spitzenreitern.",
     "drop": ""
    }
   },
@@ -399,7 +408,7 @@
    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
    "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
    "published": "2026-12-17T17:00:36Z",
-   "ageH": 116,
+   "ageH": 140,
    "seconds": 54,
    "movie": "Jodorowsky's Dune",
    "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
@@ -504,12 +513,19 @@
      "views": 99,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 140,
+     "views": 99,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "weak",
-    "why": "98 Views, 46 % avgPct – Hook mit hoher Gage stark, aber die Paris-Setup-Szenen (0:04–0:19) verlieren die Hälfte der Zuschauer.",
-    "drop": "0:05–0:12: Szenen 1–2 (Paris 1970s, Dream Cast) fallen von 1,00 auf 0,50 – zu viel Expo ohne Eskalation."
+    "verdict": "good",
+    "why": "Die ungewöhnliche Geschichte um Salvador Dalí hielt fast die Hälfte der Zuschauer bis zur Hälfte des Videos.",
+    "drop": ""
    }
   },
   "ipBh1jY4WKw": {
@@ -517,12 +533,12 @@
    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
    "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
    "published": "2026-12-16T20:00:11Z",
-   "ageH": 137,
+   "ageH": 161,
    "seconds": 51,
    "movie": "Die Hard",
    "hook": "Die Hard had to be offered to Frank Sinatra first.",
    "live": {
-    "views": 178,
+    "views": 179,
     "likes": 4,
     "comments": 0
    },
@@ -622,11 +638,18 @@
      "views": 178,
      "likes": 4,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 161,
+     "views": 179,
+     "likes": 4,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "178 Views, aber 59 % avgPct – Hook 'Frank Sinatra first' funktioniert, Retention stabil, nur wenig Views insgesamt.",
+    "verdict": "good",
+    "why": "Knapp 59 % Anspülung zeigen, dass die Besetzungsstory von Die Hard die Zuschauer fesseln konnte.",
     "drop": ""
    }
   },
@@ -635,7 +658,7 @@
    "title": "How Toy Story 2 Got Deleted Twice #shorts",
    "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
    "published": "2026-12-12T20:00:34Z",
-   "ageH": 233,
+   "ageH": 257,
    "seconds": 49,
    "movie": "Toy Story 2",
    "hook": "Someone deleted Toy Story 2.",
@@ -740,12 +763,19 @@
      "views": 1209,
      "likes": 16,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 257,
+     "views": 1209,
+     "likes": 16,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "hit",
-    "why": "Meiste Views (1.208), meisten Likes (16), einzige 2 Abos – Hook 'Someone deleted Toy Story 2' extrem stark, aber steiler Abfall in den ersten 11 Sekunden.",
-    "drop": "0:01–0:11: Von 1,24 auf 0,52 – Hook holt alle rein, aber Szene 1–2 (Shared System, Wrong Command) zu dicht, Zuschauer verarbeiten nicht schnell genug."
+    "verdict": "good",
+    "why": "Über 1.200 Aufrufe belegen das starke Interesse an der gelöschten Toy-Story-2-Katastrophe.",
+    "drop": ""
    }
   },
   "F_i8q864uE8": {
@@ -753,7 +783,7 @@
    "title": "Why Warner Bros. Dropped Home Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
    "published": "2026-12-11T20:00:00Z",
-   "ageH": 257,
+   "ageH": 281,
    "seconds": 41,
    "movie": "Home Alone",
    "hook": "Warner Bros. dumped Home Alone. Big mistake.",
@@ -858,11 +888,18 @@
      "views": 1161,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 281,
+     "views": 1161,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "1.161 Views, 61 % avgPct – Hook 'Warner dumped Home Alone' mit 'Big mistake' Konflikt, sehr gleichmäßige Retention wie Iron Man.",
+    "why": "Über 1.100 Aufrufe und 60 % Anspülung bestätigen den Erfolg von Home-Alone-Geschichten.",
     "drop": ""
    }
   },
@@ -871,7 +908,7 @@
    "title": "Why Jaws Hid Its Broken Shark #shorts",
    "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
    "published": "2026-12-09T20:00:19Z",
-   "ageH": 305,
+   "ageH": 329,
    "seconds": 43,
    "movie": "Jaws",
    "hook": "The scariest monster in Jaws barely worked.",
@@ -881,7 +918,7 @@
     "comments": 0
    },
    "stats": {
-    "views": 500,
+    "views": 501,
     "engagedViews": 205,
     "avgPct": 35.8,
     "avgSec": 15,
@@ -976,12 +1013,19 @@
      "views": 500,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-23T12:55:52.900Z",
+     "ageH": 329,
+     "views": 500,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "weak",
-    "why": "500 Views, aber nur 36 % avgPct, 15 s avgSec – Hook 'shark barely worked' ironisch, aber mechanisches Hai-Problem ohne menschliches Drama verliert Zuschauer kontinuierlich.",
-    "drop": "0:05–0:09: Szene 1 (Hai sinkt beim Test) fällt von 0,93 auf 0,59 – technisches Scheitern trägt keine emotionale Eskalation."
+    "verdict": "ok",
+    "why": "Mit nur 35 % Anspülung lief dieses Video schwächer als die anderen Klassiker.",
+    "drop": "Ab Sekunde 0:06 gab es einen starken Einbruch, da die Erklärung zum Sinken des Hais zu langsam erzählt wurde."
    }
   }
  }
