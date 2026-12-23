@@ -19,6 +19,7 @@ import sys
 if not os.environ.get("CI"):  # in GitHub Actions muss das Modell beim ersten Lauf geladen werden
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
 sys.stdout.reconfigure(encoding="utf-8")  # Umlaute und Whisper-Ausgaben in der Windows-Konsole
+import librosa
 import numpy as np
 import soundfile as sf
 import torch
@@ -86,8 +87,8 @@ def auto_direct(text: str, role: str = "scene", human: bool = False, story: bool
             # "!" steht im Skript fast überall: nicht jeder Satz darf gleich aufgedreht klingen
             i = {"down": 1, "up": 4}.get(m, min(i, 3))
             pause = {"down": 0.7, "up": 0.45}.get(m, 0.4) if not s.endswith(("...", "…")) else 0.8
-        if story and s.endswith("."):
-            pause = max(pause, 0.55)  # Erzählen statt Berichten: nach jedem Punkt durchatmen (Vorbild Horror-Geschichte)
+        if story:  # Pausen nach Spannung (ofix 23.12., Ziel 1,7-1,9 Wörter/s): normale Sätze kurz, lang nur bei "..." und vor der Wende (pre_turn)
+            pause = 0.8 if s.endswith(("...", "…")) else 0.45 if m == "down" else 0.35 if s.endswith("?") else 0.28
         if role == "hook":
             i = max(i, 4 if not human or m != "down" else 2)  # erster Satz muss das Wischen stoppen
         b = {"text": s, "i": i, "pause": pause, "mood": m}
@@ -228,7 +229,7 @@ def key_words(text: str, lang: str) -> set:
 
 # ---------- Spannung (ofix 21.12., Vorbild Horror-Geschichte): Flüstern bis voll ----------
 # delivery -> (Intensität, Pause danach, Lautstärke dB). Flüstern kann Chatterbox nicht: wird nachträglich umgerechnet.
-DELIVERY = {"whisper": (1, 0.9, -4.0), "low": (1, 0.8, -2.0), "normal": (None, None, 0.0), "loud": (4, 0.5, 2.0)}
+DELIVERY = {"whisper": (1, 0.55, -4.0), "low": (1, 0.45, -2.0), "normal": (None, None, 0.0), "loud": (4, 0.35, 2.0)}  # (Intensität, Pause, dB); Pausen 23.12. kürzer: Tempo
 
 
 def whisperize(w: np.ndarray, sr: int, dry: float = 0.15) -> np.ndarray:
@@ -249,7 +250,7 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
     audio, words, t = [], [], 0.0
     for n_b, b in enumerate(beats):
         tense = b.get("delivery") in ("low", "whisper")
-        if human and ((n_b == 0 and not b.get("story")) or b.get("mood") == "down" or tense):  # Atemzug vor dem Satzblock, vor schlechten Nachrichten, vor leisen Spannungssätzen (Story: kurze Szenen, sonst zu langsam)
+        if human and not b.get("fast") and ((n_b == 0 and (tense or not b.get("story"))) or (b.get("mood") == "down" and not b.get("story"))):  # Atemzug vor dem Satzblock, vor schlechten Nachrichten, vor leisen Spannungssätzen (Story: kurze Szenen, sonst zu langsam)
             br = breath(sr, seed=n_b + len(b["text"])) * 10 ** (-30 / 20) / 0.3
             audio.append(br); t += len(br) / sr
         text = spell_numbers(b["text"], lang)
@@ -288,7 +289,10 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
         w = w * 10 ** (dl[2] / 20)
         who = {"who": b.get("who", "narrator")}  # Schnitt: wer spricht (narrator = Erzähler, sonst tim/bruno/pip mit Dialogzeile)
         words += [{"word": x["word"].strip(), "start": round(t + x["start"], 3), "end": round(t + x["end"], 3), **who} for x in ws]
-        pause = np.zeros(int((dl[1] if dl[1] is not None and b.get("delivery") != "normal" else b.get("pause", 0.25)) * sr), dtype=np.float32)
+        p = dl[1] if dl[1] is not None and b.get("delivery") != "normal" else b.get("pause", 0.25)
+        if b.get("text", "").endswith(("...", "…")) or b.get("hold"):
+            p = max(p, 0.8)  # Spannungspause bleibt lang, auch bei leiser Stufe
+        pause = np.zeros(int((0.12 if b.get("fast") else p) * sr), dtype=np.float32)
         audio += [w, pause]
         b["match"] = round(match, 2)
         t += (len(w) + len(pause)) / sr
@@ -334,7 +338,12 @@ def segment_beats(x, role: str, human: bool, lang: str) -> list[dict]:
                 b["delivery"] = dlv
             beats.append(b)
         if beats and who != (lines[lines.index(ln) + 1].get("who") if lines.index(ln) + 1 < len(lines) else who):
-            beats[-1]["pause"] = max(beats[-1]["pause"], 0.45)  # Sprecherwechsel: kurz Luft
+            beats[-1]["pause"] = max(beats[-1]["pause"], 0.3)  # Sprecherwechsel: kurz Luft
+    if beats and x.get("pre_turn"):
+        beats[-1]["hold"] = True  # lange Pause vor der Wende (nächste Szene ist turn/twist)
+    if x.get("fast"):
+        for b in beats:
+            b["fast"] = True  # Roulette: knapp, ohne Atem, kurze Pausen
     return beats
 
 
@@ -370,12 +379,20 @@ def main():
         jobs = [("voice", data if isinstance(data, list) else auto_direct(data, human=a.human))]
 
     texts = [json.dumps(x, ensure_ascii=False, sort_keys=True) if isinstance(x, dict) else x for x in data] if jobs and jobs[0][0].startswith("seg-") else [None] * len(jobs)
-    for (name, beats), text in zip(jobs, texts):
+    for n, ((name, beats), text) in enumerate(zip(jobs, texts)):
         meta_p = out / ("words.json" if name == "voice" else f"{name}.json")
         # Zwischenstand: fertiger Satz mit gleichem Text bleibt (Fehlerbehebung spricht nur Neues/Geändertes)
         if text and meta_p.exists() and (out / f"{name}.wav").exists() and json.loads(meta_p.read_text(encoding="utf-8")).get("text") == text:
             print(name, "schon gesprochen, bleibt"); continue
         wav, words = render(model, asr, beats, a.ref, a.lang, a.boost, a.human)
+        mx = data[n].get("max") if name.startswith("seg-") and isinstance(data[n], dict) else None
+        if mx and len(wav) / model.sr > mx:  # Roulette: feste Länge, sonst etwas schneller sprechen (höchstens 1,25x, klingt noch natürlich)
+            r = min(1.25, len(wav) / model.sr / mx)
+            print(f"  {name}: {len(wav) / model.sr:.2f} s > {mx} s, {r:.2f}x schneller")
+            wav = librosa.effects.time_stretch(wav, rate=r).astype(np.float32)
+            words = [{**w, "start": round(w["start"] / r, 3), "end": round(w["end"] / r, 3)} for w in words]
+            if len(wav) / model.sr > mx + 0.05:
+                print(f"  WARNUNG: {name} bleibt {len(wav) / model.sr:.2f} s (Ziel {mx} s): Text kürzen (Roulette: spin ca. 7 Wörter, reveal ca. 3)")
         sf.write(out / f"{name}.wav", wav, model.sr)
         meta = {"file": f"{name}.wav", "voice": "chatterbox" + ("" if a.lang == "en" else "-mtl") + (f":{Path(a.ref).name}" if a.ref else ""),
                 "lang": a.lang, "boost": a.boost, "human": a.human, "text": text, "duration": round(len(wav) / model.sr, 3), "beats": beats, "words": words}

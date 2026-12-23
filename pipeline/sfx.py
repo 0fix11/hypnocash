@@ -600,6 +600,16 @@ def steps_snow():
     return out
 
 
+def riser():
+    """Steigerung (Spannung 23.12.): tiefe Fläche steigt in 4 s eine Quinte, Rauschen öffnet sich, wird lauter, endet hart (Musik fällt danach weg)"""
+    sec = 4.0
+    n_ = int(sec * SR)
+    x = np.arange(n_) / n_
+    tone = sum(sweep(f, f * 1.5, sec, 1.6) / (k + 1) for k, f in enumerate((55, 82.5, 110.3)))
+    air = lowpass(rng.standard_normal(n_), 300 + 5000 * x ** 2) * 0.5
+    return (tone * 0.6 + air) * x ** 2.2
+
+
 
 # ---------- Musik (Brief: agents/music-brief.md): "Soft Secret", 90 BPM, d-Moll mit Septimen, 16 Takte, nahtlos ----------
 # ofix 09.12.: Musik "nicht so eckig" -> keine gezupften/harten Anschläge mehr, nur runde Klänge (E-Piano, Fläche, Sinus-Bass, Mallet).
@@ -974,7 +984,7 @@ if __name__ == "__main__":
                      ("heartbeat", heartbeat), ("lights_out", lights_out),
                      ("swoosh", whoosh), ("gunshot", gunshot), ("crowd", crowd),
                      ("traffic", traffic), ("burp", burp), ("camera", camera), ("phone", phone), ("crickets", crickets),
-                     ("train", train), ("ice", ice), ("steps_snow", steps_snow)]:
+                     ("train", train), ("ice", ice), ("steps_snow", steps_snow), ("riser", riser)]:
         sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
         print("sfx", name)
     import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen

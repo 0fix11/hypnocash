@@ -7,8 +7,9 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { fillCuts } from "./cuts.ts";
 import { writeCheckedStory } from "./factcheck.ts";
-import { polishStory, Story, validateStory } from "./story-schema.ts";
+import { type Line, polishStory, Story, validateStory } from "./story-schema.ts";
 
 // Python der venvs: Windows .venv-x/Scripts, Linux (GitHub Actions) .venv-x/bin
 const py = (v: string) => path.resolve(`.venv-${v}`, process.platform === "win32" ? "Scripts/python" : "bin/python");
@@ -49,22 +50,36 @@ if (!args.includes("--no-voice")) {
   // Storytelling (21.12.): Szenen mit lines -> Figurenstimmen; Du-/Cast-Form -> kurze Sätze einzeln mit Pausen; delivery = Flüstern bis laut
   const story_ = story.mode === "you" || story.mode === "cast";
   const keys = (s: { caption: string }) => (story_ ? { keys: s.caption.toLowerCase().match(/[a-zäöüß']{4,}/g) ?? [] } : {}); // Wörter der Einblendung = Schlüsselwörter
-  const segs: (string | object)[] = [story.hook, ...story.scenes.map((s) =>
-    s.lines?.length ? { lines: s.lines, ...keys(s), ...(s.delivery ? { delivery: s.delivery } : {}) }
-    : story_ || s.delivery ? { text: s.narration, ...keys(s), ...(story_ ? { story: true } : {}), ...(s.delivery ? { delivery: s.delivery } : {}) }
+  const preTurn = (i: number) => (story_ && ["turn", "twist"].includes(story.scenes[i + 1]?.beat ?? "") ? { pre_turn: true } : {}); // lange Pause vor der Wende (23.12.)
+  const segs: (string | object)[] = [story.hook, ...story.scenes.map((s, i) =>
+    s.lines?.length ? { lines: s.lines, ...keys(s), ...preTurn(i), ...(s.delivery ? { delivery: s.delivery } : {}) }
+    : story_ || s.delivery ? { text: s.narration, ...keys(s), ...preTurn(i), ...(story_ ? { story: true } : {}), ...(s.delivery ? { delivery: s.delivery } : {}) }
     : s.narration), story.outro];
   writeFileSync(path.join(voiceDir, "segments.json"), JSON.stringify(segs));
   const missing = segs.filter((t, i) => { const m = path.join(voiceDir, `seg-${i}.json`); return !existsSync(m) || typeof t !== "string" || JSON.parse(readFileSync(m, "utf8")).text !== t; }).length; // Objekt-Segmente prüft tts_cb.py selbst
-  if (!missing) console.log("   Stimme aus Zwischenstand"); else
-  // Stimme 2 (ofix 09.12.2026): Chatterbox mit Tims Kokoro-Klang als Vorlage, Regie nach agents/voice-direction.md
-  execFileSync(py("cb"), ["pipeline/tts_cb.py", voiceDir, path.join(voiceDir, "segments.json"), "--ref", `pipeline/voices/tim-ref${lang === "en" ? "" : "-" + lang}.wav`, "--lang", lang, ...(lang === "en" ? [] : ["--boost", "4", "--cfg-x", "0.3"])], // DE: Variante "E+1" (ofix 09.12.), aufgedreht
+  const tts = (dir: string) => // Stimme 2 (ofix 09.12.2026): Chatterbox mit Tims Kokoro-Klang als Vorlage, Regie nach agents/voice-direction.md
+  execFileSync(py("cb"), ["pipeline/tts_cb.py", dir, path.join(dir, "segments.json"), "--ref", `pipeline/voices/tim-ref${lang === "en" ? "" : "-" + lang}.wav`, "--lang", lang, ...(lang === "en" ? [] : ["--boost", "4", "--cfg-x", "0.3"])], // DE: Variante "E+1" (ofix 09.12.), aufgedreht
     { stdio: ["ignore", "inherit", process.env.CI ? "inherit" : "ignore"], env: { ...process.env, ...(process.env.CI ? {} : { HF_HUB_OFFLINE: "1" }) } }); // in GitHub Actions Modelle laden
+  if (!missing) console.log("   Stimme aus Zwischenstand"); else tts(voiceDir);
   story.voice = segs.map((_, i) => {
     const d = JSON.parse(readFileSync(path.join(voiceDir, `seg-${i}.json`), "utf8"));
     return { file: `voice/seg-${i}.wav`, duration: d.duration, words: d.words };
   });
+  // Roulette (ofix 23.12.): Figuren reden beim Drehen (spin) und beim Ergebnis (reveal), eigene Segmente in voice/intro, story.voice bleibt Hook-Szenen-Schluss
+  const intro = (story as { intro?: { spin: Line[]; reveal: Line } }).intro;
+  if (intro?.spin?.length && intro.reveal) {
+    const introDir = path.join(voiceDir, "intro");
+    mkdirSync(introDir, { recursive: true });
+    writeFileSync(path.join(introDir, "segments.json"), JSON.stringify([{ lines: intro.spin, fast: true, max: 3.8 }, { lines: [intro.reveal], fast: true, max: 1.6 }]));
+    tts(introDir); // fertige Segmente überspringt tts_cb.py selbst
+    const clip = (i: number) => { const d = JSON.parse(readFileSync(path.join(introDir, `seg-${i}.json`), "utf8")); return { file: `voice/intro/seg-${i}.wav`, duration: d.duration, words: d.words }; };
+    (story as { introVoice?: object }).introVoice = { spin: clip(0), reveal: clip(1) };
+  }
   writeFileSync(path.join(runDir, "story.json"), JSON.stringify(story, null, 2));
 }
+// Schnitt (pipeline/cuts.ts): Einstellungen nach der Stimme füllen
+fillCuts(story);
+writeFileSync(path.join(runDir, "story.json"), JSON.stringify(story, null, 2));
 
 // Render nur, wenn sich Story, Stimme, Video-Code oder Ton geändert haben (render.mp4 + render.key)
 const h = createHash("sha1").update(JSON.stringify(story));

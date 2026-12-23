@@ -35,7 +35,7 @@ const PROP_SFX: Record<string, { sfx: string; vol: number; off?: number }> = {
 };
 
 // Spannungs-Geräusche aus pipeline/sfx.py, die ein Skript per scene.sounds anfordern darf
-const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow"]);
+const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow", "riser"]);
 
 /** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
 export const planCues = (story: Story, segs: number[], fps: number, lead: number): Cue[] => {
@@ -69,11 +69,26 @@ export const planCues = (story: Story, segs: number[], fps: number, lead: number
       if (w && TENSION_SFX.has(s.sfx)) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps), sfx: s.sfx, vol: s.vol ?? 0.35 });
     }
   });
+  // Spannung automatisch aus beat (ofix 23.12.): Herzschlag in der Steigerung, steigender Klang bis zur Wende, Schlag auf der Auflösung
+  story.scenes.forEach((sc, i) => {
+    const first = story.voice?.[i + 1]?.words[0];
+    const at = starts[i + 1] + (first ? lead + Math.round(first.start * fps) : 0);
+    const own = (sc as { sounds?: unknown[] }).sounds?.length; // Autor hat selbst Geräusche gesetzt: nichts dazu
+    if (sc.beat === "escalation" && !own) cues.push({ at, sfx: "heartbeat", vol: 0.22 });
+    if (sc.beat === "turn" || sc.beat === "twist") cues.push({ at: starts[i + 1] - Math.round(4 * fps), sfx: "riser", vol: 0.25 });
+    if (sc.beat === "payoff") cues.push({ at, sfx: "boom", vol: 0.35 });
+  });
   // Outro: Whoosh hinein, Schlussakkord der Musik (Cue M02), wenn alle in der Totale feiern; der Loop blendet davor aus
   const o = starts[starts.length - 1];
   const oClip = story.voice?.[segs.length - 1];
   cues.push({ at: o - 6, sfx: "whoosh", vol: 0.12 }, { at: o + (oClip ? lead + Math.round(oClip.duration * 0.55 * fps) : Math.round(segs[segs.length - 1] / 2)), sfx: "button", vol: 0.6 });
   return cues.filter((c) => c.at >= 0);
+};
+
+/** Musik fällt kurz vor der Wende weg (0,5 s vor der turn/twist-Szene) und kommt nach höchstens 2,5 s (spätestens mit der nächsten Szene) zurück */
+export const musicDrops = (story: Story, segs: number[], fps: number) => {
+  const starts = segs.map((_, i) => segs.slice(0, i).reduce((a, b) => a + b, 0));
+  return story.scenes.flatMap((sc, i) => (sc.beat === "turn" || sc.beat === "twist" ? [[starts[i + 1] - Math.round(0.5 * fps), Math.min(starts[i + 2], starts[i + 1] + Math.round(2.5 * fps))] as const] : []));
 };
 
 /** Zeiträume (absolute Frames), in denen Tim spricht */
@@ -84,13 +99,14 @@ const voiceSpans = (story: Story, segs: number[], fps: number, lead: number) =>
     return [[s + v.words[0].start * fps, s + v.words[v.words.length - 1].end * fps] as const];
   });
 
-const Music: React.FC<{ spans: (readonly [number, number])[]; end: number; cue: string }> = ({ spans, end, cue }) => {
+const Music: React.FC<{ spans: (readonly [number, number])[]; drops: (readonly [number, number])[]; end: number; cue: string }> = ({ spans, drops, end, cue }) => {
   const f = useCurrentFrame();
   // Abstand zum nächsten Sprech-Abschnitt -> weich zwischen "oben" und "abgesenkt"
   const d = Math.min(...spans.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)), Infinity);
   const x = Math.min(1, d / DUCK_RAMP); // 0 = Tim spricht, 1 = Pause
   const [up, duck] = LEVELS[cue] ?? [MUSIC_UP, MUSIC_DUCK];
-  const level = (duck + (up - duck) * x) * interpolate(f, [0, 20, end - 12, end + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const gap = Math.min(...drops.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)), Infinity); // 0 = Musik weg (Wende)
+  const level = Math.min(1, gap / 6) * (duck + (up - duck) * x) * interpolate(f, [0, 20, end - 12, end + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Audio src={staticFile(`music/${cue}-bed.wav`)} loop volume={level} />;
 };
 
@@ -99,7 +115,7 @@ export const SoundLayer: React.FC<{ story: Story; segs: number[]; lead: number }
   const cues = planCues(story, segs, fps, lead);
   return (
     <>
-      <Music cue={musicOf(story)} spans={voiceSpans(story, segs, fps, lead)} end={cues.find((c) => c.sfx === "button")?.at ?? durationInFrames} />
+      <Music cue={musicOf(story)} spans={voiceSpans(story, segs, fps, lead)} drops={musicDrops(story, segs, fps)} end={cues.find((c) => c.sfx === "button")?.at ?? durationInFrames} />
       {cues.map((c, i) => (
         <Sequence key={i} from={c.at} layout="none" name={`SFX ${c.sfx}`}>
           <Audio src={staticFile(`sfx/${c.sfx}.wav`)} volume={c.vol} />
