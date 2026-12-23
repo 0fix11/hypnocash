@@ -111,6 +111,18 @@
   .pedit input { border:1px solid var(--line); border-radius:var(--r-s); padding:8px 10px; background:var(--canvas); font-weight:500; color:var(--ink); min-width:0; width:100%; font-size:16px; }
   .pedit .bar { display:flex; gap:8px; flex-wrap:wrap; }
 
+  /* Derselbe Plan schmal neben dem großen Video (am Handy darunter) */
+  .side { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent; position:relative; margin-top:14px; padding:12px 10px; border-top:1px solid var(--line); }
+  .side h2 { font-size:16px; padding:0 2px; }
+  .side .day { display:block; border:0; padding:12px 0 0; }
+  .side .day .date { display:flex; gap:8px; align-items:baseline; margin:0 2px 6px; } .side .day .date b { font-size:15px; } .side .day.today .date b { margin:0; padding:0 6px; }
+  .side .slots { grid-template-columns:1fr; gap:6px; } .side .slot { min-height:0; }
+  .side .card .open, .side .card.wait .open { padding:7px 0 8px 10px; }
+  .side .card small { font-size:13px; } .side .card b { font-size:15px; margin:0 0 4px; } .side .pill { font-size:12px; padding:1px 8px; white-space:normal; }
+  .side .card.cur { background:var(--raise); box-shadow:inset 4px 0 0 var(--ink); } .side .card.cur b { color:var(--ink); }
+  .side .grip, .side .lock { padding:0 9px; }
+  .side .free { font-size:14px; padding:6px 10px; } .side .free br { display:none; }
+
   /* Auswertung */
   .facts3 { display:grid; grid-template-columns:repeat(3, 1fr); background:var(--paper); border-radius:var(--r-l); margin-bottom:28px; }
   .facts3 div { padding:20px 22px; } .facts3 div + div { border-left:1px solid var(--line); }
@@ -197,6 +209,7 @@
   .toast button { border:0; background:none; color:var(--pop); font-weight:600; white-space:nowrap; }
   .loading { display:grid; place-items:center; min-height:80vh; color:var(--muted); padding:24px; text-align:center; }
 
+  @media (min-width:1101px) { .in-video .rail { width:300px; } body.in-video { padding-left:300px; } }
   @media (max-width:1100px) { .review { grid-template-columns:1fr 360px; } }
   @media (max-width:820px) {
     :root { --bar:calc(64px + env(safe-area-inset-bottom)); }
@@ -208,6 +221,8 @@
     .tabs a { position:relative; flex:1; flex-direction:column; gap:2px; padding:6px 2px; font-size:13px; }
     .tabs .count { position:absolute; top:0; left:calc(50% + 6px); margin:0; min-width:20px; padding:0 5px; font-size:12px; }
     .in-video .brand, .in-video .logout { display:none; }
+    body.in-video { display:flex; flex-direction:column; } .in-video .rail { order:2; }
+    .side { overflow:visible; margin:0; padding:18px 14px 28px; } .side h2 { font-size:18px; } .side .grip { padding:0 20px; }
     .page { padding:20px 14px 32px; } .page-head { margin-bottom:22px; } .page-head h1 { font-size:29px; }
     .job, .plain { padding-left:14px; padding-right:14px; } .job { gap:4px 14px; }
     .day { grid-template-columns:1fr; gap:8px; } .day .date { display:flex; gap:10px; align-items:baseline; } .day .date b { font-size:20px; } .day.today .date b { margin-left:0; }
@@ -364,15 +379,14 @@ function draw() {
   document.title = n ? `(${n}) Freigabe` : "Freigabe";
   navigator.setAppBadge?.(n)?.catch(() => {});
   document.body.classList.toggle("in-video", A.view === "video");
-  drawRail(n);
-  if (A.view === "video") return drawReview();
-  A.stageId = null;
   const grip = document.activeElement?.closest(".grip")?.getAttribute("aria-label"); // Verschieben mit der Tastatur: Griff bleibt im Fokus
-  main.replaceChildren({ freigabe:planPage, arbeit:workPage, auswertung:statsPage }[A.view]());
-  if (grip) [...main.querySelectorAll(".grip")].find((g) => g.getAttribute("aria-label") === grip)?.focus();
+  drawRail(n);
+  if (A.view === "video") drawReview();
+  else { A.stageId = null; main.replaceChildren({ freigabe:planPage, arbeit:workPage, auswertung:statsPage }[A.view]()); }
+  if (grip) [...document.querySelectorAll(".grip")].find((g) => g.getAttribute("aria-label") === grip)?.focus();
 }
 function drawRail(n) {
-  const rail = document.getElementById("rail"), a = acct(), w = working().length;
+  const rail = document.getElementById("rail"), a = acct(), w = working().length, old = rail.querySelector(".side"), y = old?.scrollTop;
   const cur = A.view === "video" ? "freigabe" : A.view;
   rail.innerHTML = `
     <div class="brand"><img src="/icon.png" alt="">${A.S.accounts.length > 1
@@ -380,6 +394,11 @@ function drawRail(n) {
     <nav class="tabs">${Object.entries(VIEWS).map(([k, [label, icon]]) => `<a href="#${k}" ${k === cur ? 'aria-current="page"' : ""}>${icon}<span>${label}</span>${k === "freigabe" && n ? `<span class="count pop">${n}</span>` : k === "arbeit" && w ? `<span class="count">${w}</span>` : ""}</a>`).join("")}</nav>
     <a class="logout" href="/logout">Abmelden</a>`;
   rail.querySelector("select")?.addEventListener("change", (e) => { A.acct = e.target.value; go("#freigabe"); load(); });
+  if (A.view !== "video") return;
+  const side = planDays($(`<section class="side" aria-label="Postplan"><h2>Postplan</h2></section>`)), now = side.querySelector(".cur");
+  side.dataset.sel = A.sel;
+  rail.querySelector(".logout").before(side);
+  side.scrollTop = old?.dataset.sel === A.sel ? y : (now?.offsetTop ?? 0) - side.clientHeight / 3; // neues Video: seine Karte in Sicht bringen
 }
 const pageEl = (title, sub) => $(`<div class="page"><header class="page-head"><h1>${title}</h1><p>${sub}</p></header></div>`);
 const longDay = (d) => new Date(d).toLocaleDateString("de-AT", { weekday:"long", day:"numeric", month:"long" });
@@ -498,7 +517,8 @@ function banner(it, ph) {
 function drawInspector(it) {
   const box = document.querySelector(".insp"), r = rv(it), notes = r.notes ?? [], ph = phase(it), open = ["new", "failed", "claude"].includes(ph);
   const draft = box.querySelector("textarea")?.value ?? "", stampOn = box.querySelector(".stamp input")?.checked ?? true;
-  const dt = box.querySelector("input[type=datetime-local]"), dateVal = dt?.dataset.tag === it.tag ? dt.value : ph === "scheduled" && it.youtube.publishAt ? local(new Date(it.youtube.publishAt)) : suggest(it);
+  const dt = box.querySelector("input[type=datetime-local]"), auto = ph === "scheduled" && it.youtube.publishAt ? local(new Date(it.youtube.publishAt)) : suggest(it);
+  const dateVal = dt?.dataset.tag === it.tag && dt.value !== dt.dataset.auto ? dt.value : auto; // folgt dem Plan, außer ofix hat den Termin hier selbst geändert
   box.innerHTML = `
     <div class="insp-body">
       <h1>${esc(clean(it.title))}</h1>
@@ -524,7 +544,7 @@ function drawInspector(it) {
       </details>
     </div>
     <div class="actions"></div>`;
-  drawActions(it, dateVal);
+  drawActions(it, dateVal, auto);
   drawMarks();
 
   const ta = box.querySelector("textarea");
@@ -538,7 +558,7 @@ function drawInspector(it) {
   box.querySelectorAll(".del").forEach((b) => (b.onclick = () => act(it, "unnote", { index:+b.dataset.i })));
 }
 
-function drawActions(it, dateVal) {
+function drawActions(it, dateVal, auto) {
   const box = document.querySelector(".actions"), ph = phase(it), notes = rv(it).notes?.length ?? 0, ar = A.armed?.tag === it.tag ? A.armed : null;
   if (["uploading", "revising", "online", "gone"].includes(ph)) { box.innerHTML = ""; return; }
   if (ar) {
@@ -551,7 +571,7 @@ function drawActions(it, dateVal) {
     box.querySelector("[data-a=yes]").focus();
     return;
   }
-  const date = (label) => `<label class="when">${label}<input type="datetime-local" data-tag="${esc(it.tag)}" value="${dateVal}"></label>`;
+  const date = (label) => `<label class="when">${label}<input type="datetime-local" data-tag="${esc(it.tag)}" data-auto="${auto}" value="${dateVal}"></label>`;
   if (ph === "scheduled") {
     const stopped = !it.youtube.publishAt;
     box.innerHTML = it.newer ? `<button class="btn ink" data-a="stop">Alte Fassung stoppen</button><div class="err" role="alert"></div>` : `${date(stopped ? "Neuer Termin" : "Termin ändern")}
@@ -630,8 +650,12 @@ function waitState(it) {
 }
 const dm = (d) => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`;
 function planPage() {
-  const l = waiting(), rows = A.S.plan, extra = l.filter((it) => !rowOf(it));
-  const el = pageEl("Freigabe", `Postplan von <b>${esc(acct().name)}</b>. ${l.length ? `${l.length === 1 ? "Ein Video wartet" : `${l.length} Videos warten`} auf dich, gelb umrandet: antippen zum Ansehen und Freigeben.` : "Alles freigegeben, gerade wartet nichts auf dich."} Zum Verschieben einfach ziehen.`);
+  const l = waiting();
+  return planDays(pageEl("Freigabe", `Postplan von <b>${esc(acct().name)}</b>. ${l.length ? `${l.length === 1 ? "Ein Video wartet" : `${l.length} Videos warten`} auf dich, gelb umrandet: antippen zum Ansehen und Freigeben.` : "Alles freigegeben, gerade wartet nichts auf dich."} Zum Verschieben einfach ziehen.`));
+}
+// Alle Tage mit ihren Sendeplätzen, für die Seite „Freigabe“ und schmal neben dem Video
+function planDays(el) {
+  const rows = A.S.plan, extra = waiting().filter((it) => !rowOf(it));
   if (extra.length) { // Videos zu Filmen, die nicht im Plan stehen
     const g = $(`<section class="day"><div class="date"><span>Nicht im Plan</span></div><div class="slots"></div></section>`);
     for (const it of extra) g.lastElementChild.append(planCard({ time:"noch kein Termin", film:it.movie ?? clean(it.title) }, { ...waitState(it), lock:true, extra:true }));
@@ -665,11 +689,12 @@ function freeCard(here) {
 }
 const edit = (here) => { A.edit = `${here.date} ${here.time}`; draw(); document.querySelector(".pedit input")?.focus(); };
 function planCard(p, st, here) {
-  const inner = `${st.wait ? '<span class="thumb"></span>' : ""}<span><small>${p.time}</small><b>${esc(p.film)}</b><span class="pill ${st.cls}">${st.label}</span></span>`;
-  const c = $(`<div class="card ${st.lock ? "" : "move"} ${st.wait ? "wait" : ""} ${st.past ? "over-past" : ""}">
-    ${st.it ? `<a class="open" draggable="false" href="#video/${encodeURIComponent(st.it.tag)}">${inner}</a>` : st.lock ? `<div class="open">${inner}</div>` : `<button class="open">${inner}</button>`}
+  const pic = st.wait && A.view !== "video", cur = A.view === "video" && st.it?.tag === A.sel;
+  const inner = `${pic ? '<span class="thumb"></span>' : ""}<span><small>${p.time}</small><b>${esc(p.film)}</b><span class="pill ${st.cls}">${st.label}</span></span>`;
+  const c = $(`<div class="card ${st.lock ? "" : "move"} ${st.wait ? "wait" : ""} ${st.past ? "over-past" : ""} ${cur ? "cur" : ""}">
+    ${st.it ? `<a class="open" draggable="false" ${cur ? 'aria-current="true"' : ""} href="#video/${encodeURIComponent(st.it.tag)}">${inner}</a>` : st.lock ? `<div class="open">${inner}</div>` : `<button class="open">${inner}</button>`}
     ${st.lock ? `<span class="lock" title="${st.past ? "schon online" : "gerade nicht verschiebbar"}">${st.past || st.extra ? "" : ICON.lock}</span>` : `<button class="grip" aria-label="${esc(p.film)} verschieben, mit Pfeil hoch und runter">${ICON.grip}</button>`}</div>`);
-  if (st.wait) c.querySelector(".thumb").append(thumb(st.it), $(ICON.play));
+  if (pic) c.querySelector(".thumb").append(thumb(st.it), $(ICON.play));
   if (!st.it && !st.lock) c.querySelector(".open").onclick = () => edit(here);
   if (st.lock) return c;
   c.onpointerdown = (e) => startDrag(e, c, here);
@@ -686,6 +711,7 @@ function planCard(p, st, here) {
 function startDrag(e, card, from) {
   if (e.button || !e.isPrimary || (e.pointerType !== "mouse" && !e.target.closest(".grip"))) return;
   const x0 = e.clientX, y0 = e.clientY, box = card.getBoundingClientRect(), ctl = new AbortController(), on = (t, f) => addEventListener(t, f, { signal:ctl.signal });
+  const side = card.closest(".side"), pane = side?.scrollHeight > side?.clientHeight ? side : null; // die schmale Liste scrollt selbst, sonst die Seite
   let ghost, over, x = x0, y = y0;
   const aim = () => {
     ghost.style.transform = `translate(${box.left + x - x0}px, ${box.top + y - y0}px) rotate(1.5deg)`;
@@ -694,8 +720,9 @@ function startDrag(e, card, from) {
   };
   const scroll = () => {
     if (!ghost) return;
-    const v = y < 90 ? y - 90 : y > innerHeight - 130 ? y - innerHeight + 130 : 0;
-    if (v) { scrollBy(0, v / 6); aim(); }
+    const top = pane ? pane.getBoundingClientRect().top + 50 : 90, bottom = pane ? pane.getBoundingClientRect().bottom - 50 : innerHeight - 130;
+    const v = y < top ? y - top : y > bottom ? y - bottom : 0;
+    if (v) { (pane ?? window).scrollBy(0, v / 6); aim(); }
     requestAnimationFrame(scroll);
   };
   const end = (drop) => {
@@ -741,6 +768,7 @@ async function move(from, to, undo) {
   const place = (s) => { const [d, m] = s.date.split("."), [h, min] = s.time.split(":"), near = new Date(a.at), x = new Date(near.getFullYear(), m - 1, d, h, min); if (x - near < -180 * 864e5) x.setFullYear(x.getFullYear() + 1); if (x - near > 180 * 864e5) x.setFullYear(x.getFullYear() - 1); return { date:s.date, time:s.time, at:x.toISOString() }; };
   const old = place(from);
   Object.assign(a, place(to)); if (b) Object.assign(b, old);
+  A.armed = null; // eine offene Rückfrage zeigt sonst noch den alten Termin
   draw();
   const day = (p) => `${new Date(p.at).toLocaleDateString("de-AT", { weekday:"short" })} ${p.date} ${p.time}`;
   save({ op:"move", from, to }, b ? `${a.film} und ${b.film} haben getauscht.` : `${a.film} kommt jetzt ${day(a)}.`, { label:"Rückgängig", run:() => move({ date:to.date, time:to.time, film:from.film }, { date:from.date, time:from.time, film:to.film }, true) });
