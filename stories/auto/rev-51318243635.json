@@ -1,0 +1,1538 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "A Christmas Story",
+  "year": 1983,
+  "hook": "Pulled from theaters before Christmas?",
+  "scenes": [
+    {
+      "narration": "November 1983. You are twelve. The movie opens Friday.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "SNOWY STREET · NOV 1983",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "2 MIL",
+        "label": "OPENING WEEKEND",
+        "source": "Box Office Mojo"
+      },
+      "key": "opens",
+      "shots": [
+        {
+          "cue": "November",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Friday",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "November"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "November 1983. You are twelve. The movie opens Friday."
+        }
+      ],
+      "caption": "NOV 1983",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Friend",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "Fake Snow",
+          "action": "spray",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "November"
+        }
+      ]
+    },
+    {
+      "narration": "You clutch the Red Ryder. It feels real.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "LIVING ROOM XMAS · NOV 1983",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "BB GUN",
+        "source": "Prop Dept"
+      },
+      "key": "Red",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Red",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "real",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Red"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You clutch the Red Ryder. It feels real."
+        }
+      ],
+      "caption": "RED RYDER",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Brother",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Red Ryder",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Red"
+        }
+      ]
+    },
+    {
+      "narration": "Two weekends. That is it. Rule at MGM: two weekends. Then they decide.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "OFFICE · NOV 1983",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "14",
+        "label": "DAYS",
+        "source": "MGM Records"
+      },
+      "key": "decide",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "MGM",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "decide",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "MGM"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Two weekends. That is it."
+        },
+        {
+          "who": "narrator",
+          "text": "Rule at MGM: two weekends. Then they decide."
+        }
+      ],
+      "caption": "14 DAYS",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "MGM Executive",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Two Weeks",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "weekends"
+        }
+      ]
+    },
+    {
+      "narration": "Week two. Theaters drop you. December ninth. Gone. They pulled us.",
+      "beat": "complication",
+      "delivery": "whisper",
+      "where": "SNOWY STREET · DEC 9",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "938 TO 200",
+        "label": "THEATERS",
+        "source": "Variety 1983"
+      },
+      "key": "Gone",
+      "shots": [
+        {
+          "cue": "Week",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "drop",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "Gone",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "drop"
+        },
+        {
+          "sfx": "wind",
+          "cue": "Gone"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Week two. Theaters drop you. December ninth. Gone."
+        },
+        {
+          "who": "pip",
+          "text": "They pulled us."
+        }
+      ],
+      "caption": "PULLED DEC 9",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "pip",
+          "role": "Friend",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "Fake Snow",
+          "action": "spray",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Week"
+        }
+      ]
+    },
+    {
+      "narration": "Christmas week. Almost zero screens. Nineteen million total. Quiet.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "LIVING ROOM XMAS · DEC 24",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "19 MIL",
+        "label": "DOMESTIC GROSS",
+        "source": "Box Office Mojo"
+      },
+      "key": "Quiet",
+      "shots": [
+        {
+          "cue": "Christmas",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "zero",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Quiet",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "zero"
+        },
+        {
+          "sfx": "wind",
+          "cue": "Quiet"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Christmas week. Almost zero screens. Nineteen million total. Quiet."
+        }
+      ],
+      "caption": "$19 MIL",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Brother",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "gift_box",
+          "label": "Presents",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Christmas"
+        }
+      ]
+    },
+    {
+      "narration": "Fourteen years later. The phone rings. TNT wants a marathon. Twenty four hours. Christmas Eve. Let us do it.",
+      "beat": "turn",
+      "delivery": "normal",
+      "where": "HOME OFFICE · 1997",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1997",
+        "label": "YEAR",
+        "source": "TNT Archives"
+      },
+      "key": "marathon",
+      "shots": [
+        {
+          "cue": "Fourteen",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "rings",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        },
+        {
+          "cue": "marathon",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "rings"
+        },
+        {
+          "sfx": "bells",
+          "cue": "marathon"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Fourteen years later. The phone rings. TNT wants a marathon."
+        },
+        {
+          "who": "bruno",
+          "text": "Twenty four hours. Christmas Eve."
+        },
+        {
+          "who": "tim",
+          "text": "Let us do it."
+        }
+      ],
+      "caption": "1997 CALL",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "TNT Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Producer",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Christmas Eve 1997. Cameras roll. The loop begins. You are Ralphie again. We are live. Merry Christmas everyone.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "LIVING ROOM XMAS · DEC 24 19",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "24 HR",
+        "label": "MARATHON",
+        "source": "TNT Press"
+      },
+      "key": "begins",
+      "shots": [
+        {
+          "cue": "Christmas",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "roll",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "begins",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye"
+        },
+        {
+          "cue": "Ralphie",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "roll"
+        },
+        {
+          "sfx": "bells",
+          "cue": "begins"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "Ralphie"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Christmas Eve 1997. Cameras roll. The loop begins. You are Ralphie again."
+        },
+        {
+          "who": "pip",
+          "text": "We are live."
+        },
+        {
+          "who": "bruno",
+          "text": "Merry Christmas everyone."
+        }
+      ],
+      "caption": "24 HOUR LOOP",
+      "setting": "living_room_xmas",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "TNT Executive",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Producer",
+          "hat": "elf_hat",
+          "outfit": "elf",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "TV Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "roll"
+        },
+        {
+          "kind": "pistol",
+          "label": "Red Ryder",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Ralphie"
+        }
+      ]
+    },
+    {
+      "narration": "Now families plan holidays around your leg lamp. The marathon never stops.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "SNOWY STREET · TODAY",
+      "extras": [
+        {
+          "kind": "point",
+          "look": "locals",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "27 YRS",
+        "label": "MARATHONS",
+        "source": "TNT/TBS 2024"
+      },
+      "key": "never",
+      "shots": [
+        {
+          "cue": "Now",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "families",
+          "kind": "wide",
+          "angle": "eye"
+        },
+        {
+          "cue": "never",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "stops",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Now"
+        },
+        {
+          "sfx": "bells",
+          "cue": "never"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "stops"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Now families plan holidays around your leg lamp. The marathon never stops."
+        }
+      ],
+      "caption": "NEVER STOPS",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Billingsley",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Fan",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Dad",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "gift_box",
+          "label": "Leg Lamp Box",
+          "action": "open",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "lamp"
+        },
+        {
+          "kind": "snow_machine",
+          "label": "Fake Snow",
+          "action": "spray",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Now"
+        }
+      ]
+    }
+  ],
+  "outro": "Pulled from theaters. Now the marathon never stops.",
+  "sources": [
+    "Box Office Mojo - A Christmas Story (1983) domestic gross $19,831,424",
+    "Variety, December 1983 - Theater count drop from 500+ to under 200 by Dec 9",
+    "TNT Press Archives 1997 - First 24-hour marathon Christmas Eve 1997",
+    "The Making of A Christmas Story (documentary, 2003) - Peter Billingsley interview"
+  ],
+  "youtube": {
+    "title": "A Christmas Story: Pulled Before Christmas, Saved by 24-Hour Marathon #shorts",
+    "description": "A Christmas Story opened November 1983 to modest numbers ($2M weekend) and was pulled from most theaters by December 9. It grossed $19.8M domestic. In 1997, TNT launched a 24-hour Christmas Eve marathon that made it a modern tradition. Which scene do you watch every year: the leg lamp, the flagpole, or the BB gun? Characters are cartoon dramatizations.",
+    "tags": [
+      "A Christmas Story",
+      "Bob Clark",
+      "Peter Billingsley",
+      "behind the scenes",
+      "movie facts",
+      "Christmas movies",
+      "TNT marathon",
+      "1983 movies",
+      "box office",
+      "cult classic"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.455,
+      "words": [
+        {
+          "word": "Pulled",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "from",
+          "start": 0.66,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "theaters",
+          "start": 0.76,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "before",
+          "start": 1.02,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Christmas?",
+          "start": 1.28,
+          "end": 1.66,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.083,
+      "words": [
+        {
+          "word": "November",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "1983.",
+          "start": 0.32,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.9,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.44,
+          "end": 2.86,
+          "who": "narrator"
+        },
+        {
+          "word": "12.",
+          "start": 2.86,
+          "end": 3.22,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 4.116,
+          "end": 4.236,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 4.236,
+          "end": 4.516,
+          "who": "narrator"
+        },
+        {
+          "word": "opens",
+          "start": 4.516,
+          "end": 4.796,
+          "who": "narrator"
+        },
+        {
+          "word": "Friday.",
+          "start": 4.796,
+          "end": 5.216,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.862,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "clutch",
+          "start": 0.56,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.82,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "red",
+          "start": 1.02,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "rider.",
+          "start": 1.18,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 3.055,
+          "end": 3.155,
+          "who": "narrator"
+        },
+        {
+          "word": "feels",
+          "start": 3.155,
+          "end": 3.435,
+          "who": "narrator"
+        },
+        {
+          "word": "real.",
+          "start": 3.435,
+          "end": 3.775,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 9.254,
+      "words": [
+        {
+          "word": "Two",
+          "start": 0,
+          "end": 0.24,
+          "who": "bruno"
+        },
+        {
+          "word": "weekends,",
+          "start": 0.24,
+          "end": 0.88,
+          "who": "bruno"
+        },
+        {
+          "word": "that",
+          "start": 1.26,
+          "end": 1.52,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 1.52,
+          "end": 2.02,
+          "who": "bruno"
+        },
+        {
+          "word": "it!",
+          "start": 2.02,
+          "end": 2.32,
+          "who": "bruno"
+        },
+        {
+          "word": "Rule",
+          "start": 3.626,
+          "end": 3.866,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 3.866,
+          "end": 4.146,
+          "who": "narrator"
+        },
+        {
+          "word": "MGM.",
+          "start": 4.146,
+          "end": 4.606,
+          "who": "narrator"
+        },
+        {
+          "word": "Two",
+          "start": 5.086,
+          "end": 5.246,
+          "who": "narrator"
+        },
+        {
+          "word": "weekends.",
+          "start": 5.246,
+          "end": 5.586,
+          "who": "narrator"
+        },
+        {
+          "word": "then",
+          "start": 7.272,
+          "end": 7.492,
+          "who": "narrator"
+        },
+        {
+          "word": "they",
+          "start": 7.492,
+          "end": 7.692,
+          "who": "narrator"
+        },
+        {
+          "word": "decide.",
+          "start": 7.692,
+          "end": 8.052,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 8.9,
+      "words": [
+        {
+          "word": "Week",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "2.",
+          "start": 0.58,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Theaters",
+          "start": 1.58,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "drop",
+          "start": 2.04,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 2.34,
+          "end": 2.64,
+          "who": "narrator"
+        },
+        {
+          "word": "December",
+          "start": 4.114,
+          "end": 4.454,
+          "who": "narrator"
+        },
+        {
+          "word": "9th.",
+          "start": 4.454,
+          "end": 5.414,
+          "who": "narrator"
+        },
+        {
+          "word": "Gone.",
+          "start": 5.414,
+          "end": 5.614,
+          "who": "narrator"
+        },
+        {
+          "word": "They",
+          "start": 6.923,
+          "end": 7.083,
+          "who": "pip"
+        },
+        {
+          "word": "pulled",
+          "start": 7.083,
+          "end": 7.523,
+          "who": "pip"
+        },
+        {
+          "word": "us.",
+          "start": 7.523,
+          "end": 8.063,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 8.218,
+      "words": [
+        {
+          "word": "Christmas",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "week,",
+          "start": 0.74,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "almost",
+          "start": 1.62,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "zero",
+          "start": 1.92,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "screens.",
+          "start": 2.48,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "19",
+          "start": 4.628,
+          "end": 5.008,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 5.008,
+          "end": 5.528,
+          "who": "narrator"
+        },
+        {
+          "word": "total.",
+          "start": 5.528,
+          "end": 6.028,
+          "who": "narrator"
+        },
+        {
+          "word": "Quiet.",
+          "start": 6.528,
+          "end": 6.908,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 13.72,
+      "words": [
+        {
+          "word": "14",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "years",
+          "start": 0.36,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "later.",
+          "start": 0.64,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.863,
+          "end": 1.963,
+          "who": "narrator"
+        },
+        {
+          "word": "phone",
+          "start": 1.963,
+          "end": 2.163,
+          "who": "narrator"
+        },
+        {
+          "word": "rings.",
+          "start": 2.163,
+          "end": 2.443,
+          "who": "narrator"
+        },
+        {
+          "word": "TNT",
+          "start": 3.394,
+          "end": 3.914,
+          "who": "narrator"
+        },
+        {
+          "word": "wants",
+          "start": 3.914,
+          "end": 4.274,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.274,
+          "end": 4.394,
+          "who": "narrator"
+        },
+        {
+          "word": "marathon.",
+          "start": 4.394,
+          "end": 4.734,
+          "who": "narrator"
+        },
+        {
+          "word": "24",
+          "start": 5.753,
+          "end": 6.473,
+          "who": "bruno"
+        },
+        {
+          "word": "hours.",
+          "start": 6.473,
+          "end": 7.073,
+          "who": "bruno"
+        },
+        {
+          "word": "THEEEEEEEEEEEEEE!",
+          "start": 7.853,
+          "end": 9.053,
+          "who": "bruno"
+        },
+        {
+          "word": "Christmas",
+          "start": 9.876,
+          "end": 10.716,
+          "who": "bruno"
+        },
+        {
+          "word": "Eve!",
+          "start": 10.716,
+          "end": 11.276,
+          "who": "bruno"
+        },
+        {
+          "word": "Let",
+          "start": 12.146,
+          "end": 12.366,
+          "who": "tim"
+        },
+        {
+          "word": "us",
+          "start": 12.366,
+          "end": 12.526,
+          "who": "tim"
+        },
+        {
+          "word": "do",
+          "start": 12.526,
+          "end": 12.726,
+          "who": "tim"
+        },
+        {
+          "word": "it.",
+          "start": 12.726,
+          "end": 12.946,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 11.649,
+      "words": [
+        {
+          "word": "Christmas",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Eve",
+          "start": 0.24,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "1997.",
+          "start": 0.52,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Camer's",
+          "start": 2.307,
+          "end": 2.687,
+          "who": "narrator"
+        },
+        {
+          "word": "roll,",
+          "start": 2.687,
+          "end": 2.967,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.367,
+          "end": 3.447,
+          "who": "narrator"
+        },
+        {
+          "word": "loop",
+          "start": 3.447,
+          "end": 3.587,
+          "who": "narrator"
+        },
+        {
+          "word": "begins.",
+          "start": 3.587,
+          "end": 3.887,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 4.866,
+          "end": 5.106,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 5.106,
+          "end": 5.346,
+          "who": "narrator"
+        },
+        {
+          "word": "Ralphie",
+          "start": 5.346,
+          "end": 5.846,
+          "who": "narrator"
+        },
+        {
+          "word": "again.",
+          "start": 5.846,
+          "end": 6.126,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 7.009,
+          "end": 7.189,
+          "who": "pip"
+        },
+        {
+          "word": "are",
+          "start": 7.189,
+          "end": 7.329,
+          "who": "pip"
+        },
+        {
+          "word": "live.",
+          "start": 7.329,
+          "end": 7.789,
+          "who": "pip"
+        },
+        {
+          "word": "Merry",
+          "start": 8.681,
+          "end": 9.281,
+          "who": "bruno"
+        },
+        {
+          "word": "Christmas",
+          "start": 9.281,
+          "end": 9.881,
+          "who": "bruno"
+        },
+        {
+          "word": "everyone!",
+          "start": 9.881,
+          "end": 10.541,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.791,
+      "words": [
+        {
+          "word": "Now",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Families",
+          "start": 0.2,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Plan",
+          "start": 0.56,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Holidays",
+          "start": 0.84,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Around",
+          "start": 1.34,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 1.62,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Leg",
+          "start": 1.84,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "Lamp.",
+          "start": 2.02,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.093,
+          "end": 3.233,
+          "who": "narrator"
+        },
+        {
+          "word": "marathon",
+          "start": 3.233,
+          "end": 3.733,
+          "who": "narrator"
+        },
+        {
+          "word": "never",
+          "start": 3.733,
+          "end": 4.373,
+          "who": "narrator"
+        },
+        {
+          "word": "stops.",
+          "start": 4.373,
+          "end": 4.793,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.649,
+      "words": [
+        {
+          "word": "pulled",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "from",
+          "start": 0.62,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "theaters.",
+          "start": 0.84,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Now",
+          "start": 2.052,
+          "end": 2.292,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.292,
+          "end": 2.532,
+          "who": "narrator"
+        },
+        {
+          "word": "marathon",
+          "start": 2.532,
+          "end": 2.852,
+          "who": "narrator"
+        },
+        {
+          "word": "never",
+          "start": 2.852,
+          "end": 3.352,
+          "who": "narrator"
+        },
+        {
+          "word": "stops.",
+          "start": 3.352,
+          "end": 3.792,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}

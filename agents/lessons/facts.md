@@ -31,5 +31,5 @@
 - Verify exact box office numbers against official sources like Box Office Mojo to ensure precision.
 - Use the full official name of the award category to avoid ambiguity.
 - Ensure internal consistency between narration and on-screen counters.
-- Verify filming locations against studio records instead of assuming the nearest major city.
-- Check camera counts from technical specifications rather than rounding up marketing figures.
+- Verify theater counts against historical box office records before stating opening screen numbers.
+- Ensure cited sources accurately reflect the data they are used to support.
