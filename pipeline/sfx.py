@@ -971,6 +971,30 @@ def music_epic():
     return bed + lead, bed
 
 
+def thud():
+    """Baustellen-Ramme: tiefer Schlag in den Bauch, Obertöne damit Handy-Lautsprecher ihn tragen, kurzer Stahl-Klang"""
+    sec = 1.1
+    n = int(sec * SR)
+    body = sweep(70, 38, sec, 0.35) * env(n, 0.002, 5.5)
+    body = np.tanh(body * 3.0)  # Sättigung: Obertöne 110-300 Hz, hörbar ohne Bass
+    body += 0.6 * np.tanh(2 * sweep(190, 120, sec, 0.4)) * env(n, 0.002, 9)  # Mittel-Schlag fürs Handy
+    knock = lowpass(rng.standard_normal(n), 2200) * env(n, 0.0005, 45)
+    ring = sum(np.sin(2 * np.pi * f * t_(sec)) * g for f, g in ((431, 1), (1093, 0.5), (1747, 0.3))) * env(n, 0.001, 14)
+    return body + 0.5 * knock + 0.12 * ring
+
+
+def hum():
+    """Kleiner Motor (Staubsauger, leise): Brummton mit Obertönen, Luftrauschen, leichtes Schwanken"""
+    sec = 2.4
+    t = t_(sec)
+    f = 118 * (1 + 0.006 * np.sin(2 * np.pi * 3.1 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum(np.sin(k * ph) / k for k in range(1, 9))
+    air = lowpass(rng.standard_normal(len(t)), 2500) - lowpass(rng.standard_normal(len(t)), 300)
+    e = np.minimum(1, t / 0.25) * np.minimum(1, (sec - t) / 0.4)
+    return (0.6 * tone + 0.5 * air) * e
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent.parent / "public"
     (root / "sfx").mkdir(parents=True, exist_ok=True)
@@ -984,7 +1008,7 @@ if __name__ == "__main__":
                      ("heartbeat", heartbeat), ("lights_out", lights_out),
                      ("swoosh", whoosh), ("gunshot", gunshot), ("crowd", crowd),
                      ("traffic", traffic), ("burp", burp), ("camera", camera), ("phone", phone), ("crickets", crickets),
-                     ("train", train), ("ice", ice), ("steps_snow", steps_snow), ("riser", riser)]:
+                     ("train", train), ("ice", ice), ("steps_snow", steps_snow), ("riser", riser), ("thud", thud), ("hum", hum)]:
         sf.write(root / "sfx" / f"{name}.wav", fade_edges(norm(fn())), SR)
         print("sfx", name)
     import pyloudnorm  # Lautheit nach ITU BS.1770 (LUFS), damit die Pegel in SoundLayer.tsx stimmen

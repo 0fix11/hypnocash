@@ -35,7 +35,7 @@ const PROP_SFX: Record<string, { sfx: string; vol: number; off?: number }> = {
 };
 
 // Spannungs-Geräusche aus pipeline/sfx.py, die ein Skript per scene.sounds anfordern darf
-const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow", "riser"]);
+const TENSION_SFX = new Set(["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "stamp", "slam", "count", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow", "riser", "thud", "hum"]);
 
 /** Alle Soundeffekte mit absoluten Frames. segs = Länge jedes Abschnitts (Hook, Szenen, Outro). */
 export const planCues = (story: Story, segs: number[], fps: number, lead: number): Cue[] => {
@@ -64,8 +64,10 @@ export const planCues = (story: Story, segs: number[], fps: number, lead: number
   // Geräusch-Sätze (Storytelling 21.12.): scene.sounds = [{ sfx, cue }] -> Effekt auf dem Wort ("Glocken. Ganz nah.")
   story.scenes.forEach((sc, i) => {
     const clip = story.voice?.[i + 1];
+    const used = new Set<object>(); // gleiches Stichwort zweimal ("Hit. Wait. Click. Hit.") -> nächstes Vorkommen
     for (const s of (sc as { sounds?: { sfx: string; cue: string; vol?: number }[] }).sounds ?? []) {
-      const w = clip?.words.find((x) => cueWord(x.word) === cueWord(s.cue ?? ""));
+      const w = clip?.words.find((x) => !used.has(x) && cueWord(x.word) === cueWord(s.cue ?? ""));
+      if (w) used.add(w);
       if (w && TENSION_SFX.has(s.sfx)) cues.push({ at: starts[i + 1] + lead + Math.round(w.start * fps), sfx: s.sfx, vol: s.vol ?? 0.35 });
     }
   });

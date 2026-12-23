@@ -599,6 +599,14 @@
         {
           "sfx": "camera",
           "cue": "Click"
+        },
+        {
+          "sfx": "thud",
+          "cue": "Hit"
+        },
+        {
+          "sfx": "camera",
+          "cue": "Click"
         }
       ],
       "lines": [
