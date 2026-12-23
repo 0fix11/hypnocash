@@ -120,6 +120,49 @@ def auto_direct(text: str, role: str = "scene", human: bool = False, story: bool
     return merged
 
 
+def sim(a: str, b: str) -> float:
+    return difflib.SequenceMatcher(None, "".join(norm_words(a)), "".join(norm_words(b))).ratio()
+
+
+def edges_ok(want: list[str], heard: list[str]) -> bool:
+    """erstes und letztes Wort des Textes kommen am Anfang/Ende des Gehörten vor ("role"/"roll" zählt als gleich)"""
+    if not want or not heard:
+        return False
+    return any(sim(h, want[0]) >= 0.6 for h in heard[:2]) and any(sim(h, want[-1]) >= 0.6 for h in heard[-2:])
+
+
+def script_words(text: str, ws: list, lang: str, dur: float) -> list[dict]:
+    """Wortzeiten auf den Drehbuchtext legen: Untertitel zeigen "twenty million", "role", nie "$20", "roll", "oooh" (23.12.)"""
+    toks = text.split()
+    tu = [(k, u) for k, t in enumerate(toks) for u in (norm_words(spell_numbers(t, lang)) or [""])]
+    hu = []
+    for x in ws:  # Zeit eines gehörten Wortes gleichmäßig auf seine Teile verteilen ("$20" -> twenty, dollars)
+        us = norm_words(spell_numbers(x["word"], lang)) or [""]
+        d = (x["end"] - x["start"]) / len(us)
+        hu += [(u, x["start"] + j * d, x["start"] + (j + 1) * d) for j, u in enumerate(us)]
+    tm: list = [None] * len(tu)
+    for bl in difflib.SequenceMatcher(None, [u for _, u in tu], [u for u, _, _ in hu], autojunk=False).get_matching_blocks():
+        for j in range(bl.size):
+            tm[bl.a + j] = hu[bl.b + j][1:]
+    # Lücken (verhörte Wörter) zwischen den Nachbarn mit Zeit auffüllen
+    known = [i for i, x in enumerate(tm) if x]
+    for i in range(len(tm)):
+        if tm[i]:
+            continue
+        lo = max([j for j in known if j < i], default=None)
+        hi = min([j for j in known if j > i], default=None)
+        a = tm[lo][1] if lo is not None else (ws[0]["start"] if ws else 0.0)
+        z = tm[hi][0] if hi is not None else (ws[-1]["end"] if ws else dur)
+        n_lo, n_hi = (lo if lo is not None else -1), (hi if hi is not None else len(tm))
+        step = max(0.0, z - a) / (n_hi - n_lo - 1)
+        tm[i] = (a + (i - n_lo - 1) * step, a + (i - n_lo) * step)
+    out = []
+    for k, t in enumerate(toks):
+        ts = [tm[i] for i, (kk, _) in enumerate(tu) if kk == k]
+        out.append({"word": t, "start": min(x[0] for x in ts), "end": max(x[1] for x in ts)})
+    return out
+
+
 def trim(w: np.ndarray, sr: int) -> np.ndarray:
     """Stille an den Rändern kürzen, aber leise Endlaute (s, t, Atem) behalten und weich ein-/ausblenden"""
     thr = np.abs(w).max() * 10 ** (-42 / 20)
@@ -153,7 +196,8 @@ def cut_tail(w: np.ndarray, sr: int, ws: list, text: str) -> tuple[np.ndarray, l
     # nach dem letzten Treffer dürfen noch so viele Wörter kommen, wie im Text fehlen (falsch gehörte Endwörter bleiben);
     # erst wenn danach mindestens 2 weitere Wörter folgen, ist es angehängtes Kauderwelsch
     keep = b.b + b.size - 1 + (len(want) - (b.a + b.size))
-    if keep + 2 >= len(flat):
+    last_ok = b.a + b.size == len(want)  # letztes Textwort gehört: alles danach ist angehängt ("Monday. Oh", "bag. Brrr", Grinch 23.12.)
+    if keep + (1 if last_ok else 2) >= len(flat):
         return w, ws
     i = flat[keep][0]
     end = int((ws[i]["end"] + 0.15) * sr)
@@ -263,20 +307,32 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
             cfg = CFG_X  # englische Vorlage für andere Sprache: cfg 0 = kein englischer Akzent (Chatterbox-README)
         if human:
             cfg = max(0.2, cfg - (0.15 if b.get("mood") == "down" else 0.08))  # weniger cfg = ruhigeres, bewussteres Tempo (Chatterbox-Tipp)
-        best = None
+        best, lead = None, False
         for k in range(TRIES):
             torch.manual_seed(7 + k)
             kw = {"language_id": lang} if lang != "en" else {}
-            w = model.generate(text, audio_prompt_path=b.get("ref") or ref, exaggeration=ex, cfg_weight=cfg, **kw).squeeze(0).cpu().numpy()
+            # Vorlauf: fehlte im letzten Versuch das erste Wort ("Glue." kam als "Blue"), "Then:" davor sprechen; der Kopfschnitt unten nimmt es wieder weg
+            w = model.generate(("Then: " if lead and lang == "en" else "") + text, audio_prompt_path=b.get("ref") or ref, exaggeration=ex, cfg_weight=cfg, **kw).squeeze(0).cpu().numpy()
             w = trim(w, sr)
             ws, heard = listen(asr, w, sr, lang)
             w, ws = cut_tail(w, sr, ws, spell_numbers(text, lang))
-            if len(ws) > 1 and ws[0]["end"] - ws[0]["start"] < 0.35 and not set(norm_words(ws[0]["word"])) & set(norm_words(spell_numbers(text, lang))):
-                # erfundene Silbe am Anfang ("Lee Tunisia"): bis kurz vor dem ersten echten Wort abschneiden
-                c = max(0, int((ws[1]["start"] - 0.06) * sr))
-                w, ws = w[c:], [{**x, "start": x["start"] - c / sr, "end": x["end"] - c / sr} for x in ws[1:]]
+            want = norm_words(spell_numbers(text, lang))
+            if len(ws) > 1 and want and ws[0]["end"] - ws[0]["start"] < 0.6 and sim(ws[1]["word"], want[0]) > max(0.6, sim(ws[0]["word"], want[0])):
+                # erfundene Silbe am Anfang ("Lee Tunisia", "oooh the"): nur schneiden, wenn erst das ZWEITE Wort zum Textanfang passt,
+                # sonst ist es ein echtes, verhörtes erstes Wort ("Quit", "Glue", "A" wurden am 23.12. so abgeschnitten)
+                lo, hi = int(ws[0]["end"] * sr), max(int(ws[0]["end"] * sr) + 1, int((ws[1]["start"] - 0.02) * sr))
+                e = np.convolve(w[lo:hi] ** 2, np.ones(int(0.02 * sr)), "same") if hi - lo > int(0.02 * sr) else None
+                c = lo + int(np.argmin(e)) if e is not None else max(0, int((ws[1]["start"] - 0.06) * sr))  # an der leisesten Stelle zwischen den Wörtern schneiden (sonst bleibt "Fn" vom Vorlauf)
+                w, ws = w[c:].copy(), [{**x, "start": x["start"] - c / sr, "end": x["end"] - c / sr} for x in ws[1:]]
+                w[: int(0.01 * sr)] *= np.linspace(0, 1, int(0.01 * sr))
             heard = " ".join(x["word"] for x in ws)
-            match = difflib.SequenceMatcher(None, norm_words(text), norm_words(spell_numbers(heard, lang))).ratio()  # Whisper schreibt Zahlen als Ziffern
+            hw = norm_words(spell_numbers(heard, lang))
+            match = difflib.SequenceMatcher(None, norm_words(text), hw).ratio()  # Whisper schreibt Zahlen als Ziffern
+            lead = bool(want) and want[0] not in hw[:2]  # erstes Wort nicht genau gehört ("blue" statt "glue"): nächster Versuch mit Vorlauf
+            if any(x["end"] - x["start"] > 0.45 + 0.1 * len("".join(norm_words(x["word"]))) for x in ws[:-1]):
+                match = min(match, MIN_MATCH - 0.01)  # Wort mitten im Satz viel zu lang: darin steckt eine erfundene Silbe ("Oh first", Grinch 23.12.)
+            if not edges_ok(want, hw):
+                match = min(match, MIN_MATCH - 0.01)  # erstes oder letztes Wort fehlt: neu sprechen, auch wenn der Rest passt (Grinch 23.12.)
             if best is None or match > best[0]:
                 best = (match, w, ws, heard)
             if match >= MIN_MATCH:
@@ -288,7 +344,7 @@ def render(model, asr, beats: list[dict], ref, lang: str, boost: int, human: boo
             w = whisperize(w, sr)  # erst nach der Whisper-Prüfung, die geflüsterte Fassung versteht ASR schlechter
         w = w * 10 ** (dl[2] / 20)
         who = {"who": b.get("who", "narrator")}  # Schnitt: wer spricht (narrator = Erzähler, sonst tim/bruno/pip mit Dialogzeile)
-        words += [{"word": x["word"].strip(), "start": round(t + x["start"], 3), "end": round(t + x["end"], 3), **who} for x in ws]
+        words += [{**x, "start": round(t + x["start"], 3), "end": round(t + x["end"], 3), **who} for x in script_words(b["text"], ws, lang, len(w) / sr)]
         p = dl[1] if dl[1] is not None and b.get("delivery") != "normal" else b.get("pause", 0.25)
         if b.get("text", "").endswith(("...", "…")) or b.get("hold"):
             p = max(p, 0.8)  # Spannungspause bleibt lang, auch bei leiser Stufe
@@ -354,6 +410,7 @@ def main():
     ap.add_argument("--ref")
     ap.add_argument("--lang", default="en")
     ap.add_argument("--boost", type=int, default=0)
+    ap.add_argument("--asr", default=None, help="Whisper-Modell für die Prüfung (Standard: base für en, small sonst); small erkennt erfundene Silben besser, ist aber ~3x langsamer")
     ap.add_argument("--cfg-x", type=float, default=0.0, help="cfg_weight bei fremdsprachiger Vorlage")
     ap.add_argument("--human", action=argparse.BooleanOptionalAction, default=True, help="menschlicher: Stimmung je Satz, Atem, Nahbesprechung, Betonung (Standard seit 18.12., ofix); --no-human = alte Stimme")
     a = ap.parse_args()
@@ -368,7 +425,7 @@ def main():
     else:
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         model = ChatterboxMultilingualTTS.from_pretrained(device=device)
-    asr = whisper.load_model("base" if a.lang == "en" else "small", device="cpu")  # GPU (4 GB) ist mit Chatterbox voll; "base" versteht Deutsch zu schlecht
+    asr = whisper.load_model(a.asr or ("base" if a.lang == "en" else "small"), device="cpu")  # GPU (4 GB) ist mit Chatterbox voll; "base" versteht Deutsch zu schlecht
 
     src = Path(a.script)
     data = json.loads(src.read_text(encoding="utf-8")) if src.suffix == ".json" and src.exists() else a.script
@@ -404,6 +461,9 @@ if __name__ == "__main__":
     assert spell_numbers("$250,000 and $9 million in 1975, 55 days", "en") == "two hundred and fifty thousand dollars and nine million dollars in nineteen seventy-five, fifty-five days", spell_numbers("$250,000 and $9 million in 1975, 55 days", "en")
     sb = segment_beats({"lines": [{"who": "narrator", "text": "Take one."}, {"who": "bruno", "text": "Hyah! Hyah!"}, {"who": "narrator", "text": "The blade twirls. So does Ford's stomach."}]}, "scene", True, "en")
     assert [b["who"] for b in sb] == ["narrator", "bruno", "narrator", "narrator"] and sb[1].get("ref", "").endswith("bruno-ref.wav"), sb
+    sw = script_words("Your paycheck: twenty million dollars. For one green role!", [{"word": " Your", "start": 0.0, "end": 0.2}, {"word": " paycheck,", "start": 0.2, "end": 0.6}, {"word": " $20", "start": 0.7, "end": 1.0}, {"word": " million.", "start": 1.0, "end": 1.4}, {"word": " for", "start": 1.6, "end": 1.7}, {"word": " one", "start": 1.7, "end": 1.9}, {"word": " green", "start": 1.9, "end": 2.2}, {"word": " roll.", "start": 2.2, "end": 2.6}], "en", 2.8)
+    assert [x["word"] for x in sw] == "Your paycheck: twenty million dollars. For one green role!".split() and sw[-1]["start"] >= 2.2 and sw[2]["start"] == 0.7, sw
+    assert edges_ok(["quit", "on", "monday"], ["quick", "on", "monday"]) and not edges_ok(["quit", "on", "monday"], ["on", "monday"])
     d = auto_direct("Then the film came out. Despite five Oscar nominations, it lost $525,000 for its distributor, RKO!", human=True)
     assert [b["mood"] for b in d] == ["plain", "plain", "down"] and d[2]["text"].startswith("it lost"), d
     main()
