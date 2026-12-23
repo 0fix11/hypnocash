@@ -1,0 +1,774 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Miracle on 34th Street",
+  "year": 1947,
+  "hook": "No retakes. The parade won't wait for you.",
+  "scenes": [
+    {
+      "narration": "New York, Thanksgiving 1946. You are actor Edmund Gwenn.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "NEW YORK · 1946",
+      "extras": [],
+      "key": "New",
+      "shots": [
+        {
+          "cue": "New",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "New York, Thanksgiving 1946."
+        },
+        {
+          "who": "narrator",
+          "text": "You are actor Edmund Gwenn."
+        }
+      ],
+      "caption": "NEW YORK 1946",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your role: Santa Claus. In the real Macy's parade!",
+      "beat": "setup",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "Santa",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "real",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Santa"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your role: Santa Claus."
+        },
+        {
+          "who": "pip",
+          "text": "In the real Macy's parade!"
+        }
+      ],
+      "caption": "REAL PARADE",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Crew Member",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "One problem: Macy's never agreed to this movie.",
+      "beat": "plant",
+      "delivery": "low",
+      "key": "problem",
+      "shots": [
+        {
+          "cue": "One",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "movie",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "One problem: Macy's never agreed to this movie."
+        }
+      ],
+      "caption": "NO AGREEMENT",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "And the parade won't stop for a film crew. Every scene, only once!",
+      "beat": "rule",
+      "delivery": "normal",
+      "key": "stop",
+      "shots": [
+        {
+          "cue": "And",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "once",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "train",
+          "cue": "stop"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "And the parade won't stop for a film crew."
+        },
+        {
+          "who": "bruno",
+          "text": "Every scene, only once!"
+        }
+      ],
+      "caption": "ONLY ONCE",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "It's bitterly cold. You climb onto the Santa float.",
+      "beat": "complication",
+      "delivery": "whisper",
+      "key": "cold",
+      "shots": [
+        {
+          "cue": "It's",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "climb",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "ice",
+          "cue": "cold"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It's bitterly cold. You climb onto the Santa float."
+        }
+      ],
+      "caption": "BITTER COLD",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Nine cameras wait along the route. Miss a shot, and it's gone forever.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "counter": {
+        "value": "9",
+        "label": "CAMERAS",
+        "source": "Wikipedia"
+      },
+      "key": "Nine",
+      "shots": [
+        {
+          "cue": "Nine",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "shot",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Nine cameras wait along the route."
+        },
+        {
+          "who": "narrator",
+          "text": "Miss a shot, and it's gone forever."
+        }
+      ],
+      "caption": "9 CAMERAS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Nine"
+        }
+      ]
+    },
+    {
+      "narration": "The crowd cheers. Nobody knows it's an actor. Merry Christmas!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "cheers",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "angle": "eye"
+        },
+        {
+          "cue": "Merry",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "cheers"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The crowd cheers. Nobody knows it's an actor."
+        },
+        {
+          "who": "tim",
+          "text": "Merry Christmas!"
+        }
+      ],
+      "caption": "MERRY CHRISTMAS",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The parade ends. Every scene is in the can.",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "ends",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "can",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "can"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The parade ends. Every scene is in the can."
+        }
+      ],
+      "caption": "IN THE CAN",
+      "setting": "nyc_street_winter",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Can",
+          "action": "roll",
+          "place": "ground",
+          "cue": "can"
+        }
+      ]
+    },
+    {
+      "narration": "But Macy's still hasn't said yes. Neither has its rival, Gimbels.",
+      "beat": "complication",
+      "delivery": "low",
+      "key": "yes",
+      "shots": [
+        {
+          "cue": "But",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "high"
+        },
+        {
+          "cue": "Gimbels",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But Macy's still hasn't said yes."
+        },
+        {
+          "who": "narrator",
+          "text": "Neither has its rival, Gimbels."
+        }
+      ],
+      "caption": "NO ANSWER YET",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "March 1947. The film is finished. They can still say no!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "counter": {
+        "value": "1947",
+        "label": "MARCH"
+      },
+      "key": "March",
+      "shots": [
+        {
+          "cue": "March",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "no",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "March 1947. The film is finished."
+        },
+        {
+          "who": "pip",
+          "text": "They can still say no!"
+        }
+      ],
+      "caption": "MARCH 1947",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "March"
+        }
+      ]
+    },
+    {
+      "narration": "The bosses of both stores sit down to watch.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "key": "bosses",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "sit",
+          "angle": "low"
+        },
+        {
+          "cue": "watch",
+          "kind": "ots",
+          "on": "pip",
+          "act": "sit",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "watch"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The bosses of both stores sit down to watch."
+        }
+      ],
+      "caption": "BOSSES WATCH",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "sit"
+        },
+        {
+          "who": "pip",
+          "role": "Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The lights come on. Both say yes. With enthusiasm!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "key": "yes",
+      "shots": [
+        {
+          "cue": "lights",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "enthusiasm",
+          "kind": "close",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "yes"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The lights come on. Both say yes."
+        },
+        {
+          "who": "bruno",
+          "text": "With enthusiasm!"
+        }
+      ],
+      "caption": "BOTH SAY YES",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "And you win an Oscar for playing Santa.",
+      "beat": "twist",
+      "delivery": "normal",
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "And",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Oscar",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "celebrate",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Oscar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "And you win an Oscar for playing Santa."
+        }
+      ],
+      "caption": "OSCAR WIN",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "The float starts moving. No retakes.",
+  "sources": [
+    "https://www.tcm.com/articles/372711/behind-the-camera-miracle-on-34th-street",
+    "https://en.wikipedia.org/wiki/Miracle_on_34th_Street",
+    "https://www.mentalfloss.com/entertainment/movies/10-heartwarming-facts-about-miracle-34th-street"
+  ],
+  "youtube": {
+    "title": "Santa in Miracle on 34th Street rode the REAL Macy's parade #shorts",
+    "description": "In 1946 the crew filmed the real Macy's Thanksgiving parade with no retakes. And the stores in the movie had not even agreed to it yet. Characters are cartoon dramatizations.",
+    "tags": [
+      "miracle on 34th street",
+      "edmund gwenn",
+      "macys parade",
+      "christmas movies",
+      "behind the scenes",
+      "movie facts",
+      "classic movies",
+      "santa claus"
+    ]
+  },
+  "short": "MIRACLE ON 34TH",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Snow? A sleigh?"
+      },
+      {
+        "who": "bruno",
+        "text": "Santa on trial?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Miracle! Oh yes."
+    }
+  },
+  "roulette": true
+}
