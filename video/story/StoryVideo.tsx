@@ -22,6 +22,7 @@ import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, 
 import { GEN_SET_NAMES } from "../three/gen/names";
 import { MoodCtx } from "../three/MakeupTrailer3D";
 import { QuakeCtx } from "../three/StopMotion3D";
+import { GEN } from "./gen";
 
 export const HOOK_S = 3.5;
 export const OUTRO_S = 3.5;
@@ -207,6 +208,11 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
       const shiver = Math.sin(f * 2.7) * 2.5;
       return { ...base, expr: "shocked", mouth: "wide", gaze: [0.6, 0], sick: c.sick, rot: { ...r, body: 6 - 5 * pull, head: 12 - 6 * pull + shiver * 0.6, arm_front: 25 + 10 * pull, arm_back: -35 - 25 * pull, ear_l: -18, ear_r: 18 }, shift: { ...base.shift, body: [shiver - 18 * pull, 0] } };
     }
+    case "animate": {
+      // Trickfilmer: vorgebeugt, beide Hände vorsichtig an der kleinen Puppe (Actor zeichnet Puppe + Zungenspitze), Blick nach unten
+      const nudge = Math.max(0, Math.sin(f / 9)) ** 3; // winzige Schubser
+      return { ...base, expr: "smug", mouth: "closed", gaze: [0.2, 0.9], rot: { ...r, body: 9, head: 16 + swing(f, 1.5, 40, s), arm_front: 38 + 6 * nudge, arm_back: -48 - 6 * nudge, ear_l: -6, ear_r: 6 } };
+    }
     case "stand_up": {
       // springt vom Stuhl auf: sitzt, holt Schwung, steht mit Sprung und Überschwingen
       const t = f - (act0 ?? 0);
@@ -248,6 +254,7 @@ const gesturePose = (p: Pose, g: { kind: Gesture; from: number; dir: number }, f
 
 const STATUE = "grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(0.82) contrast(1.25)"; // Bronze
 const POLE_DX = 0.3; // Mast steht so weit rechts der Figur (Anteil der Figurbreite), Zunge reicht bis dorthin
+const ANIM_PUP: [number, number] = [215, 420]; // Puppe bei "animate" in Rig-Einheiten (vor dem Bauch, auf Handhöhe)
 const SIT_DY = 30; // so weit sinkt eine sitzende Figur ein (Rig-Einheiten)
 const SEATED = ["sit", "stand_up"];
 
@@ -275,6 +282,7 @@ const ChairArt: React.FC<{ size: number; front: boolean; away?: number }> = ({ s
 const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span; hit?: Reaction; gest?: { kind: Gesture; from: number } }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn, hit, gest }) => {
   const lip = useLip(clip, speaking, c.who);
   const f = useCurrentFrame();
+  const hop = React.useContext(QuakeCtx).reduce((a, t0) => { const d = f - t0; return d >= 0 && d < 10 ? a - 26 * Math.sin((d / 10) * Math.PI) * Math.exp(-d / 6) : a; }, 0); // hüpft beim Einschlag
   const { fps } = useVideoConfig();
   const { x, size } = stage(n, gap);
   const side = sideOf(x[i]);
@@ -299,8 +307,8 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
       {seated && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front={false} away={chairAway} /></div>}
-      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: c.outfit === "statue" ? STATUE : cold ? `saturate(0.85) hue-rotate(${cold > 1 ? -18 : -8}deg) brightness(1.04)` : sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
-        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose({ ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }, { ...gest, dir: x[i] < 540 ? 1 : -1 }, fp) : { ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
+      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + hop + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: c.outfit === "statue" ? STATUE : cold ? `saturate(0.85) hue-rotate(${cold > 1 ? -18 : -8}deg) brightness(1.04)` : sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
+        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit", "animate"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose({ ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }, { ...gest, dir: x[i] < 540 ? 1 : -1 }, fp) : { ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
       {SEATED.includes(c.action) && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front away={chairAway} /></div>}
       {c.action === "tongue" && (() => { // lange rosa Zunge vom Mund bis zum Mast, dehnt sich beim Ziehen
@@ -314,6 +322,12 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
           </svg>
         );
       })()}
+      {c.action === "animate" && ( // kleine Puppe zwischen den Händen (springt in Stop-Motion-Schritten) und Zungenspitze im Mundwinkel
+        <svg viewBox="-20 -20 440 680" width={size} height={h} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, overflow: "visible" }}>
+          <path d="M250 280 q14 4 12 16 q-10 4 -14 -8 Z" fill="#F07A9A" stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <g transform={`translate(${ANIM_PUP[0] + (Math.floor(f / 12) % 3) * 3} ${ANIM_PUP[1]}) scale(0.45) rotate(${(Math.floor(f / 12) % 3) * 4 - 4})`}>{GEN.stop_motion_puppet.art(0, "idle", 1)}</g>
+        </svg>
+      )}
       {c.action === "punch_leg" && (f - (act0 ?? 0)) % 16 >= 9 && (f - (act0 ?? 0)) % 16 < 13 && ( // Treffer: Aufprall-Stern am Oberschenkel
         <svg viewBox="-20 -20 440 680" width={size} height={h} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, overflow: "visible" }}>
           <path d={`M170 540 ${Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2, rr = k % 2 ? 34 : 78 + 8 * ((f % 16) - 8); return `L${170 + Math.cos(a) * rr} ${540 + Math.sin(a) * rr * 0.8}`; }).join(" ")} Z`} fill="#FFE14D" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
@@ -932,7 +946,10 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
   const three = React.useContext(Use3D);
   const { plan, scripted, hits, beats, speaker } = scenePlan(story, scene, idx, dur, clip, fps, three);
   const cur = current(plan, f, dur);
-  const kick = hits.reduce((k, h) => { const d = f - h.frame; return d >= 0 && d < 12 ? k + 22 * Math.exp(-d / 3.5) : k; }, 0); // Kamerastoß beim Treffer
+  // Beben: jedes Wort, auf dem ein thud liegt (auch mehrfach im Satz), stößt Kamera und Figuren
+  const thuds = [...new Set((scene.sounds ?? []).filter((s) => s.sfx === "thud").flatMap((s) => (clip?.words ?? []).filter((x) => cueWord(x.word) === cueWord(s.cue)).map((x) => LEAD + Math.round(x.start * fps))))].sort((a, b) => a - b);
+  const quake = thuds.reduce((k, t0) => { const d = f - t0; return d >= 0 && d < 10 ? k + 34 * Math.exp(-d / 2.5) : k; }, 0);
+  const kick = quake + hits.reduce((k, h) => { const d = f - h.frame; return d >= 0 && d < 12 ? k + 22 * Math.exp(-d / 3.5) : k; }, 0); // Kamerastoß beim Treffer
   const follow = followAt(scene, cur.shot, f, clip, fps);
   const shot = follow ? { ...cur.shot, at: follow } : cur.shot;
   const next = cur.next;
@@ -947,7 +964,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
       <ExtrasCtx.Provider value={scene.extras}>
       <MoodCtx.Provider value={moodOf(story, idx)}>
-      <QuakeCtx.Provider value={(scene.sounds ?? []).flatMap((s) => { const w = s.sfx === "thud" ? clip?.words.find((x) => cueWord(x.word) === cueWord(s.cue)) : undefined; return w ? [LEAD + Math.round(w.start * fps)] : []; })}>
+      <QuakeCtx.Provider value={thuds}>
       <MirrorCtx.Provider value={three && has3D(scene.setting) && Math.abs(shot.yaw ?? 0) > 90}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>

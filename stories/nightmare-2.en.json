@@ -69,13 +69,13 @@
           "cue": "puppet",
           "kind": "insert",
           "angle": "high",
-          "on": "prop0"
+          "on": "prop1"
         },
         {
           "cue": "head",
           "kind": "insert",
           "angle": "low",
-          "on": "prop1"
+          "on": "prop0"
         },
         {
           "cue": "face",
@@ -115,19 +115,19 @@
       ],
       "props": [
         {
+          "kind": "head_tray",
+          "label": "heads",
+          "action": "pickup",
+          "place": "ground",
+          "cue": "head"
+        },
+        {
           "kind": "stop_motion_puppet",
           "label": "puppet",
           "action": "appear",
           "place": "hand",
           "holder": "tim",
           "cue": "puppet"
-        },
-        {
-          "kind": "head_tray",
-          "label": "heads",
-          "action": "appear",
-          "place": "ground",
-          "cue": "head"
         }
       ]
     },
@@ -192,7 +192,7 @@
       "beat": "plant",
       "shots": [
         {
-          "cue": "bump",
+          "cue": "One",
           "kind": "insert",
           "angle": "low",
           "on": "prop0"
@@ -250,7 +250,7 @@
           "label": "puppet",
           "action": "shake",
           "place": "ground",
-          "cue": "bump"
+          "cue": "One"
         }
       ]
     },
@@ -325,17 +325,10 @@
           "on": "tim"
         },
         {
-          "cue": "shakes",
+          "cue": "puppet",
           "kind": "insert",
           "angle": "low",
           "on": "prop0"
-        },
-        {
-          "cue": "shakes",
-          "kind": "reaction",
-          "angle": "eye",
-          "on": "tim",
-          "act": "shocked"
         }
       ],
       "sounds": [
@@ -367,7 +360,7 @@
           "label": "puppet",
           "action": "shake",
           "place": "ground",
-          "cue": "shakes"
+          "cue": "puppet"
         }
       ],
       "delivery": "low"
@@ -714,8 +707,8 @@
           "on": "tim"
         },
         {
-          "cue": "blur",
-          "kind": "extreme",
+          "cue": "pause",
+          "kind": "insert",
           "angle": "low",
           "on": "prop0"
         }
@@ -751,9 +744,9 @@
         {
           "kind": "stop_motion_puppet",
           "label": "blur",
-          "action": "appear",
+          "action": "blur",
           "place": "ground",
-          "cue": "blur"
+          "cue": "pause"
         }
       ]
     }

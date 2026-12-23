@@ -12,6 +12,8 @@ import pistol from "./pistol";
 import soda_bottle from "./soda_bottle";
 import soda_can from "./soda_can";
 import sword from "./sword";
+import stop_motion_puppet from "./stop_motion_puppet";
+import head_tray from "./head_tray";
 import whip from "./whip";
 
-export const GEN: Record<string, GenProp> = { contact_lens, flagpole, gift_box, glue_brush, lunch_box, memo_pad, microphone, paper_bag, pistol, soda_bottle, soda_can, sword, whip };
+export const GEN: Record<string, GenProp> = { contact_lens, flagpole, gift_box, glue_brush, head_tray, lunch_box, memo_pad, microphone, paper_bag, pistol, soda_bottle, soda_can, stop_motion_puppet, sword, whip };
