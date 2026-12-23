@@ -13,7 +13,7 @@ import { partPoint, type Pose } from "../characters/rig";
 import { OUT, type MouthShape } from "../characters/parts";
 import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
-import { ROULETTE_F, Roulette3D } from "../three/Roulette3D";
+import { P3, ROULETTE_F, Roulette3D } from "../three/Roulette3D";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
 import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, planShots, stage, type Beat, type Shot } from "./Camera";
 import { SoundLayer } from "./SoundLayer";
@@ -60,9 +60,65 @@ const useLip = (clip: VoiceClip | undefined, speaking: boolean, who?: CastInScen
   const mine = clip.words.filter((w) => ((w.who ?? "narrator") === "narrator" ? speaking : w.who === who));
   return mine.length ? mouthAt(mine, (f - LEAD) / fps) ?? null : null;
 };
+/* ---------- Roulette mit Stimmen (story.intro: Skript, story.introVoice: Stimme) ----------
+ * spin läuft ab 0,3 s, während es dreht; reveal startet beim Einrasten (P3), sonst direkt nach spin.
+ * Roulette so lang wie nötig, höchstens 6,5 s. Ohne introVoice wie bisher (ROULETTE_F). */
+type IntroVoice = { spin?: VoiceClip; reveal?: VoiceClip };
+type Intro = { spin?: { who: string; text: string }[]; reveal?: { who: string; text: string } };
+const SPIN0 = 9;
+export const introPlan = (story: Story, fps = 30) => {
+  if (story.roulette === false) return { len: 0 };
+  const iv = (story as { introVoice?: IntroVoice }).introVoice;
+  if (!iv?.spin && !iv?.reveal) return { len: ROULETTE_F };
+  const spinEnd = iv.spin ? SPIN0 + Math.round(iv.spin.duration * fps) : 0;
+  const reveal0 = Math.max(P3, spinEnd + 4);
+  const end = iv.reveal ? reveal0 + Math.round(iv.reveal.duration * fps) + 8 : reveal0 + 12;
+  return { len: Math.min(Math.round(6.5 * fps), Math.max(ROULETTE_F, end)), iv, reveal0 };
+};
+
+/** Ein Satz im Roulette: Ton, wortweise Untertitel, Sprecher groß unten angeschnitten (Mund nach Wortzeiten) */
+const IntroLine: React.FC<{ clip: VoiceClip; text: string; who: CastInScene["who"]; side: "left" | "right"; cast: CastInScene[] }> = ({ clip, text, who, side, cast }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = (f - LEAD) / fps;
+  const cur = clip.words.find((w) => t >= w.start - 0.05 && t <= w.end + 0.25)?.who;
+  const speaker = (cur && cur !== "narrator" ? cur : who) as CastInScene["who"];
+  const C = CHAR[speaker] ?? Tim;
+  const lip = useLip(clip, true, speaker);
+  const c = cast.find((x) => x.who === speaker) ?? ({ who: speaker } as CastInScene); // Kostüm aus der ersten Szene mit dieser Figur
+  const pose = { ...posePlan({ ...c, action: "talk" }, f, fps, lip), prop: "none" as const }; // im Roulette kein Moderatoren-Mikro
+  const enter = interpolate(f, [0, 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  return (
+    <>
+      <VoiceTrack clip={clip} />
+      <div style={{ position: "absolute", bottom: -700, [side]: -150, width: 900, height: 1390, translate: `${(side === "left" ? -1 : 1) * enter * 500}px 0`, rotate: `${side === "left" ? 4 : -4}deg` }}>
+        <C pose={pose} size={900} />
+      </div>
+      <PunchCaptions scene={{ narration: text } as Scene} clip={clip} />
+    </>
+  );
+};
+
+const IntroVoices: React.FC<{ story: Story }> = ({ story }) => {
+  const { iv, reveal0 } = introPlan(story);
+  const intro = (story as { intro?: Intro }).intro;
+  if (!iv) return null;
+  const whoOf = (w?: string) => (w && w in CHAR ? w : "tim") as CastInScene["who"];
+  const spinText = intro?.spin?.map((l) => l.text).join(" ") ?? iv.spin?.words.map((w) => w.word).join(" ") ?? "";
+  const revealText = intro?.reveal?.text ?? iv.reveal?.words.map((w) => w.word).join(" ") ?? "";
+  const spinWho = whoOf(intro?.spin?.[0]?.who), revealWho = whoOf(intro?.reveal?.who);
+  const cast = story.scenes.flatMap((s) => s.cast);
+  return (
+    <>
+      {iv.spin && <Sequence from={SPIN0 - LEAD} durationInFrames={(reveal0 ?? P3) - SPIN0 + LEAD} name="Roulette spin"><IntroLine clip={iv.spin} text={spinText} who={spinWho} side="right" cast={cast} /></Sequence>}
+      {iv.reveal && <Sequence from={(reveal0 ?? P3) - LEAD} name="Roulette reveal"><IntroLine clip={iv.reveal} text={revealText} who={revealWho} side={revealWho === spinWho ? "right" : "left"} cast={cast} /></Sequence>}
+    </>
+  );
+};
+
 export const calculateStoryMetadata: CalculateMetadataFunction<{ story: Story }> = ({ props }) => {
   const f = frames(props.story, 30);
-  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) + (props.story.roulette !== false ? ROULETTE_F : 0) };
+  return { durationInFrames: f.reduce((a, b) => a + b, 0) - FADE * (f.length - 1) + introPlan(props.story).len };
 };
 
 /* ---------- Figuren ---------- */
@@ -531,7 +587,8 @@ const scriptedShots = (scene: Scene, clip: VoiceClip | undefined, fps: number, b
   const out: Shot[] = [];
   const minLen = Math.round(0.8 * fps);
   (scene.shots ?? []).forEach((s, k) => {
-    const from = out.length ? Math.max(0, cueFrame(scene, { cue: s.cue } as PropInScene, clip, fps) - 3) : 0;
+    const tt = (s as { t?: number }).t; // pipeline/cuts.ts: Schnittzeit aus den Wortzeiten (trifft auch doppelte Stichwörter)
+    const from = out.length ? Math.max(0, (tt !== undefined && clip ? LEAD + Math.round(tt * fps) : cueFrame(scene, { cue: s.cue } as PropInScene, clip, fps)) - 3) : 0;
     const prop = s.on === "prop0" ? 0 : s.on === "prop1" ? 1 : undefined;
     const who = prop === undefined ? (s.on as CastInScene["who"] | undefined) : undefined;
     const b = beats.find((x) => x.prop === prop);
@@ -540,7 +597,7 @@ const scriptedShots = (scene: Scene, clip: VoiceClip | undefined, fps: number, b
       ? { kind: "pov", from, at: (() => { const k = (scene.props ?? []).findIndex((p) => placeOf(p) === "hand" && p.holder === who); if (k >= 0) return anchorOf(scene, scene.props[k], k) as [number, number]; const a = actorSpot(scene.cast, who, hasGap(scene)); const sz = (a.chest - a.head) / 0.15 * 440 / 680; const out = scene.cast.find((c) => c.who === who)?.outfit === "explorer"; return (out ? [a.x + 0.43 * sz - 175, a.chest + (a.chest - a.head) * 1.3 + 40] : [a.x, (a.chest + FEET_Y) / 2]) as [number, number]; })() /* explorer: Holster rechte Hüfte (Szenerie) */, show: [who], dutch: -6 }
       : s.kind === "insert" && b
       ? { kind: "insert", from, at: b.at, beat: prop, show: b.show, dutch: k % 2 ? -3 : 3 }
-      : { kind: s.kind === "insert" ? "wide" : s.kind, from, who: who ?? (s.kind === "establish" || s.kind === "wide" ? undefined : scene.cast[0].who), snap: s.kind === "extreme" || s.act === "shocked", dutch: s.kind === "extreme" ? 3 : 0 };
+      : { kind: s.kind === "insert" ? "wide" : s.kind, from, who: who ?? (s.kind === "establish" || s.kind === "wide" ? undefined : scene.cast[0].who), snap: s.kind === "extreme" || s.act === "shocked" || scene.beat === "payoff", dutch: s.kind === "extreme" ? 3 : 0 }; // Höhepunkt: jeder Schnitt mit kurzem Ranfahren
     Object.assign(sh, angleOf(scene, s.angle, k, sh));
     const last = out[out.length - 1];
     if (last && from - last.from < minLen) out[out.length - 1] = { ...sh, from: last.from };
@@ -823,8 +880,8 @@ export const StoryVideo: React.FC<{ story: Story }> = ({ story }) => {
   return (
     <Use3D.Provider value={story.three !== false}>
     <AbsoluteFill style={{ background: "#000" }}>
-      {story.roulette !== false && <Sequence durationInFrames={ROULETTE_F} name="Roulette"><Roulette3D story={story} /></Sequence>}
-      <Sequence from={story.roulette !== false ? ROULETTE_F : 0} name="Story">
+      {story.roulette !== false && <Sequence durationInFrames={introPlan(story, fps).len} name="Roulette"><Roulette3D story={story} /><IntroVoices story={story} /></Sequence>}
+      <Sequence from={introPlan(story, fps).len} name="Story">
       <Series>
         <Series.Sequence durationInFrames={hookF} name="Hook">
           <HookScene story={story} clip={story.voice?.[0]} />

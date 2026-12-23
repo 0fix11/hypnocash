@@ -18,7 +18,7 @@ export type Shot = { yaw?: number; pitch?: number; kind: ShotKind; from: number;
 /** Requisiten-Handlung: Startframe (Stichwort), Dauer, Weltpunkt, Einstellung dafür, beteiligte Figuren */
 export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][]; hero?: boolean };
 
-const SET = { wide: 1.3, establish: 1.4, medium: 1.55, ots: 1.5, close: 2.4, reaction: 2.7, extreme: 4.2, insert: 1.7, pov: 5.4 } as const;
+const SET = { wide: 1.5, establish: 1.5, medium: 2.0, ots: 1.8, close: 2.8, reaction: 3.0, extreme: 4.2, insert: 2.6, pov: 5.4 } as const;
 const IO = Easing.bezier(0.65, 0, 0.35, 1); // Kamera: ease-in-out
 const POP = Easing.bezier(0.175, 0.885, 0.32, 1.275);
 
@@ -57,7 +57,8 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
   const z = z0 * snap * (shot.kind === "establish" ? 1.14 - 0.14 * p : 1 + (shot.kind === "extreme" ? 0.1 : 0.06) * p);
   // Figur links -> auf die linke Drittel-Linie, rechts -> rechte (Blickraum zur Bildmitte)
   const tx = shot.kind === "establish" ? W * 0.62 : shot.kind === "wide" || shot.kind === "extreme" || shot.kind === "pov" ? W / 2 : fx < W / 2 - 40 ? W * 0.4 : fx > W / 2 + 40 ? W * 0.6 : W / 2;
-  const ty = H * (shot.kind === "insert" ? 0.4 : shot.kind === "extreme" ? 0.42 : 0.36);
+  // Figuren tief und groß, Füße angeschnitten: kein leerer Boden in der unteren Bildhälfte (ofix 23.12.); oben bleibt Platz für die HUD
+  const ty = H * (shot.kind === "insert" ? 0.46 : shot.kind === "extreme" ? 0.42 : shot.kind === "medium" ? 0.5 : shot.kind === "ots" ? 0.46 : shot.kind === "close" || shot.kind === "reaction" ? 0.42 : shot.kind === "wide" ? 0.56 : shot.kind === "establish" ? 0.52 : 0.36);
   const m = place(z, fx, fy, tx, ty);
   const zb = 1 + (z - 1) * 0.5; // Hintergrund bewegt sich halb so stark: Tiefe
   const b = place(zb, fx, fy, tx, ty);

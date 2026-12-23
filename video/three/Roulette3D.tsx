@@ -13,7 +13,7 @@ import type { Story } from "../../pipeline/story-schema";
 // kippt dann hinüber, federt kurz zurück, danach schneller Zoom auf den Gewinner.
 const P1 = 112; // Ende Bremsen: steht knapp vor der Kante
 const P2 = 130; // rübergekippt (leicht zu weit)
-const P3 = 150; // zurückgefedert, steht
+export const P3 = 150; // zurückgefedert, steht (StoryVideo: Enthüllungs-Satz startet hier)
 export const ROULETTE_F = 178;
 const SP = 1.9; // Abstand der Kabinen (m)
 const TARGET = 30; // so viele Kabinen laufen am Zeiger vorbei
