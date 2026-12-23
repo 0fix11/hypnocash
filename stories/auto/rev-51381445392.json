@@ -1,0 +1,2425 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "How the Grinch Stole Christmas",
+  "year": 2000,
+  "hook": "Twenty million dollars. Would you give it back?",
+  "scenes": [
+    {
+      "narration": "Universal Studios, 1999. You are Jim Carrey.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "UNIVERSAL STUDIOS · 1999",
+      "extras": [],
+      "key": "Carrey",
+      "shots": [
+        {
+          "cue": "Universal",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Studios",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.44
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "1999",
+          "t": 1.5,
+          "auto": true
+        },
+        {
+          "cue": "Carrey",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 4.348
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Universal"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Universal Studios, 1999."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Jim Carrey."
+        }
+      ],
+      "caption": "DAY ONE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "Carrey"
+        }
+      ]
+    },
+    {
+      "narration": "Your paycheck: twenty million dollars. For one green role!",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "20 MILLION",
+        "label": "PAYCHECK",
+        "source": "Fortune"
+      },
+      "key": "million",
+      "shots": [
+        {
+          "cue": "paycheck",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "million",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.58
+        },
+        {
+          "cue": "role",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 4.516
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "million"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your paycheck: twenty million dollars."
+        },
+        {
+          "who": "pip",
+          "text": "For one green role!"
+        }
+      ],
+      "caption": "$20 MILLION",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "paycheck",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "million"
+        }
+      ]
+    },
+    {
+      "narration": "Day one. You sit in the makeup chair.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "chair",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sit",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "sit",
+          "kind": "medium",
+          "on": "tim",
+          "act": "sit",
+          "angle": "eye",
+          "t": 1.8
+        },
+        {
+          "cue": "chair",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sit",
+          "angle": "eye",
+          "t": 2.62
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "sit"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one. You sit in the makeup chair."
+        }
+      ],
+      "caption": "MAKEUP CHAIR",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "glue_brush",
+          "label": "glue",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "chair"
+        }
+      ]
+    },
+    {
+      "narration": "Glue. Green fur. Painful contact lenses. Don't move your face!",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "face",
+      "shots": [
+        {
+          "cue": "Glue",
+          "kind": "insert",
+          "on": "prop1",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "fur",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 1.688
+        },
+        {
+          "cue": "lenses",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 3.907
+        },
+        {
+          "cue": "Don't",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 5.315
+        },
+        {
+          "cue": "face",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 6.115
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "lenses"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Glue. Green fur. Painful contact lenses."
+        },
+        {
+          "who": "bruno",
+          "text": "Don't move your face!"
+        }
+      ],
+      "caption": "GLUE & FUR",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_half",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contact_lens",
+          "label": "lenses",
+          "action": "pop",
+          "place": "ground",
+          "cue": "lenses"
+        },
+        {
+          "kind": "glue_brush",
+          "label": "glue",
+          "action": "dab",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Glue"
+        }
+      ]
+    },
+    {
+      "narration": "The clock crawls. Hour four.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "HOUR 4",
+        "label": "IN CHAIR",
+        "source": "Variety"
+      },
+      "key": "four",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "clock",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0.08
+        },
+        {
+          "cue": "four",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side",
+          "t": 2.031
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "crawls"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The clock crawls. Hour four."
+        }
+      ],
+      "caption": "HOUR FOUR",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_half",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "HOUR 4",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "clock"
+        }
+      ]
+    },
+    {
+      "narration": "Hour eight. It feels like being buried alive.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "HOUR 8",
+        "label": "IN CHAIR",
+        "source": "Variety"
+      },
+      "key": "eight",
+      "shots": [
+        {
+          "cue": "Hour",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "eight",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side",
+          "t": 0.76
+        },
+        {
+          "cue": "buried",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 2.6
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "buried"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour eight. It feels like being buried alive."
+        }
+      ],
+      "caption": "HOUR EIGHT",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "clock",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ]
+    },
+    {
+      "narration": "Between takes, you lie on the floor. A paper bag. Breathe in. Breathe out.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "breathe",
+      "shots": [
+        {
+          "cue": "Between",
+          "kind": "wide",
+          "on": "tim",
+          "act": "lie",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "takes",
+          "t": 0.66,
+          "auto": true
+        },
+        {
+          "cue": "floor",
+          "kind": "close",
+          "on": "tim",
+          "act": "lie",
+          "angle": "eye",
+          "t": 2.14
+        },
+        {
+          "cue": "bag",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 3.563
+        },
+        {
+          "cue": "Breathe",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "lie",
+          "angle": "eye",
+          "t": 4.678
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "floor"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Between takes, you lie on the floor."
+        },
+        {
+          "who": "narrator",
+          "text": "A paper bag. Breathe in. Breathe out."
+        }
+      ],
+      "caption": "PAPER BAG",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "lie"
+        }
+      ],
+      "props": [
+        {
+          "kind": "paper_bag",
+          "label": "bag",
+          "action": "breathe",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "bag"
+        }
+      ]
+    },
+    {
+      "narration": "That night, in your trailer. I'm out. I'll pay it all back. With interest?!",
+      "beat": "turn",
+      "delivery": "loud",
+      "where": "",
+      "extras": [],
+      "key": "out",
+      "shots": [
+        {
+          "cue": "night",
+          "kind": "establish",
+          "on": "",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "trailer",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.06
+        },
+        {
+          "cue": "out",
+          "kind": "medium",
+          "on": "tim",
+          "act": "stand_up",
+          "angle": "low",
+          "t": 2.363
+        },
+        {
+          "cue": "interest",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 4.708
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "trailer"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "That night, in your trailer."
+        },
+        {
+          "who": "tim",
+          "text": "I'm out. I'll pay it all back."
+        },
+        {
+          "who": "pip",
+          "text": "With interest?!"
+        }
+      ],
+      "caption": "I QUIT",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        },
+        {
+          "who": "pip",
+          "role": "agent",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "contract",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "back"
+        }
+      ]
+    },
+    {
+      "narration": "But without you, there is no movie. Ninety-two shooting days to go.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "92 DAYS",
+        "label": "SHOOT LEFT",
+        "source": "Wikipedia"
+      },
+      "key": "ninety-two",
+      "shots": [
+        {
+          "cue": "without",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "movie",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 2.32
+        },
+        {
+          "cue": "ninety-two",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.413
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But without you, there is no movie."
+        },
+        {
+          "who": "narrator",
+          "text": "Ninety-two shooting days to go."
+        }
+      ],
+      "caption": "92 DAYS",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "schedule",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "ninety-two"
+        }
+      ]
+    },
+    {
+      "narration": "Quit on Monday. First, meet someone. Richard Marcinko. Founder of SEAL Team Six.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Marcinko",
+      "shots": [
+        {
+          "cue": "Monday",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "meet",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 2.266
+        },
+        {
+          "cue": "Marcinko",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 4.283
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "meet"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Quit on Monday. First, meet someone."
+        },
+        {
+          "who": "narrator",
+          "text": "Richard Marcinko. Founder of SEAL Team Six."
+        }
+      ],
+      "caption": "SEAL TEAM SIX",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "trainer",
+          "hat": "none",
+          "outfit": "trainer",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "intro",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "meet"
+        }
+      ]
+    },
+    {
+      "narration": "He teaches soldiers to survive torture. Now he teaches you.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "torture",
+      "shots": [
+        {
+          "cue": "teaches",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "soldiers",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 0.82
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "torture",
+          "t": 1.84,
+          "auto": true
+        },
+        {
+          "cue": "you",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 4.266
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "chains",
+          "cue": "torture"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He teaches soldiers to survive torture."
+        },
+        {
+          "who": "narrator",
+          "text": "Now he teaches you."
+        }
+      ],
+      "caption": "TORTURE TRAINING",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "trainer",
+          "hat": "none",
+          "outfit": "trainer",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "timer",
+          "action": "count",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "teaches"
+        }
+      ]
+    },
+    {
+      "narration": "Punch your own leg. Eat everything. Play the Bee Gees.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "leg",
+      "shots": [
+        {
+          "cue": "Punch",
+          "kind": "medium",
+          "on": "tim",
+          "act": "punch_leg",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "leg",
+          "kind": "close",
+          "on": "tim",
+          "act": "punch_leg",
+          "angle": "eye",
+          "t": 0.684
+        },
+        {
+          "cue": "Eat",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 1.574
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "the",
+          "t": 2.954,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "burp",
+          "cue": "Eat"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Punch your own leg. Eat everything. Play the Bee Gees."
+        }
+      ],
+      "caption": "PUNCH & EAT",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "trainer",
+          "hat": "none",
+          "outfit": "trainer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "music",
+          "label": "BEE GEES",
+          "action": "appear",
+          "place": "air",
+          "cue": "Bee"
+        }
+      ]
+    },
+    {
+      "narration": "Monday comes. You sit back down. You stay. All ninety-two shooting days.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "92 DAYS",
+        "label": "SHOOTING DAYS",
+        "source": "Wikipedia"
+      },
+      "key": "Monday",
+      "shots": [
+        {
+          "cue": "Monday",
+          "kind": "establish",
+          "on": "",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "sit",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sit",
+          "angle": "side",
+          "t": 1.38
+        },
+        {
+          "cue": "down",
+          "kind": "close",
+          "on": "tim",
+          "act": "sit",
+          "angle": "eye",
+          "t": 1.74
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "You",
+          "t": 2.641,
+          "auto": true
+        },
+        {
+          "cue": "ninety-two",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 3.581
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "cue": "days",
+          "t": 4.703499999999999,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "down"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Monday comes. You sit back down."
+        },
+        {
+          "who": "narrator",
+          "text": "You stay. All ninety-two shooting days."
+        }
+      ],
+      "caption": "MONDAY",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "sit"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The makeup wins an Oscar. Nobody sees your face.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "makeup",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Oscar",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.1
+        },
+        {
+          "cue": "Nobody",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 2.077
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Oscar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The makeup wins an Oscar. Nobody sees your face."
+        }
+      ],
+      "caption": "OSCAR WIN",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "grinch_full",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "presenter",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "The glue dries. Eight hours to go.",
+  "sources": [
+    "https://fortune.com/2025/12/16/jim-carrey-quit-how-grinch-stole-christmas-20-million-paycheck-founder-seal-team-six-richard-marcinko",
+    "https://au.variety.com/2025/film/news/jim-carrey-quit-grinch-makeup-torture-expert-31039/",
+    "https://www.joblo.com/jim-carrey-grinch-makeup-torture/",
+    "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)",
+    "https://www.snopes.com/fact-check/jim-carrey-torture-cia-grinch-makeup/"
+  ],
+  "youtube": {
+    "title": "Jim Carrey almost quit The Grinch and gave back $20 million #shorts",
+    "description": "Day one in the makeup chair took eight hours. Jim Carrey wanted out, until the producers brought in a man who trains soldiers to survive torture. Characters are cartoon dramatizations.",
+    "tags": [
+      "the grinch",
+      "jim carrey",
+      "grinch makeup",
+      "movie facts",
+      "behind the scenes",
+      "christmas movies",
+      "ron howard",
+      "true story"
+    ]
+  },
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Green fur? Grumpy?"
+      },
+      {
+        "who": "pip",
+        "text": "Not him again!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "The Grinch? Uh-oh."
+    }
+  },
+  "roulette": true,
+  "short": "The Grinch",
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.186,
+      "words": [
+        {
+          "word": "Twenty",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 0.82,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 1.28,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Would",
+          "start": 2.578,
+          "end": 2.778,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.778,
+          "end": 2.918,
+          "who": "narrator"
+        },
+        {
+          "word": "give",
+          "start": 2.918,
+          "end": 3.098,
+          "who": "narrator"
+        },
+        {
+          "word": "it",
+          "start": 3.098,
+          "end": 3.238,
+          "who": "narrator"
+        },
+        {
+          "word": "back?",
+          "start": 3.238,
+          "end": 3.478,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.383,
+      "words": [
+        {
+          "word": "Universal",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Studios,",
+          "start": 0.44,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "1999.",
+          "start": 1.5,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.308,
+          "end": 3.628,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.628,
+          "end": 3.948,
+          "who": "narrator"
+        },
+        {
+          "word": "Jim",
+          "start": 3.948,
+          "end": 4.348,
+          "who": "narrator"
+        },
+        {
+          "word": "Carrey.",
+          "start": 4.348,
+          "end": 4.928,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.998,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "paycheck:",
+          "start": 0.22,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "twenty",
+          "start": 1.28,
+          "end": 1.43,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 1.58,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 1.9,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "For",
+          "start": 3.076,
+          "end": 3.396,
+          "who": "pip"
+        },
+        {
+          "word": "one",
+          "start": 3.396,
+          "end": 3.936,
+          "who": "pip"
+        },
+        {
+          "word": "green",
+          "start": 3.936,
+          "end": 4.516,
+          "who": "pip"
+        },
+        {
+          "word": "role!",
+          "start": 4.516,
+          "end": 5.156,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.708,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "one.",
+          "start": 0.62,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.32,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "sit",
+          "start": 1.8,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 2.04,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.26,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "makeup",
+          "start": 2.36,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "chair.",
+          "start": 2.62,
+          "end": 2.98,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 7.22,
+      "words": [
+        {
+          "word": "Glue.",
+          "start": 0.488,
+          "end": 0.728,
+          "who": "narrator"
+        },
+        {
+          "word": "Green",
+          "start": 1.168,
+          "end": 1.688,
+          "who": "narrator"
+        },
+        {
+          "word": "fur.",
+          "start": 1.688,
+          "end": 2.068,
+          "who": "narrator"
+        },
+        {
+          "word": "Painful",
+          "start": 2.927,
+          "end": 3.367,
+          "who": "narrator"
+        },
+        {
+          "word": "contact",
+          "start": 3.367,
+          "end": 3.907,
+          "who": "narrator"
+        },
+        {
+          "word": "lenses.",
+          "start": 3.907,
+          "end": 4.387,
+          "who": "narrator"
+        },
+        {
+          "word": "Don't",
+          "start": 5.315,
+          "end": 5.635,
+          "who": "bruno"
+        },
+        {
+          "word": "move",
+          "start": 5.635,
+          "end": 5.855,
+          "who": "bruno"
+        },
+        {
+          "word": "your",
+          "start": 5.855,
+          "end": 6.115,
+          "who": "bruno"
+        },
+        {
+          "word": "face!",
+          "start": 6.115,
+          "end": 6.555,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 2.998,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "clock",
+          "start": 0.08,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "crawls.",
+          "start": 0.34,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Hour",
+          "start": 1.491,
+          "end": 2.031,
+          "who": "narrator"
+        },
+        {
+          "word": "four.",
+          "start": 2.031,
+          "end": 2.411,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.322,
+      "words": [
+        {
+          "word": "Hour",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "eight.",
+          "start": 0.76,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 1.76,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "feels",
+          "start": 1.88,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "like",
+          "start": 2.12,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "being",
+          "start": 2.38,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "buried",
+          "start": 2.6,
+          "end": 2.96,
+          "who": "narrator"
+        },
+        {
+          "word": "alive.",
+          "start": 2.96,
+          "end": 3.42,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 7.475,
+      "words": [
+        {
+          "word": "Between",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "takes,",
+          "start": 0.66,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.62,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "lie",
+          "start": 1.7,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1.88,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.04,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "floor.",
+          "start": 2.14,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 3.223,
+          "end": 3.343,
+          "who": "narrator"
+        },
+        {
+          "word": "paper",
+          "start": 3.343,
+          "end": 3.563,
+          "who": "narrator"
+        },
+        {
+          "word": "bag.",
+          "start": 3.563,
+          "end": 3.923,
+          "who": "narrator"
+        },
+        {
+          "word": "Breathe",
+          "start": 4.678,
+          "end": 4.958,
+          "who": "narrator"
+        },
+        {
+          "word": "in.",
+          "start": 4.958,
+          "end": 5.318,
+          "who": "narrator"
+        },
+        {
+          "word": "Breathe",
+          "start": 5.778,
+          "end": 6.038,
+          "who": "narrator"
+        },
+        {
+          "word": "out.",
+          "start": 6.038,
+          "end": 6.438,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 6.006,
+      "words": [
+        {
+          "word": "That",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "night,",
+          "start": 0.2,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.48,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.92,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "trailer.",
+          "start": 1.06,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "I'm",
+          "start": 2.123,
+          "end": 2.363,
+          "who": "tim"
+        },
+        {
+          "word": "out.",
+          "start": 2.363,
+          "end": 2.563,
+          "who": "tim"
+        },
+        {
+          "word": "I'll",
+          "start": 2.943,
+          "end": 3.203,
+          "who": "tim"
+        },
+        {
+          "word": "pay",
+          "start": 3.203,
+          "end": 3.363,
+          "who": "tim"
+        },
+        {
+          "word": "it",
+          "start": 3.363,
+          "end": 3.483,
+          "who": "tim"
+        },
+        {
+          "word": "all",
+          "start": 3.483,
+          "end": 3.583,
+          "who": "tim"
+        },
+        {
+          "word": "back.",
+          "start": 3.583,
+          "end": 3.823,
+          "who": "tim"
+        },
+        {
+          "word": "With",
+          "start": 4.508,
+          "end": 4.708,
+          "who": "pip"
+        },
+        {
+          "word": "interest?!",
+          "start": 4.708,
+          "end": 5.228,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.729,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "without",
+          "start": 0.58,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "you,",
+          "start": 0.86,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "there",
+          "start": 1.52,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.76,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 2,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 2.32,
+          "end": 2.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Ninety-two",
+          "start": 3.413,
+          "end": 3.893,
+          "who": "narrator"
+        },
+        {
+          "word": "shooting",
+          "start": 3.893,
+          "end": 4.313,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 4.313,
+          "end": 4.613,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 4.613,
+          "end": 4.793,
+          "who": "narrator"
+        },
+        {
+          "word": "go.",
+          "start": 4.793,
+          "end": 4.993,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 7.471,
+      "words": [
+        {
+          "word": "Quit",
+          "start": 0,
+          "end": 0.24,
+          "who": "bruno"
+        },
+        {
+          "word": "on",
+          "start": 0.24,
+          "end": 0.48,
+          "who": "bruno"
+        },
+        {
+          "word": "Monday.",
+          "start": 0.48,
+          "end": 0.92,
+          "who": "bruno"
+        },
+        {
+          "word": "First,",
+          "start": 1.666,
+          "end": 2.266,
+          "who": "bruno"
+        },
+        {
+          "word": "meet",
+          "start": 2.266,
+          "end": 2.746,
+          "who": "bruno"
+        },
+        {
+          "word": "someone.",
+          "start": 2.746,
+          "end": 3.366,
+          "who": "bruno"
+        },
+        {
+          "word": "Richard",
+          "start": 4.023,
+          "end": 4.283,
+          "who": "narrator"
+        },
+        {
+          "word": "Marcinko.",
+          "start": 4.283,
+          "end": 5.323,
+          "who": "narrator"
+        },
+        {
+          "word": "Founder",
+          "start": 5.323,
+          "end": 5.663,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 5.663,
+          "end": 5.923,
+          "who": "narrator"
+        },
+        {
+          "word": "SEAL",
+          "start": 5.923,
+          "end": 6.223,
+          "who": "narrator"
+        },
+        {
+          "word": "Team",
+          "start": 6.223,
+          "end": 6.423,
+          "who": "narrator"
+        },
+        {
+          "word": "Six.",
+          "start": 6.423,
+          "end": 6.883,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 5.316,
+      "words": [
+        {
+          "word": "He",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "teaches",
+          "start": 0.54,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "soldiers",
+          "start": 0.82,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.24,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "survive",
+          "start": 1.5,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "torture.",
+          "start": 1.84,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Now",
+          "start": 3.086,
+          "end": 3.446,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 3.446,
+          "end": 3.906,
+          "who": "narrator"
+        },
+        {
+          "word": "teaches",
+          "start": 3.906,
+          "end": 4.266,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 4.266,
+          "end": 4.586,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 4.438,
+      "words": [
+        {
+          "word": "Punch",
+          "start": 0.044,
+          "end": 0.244,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.244,
+          "end": 0.524,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 0.524,
+          "end": 0.684,
+          "who": "narrator"
+        },
+        {
+          "word": "leg.",
+          "start": 0.684,
+          "end": 0.984,
+          "who": "narrator"
+        },
+        {
+          "word": "Eat",
+          "start": 1.574,
+          "end": 1.734,
+          "who": "narrator"
+        },
+        {
+          "word": "everything.",
+          "start": 1.734,
+          "end": 2.254,
+          "who": "narrator"
+        },
+        {
+          "word": "Play",
+          "start": 2.754,
+          "end": 2.954,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.954,
+          "end": 3.194,
+          "who": "narrator"
+        },
+        {
+          "word": "Bee",
+          "start": 3.194,
+          "end": 3.454,
+          "who": "narrator"
+        },
+        {
+          "word": "Gees.",
+          "start": 3.454,
+          "end": 3.974,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 5.726,
+      "words": [
+        {
+          "word": "Monday",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "comes.",
+          "start": 0.36,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.26,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "sit",
+          "start": 1.38,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 1.52,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "down.",
+          "start": 1.74,
+          "end": 2.1,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.641,
+          "end": 2.761,
+          "who": "narrator"
+        },
+        {
+          "word": "stay.",
+          "start": 2.761,
+          "end": 2.961,
+          "who": "narrator"
+        },
+        {
+          "word": "All",
+          "start": 2.961,
+          "end": 3.581,
+          "who": "narrator"
+        },
+        {
+          "word": "ninety-two",
+          "start": 3.581,
+          "end": 3.901,
+          "who": "narrator"
+        },
+        {
+          "word": "shooting",
+          "start": 3.901,
+          "end": 4.301,
+          "who": "narrator"
+        },
+        {
+          "word": "days.",
+          "start": 4.301,
+          "end": 4.621,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-14.wav",
+      "duration": 3.873,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "makeup",
+          "start": 0.14,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "wins",
+          "start": 0.72,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 0.9,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar.",
+          "start": 1.1,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Nobody",
+          "start": 2.077,
+          "end": 2.377,
+          "who": "narrator"
+        },
+        {
+          "word": "sees",
+          "start": 2.377,
+          "end": 2.637,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.637,
+          "end": 2.797,
+          "who": "narrator"
+        },
+        {
+          "word": "face.",
+          "start": 2.797,
+          "end": 3.037,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-15.wav",
+      "duration": 4.138,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "glue",
+          "start": 1.08,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "dries.",
+          "start": 1.36,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Eight",
+          "start": 2.53,
+          "end": 2.79,
+          "who": "narrator"
+        },
+        {
+          "word": "hours",
+          "start": 2.79,
+          "end": 3.03,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 3.03,
+          "end": 3.25,
+          "who": "narrator"
+        },
+        {
+          "word": "go.",
+          "start": 3.25,
+          "end": 3.41,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.961,
+      "words": [
+        {
+          "word": "Green",
+          "start": 0.048,
+          "end": 0.512,
+          "who": "bruno"
+        },
+        {
+          "word": "fur?",
+          "start": 0.512,
+          "end": 0.88,
+          "who": "bruno"
+        },
+        {
+          "word": "Grumpy?",
+          "start": 0.88,
+          "end": 1.616,
+          "who": "bruno"
+        },
+        {
+          "word": "Not",
+          "start": 1.978,
+          "end": 2.362,
+          "who": "pip"
+        },
+        {
+          "word": "him",
+          "start": 2.362,
+          "end": 2.81,
+          "who": "pip"
+        },
+        {
+          "word": "again!",
+          "start": 2.81,
+          "end": 3.498,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.395,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "tim"
+        },
+        {
+          "word": "Grinch?",
+          "start": 0.1,
+          "end": 0.46,
+          "who": "tim"
+        },
+        {
+          "word": "Uh-oh.",
+          "start": 0.46,
+          "end": 1.06,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
