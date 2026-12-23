@@ -12,18 +12,16 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 22.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 23.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 22.12. | 16:00 | Elf | Weihnachten, Familienklassiker |
-| 22.12. | 21:00 | E.T. | Klassiker, jeder kennt ihn |
 | 23.12. | 16:00 | The Polar Express | Weihnachten, Familienklassiker |
 | 23.12. | 21:00 | A Christmas Story | Weihnachten, US-Kult (24-Stunden-TV-Marathon) |
 | 24.12. | 16:00 | How the Grinch Stole Christmas | Heiligabend |
 | 24.12. | 21:00 | The Nightmare Before Christmas | Heiligabend |
 | 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
-| 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie |
+| 25.12. | 21:00 | Spider-Man | Weihnachten Familien-Highlight |
 | 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino |
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Titanic | Klassiker, Ferienzeit |
@@ -266,6 +264,12 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** Guardians of the Galaxy galt intern als Marvels größtes Flop-Risiko, da die Figuren weitgehend unbekannt waren. Regisseur James Gunn setzte auf 80er-Jahre-Musik und Humor – der Film spielte überraschend 773 Millionen Dollar ein.
 - **Requisite:** Ein Comic-Heft klappt zu und fällt vom Tisch.
 - **Thema:** `Guardians of the Galaxy: Marvel expected their first major financial failure due to obscure characters like Rocket Raccoon`
+
+### 38. Spider-Man (2002): Der berühmte Trailer verschwand
+- **Hook-Idee:** "Sony deleted this famous Spider-Man trailer after 9/11"
+- **Kern:** Nach den Anschlägen vom 11. September 2001 zeigte der erste Teaser-Trailer von Spider-Man einen Hubschrauber, der in einem riesigen Netz zwischen den World Trade Center Twin Towers gefangen war. Sony zog den Trailer sofort weltweit aus den Kinos und von allen Werbetafeln zurück, da das Motiv untragbar geworden war. Der Film selbst musste im Anschluss digital bearbeitet werden, um die Türme aus dem Hintergrund zu entfernen, obwohl der ikonische Moment nie im fertigen Film zu sehen sein sollte.
+- **Requisite:** Ein digitaler Kinofilmstreifen, der aus dem Projektor fällt und im Papierkorb gelöscht wird
+- **Thema:** `Spider-Man: Sony deleted the Twin Towers teaser trailer after 9/11 and had to completely rebuild the marketing campaign`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
