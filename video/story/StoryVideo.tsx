@@ -14,7 +14,7 @@ import { OUT, type MouthShape } from "../characters/parts";
 import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
 import { P3, ROULETTE_F, Roulette3D } from "../three/Roulette3D";
-import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
+import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, MirrorCtx, PropActor, actionFocus, spotAt } from "./Props";
 import { Camera, FEET_Y, GAP, LIE, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Gesture, type Shot } from "./Camera";
 import { has3D } from "../three/Sets3D";
 import { SoundLayer } from "./SoundLayer";
@@ -800,8 +800,9 @@ const current = (shots: Shot[], f: number, dur: number) => {
 const SAFE = { x0: 90, x1: 990, y0: 300, mouth: 1120 };
 const isTotal = (sh: Shot) => sh.kind === "wide" || sh.kind === "establish";
 export const shotOk = (scene: Scene, sh: Shot, three: boolean) => {
-  if (isTotal(sh)) return true;
   const gap = hasGap(scene);
+  if (isTotal(sh)) // Totale: keine Figur halb am Rand
+    return scene.cast.every((c) => { const a = actorSpot(scene.cast, c.who, gap); const [hx] = onScreen(sh, scene.cast, gap, three, [a.x, a.chest]); return hx >= 70 && hx <= 1010; });
   if (sh.kind === "pov" && scene.cast.find((c) => c.who === sh.show?.[0])?.outfit !== "explorer") return false; // eigene Sicht nur mit Holster (Raiders); sonst sieht man Bauch und Schwanz
   if (sh.kind === "insert" || sh.kind === "pov") {
     if (!sh.at) return false;
@@ -818,10 +819,14 @@ export const shotOk = (scene: Scene, sh: Shot, three: boolean) => {
   return hx >= SAFE.x0 && hx <= SAFE.x1 && hy >= SAFE.y0 && my <= SAFE.mouth && big;
 };
 const sameCam = (a: Shot, b: Shot) => a.kind === b.kind && a.who === b.who && Math.abs((a.yaw ?? 0) - (b.yaw ?? 0)) < 12 && Math.abs((a.pitch ?? 0) - (b.pitch ?? 0)) < 8;
+const LIE_ROLL = 70;
 export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?: CastInScene["who"], beats: Beat[] = []): Shot[] => {
   const out: Shot[] = [];
   shots.forEach((sh0) => {
-    const sh = isTotal(sh0) ? sh0 : { ...sh0, pitch: Math.min(18, sh0.pitch ?? 0) }; // keine steile Aufsicht außer in Totalen
+    const hp = sh0.kind === "insert" && sh0.beat !== undefined ? scene.props?.[sh0.beat] : undefined;
+    // Detail auf eine Requisite in der Hand: lieber die ganze haltende Figur halbnah als eine halb angeschnittene
+    const sh1 = hp && placeOf(hp) === "hand" && hp.holder && scene.cast.some((c) => c.who === hp.holder && c.action !== "lie") ? { ...sh0, kind: "medium" as const, who: hp.holder, at: undefined, beat: undefined, yaw: 0, pitch: 0 } : sh0;
+    const sh = isTotal(sh1) ? sh1 : { ...sh1, pitch: Math.min(18, sh1.pitch ?? 0) }; // keine steile Aufsicht außer in Totalen
     // Detail auf eine Requisite erst, wenn sie im Bild ist (sonst kleine Figur von oben ohne Ding)
     const b = sh.kind === "insert" ? beats.find((x) => x.prop === sh.beat) : undefined;
     const early = sh.kind === "insert" && (!b || b.frame > sh.from + 24); // darf im Bild auftauchen (Pop), aber nicht erst später
@@ -837,7 +842,9 @@ export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?
     ];
     if (early) tries.splice(0, 3);
     const pick = tries.find((t) => shotOk(scene, t, three) && !recent.some((r) => sameCam(r, t))) ?? tries.find((t) => shotOk(scene, t, three)) ?? { ...sh, kind: "wide", who: undefined, at: undefined, yaw: (sh.yaw ?? 0) > 0 ? -14 : 14, pitch: -2 };
-    out.push(pick);
+    // liegt: in der Nähe kippt die Kamera mit (Blick wie von oben), das Gesicht steht nur ~20° schräg; die Totale zeigt ihn flach
+    const lying = !isTotal(pick) && scene.cast.some((c) => c.who === (pick.who ?? who) && c.action === "lie");
+    out.push(lying ? { ...pick, dutch: LIE_ROLL } : pick);
   });
   return out;
 };
@@ -914,6 +921,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
       <ExtrasCtx.Provider value={scene.extras}>
       <MoodCtx.Provider value={moodOf(story, idx)}>
+      <MirrorCtx.Provider value={three && has3D(scene.setting) && Math.abs(shot.yaw ?? 0) > 90}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
@@ -926,6 +934,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
       </div>
+      </MirrorCtx.Provider>
       </MoodCtx.Provider>
       </ExtrasCtx.Provider>
       </HeatHaze>

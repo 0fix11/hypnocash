@@ -979,6 +979,9 @@ const Barrels: React.FC<{ t: number; e: number }> = ({ t, e }) => (
  */
 type PropActorProps = { p: PropInScene & { motion?: string }; slot: 0 | 1; setting?: Scene["setting"]; cast?: CastInScene[]; start?: number; anchor?: { x: number; y: number }; to?: { x: number; y: number }; hideAt?: number };
 // hideAt außerhalb der Hooks prüfen (sonst React-Fehler #300 beim Wechsel)
+/** Gegenschuss im 3D-Set spiegelt die ganze Spielebene (Seiten tauschen): Requisiten zeichnen sich dann
+ *  selbst noch einmal gespiegelt, damit Schrift (Skript, Kalender, Schilder) lesbar bleibt (Schnitt) */
+export const MirrorCtx = React.createContext(false);
 export const PropActor: React.FC<PropActorProps> = (props) => {
   const t = useCurrentFrame();
   if (props.hideAt !== undefined && t >= props.hideAt) return null;
@@ -989,6 +992,7 @@ const PropActorInner: React.FC<PropActorProps> = ({
 }) => {
   const t = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const mirror = React.useContext(MirrorCtx);
   const sp = anchor ? spotAt(p, slot, anchor) : propSpot(p, slot, setting, cast);
   const act = PROP_RULES[p.kind]?.actions.includes(p.action) ? p.action : "appear";
   const len = ACTION_LEN[act];
@@ -1317,7 +1321,7 @@ const PropActorInner: React.FC<PropActorProps> = ({
 
   const S = sp.s * pop;
   const body = (
-    <g transform={`translate(0 ${lift}) rotate(${rot}) translate(0 ${bottom}) scale(${flip * sx} ${sy}) translate(0 ${-bottom})`} opacity={alpha}>
+    <g transform={`translate(0 ${lift}) rotate(${rot}) translate(0 ${bottom}) scale(${flip * sx * (mirror ? -1 : 1)} ${sy}) translate(0 ${-bottom})`} opacity={alpha}>
       {art ?? ART[p.kind](tArt)}
       {fx}
     </g>
@@ -1355,6 +1359,7 @@ const PropActorInner: React.FC<PropActorProps> = ({
 /** KI-Requisite: Einsprung beim Stichwort (appear) oder kurz nach Szenenbeginn, Ruhebewegung je Ort, Zeichnung aus gen/<kind>.tsx */
 const GenActor: React.FC<PropActorProps> = ({ p, slot, setting = "studio", cast = [], start = 0, anchor }) => {
   const t = useCurrentFrame();
+  const mirror = React.useContext(MirrorCtx);
   const g = GEN[p.kind];
   const sp = anchor ? spotAt(p, slot, anchor) : propSpot(p, slot, setting, cast);
   const act = g.actions[p.action] ? p.action : "appear";
@@ -1366,7 +1371,7 @@ const GenActor: React.FC<PropActorProps> = ({ p, slot, setting = "studio", cast 
   return (
     <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       {p.place === "ground" && <ellipse cx={sp.x} cy={FLOOR_Y - 6} rx={150 * S} ry={20 * S} fill="#000" opacity={0.22 * pop} />}
-      <g transform={`translate(${sp.x} ${sp.y}) scale(${S}) translate(0 ${y})`}>{g.art(t, act, t < start ? 0 : k, p.place)}</g>
+      <g transform={`translate(${sp.x} ${sp.y}) scale(${S * (mirror ? -1 : 1)} ${S}) translate(0 ${y})`}>{g.art(t, act, t < start ? 0 : k, p.place)}</g>
     </svg>
   );
 };

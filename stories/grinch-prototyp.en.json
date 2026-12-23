@@ -213,7 +213,7 @@
           "kind": "wide",
           "on": "tim",
           "act": "sit",
-          "angle": "reverse"
+          "angle": "eye"
         }
       ],
       "sounds": [
