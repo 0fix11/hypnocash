@@ -26,6 +26,5 @@
 - Clarify whether box office figures refer to initial run or lifetime gross when citing milestones.
 - Verify studio policy claims against multiple sources before stating them as absolute rules.
 - Distinguish between literal funding and metaphorical 'paid for' claims in behind-the-scenes anecdotes.
-- Verify exact box office numbers against official sources like Box Office Mojo to ensure precision.
-- Use the full official name of the award category to avoid ambiguity.
-- Ensure internal consistency between narration and on-screen counters.
+- Verify specific word counts and box office totals against primary sources before including them.
+- Distinguish between 'considered for a role' and 'was the choice' to avoid overstating casting history.

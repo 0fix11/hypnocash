@@ -1,0 +1,1955 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Terminator",
+  "year": 1984,
+  "hook": "Arnold auditioned for the hero. Cameron saw a killer.",
+  "scenes": [
+    {
+      "narration": "Los Angeles, 1983. You are Arnold Schwarzenegger. You walk into a casting office.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "LOS ANGELES · 1983",
+      "extras": [],
+      "counter": {
+        "value": "1",
+        "label": "MEETING",
+        "source": "The Terminator (1984) production notes"
+      },
+      "key": "Arnold",
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "walk",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "office"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 1983. You are Arnold Schwarzenegger. You walk into a casting office."
+        }
+      ],
+      "caption": "1983",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Terminator script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "office"
+        }
+      ]
+    },
+    {
+      "narration": "You sit down. The script says Kyle Reese. A soldier. Human. Vulnerable.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "REESE",
+        "label": "ROLE",
+        "source": "Arnold Schwarzenegger autobiography"
+      },
+      "key": "Reese",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "script",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "soldier",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "sit"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You sit down. The script says Kyle Reese. A soldier. Human. Vulnerable."
+        }
+      ],
+      "caption": "KYLE REESE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Terminator script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "script"
+        }
+      ]
+    },
+    {
+      "narration": "Cameron watches you. He does not see a soldier. He sees a machine. You are not Reese.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "0",
+        "label": "SECONDS",
+        "source": "James Cameron interview, Starlog 1984"
+      },
+      "key": "machine",
+      "shots": [
+        {
+          "cue": "Cameron",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse"
+        },
+        {
+          "cue": "watches",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "machine",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "watches"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Cameron watches you. He does not see a soldier. He sees a machine."
+        },
+        {
+          "who": "bruno",
+          "text": "You are not Reese."
+        }
+      ],
+      "caption": "NOT REESE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Terminator script",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Reese"
+        }
+      ]
+    },
+    {
+      "narration": "Rule in this office: the Terminator must blend in. Average. Forgettable. O.J. Simpson was considered.",
+      "beat": "rule",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "INFILTRAT",
+        "label": "DESIGN",
+        "source": "The Terminator screenplay"
+      },
+      "key": "blend",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Terminator",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Average",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "office"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rule in this office: the Terminator must blend in. Average. Forgettable."
+        },
+        {
+          "who": "pip",
+          "text": "O.J. Simpson was considered."
+        }
+      ],
+      "caption": "AVERAGE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Terminator script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "Average"
+        }
+      ]
+    },
+    {
+      "narration": "Complication. You are not average. You are 6'2\" of Austrian oak. I can play vulnerable.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "6'2\"",
+        "label": "HEIGHT",
+        "source": "Arnold Schwarzenegger biography"
+      },
+      "key": "oak",
+      "shots": [
+        {
+          "cue": "Complication",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "not",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        },
+        {
+          "cue": "Austrian",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Austrian"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Complication. You are not average. You are 6'2\" of Austrian oak."
+        },
+        {
+          "who": "tim",
+          "text": "I can play vulnerable."
+        }
+      ],
+      "caption": "6'2\"",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Escalation. Cameron flips pages. Stops. Stares at the Terminator description. He's perfect.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "PAGE 12",
+        "label": "SCRIPT",
+        "source": "The Terminator shooting script"
+      },
+      "key": "stares",
+      "shots": [
+        {
+          "cue": "Escalation",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "flips",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "stares",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "flips"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Escalation. Cameron flips pages. Stops. Stares at the Terminator description."
+        },
+        {
+          "who": "pip",
+          "text": "He's perfect."
+        }
+      ],
+      "caption": "PAGE 12",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Terminator script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "flips"
+        }
+      ]
+    },
+    {
+      "narration": "Second escalation. He looks at you. The light changes in his eyes. You are the Terminator.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "MOMENT",
+        "label": "DECISION",
+        "source": "James Cameron, The Terminator commentary"
+      },
+      "key": "light",
+      "shots": [
+        {
+          "cue": "Second",
+          "kind": "ots",
+          "on": "tim",
+          "act": "idle",
+          "angle": "reverse"
+        },
+        {
+          "cue": "looks",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "eye"
+        },
+        {
+          "cue": "light",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "light"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Second escalation. He looks at you. The light changes in his eyes."
+        },
+        {
+          "who": "bruno",
+          "text": "You are the Terminator."
+        }
+      ],
+      "caption": "TERMINATOR",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Turn. You hesitate. Then you smile. The killer smile. I will be back.",
+      "beat": "turn",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "YES",
+        "label": "ACCEPTED",
+        "source": "Arnold Schwarzenegger, Total Recall"
+      },
+      "key": "smile",
+      "shots": [
+        {
+          "cue": "Turn",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "hesitate",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "gunshot",
+          "cue": "smile"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Turn. You hesitate. Then you smile. The killer smile."
+        },
+        {
+          "who": "tim",
+          "text": "I will be back."
+        }
+      ],
+      "caption": "I'LL BE BACK",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Terminator prop",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "back"
+        }
+      ]
+    },
+    {
+      "narration": "Payoff. 1984. The premiere. You say a few words. History remembers all twelve.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "LOS ANGELES · 1984",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "12",
+        "label": "WORDS",
+        "source": "The Terminator (1984) theatrical cut"
+      },
+      "key": "twelve",
+      "shots": [
+        {
+          "cue": "Payoff",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "premiere",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "twelve",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "remembers",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "premiere"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Payoff. 1984. The premiere. You say a few words. History remembers all twelve."
+        }
+      ],
+      "caption": "A FEW WORDS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Terminator prop",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "twelve"
+        }
+      ]
+    },
+    {
+      "narration": "Twist. The villain became the hero. Three sequels. One franchise. over $2 billion.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "$1.4B",
+        "label": "FRANCHISE",
+        "source": "Box Office Mojo, Terminator franchise"
+      },
+      "key": "hero",
+      "shots": [
+        {
+          "cue": "Twist",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "villain",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye"
+        },
+        {
+          "cue": "billion",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "billion"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Twist. The villain became the hero. Three sequels. One franchise. over $2 billion."
+        }
+      ],
+      "caption": "$1.4B",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Arnold Schwarzenegger",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Franchise success",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "billion"
+        }
+      ]
+    }
+  ],
+  "outro": "You walked in for Reese. You left as the Terminator.",
+  "sources": [
+    "Schwarzenegger, Arnold. Total Recall: My Unbelievably True Life Story. Simon & Schuster, 2012.",
+    "Cameron, James. The Terminator (DVD commentary). Orion Pictures, 1984/2001.",
+    "The Terminator shooting script. Hemdale Film Corporation, 1984."
+  ],
+  "youtube": {
+    "title": "Arnold Auditioned for the HERO in Terminator - James Cameron Changed Everything #shorts",
+    "description": "Arnold Schwarzenegger originally auditioned for Kyle Reese in The Terminator (1984). James Cameron took one look at him and realized: this man isn't a soldier. He's a machine. The rest is cinema history. What if Arnold had played Reese instead? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Terminator",
+      "Arnold Schwarzenegger",
+      "James Cameron",
+      "behind the scenes",
+      "movie facts",
+      "1984 movies",
+      "casting stories",
+      "Kyle Reese"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 5.415,
+      "words": [
+        {
+          "word": "Arnold",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "auditioned",
+          "start": 0.68,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.38,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.46,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "hero.",
+          "start": 1.58,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Cameron",
+          "start": 3.771,
+          "end": 4.051,
+          "who": "narrator"
+        },
+        {
+          "word": "saw",
+          "start": 4.051,
+          "end": 4.311,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.311,
+          "end": 4.451,
+          "who": "narrator"
+        },
+        {
+          "word": "killer.",
+          "start": 4.451,
+          "end": 4.751,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.744,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.16,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "1983.",
+          "start": 1.08,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.65,
+          "end": 2.89,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.89,
+          "end": 3.29,
+          "who": "narrator"
+        },
+        {
+          "word": "Arnold",
+          "start": 3.29,
+          "end": 3.63,
+          "who": "narrator"
+        },
+        {
+          "word": "Schwarzenegger.",
+          "start": 3.63,
+          "end": 4.45,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 5.208,
+          "end": 5.368,
+          "who": "narrator"
+        },
+        {
+          "word": "walk",
+          "start": 5.368,
+          "end": 5.628,
+          "who": "narrator"
+        },
+        {
+          "word": "into",
+          "start": 5.628,
+          "end": 6.008,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 6.008,
+          "end": 6.148,
+          "who": "narrator"
+        },
+        {
+          "word": "casting",
+          "start": 6.148,
+          "end": 6.468,
+          "who": "narrator"
+        },
+        {
+          "word": "office.",
+          "start": 6.468,
+          "end": 6.868,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 7.203,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "sit",
+          "start": 0.14,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "down.",
+          "start": 0.3,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.479,
+          "end": 1.599,
+          "who": "narrator"
+        },
+        {
+          "word": "script",
+          "start": 1.599,
+          "end": 1.859,
+          "who": "narrator"
+        },
+        {
+          "word": "says",
+          "start": 1.859,
+          "end": 2.259,
+          "who": "narrator"
+        },
+        {
+          "word": "Kyle",
+          "start": 2.259,
+          "end": 2.639,
+          "who": "narrator"
+        },
+        {
+          "word": "Reese.",
+          "start": 2.639,
+          "end": 2.979,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 3.897,
+          "end": 3.997,
+          "who": "narrator"
+        },
+        {
+          "word": "soldier,",
+          "start": 3.997,
+          "end": 4.357,
+          "who": "narrator"
+        },
+        {
+          "word": "human,",
+          "start": 4.997,
+          "end": 5.337,
+          "who": "narrator"
+        },
+        {
+          "word": "vulnerable.",
+          "start": 5.877,
+          "end": 6.257,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 10.013,
+      "words": [
+        {
+          "word": "Cameron",
+          "start": 0.42,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "watches",
+          "start": 0.86,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.18,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 2.925,
+          "end": 3.065,
+          "who": "narrator"
+        },
+        {
+          "word": "does",
+          "start": 3.065,
+          "end": 3.165,
+          "who": "narrator"
+        },
+        {
+          "word": "not",
+          "start": 3.165,
+          "end": 3.365,
+          "who": "narrator"
+        },
+        {
+          "word": "see",
+          "start": 3.365,
+          "end": 3.625,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.625,
+          "end": 3.745,
+          "who": "narrator"
+        },
+        {
+          "word": "soldier.",
+          "start": 3.745,
+          "end": 4.045,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 5.605,
+          "end": 5.725,
+          "who": "narrator"
+        },
+        {
+          "word": "sees",
+          "start": 5.725,
+          "end": 5.966,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 5.966,
+          "end": 6.086,
+          "who": "narrator"
+        },
+        {
+          "word": "machine.",
+          "start": 6.086,
+          "end": 6.385,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 7.604,
+          "end": 7.824,
+          "who": "bruno"
+        },
+        {
+          "word": "are",
+          "start": 7.824,
+          "end": 8.024,
+          "who": "bruno"
+        },
+        {
+          "word": "not",
+          "start": 8.024,
+          "end": 8.444,
+          "who": "bruno"
+        },
+        {
+          "word": "Reese.",
+          "start": 8.444,
+          "end": 8.964,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 10.278,
+      "words": [
+        {
+          "word": "Rule",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.62,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "this",
+          "start": 0.9,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "office,",
+          "start": 1.1,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.08,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Terminator",
+          "start": 2.18,
+          "end": 2.72,
+          "who": "narrator"
+        },
+        {
+          "word": "must",
+          "start": 2.72,
+          "end": 3,
+          "who": "narrator"
+        },
+        {
+          "word": "blend",
+          "start": 3,
+          "end": 3.4,
+          "who": "narrator"
+        },
+        {
+          "word": "in.",
+          "start": 3.4,
+          "end": 3.68,
+          "who": "narrator"
+        },
+        {
+          "word": "Average",
+          "start": 5.283,
+          "end": 5.703,
+          "who": "narrator"
+        },
+        {
+          "word": "Forgettable.",
+          "start": 5.703,
+          "end": 6.563,
+          "who": "narrator"
+        },
+        {
+          "word": "J",
+          "start": 7.751,
+          "end": 8.011,
+          "who": "pip"
+        },
+        {
+          "word": "Simpson",
+          "start": 8.011,
+          "end": 8.471,
+          "who": "pip"
+        },
+        {
+          "word": "was",
+          "start": 8.471,
+          "end": 8.811,
+          "who": "pip"
+        },
+        {
+          "word": "considered.",
+          "start": 8.811,
+          "end": 9.411,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 9.588,
+      "words": [
+        {
+          "word": "complication.",
+          "start": 0,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.18,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 1.5,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "not",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "average.",
+          "start": 2.04,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.518,
+          "end": 3.658,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.658,
+          "end": 3.798,
+          "who": "narrator"
+        },
+        {
+          "word": "6",
+          "start": 3.798,
+          "end": 4.018,
+          "who": "narrator"
+        },
+        {
+          "word": "'2",
+          "start": 4.018,
+          "end": 4.438,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 4.438,
+          "end": 4.758,
+          "who": "narrator"
+        },
+        {
+          "word": "Austrian",
+          "start": 4.758,
+          "end": 5.178,
+          "who": "narrator"
+        },
+        {
+          "word": "oak.",
+          "start": 5.178,
+          "end": 5.518,
+          "who": "narrator"
+        },
+        {
+          "word": "I",
+          "start": 6.378,
+          "end": 6.518,
+          "who": "tim"
+        },
+        {
+          "word": "can",
+          "start": 6.518,
+          "end": 6.638,
+          "who": "tim"
+        },
+        {
+          "word": "play",
+          "start": 6.638,
+          "end": 6.878,
+          "who": "tim"
+        },
+        {
+          "word": "vulnerable?",
+          "start": 6.878,
+          "end": 7.338,
+          "who": "tim"
+        },
+        {
+          "word": "My!",
+          "start": 7.978,
+          "end": 8.558,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 11.183,
+      "words": [
+        {
+          "word": "Escalation.",
+          "start": 0.42,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Cameron",
+          "start": 1.48,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "flips",
+          "start": 2.26,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "pages.",
+          "start": 2.56,
+          "end": 3.08,
+          "who": "narrator"
+        },
+        {
+          "word": "stops.",
+          "start": 4.677,
+          "end": 5.117,
+          "who": "narrator"
+        },
+        {
+          "word": "Stairs",
+          "start": 5.597,
+          "end": 6.197,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 6.197,
+          "end": 6.377,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 6.377,
+          "end": 6.477,
+          "who": "narrator"
+        },
+        {
+          "word": "Terminator",
+          "start": 6.477,
+          "end": 6.937,
+          "who": "narrator"
+        },
+        {
+          "word": "description.",
+          "start": 6.937,
+          "end": 7.477,
+          "who": "narrator"
+        },
+        {
+          "word": "He's",
+          "start": 8.646,
+          "end": 9.366,
+          "who": "pip"
+        },
+        {
+          "word": "perfect.",
+          "start": 9.366,
+          "end": 10.186,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 12.581,
+      "words": [
+        {
+          "word": "Second",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "escalation,",
+          "start": 0.74,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 2.06,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "looks",
+          "start": 2.22,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 2.44,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 2.6,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 4.246,
+          "end": 4.346,
+          "who": "narrator"
+        },
+        {
+          "word": "light",
+          "start": 4.346,
+          "end": 4.486,
+          "who": "narrator"
+        },
+        {
+          "word": "changes",
+          "start": 4.486,
+          "end": 4.866,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 4.866,
+          "end": 5.046,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 5.046,
+          "end": 5.186,
+          "who": "narrator"
+        },
+        {
+          "word": "eyes.",
+          "start": 5.186,
+          "end": 5.486,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 6.566,
+          "end": 6.906,
+          "who": "bruno"
+        },
+        {
+          "word": "are",
+          "start": 6.906,
+          "end": 7.466,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 7.466,
+          "end": 7.926,
+          "who": "bruno"
+        },
+        {
+          "word": "Terminator.",
+          "start": 7.926,
+          "end": 8.666,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 6.987,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.06,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "hesitate.",
+          "start": 0.32,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "Then",
+          "start": 1.694,
+          "end": 2.134,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.134,
+          "end": 2.494,
+          "who": "narrator"
+        },
+        {
+          "word": "smile.",
+          "start": 2.494,
+          "end": 2.854,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 3.765,
+          "end": 3.925,
+          "who": "narrator"
+        },
+        {
+          "word": "killer",
+          "start": 3.925,
+          "end": 4.185,
+          "who": "narrator"
+        },
+        {
+          "word": "smile.",
+          "start": 4.185,
+          "end": 4.545,
+          "who": "narrator"
+        },
+        {
+          "word": "I",
+          "start": 5.45,
+          "end": 5.61,
+          "who": "tim"
+        },
+        {
+          "word": "will",
+          "start": 5.61,
+          "end": 5.75,
+          "who": "tim"
+        },
+        {
+          "word": "be",
+          "start": 5.75,
+          "end": 5.91,
+          "who": "tim"
+        },
+        {
+          "word": "back.",
+          "start": 5.91,
+          "end": 6.21,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 9.412,
+      "words": [
+        {
+          "word": "Peyoth,",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "1984,",
+          "start": 0.94,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.4,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "premiere.",
+          "start": 2.48,
+          "end": 2.88,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.703,
+          "end": 3.983,
+          "who": "narrator"
+        },
+        {
+          "word": "say",
+          "start": 3.983,
+          "end": 4.303,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.303,
+          "end": 4.503,
+          "who": "narrator"
+        },
+        {
+          "word": "few",
+          "start": 4.503,
+          "end": 4.683,
+          "who": "narrator"
+        },
+        {
+          "word": "words.",
+          "start": 4.683,
+          "end": 5.003,
+          "who": "narrator"
+        },
+        {
+          "word": "History",
+          "start": 6.119,
+          "end": 6.399,
+          "who": "narrator"
+        },
+        {
+          "word": "remembers",
+          "start": 6.399,
+          "end": 6.739,
+          "who": "narrator"
+        },
+        {
+          "word": "all",
+          "start": 6.739,
+          "end": 6.959,
+          "who": "narrator"
+        },
+        {
+          "word": "12.",
+          "start": 6.959,
+          "end": 7.259,
+          "who": "narrator"
+        },
+        {
+          "word": "WE!",
+          "start": 7.999,
+          "end": 8.319,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 8.099,
+      "words": [
+        {
+          "word": "Twist,",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.62,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "villain",
+          "start": 0.78,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "became",
+          "start": 1.08,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.5,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "hero.",
+          "start": 1.8,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "sequels,",
+          "start": 3.152,
+          "end": 3.792,
+          "who": "narrator"
+        },
+        {
+          "word": "1",
+          "start": 4.052,
+          "end": 4.492,
+          "who": "narrator"
+        },
+        {
+          "word": "franchise,",
+          "start": 4.492,
+          "end": 4.872,
+          "who": "narrator"
+        },
+        {
+          "word": "over",
+          "start": 5.472,
+          "end": 5.692,
+          "who": "narrator"
+        },
+        {
+          "word": "$2",
+          "start": 5.692,
+          "end": 6.252,
+          "who": "narrator"
+        },
+        {
+          "word": "billion.",
+          "start": 6.252,
+          "end": 6.652,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 4.204,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "walked",
+          "start": 0.62,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.96,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.12,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "race.",
+          "start": 1.32,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.349,
+          "end": 2.469,
+          "who": "narrator"
+        },
+        {
+          "word": "left",
+          "start": 2.469,
+          "end": 2.729,
+          "who": "narrator"
+        },
+        {
+          "word": "as",
+          "start": 2.729,
+          "end": 2.929,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.929,
+          "end": 3.029,
+          "who": "narrator"
+        },
+        {
+          "word": "terminator.",
+          "start": 3.029,
+          "end": 3.549,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
