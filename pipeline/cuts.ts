@@ -11,8 +11,8 @@ const LEAD = 8 / 30, MIN = 0.8; // wie StoryVideo: Stimme setzt nach 8 Frames ei
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
 /** Szenenlänge in s (wie frames() in StoryVideo für mode you/cast; sonst +0,45 s) */
-const sceneLen = (story: Story, words: Word[], duration: number) =>
-  LEAD + (story.mode === "you" || story.mode === "cast" ? Math.min(duration, (words.at(-1)?.end ?? duration) + 0.3) : duration + 0.45);
+const sceneLen = (story: Story, words: Word[], duration: number, pause = false) =>
+  LEAD + (story.mode === "you" || story.mode === "cast" ? (pause ? duration : Math.min(duration, (words.at(-1)?.end ?? duration) + 0.3)) : duration + 0.45);
 
 /** Schnittzeiten der Einstellungen (s ab Szenenanfang): erste bei 0, sonst am Stichwort; doppelte Wörter: nächstes Vorkommen nach dem letzten Schnitt */
 const cutTimes = (shots: Shot[], words: Word[]) => {
@@ -63,7 +63,7 @@ const nextShot = (scene: Scene, prev: Shot, k: number, beat?: string, recent: Sh
 
 /** Eine Szene: lange Einstellungen an der Wortgrenze nahe der Mitte teilen, bis Mittel und Maximum passen */
 const fillScene = (story: Story, scene: Scene, words: Word[], duration: number, nextBeat?: string): Shot[] => {
-  const len = sceneLen(story, words, duration);
+  const len = sceneLen(story, words, duration, nextBeat === "turn" || nextBeat === "twist");
   const base: Shot[] = ((scene.shots ?? []) as Shot[]).filter((s) => !s.auto).map((s) => ({ ...s }));
   if (!base.length) base.push({ cue: words[0]?.word.replace(/[^\w']/g, "") || "x", kind: "establish", angle: "side" });
   // Stichwörter auflösen (t), damit doppelte Wörter stimmen
@@ -118,7 +118,7 @@ export const cutStats = (story: Story) => {
   story.scenes.forEach((s, i) => {
     const v = story.voice?.[i + 1];
     if (!v) return;
-    const len = sceneLen(story, v.words as Word[], v.duration);
+    const len = sceneLen(story, v.words as Word[], v.duration, ["turn", "twist"].includes(story.scenes[i + 1]?.beat ?? ""));
     const shots = ((s.shots ?? []) as Shot[]).length ? (s.shots as Shot[]) : [{ cue: "", kind: "wide" } as Shot];
     all.push(...lengths(cutTimes(shots, v.words as Word[]), len));
   });

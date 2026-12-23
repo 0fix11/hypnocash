@@ -36,7 +36,8 @@ export const frames = (story: Story, fps: number) => {
     if (i === silent.length - 1 && !story.outro) return 0; // Prototyp ohne Outro
     const v = story.voice?.[i];
     if (!v) return Math.round(s * fps);
-    const end = tight && v.words.length ? Math.min(v.duration, v.words[v.words.length - 1].end + 0.3) : v.duration + 0.45;
+    const pause = ["turn", "twist"].includes(story.scenes[i]?.beat ?? ""); // vor Wende/Twist: Spannungspause der Stimme (Stimme setzt sie ans Clipende) bleibt stehen
+    const end = tight && v.words.length && !pause ? Math.min(v.duration, v.words[v.words.length - 1].end + 0.3) : tight ? v.duration : v.duration + 0.45;
     const voiced = LEAD + Math.round(end * fps) + FADE;
     return !tight && (i === 0 || i === silent.length - 1) ? Math.max(Math.round(s * fps), voiced) : voiced;
   });
