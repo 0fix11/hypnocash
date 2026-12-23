@@ -17,7 +17,7 @@ const Inner: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const hidden: THREE.Object3D[] = [];
     g.traverse((m) => {
       const mesh = m as THREE.Mesh;
-      if (!mesh.isMesh || (mesh as unknown as THREE.InstancedMesh).isInstancedMesh) return;
+      if (!mesh.isMesh || !mesh.visible || (mesh as unknown as THREE.InstancedMesh).isInstancedMesh) return;
       const mat = mesh.material as THREE.MeshStandardMaterial;
       if (Array.isArray(mat) || mat.type !== "MeshStandardMaterial" || mat.map || mat.transparent) return;
       const key = [mat.emissive.getHexString(), mat.emissiveIntensity, mat.roughness, mat.depthWrite, mesh.castShadow, mesh.renderOrder].join("|");
@@ -27,12 +27,15 @@ const Inner: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         e = { mat: nm, cast: mesh.castShadow, order: mesh.renderOrder, geos: [] };
         groups.set(key, e);
       }
-      let geo = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
-      for (const a of Object.keys(geo.attributes)) if (a !== "position" && a !== "normal") geo.deleteAttribute(a);
+      const geo = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+      const own = mat.vertexColors && geo.attributes.color; // schon verschmolzen (verschachteltes Static): Farben behalten
+      for (const a of Object.keys(geo.attributes)) if (a !== "position" && a !== "normal" && !(own && a === "color")) geo.deleteAttribute(a);
       geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld));
-      const n = geo.attributes.position.count, col = new Float32Array(n * 3), c = mat.color;
-      for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
-      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      if (!own) {
+        const n = geo.attributes.position.count, col = new Float32Array(n * 3), c = mat.color;
+        for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      }
       e.geos.push(geo);
       hidden.push(mesh);
     });
