@@ -9,6 +9,7 @@ import { DesertLocation } from "./DesertLocation3D";
 import { NycStreetWinter } from "./NycStreetWinter3D";
 import { GEN_SETS } from "./gen";
 import { genSetC } from "./GenFrame";
+import { AnimStudio } from "./Rooms3D";
 
 type SetC = React.FC<{ f: number }>;
 
@@ -285,64 +286,6 @@ const SnowField: SetC = ({ f }) => (
     <Snow f={f} n={160} box={[-6, 6, 0, 6, -10, 2]} size={0.02} speed={0.02} />
   </>
 );
-
-/* ---------- Animationsstudio ---------- */
-const AnimStudio: SetC = ({ f }) => {
-  const curve = useMemo(() => tex(256, 160, (g) => {
-    g.fillStyle = "#0E1A2A"; g.fillRect(0, 0, 256, 160);
-    g.strokeStyle = "#2A4060"; g.lineWidth = 1; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, 160); g.stroke(); g.beginPath(); g.moveTo(0, i * 10); g.lineTo(256, i * 10); g.stroke(); }
-    g.lineWidth = 4; [["#FF6A6A", 0], ["#6AFF9A", 1], ["#6AB8FF", 2]].forEach(([c, k]) => { g.strokeStyle = c as string; g.beginPath(); for (let x = 0; x <= 256; x += 4) g.lineTo(x, 80 + Math.sin(x / 30 + (k as number) * 2) * 40 * (1 - x / 400)); g.stroke(); });
-  }), []);
-  return (
-    <>
-      <color attach="background" args={["#2E3850"]} />
-      <fog attach="fog" args={["#2E3850", 9, 24]} />
-      <hemisphereLight args={["#D8E4FF", "#3A4256", 1.3]} />
-      <Key c="#E8F0FF" i={1.8} />
-      <pointLight position={[0, 2.8, 0.5]} intensity={5} distance={7} color="#F0F4FF" />
-      <B p={[0, -0.05, -2]} s={[14, 0.1, 14]} c="#6A7894" floor={0} />
-      <B p={[0, 1.7, -3.4]} s={[12, 3.4, 0.2]} c="#5A6A88" />
-      <B p={[0, 3.4, -1]} s={[12, 0.1, 6]} c="#2A3448" />
-      {[-1.6, 1.6].map((x) => <B key={x} p={[x, 3.34, -1.4]} s={[1.4, 0.04, 0.4]} c="#FFFFFF" e="#E8F0FF" ei={1.4} shadow={false} />)}
-      {/* Storyboard-Wand */}
-      <group position={[-2.2, 1.9, -3.28]}>
-        <B p={[0, 0, 0]} s={[2.4, 1.4, 0.04]} c="#C8A878" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <group key={i} position={[-0.85 + (i % 4) * 0.57, 0.33 - Math.floor(i / 4) * 0.66, 0.03]} rotation={[0, 0, (rnd(i) - 0.5) * 0.12]}>
-            <B p={[0, 0, 0]} s={[0.48, 0.5, 0.01]} c="#FAFAF4" shadow={false} />
-            <B p={[0, 0.23, 0.008]} s={[0.12, 0.05, 0.004]} c="#E8E0A0" shadow={false} />
-            <Cyl p={[(rnd(i + 3) - 0.5) * 0.2, -0.02, 0.008]} r={0.08 + rnd(i) * 0.05} h={0.002} c="#5A6A8A" rx={Math.PI / 2} seg={14} />
-          </group>
-        ))}
-      </group>
-      {/* Fenster mit Nachthimmel */}
-      <group position={[1.6, 2.0, -3.28]}>
-        <B p={[0, 0, 0]} s={[1.5, 1.2, 0.04]} c="#1A2450" e="#2A3A7A" ei={0.5} shadow={false} />
-        {Array.from({ length: 10 }, (_, i) => <B key={i} p={[(rnd(i) - 0.5) * 1.3, (rnd(i + 5) - 0.5) * 1.0, 0.03]} s={[0.02, 0.02, 0.01]} c="#FFFFFF" e="#FFFFFF" ei={2} shadow={false} />)}
-        <B p={[0, 0, 0.04]} s={[0.05, 1.2, 0.04]} c="#C8C8D2" />
-      </group>
-      {/* Schreibtische mit Bildschirmen */}
-      {[-1.3, 1.3].map((x, k) => (
-        <group key={x} position={[x, 0, -2.2]}>
-          <B p={[0, 0.74, 0]} s={[1.6, 0.05, 0.7]} c="#D8D2C8" />
-          {[-0.7, 0.7].map((dx) => <B key={dx} p={[dx, 0.37, 0]} s={[0.05, 0.74, 0.6]} c="#9A9AA6" />)}
-          <B p={[0, 1.15, -0.15]} s={[0.9, 0.55, 0.04]} c="#1A1A22" />
-          <mesh position={[0, 1.15, -0.125]}><planeGeometry args={[0.84, 0.5]} /><meshStandardMaterial map={curve} emissiveMap={curve} emissive="#FFFFFF" emissiveIntensity={0.9} /></mesh>
-          <B p={[0, 0.85, -0.15]} s={[0.06, 0.2, 0.06]} c="#2A2A30" />
-          <B p={[0, 0.78, 0.15]} s={[0.5, 0.02, 0.16]} c="#2A2A30" />
-          <B p={[0.4, 0.78, 0.15]} s={[0.25, 0.01, 0.2]} c="#4A4A55" ry={k * 0.3} />
-        </group>
-      ))}
-      {/* Serverschrank */}
-      <group position={[3.4, 0, -2.8]}>
-        <B p={[0, 1.0, 0]} s={[0.7, 2.0, 0.6]} c="#1E2230" />
-        {Array.from({ length: 12 }, (_, i) => <B key={i} p={[-0.2 + (i % 3) * 0.2, 0.4 + Math.floor(i / 3) * 0.4, 0.31]} s={[0.04, 0.04, 0.01]} c="#5AFF8A" e={i % 4 ? "#2AFF6A" : "#FF6A2A"} ei={(f + i * 7) % 20 < 10 ? 2.5 : 0.3} shadow={false} />)}
-      </group>
-      <Cyl p={[-3.6, 0.25, -2.6]} r={0.22} r2={0.28} h={0.5} c="#C96F3E" seg={10} />
-      {Array.from({ length: 8 }, (_, i) => <Cone key={i} p={[-3.6 + Math.sin(i * 0.8) * 0.12, 0.85, -2.6 + Math.cos(i * 0.8) * 0.12]} r={0.07} h={0.7} c="#3B9447" rx={Math.cos(i * 0.8) * 0.4} rz={-Math.sin(i * 0.8) * 0.4} seg={4} />)}
-    </>
-  );
-};
 
 /* ---------- Arbeitszimmer zu Hause ---------- */
 const HomeOffice: SetC = ({ f }) => (
