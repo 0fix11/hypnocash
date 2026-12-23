@@ -252,11 +252,7 @@
           "place": "ground",
           "cue": "One"
         }
-      ],
-      "counter": {
-        "value": "1 WEEK",
-        "label": "OF WORK AT RISK"
-      }
+      ]
     },
     {
       "narration": "Today: the big snow song. Frame one. Perfect.",
@@ -423,7 +419,7 @@
         {
           "cue": "hammer",
           "kind": "wide",
-          "angle": "eye"
+          "angle": "reverse"
         }
       ],
       "sounds": [
@@ -443,7 +439,7 @@
         }
       ],
       "caption": "GIANT HAMMER",
-      "setting": "construction_site",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -460,8 +456,7 @@
           "look": "crew",
           "n": 2
         }
-      ],
-      "where": "NEXT DOOR"
+      ]
     },
     {
       "narration": "A new building goes up. Every hit shakes your stage.",
@@ -493,7 +488,7 @@
         }
       ],
       "caption": "EVERY HIT",
-      "setting": "construction_site",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -570,8 +565,7 @@
           "action": "point"
         }
       ],
-      "props": [],
-      "where": "BACK ON THE STAGE"
+      "props": []
     },
     {
       "narration": "Hit. Wait. The shaking stops. Click. Hit. Wait. Click.",
