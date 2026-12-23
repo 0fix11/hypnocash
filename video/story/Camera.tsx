@@ -100,8 +100,8 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
     const look: [number, number] = [(W / 2 - m.x) / z, (H / 2 - m.y) / z];
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} yaw={shot.yaw} pitch={shot.pitch} ground={groundOf(setting!)} play={<>{bg}{children}</>} />
-        {fg && <div style={layer(...Object.values(place(zf, fx, fy, tx, ty)) as [number, number], zf)}>{fg}</div>}
+        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} yaw={shot.yaw} pitch={shot.pitch} ground={groundOf(setting!)} play={<>{bg}{children}{fg}</>} />
+        {/* Vordergrund (Schnee) liegt in 3D mit auf der Spielebene: jeder Layer über der WebGL-Leinwand ließ in Chrome unten 46 px schwarz */}
       </div>
     );
   }
