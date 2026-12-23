@@ -1262,7 +1262,7 @@ const PropActorInner: React.FC<PropActorProps> = ({
     case "count": {
       // Zeiger beschleunigt (ease-in), Zähler läuft mit: 100.000 $ pro Minute
       const turns = e < 0 ? 0 : Easing.in(Easing.quad)(k) * 6;
-      art = watchArt(tArt, turns, e < 0 ? 0 : 100000 * Easing.in(Easing.quad)(k));
+      art = watchArt(tArt, turns, e < 0 || !/\$/.test(p.label ?? "") ? 0 : 100000 * Easing.in(Easing.quad)(k)); // Geldschild nur, wenn es um Geld geht
       if (e > len && e < len + 10) x += Math.sin(t * 2.6) * 6; // klingelt
       break;
     }
