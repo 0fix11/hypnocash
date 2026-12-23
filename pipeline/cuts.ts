@@ -46,11 +46,22 @@ const nextShot = (scene: Scene, prev: Shot, k: number, beat?: string, recent: Sh
   const other = (cast.find((w) => w !== lead) ?? lead) as Shot["on"];
     const pool: Omit<Shot, "cue">[] = beat === "payoff"
     ? [{ kind: "extreme", on: lead }, { kind: "reaction", on: other }, { kind: "close", on: other, angle: "low" }, { kind: "medium", on: lead, angle: "low" }]
+    : cast.length === 1
+    ? // allein: Gesicht, Detail, Rücken mit Statisten (Gegenschuss), ganz nah, Detail 2 – nie zweimal dasselbe
+      [
+        { kind: "close", on: lead, angle: "side" },
+        ...(props.length ? [{ kind: "insert" as const, on: "prop0" as const, angle: "high" as const }] : []),
+        { kind: "wide", angle: "reverse" },
+        { kind: "extreme", on: lead, angle: "eye" },
+        ...(props.length > 1 ? [{ kind: "insert" as const, on: "prop1" as const, angle: "eye" as const }] : []),
+        { kind: "medium", on: lead, angle: "low" },
+      ]
     : [
         { kind: "close", on: lead, angle: "side" },
-        ...(cast.length > 1 ? [{ kind: "reaction" as const, on: other }] : []),
+        { kind: "reaction" as const, on: other },
         ...(props.length ? [{ kind: "insert" as const, on: "prop0" as const, angle: "high" as const }] : []),
-        ...(cast.length > 1 ? [{ kind: "ots" as const, on: other }] : []),
+        { kind: "ots" as const, on: other },
+        ...(props.length > 1 ? [{ kind: "insert" as const, on: "prop1" as const, angle: "eye" as const }] : []),
         { kind: "medium", on: lead, angle: "low" },
         { kind: "wide", angle: "side" },
       ];

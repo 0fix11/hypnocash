@@ -10,7 +10,7 @@ const prop: GenProp = {
   desc: "Brown paper bag; breathe action puffs it up and sucks it in twice, like breathing into it to calm down.",
   bottom: 170,
   places: ["ground", "hand"],
-  actions: { appear: 12, breathe: 60 },
+  actions: { appear: 12, breathe: 90 },
   art: (t, act, k) => {
     const b = act === "breathe" ? Math.sin(k * Math.PI * 4) : Math.sin(t / 14) * 0.15; // + aufgebläht, − eingesogen
     const w = 150 * (1 + 0.16 * b), top = -170 - 10 * b, mid = 40 * b;

@@ -24,6 +24,9 @@ const SET = { wide: 1.6, establish: 1.6, medium: 2.0, ots: 1.8, close: 2.8, reac
 const IO = Easing.bezier(0.65, 0, 0.35, 1); // Kamera: ease-in-out
 const POP = Easing.bezier(0.175, 0.885, 0.32, 1.275);
 
+/** Liegen: Versatz der gedrehten Figur (dx in Figurhöhen nach rechts, dy in Breiten nach oben); Sitzen: Einsinken (Anteil der Höhe) */
+export const LIE = { dx: 0.45, dy: 0.2 };
+const SIT = 30 / 680;
 /** Bildposition einer Figur in der Totale: Kopf- und Oberkörper-Mitte */
 export const actorSpot = (cast: CastInScene[], who: CastInScene["who"], gap = false) => {
   const n = cast.length, i = Math.max(0, cast.findIndex((c) => c.who === who));
@@ -31,6 +34,9 @@ export const actorSpot = (cast: CastInScene[], who: CastInScene["who"], gap = fa
   const h = (size * 680) / 440, top = FEET_Y - h * 0.92;
   // Pip (Fennek): Kopf sitzt tiefer, über ihm die langen Ohren (Rig: Hals bei 400 statt 300 von 680)
   const low = who === "pip" ? h * 0.147 : 0;
+  // liegt: Figur um die Füße um −90° gedreht, Kopf links am Boden (Actor nutzt dieselben Werte)
+  if (cast[i]?.action === "lie") { const y = FEET_Y - LIE.dy * size; return { x: x[i] + (LIE.dx - 0.62) * h + low, head: y, chest: y, lie: true }; }
+  if (cast[i]?.action === "sit") return { x: x[i], head: top + h * 0.3 + low + SIT * h, chest: top + h * 0.45 + low * 0.5 + SIT * h };
   return { x: x[i], head: top + h * 0.3 + low, chest: top + h * 0.45 + low * 0.5 };
 };
 

@@ -52,7 +52,7 @@
         }
       ],
       "caption": "DAY ONE",
-      "setting": "film_set",
+      "setting": "snowy_street",
       "cast": [
         {
           "who": "tim",
@@ -145,7 +145,7 @@
         }
       ],
       "caption": "$20 MILLION",
-      "setting": "film_set",
+      "setting": "snowy_street",
       "cast": [
         {
           "who": "tim",
@@ -159,7 +159,7 @@
         {
           "who": "bruno",
           "role": "studio boss",
-          "hat": "crown",
+          "hat": "none",
           "outfit": "suit",
           "glasses": false,
           "sick": false,
@@ -198,22 +198,22 @@
           "cue": "Day",
           "kind": "wide",
           "on": "tim",
-          "act": "idle",
+          "act": "sit",
           "angle": "side"
         },
         {
           "cue": "sit",
-          "kind": "close",
+          "kind": "medium",
           "on": "tim",
-          "act": "talk",
+          "act": "sit",
           "angle": "eye"
         },
         {
           "cue": "chair",
-          "kind": "insert",
-          "on": "prop0",
-          "act": "idle",
-          "angle": "high"
+          "kind": "wide",
+          "on": "tim",
+          "act": "sit",
+          "angle": "reverse"
         }
       ],
       "sounds": [
@@ -238,7 +238,7 @@
           "outfit": "default",
           "glasses": false,
           "sick": true,
-          "action": "idle"
+          "action": "sit"
         },
         {
           "who": "bruno",
@@ -248,25 +248,16 @@
           "glasses": false,
           "sick": false,
           "action": "idle"
-        },
-        {
-          "who": "pip",
-          "role": "camera operator",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": true,
-          "sick": false,
-          "action": "idle"
         }
       ],
       "props": [
         {
-          "kind": "film_camera",
-          "label": "camera",
-          "action": "roll",
+          "kind": "glue_brush",
+          "label": "glue",
+          "action": "appear",
           "place": "hand",
-          "holder": "pip",
-          "cue": "sit"
+          "holder": "bruno",
+          "cue": "chair"
         }
       ]
     },
@@ -286,24 +277,38 @@
       "shots": [
         {
           "cue": "Glue",
-          "kind": "extreme",
-          "on": "tim",
-          "act": "sick",
-          "angle": "low"
+          "kind": "insert",
+          "on": "prop1",
+          "act": "idle",
+          "angle": "high"
         },
         {
           "cue": "fur",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "lenses",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Don't",
           "kind": "close",
           "on": "bruno",
           "act": "talk",
-          "angle": "eye"
+          "angle": "side"
         },
         {
           "cue": "face",
           "kind": "reaction",
           "on": "tim",
           "act": "sick",
-          "angle": "side"
+          "angle": "eye"
         }
       ],
       "sounds": [
@@ -332,7 +337,7 @@
           "outfit": "grinch_half",
           "glasses": false,
           "sick": true,
-          "action": "sick"
+          "action": "sit"
         },
         {
           "who": "bruno",
@@ -342,23 +347,21 @@
           "glasses": false,
           "sick": false,
           "action": "talk"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
         }
       ],
       "props": [
         {
-          "kind": "paint_can",
+          "kind": "contact_lens",
+          "label": "lenses",
+          "action": "pop",
+          "place": "ground",
+          "cue": "lenses"
+        },
+        {
+          "kind": "glue_brush",
           "label": "glue",
-          "action": "swing",
-          "place": "air",
+          "action": "dab",
+          "place": "hand",
           "holder": "bruno",
           "cue": "Glue"
         }
@@ -384,22 +387,23 @@
       "key": "four",
       "shots": [
         {
+          "cue": "The",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
           "cue": "clock",
           "kind": "insert",
           "on": "prop0",
-          "angle": "high"
-        },
-        {
-          "cue": "crawls",
-          "kind": "close",
-          "on": "tim",
-          "angle": "eye",
-          "act": "sick"
+          "angle": "eye"
         },
         {
           "cue": "four",
-          "kind": "reaction",
-          "on": "bruno",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
           "angle": "side"
         }
       ],
@@ -425,25 +429,7 @@
           "outfit": "grinch_half",
           "glasses": false,
           "sick": true,
-          "action": "sick"
-        },
-        {
-          "who": "bruno",
-          "role": "makeup artist",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
-        },
-        {
-          "who": "pip",
-          "role": "DJ",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
+          "action": "sit"
         }
       ],
       "props": [
@@ -463,7 +449,7 @@
       "where": "",
       "extras": [
         {
-          "kind": "lying",
+          "kind": "sit",
           "look": "crew",
           "n": 2
         }
@@ -477,23 +463,23 @@
       "shots": [
         {
           "cue": "Hour",
-          "kind": "close",
-          "on": "tim",
-          "act": "sick",
+          "kind": "insert",
+          "on": "prop0",
           "angle": "eye"
         },
         {
           "cue": "eight",
-          "kind": "extreme",
+          "kind": "close",
           "on": "tim",
           "act": "sick",
-          "angle": "low"
+          "angle": "side"
         },
         {
           "cue": "buried",
-          "kind": "reaction",
-          "on": "bruno",
-          "angle": "reverse"
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
         }
       ],
       "sounds": [
@@ -518,28 +504,18 @@
           "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
-          "action": "sick"
-        },
-        {
-          "who": "bruno",
-          "role": "makeup artist",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "talk"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
+          "action": "sit"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "clock",
+          "label": "clock",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ]
     },
     {
       "narration": "Between takes, you lie on the floor. A paper bag. Breathe in. Breathe out.",
@@ -548,9 +524,9 @@
       "where": "",
       "extras": [
         {
-          "kind": "lying",
+          "kind": "watch",
           "look": "crew",
-          "n": 1
+          "n": 2
         }
       ],
       "key": "breathe",
@@ -559,22 +535,29 @@
           "cue": "Between",
           "kind": "wide",
           "on": "tim",
-          "act": "sick",
+          "act": "lie",
           "angle": "side"
         },
         {
           "cue": "floor",
           "kind": "close",
           "on": "tim",
-          "act": "sick",
+          "act": "lie",
+          "angle": "eye"
+        },
+        {
+          "cue": "bag",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
           "angle": "eye"
         },
         {
           "cue": "Breathe",
           "kind": "extreme",
           "on": "tim",
-          "act": "sick",
-          "angle": "low"
+          "act": "lie",
+          "angle": "eye"
         }
       ],
       "sounds": [
@@ -594,7 +577,7 @@
         }
       ],
       "caption": "PAPER BAG",
-      "setting": "film_set",
+      "setting": "snowy_street",
       "cast": [
         {
           "who": "tim",
@@ -603,34 +586,17 @@
           "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
-          "action": "sick"
-        },
-        {
-          "who": "bruno",
-          "role": "makeup artist",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
+          "action": "lie"
         }
       ],
       "props": [
         {
           "kind": "paper_bag",
+          "label": "bag",
           "action": "breathe",
           "place": "hand",
           "holder": "tim",
-          "cue": "Breathe"
+          "cue": "bag"
         }
       ]
     },
@@ -646,8 +612,7 @@
           "cue": "night",
           "kind": "establish",
           "on": "",
-          "act": "idle",
-          "angle": "high"
+          "angle": "side"
         },
         {
           "cue": "trailer",
@@ -658,9 +623,9 @@
         },
         {
           "cue": "out",
-          "kind": "close",
+          "kind": "medium",
           "on": "tim",
-          "act": "talk",
+          "act": "stand_up",
           "angle": "low"
         },
         {
@@ -668,7 +633,7 @@
           "kind": "reaction",
           "on": "pip",
           "act": "shocked",
-          "angle": "side"
+          "angle": "reverse"
         }
       ],
       "sounds": [
@@ -701,7 +666,7 @@
           "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
-          "action": "talk"
+          "action": "sit"
         },
         {
           "who": "pip",
@@ -771,7 +736,7 @@
         }
       ],
       "caption": "92 DAYS",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
@@ -785,20 +750,11 @@
         {
           "who": "bruno",
           "role": "producer",
-          "hat": "crown",
+          "hat": "none",
           "outfit": "suit",
           "glasses": false,
           "sick": false,
           "action": "point"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
         }
       ],
       "props": [
@@ -865,7 +821,7 @@
         }
       ],
       "caption": "SEAL TEAM SIX",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
@@ -884,15 +840,6 @@
           "glasses": false,
           "sick": false,
           "action": "point"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
         }
       ],
       "props": [
@@ -953,7 +900,7 @@
         }
       ],
       "caption": "TORTURE TRAINING",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
@@ -1001,16 +948,16 @@
       "shots": [
         {
           "cue": "Punch",
-          "kind": "close",
+          "kind": "medium",
           "on": "tim",
-          "act": "sick",
+          "act": "punch_leg",
           "angle": "low"
         },
         {
           "cue": "leg",
-          "kind": "extreme",
+          "kind": "close",
           "on": "tim",
-          "act": "sick",
+          "act": "punch_leg",
           "angle": "eye"
         },
         {
@@ -1034,7 +981,7 @@
         }
       ],
       "caption": "PUNCH & EAT",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
@@ -1088,21 +1035,20 @@
           "cue": "Monday",
           "kind": "establish",
           "on": "",
-          "act": "idle",
-          "angle": "high"
+          "angle": "side"
         },
         {
           "cue": "sit",
           "kind": "wide",
           "on": "tim",
-          "act": "idle",
+          "act": "sit",
           "angle": "side"
         },
         {
           "cue": "down",
           "kind": "close",
           "on": "tim",
-          "act": "talk",
+          "act": "sit",
           "angle": "eye"
         },
         {
@@ -1110,7 +1056,7 @@
           "kind": "reaction",
           "on": "bruno",
           "act": "celebrate",
-          "angle": "reverse"
+          "angle": "side"
         }
       ],
       "sounds": [
@@ -1139,37 +1085,19 @@
           "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
-          "action": "idle"
+          "action": "sit"
         },
         {
           "who": "bruno",
           "role": "producer",
-          "hat": "crown",
+          "hat": "none",
           "outfit": "suit",
           "glasses": false,
           "sick": false,
           "action": "celebrate"
-        },
-        {
-          "who": "pip",
-          "role": "assistant",
-          "hat": "none",
-          "outfit": "default",
-          "glasses": false,
-          "sick": false,
-          "action": "idle"
         }
       ],
-      "props": [
-        {
-          "kind": "film_camera",
-          "label": "camera",
-          "action": "roll",
-          "place": "hand",
-          "holder": "pip",
-          "cue": "down"
-        }
-      ]
+      "props": []
     },
     {
       "narration": "The makeup wins an Oscar. Nobody sees your face.",
@@ -1220,7 +1148,7 @@
         }
       ],
       "caption": "OSCAR WIN",
-      "setting": "film_set",
+      "setting": "snowy_street",
       "cast": [
         {
           "who": "tim",
@@ -1300,5 +1228,6 @@
       "text": "The Grinch? Uh-oh."
     }
   },
-  "roulette": true
+  "roulette": true,
+  "short": "The Grinch"
 }

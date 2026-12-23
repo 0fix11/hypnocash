@@ -15,7 +15,7 @@ import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
 import { P3, ROULETTE_F, Roulette3D } from "../three/Roulette3D";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
-import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Gesture, type Shot } from "./Camera";
+import { Camera, FEET_Y, GAP, LIE, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Gesture, type Shot } from "./Camera";
 import { has3D } from "../three/Sets3D";
 import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
@@ -190,6 +190,23 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
       const p = inT(t0, 0.5);
       return { ...base, sick: true, expr: "smug", mouth: talk, rot: { ...r, head: (7 + swing(f, 3, 34, s)) * p, ear_l: -12 * p, ear_r: 12 * p }, shift: { ...base.shift, body: [0, 10 * p] } };
     }
+    case "sit": // sitzt im Maskenstuhl (Stuhl zeichnet Actor): leicht eingesunken, Kopf ruhig
+      return { ...base, sick: c.sick || c.outfit === "grinch_full", mouth: talk, rot: { ...r, head: swing(f, 2, 50, s), arm_back: -10, arm_front: 10 }, shift: { ...base.shift, body: [0, SIT_DY] } };
+    case "lie": // liegt am Boden (Actor dreht die Figur), atmet schwer, müde
+      return { ...base, sick: true, mouth: talk, rot: { ...r, head: -6 + swing(f, 3, 40, s) }, shift: { ...base.shift, body: [0, 4 * Math.sin(f / 9)] } };
+    case "punch_leg": {
+      // Faust aufs Bein: holt aus (Vorwegnahme), schlägt zu, zuckt zusammen; alle 16 Frames
+      const t = (f - (act0 ?? 0)) % 16, up = t < 6 ? interpolate(t, [0, 6], [0, 1], { easing: Easing.out(Easing.cubic) }) : t < 9 ? interpolate(t, [6, 9], [1, -0.25], { easing: Easing.in(Easing.cubic) }) : interpolate(t, [9, 16], [-0.25, 0]);
+      const hit = t >= 9 && t < 13;
+      return { ...base, expr: hit ? "shocked" : "smug", sick: c.sick, mouth: hit ? "wide" : talk, rot: { ...r, arm_front: up > 0 ? 65 * up : 150 * up /* holt seitlich aus, schlägt quer aufs Bein */, arm_back: -20 * Math.max(0, up), head: hit ? 8 : -4 * Math.max(0, up), ear_l: hit ? -18 : 0, ear_r: hit ? 18 : 0 }, shift: { ...base.shift, body: [0, hit ? 14 : 0] } };
+    }
+    case "stand_up": {
+      // springt vom Stuhl auf: sitzt, holt Schwung, steht mit Sprung und Überschwingen
+      const t = f - (act0 ?? 0);
+      const dy = t < 3 ? SIT_DY + 8 * (t / 3) : t < 14 ? interpolate(t, [3, 9, 14], [SIT_DY + 8, -60, 0], { easing: Easing.out(Easing.quad) }) : 0;
+      const p = interpolate(t, [3, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return { ...base, expr: t > 3 && t < 20 ? "shocked" : base.expr, mouth: talk, rot: { ...r, arm_back: -130 * p, arm_front: 50 * p, arm_l: 120 * p, arm_r: -120 * p }, shift: { ...base.shift, body: [0, dy] } };
+    }
     case "celebrate": {
       const p = inT(0.3);
       return { ...base, expr: "happy", mouth: lip ?? "wide", prop: "none", rot: { ...r, arm_back: -150 * p, arm_front: 40 * p, arm_l: 150 * p, forearm_l: 30 * p, arm_r: -150 * p, forearm_r: -30 * p }, shift: { ...base.shift, body: [0, -Math.abs(Math.sin(f / 9)) * 24 * p] } };
@@ -222,6 +239,30 @@ const gesturePose = (p: Pose, g: { kind: Gesture; from: number; dir: number }, f
   }
 };
 
+const SIT_DY = 30; // so weit sinkt eine sitzende Figur ein (Rig-Einheiten)
+const SEATED = ["sit", "stand_up"];
+
+/** Maskenstuhl hinter (back) bzw. vor (front) der Figur, gleiche Koordinaten wie das Rig */
+const ChairArt: React.FC<{ size: number; front: boolean; away?: number }> = ({ size, front, away = 0 }) => (
+  <svg viewBox="-20 -20 440 680" width={size} height={(size * 680) / 440} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", translate: `${away * size * 0.9}px 0` }}>
+    {front ? (
+      <g stroke={OUT} strokeWidth={6} strokeLinejoin="round">
+        <rect x={108} y={500} width={184} height={92} rx={18} fill="#7A1E2A" />
+        <path d="M118 512 H282" stroke="#9A2E3A" strokeWidth={8} />
+        {[86, 288].map((x) => <rect key={x} x={x} y={470} width={26} height={74} rx={10} fill="#C8C8D0" />)}
+        <rect x={188} y={588} width={24} height={14} fill="#B8B8C0" />
+        <ellipse cx={200} cy={604} rx={88} ry={12} fill="#B8B8C0" />
+      </g>
+    ) : (
+      <g stroke={OUT} strokeWidth={6} strokeLinejoin="round">
+        <rect x={124} y={300} width={152} height={220} rx={22} fill="#7A1E2A" />
+        <rect x={150} y={232} width={100} height={64} rx={20} fill="#7A1E2A" />
+        <rect x={192} y={292} width={16} height={12} fill="#C8C8D0" />
+      </g>
+    )}
+  </svg>
+);
+
 const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span; hit?: Reaction; gest?: { kind: Gesture; from: number } }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn, hit, gest }) => {
   const lip = useLip(clip, speaking, c.who);
   const f = useCurrentFrame();
@@ -238,12 +279,23 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
   const C = CHAR[c.who];
   const react = reactPose(hit, f, fps);
   const sick = c.action === "sick" ? interpolate(f, [act0 ?? 0, (act0 ?? 0) + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0; // wird grün
+  const seated = SEATED.includes(c.action), lying = c.action === "lie";
+  // aufgesprungen: Stuhl bleibt stehen, rutscht ein Stück zur Seite, damit man ihn hinter der Figur sieht
+  const chairAway = c.action === "stand_up" ? interpolate(f - (act0 ?? 0), [6, 14], [0, x[i] < 540 ? -0.55 : 0.55], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   return (
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
-      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx}px ${(1 - enter) * 700 + react.dy}px`, rotate: `${react.rot}deg`, transformOrigin: "50% 92%", filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
-        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose(posePlan(c, f, fps, lip, look, act0), { ...gest, dir: x[i] < 540 ? 1 : -1 }, f) : posePlan(c, f, fps, lip, look, act0)), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
+      {seated && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front={false} away={chairAway} /></div>}
+      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
+        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose(posePlan(c, f, fps, lip, look, act0), { ...gest, dir: x[i] < 540 ? 1 : -1 }, f) : posePlan(c, f, fps, lip, look, act0)), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
+      {SEATED.includes(c.action) && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front away={chairAway} /></div>}
+      {c.action === "punch_leg" && (f - (act0 ?? 0)) % 16 >= 9 && (f - (act0 ?? 0)) % 16 < 13 && ( // Treffer: Aufprall-Stern am Oberschenkel
+        <svg viewBox="-20 -20 440 680" width={size} height={h} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, overflow: "visible" }}>
+          <path d={`M170 540 ${Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2, rr = k % 2 ? 34 : 78 + 8 * ((f % 16) - 8); return `L${170 + Math.cos(a) * rr} ${540 + Math.sin(a) * rr * 0.8}`; }).join(" ")} Z`} fill="#FFE14D" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M150 520 l40 40 M190 520 l-40 40" stroke="#E8322B" strokeWidth={10} strokeLinecap="round" />
+        </svg>
+      )}
     </>
   );
 };
@@ -338,15 +390,25 @@ const lastHud = (story: Story, idx: number, key: "place" | "counter") => {
   return undefined;
 };
 const RED = "#E8322B";
-const StoryHud: React.FC<{ story: Story; idx: number }> = ({ story, idx }) => {
+/** Kurzname für die Leiste: story.short, sonst erstes Wort ohne Füllwörter ("How the Grinch…" -> THE GRINCH, "Finding Nemo" -> NEMO) */
+const FILLER = new Set(["how", "the", "a", "an", "finding", "of", "in", "on", "to", "my", "when", "who", "what", "and"]);
+export const shortTitle = (story: Story) => {
+  if (story.short) return story.short.toUpperCase();
+  const w = story.movie.replace(/[^\w\s'-]/g, "").split(/\s+/).filter(Boolean);
+  const i = w.findIndex((x) => !FILLER.has(x.toLowerCase()));
+  if (i < 0) return story.movie.toUpperCase();
+  return (i > 0 && w[i - 1].toLowerCase() === "the" ? `THE ${w[i]}` : w[i]).toUpperCase();
+};
+const StoryHud: React.FC<{ story: Story; idx: number; tight?: boolean }> = ({ story, idx, tight = false }) => {
   const f = useCurrentFrame();
   const pop = (fresh: boolean) => (fresh ? interpolate(f, [2, 12], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP }) : 1);
   const place = lastHud(story, idx, "place"), counter = lastHud(story, idx, "counter");
   const m = counter?.v.match(/^(.*?):\s*(.+)$/); // "CREW SICK: 150+" -> Zahl groß, Text klein
   const pill: React.CSSProperties = { fontFamily: FONT, color: "#fff", background: "rgba(20,14,10,0.86)", border: "4px solid #FFD23F", borderRadius: 999, textAlign: "center" };
   return (
-    <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-      <div style={{ ...pill, fontSize: 30, padding: "8px 26px", letterSpacing: 1 }}>MOVIE ROULETTE · {story.movie.split(/\s+/)[0].toUpperCase()}</div>
+    // tight (Nah, Groß, Reaktion): Kasten kleiner und höher, damit er nicht in Haare, Hut oder Ohren ragt
+    <div style={{ position: "absolute", top: tight ? 96 : 120, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, scale: tight ? "0.72" : undefined, transformOrigin: "50% 0" }}>
+      <div style={{ ...pill, fontSize: 30, padding: "8px 26px", letterSpacing: 1 }}>MOVIE ROULETTE · {shortTitle(story)}</div>
       {place && <div style={{ ...pill, fontSize: 34, padding: "8px 24px", border: "none", background: "#FFD23F", color: OUT, scale: String(pop(place.fresh)) }}>{place.v}</div>}
       {counter && (
         <div style={{ marginTop: 10, background: "rgba(20,14,10,0.9)", border: `5px solid ${RED}`, borderRadius: 18, padding: "10px 28px", textAlign: "center", fontFamily: FONT, color: "#fff", scale: String(pop(counter.fresh)) }}>
@@ -482,7 +544,9 @@ const handPoint = (scene: Scene, who: CastInScene["who"]): [number, number] => {
   const n = scene.cast.length, i = Math.max(0, scene.cast.findIndex((c) => c.who === who));
   const { x, size } = stage(n, hasGap(scene));
   const side = sideOf(x[i]);
-  const [rx, ry] = partPoint(RIG[who], PAW[who][side][0], { rot: PRESENT[who][side] }, PAW[who][side][1]);
+  const me = scene.cast[i];
+  if (me?.action === "lie") { const a = actorSpot(scene.cast, who, hasGap(scene)); return [a.x + size * 0.18, a.head + 55 - size * 0.02]; } // liegt: Requisite vor dem Mund
+    const [rx, ry] = partPoint(RIG[who], PAW[who][side][0], { rot: PRESENT[who][side] }, PAW[who][side][1]);
   const k = size / 440, top = FEET_Y - ((size * 680) / 440) * 0.92;
   return [x[i] - size / 2 + (rx + 20) * k, top + (ry + 20) * k];
 };
@@ -760,7 +824,7 @@ export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?
     const sh = isTotal(sh0) ? sh0 : { ...sh0, pitch: Math.min(18, sh0.pitch ?? 0) }; // keine steile Aufsicht außer in Totalen
     // Detail auf eine Requisite erst, wenn sie im Bild ist (sonst kleine Figur von oben ohne Ding)
     const b = sh.kind === "insert" ? beats.find((x) => x.prop === sh.beat) : undefined;
-    const early = sh.kind === "insert" && (!b || sh.from < b.frame - 6);
+    const early = sh.kind === "insert" && (!b || b.frame > sh.from + 24); // darf im Bild auftauchen (Pop), aber nicht erst später
     const who = sh.who ?? speaker ?? scene.cast[0]?.who;
     const recent = out.slice(-4);
     const tries: Shot[] = [
@@ -856,7 +920,8 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
         {scene.cast.map((c, i) => {
           if (!inShot(shot, c.who)) return null;
           const act = actOf(scene, c.who, scripted, f);
-          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} hit={reactionOf(hits, c.who, scene.cast, gap)} gest={cur.shot.gest && (cur.shot.who ?? speaker) === c.who ? { kind: cur.shot.gest, from: cur.shot.from + 2 } : undefined} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
+          const keep = (c.action === "sit" || c.action === "lie") && act && act.action !== "stand_up" && act.action !== c.action; // Haltung bleibt, auch wenn die Einstellung nur Gefühl setzt
+          return <Actor key={c.who} c={act && !keep ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} hit={reactionOf(hits, c.who, scene.cast, gap)} gest={cur.shot.gest && (cur.shot.who ?? speaker) === c.who ? { kind: cur.shot.gest, from: cur.shot.from + 2 } : undefined} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
         })}
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
@@ -871,7 +936,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       )}
       {story.mode === "you" ? (
         <>
-          <StoryHud story={story} idx={idx} />
+          <StoryHud story={story} idx={idx} tight={["close", "reaction", "extreme"].includes(shot.kind)} />
           <PunchCaptions scene={scene} clip={clip} />
         </>
       ) : (

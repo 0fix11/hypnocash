@@ -6,7 +6,7 @@ export const WHO = ["tim", "bruno", "pip"] as const;
 export const HATS = ["none", "beret", "cowboy", "crown", "tophat", "police", "beanie", "santa", "fedora", "bush_hat", "head_wrap", "elf_hat"] as const;
 /** Kostüm pro Figur und Szene (video/characters/Cast.tsx): winter = Mütze + Schal, suit = Anzug + Krawatte, santa = Weihnachtsmann */
 export const OUTFITS = ["default", "winter", "suit", "santa", "cardigan", "artist", "explorer", "swordsman", "elf", "trainer", "grinch_half", "grinch_full"] as const; // grinch_*: Tims Maske in Stufen (Schnitt, Maskenwagen)
-export const ACTIONS = ["talk", "point", "shocked", "celebrate", "idle", "sick"] as const; // sick = grünlich-blass mit Schweiß (Schnitt)
+export const ACTIONS = ["talk", "point", "shocked", "celebrate", "idle", "sick", "sit", "lie", "punch_leg", "stand_up"] as const; // sick = grünlich-blass mit Schweiß; sit = sitzt im Stuhl; lie = liegt am Boden; punch_leg = schlägt sich aufs Bein; stand_up = springt vom Stuhl auf (Schnitt)
 export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "clock", "calendar", "trophy", "robot", "popcorn", "explosion", "script", "question", "music", "stamp", "paint_can", "bill", "computer", "car", "toy", "air_cushion", "tv", "storyboard_book", "stopwatch", "armor", "cereal_box", "snow_machine"] as const;
 /** Was die Requisite tut: startet, wenn Tim das Stichwort (cue) sagt. Zeichnung in video/story/Props.tsx (Szenerie). */
 export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup", "drop", "switch_on", "slam", "count", "deny", "assemble", "spray"] as const;
@@ -67,6 +67,7 @@ export type Story = {
   three?: boolean; // 3D-Sets (video/three/Sets3D.tsx), wo es sie gibt, sonst 2D; Standard an (ofix 18.12.2026), false = aus
   music?: (typeof MUSIC)[number]; // Musikbett (SoundLayer); fehlt = Standard
   movie: string;
+  short?: string; // Kurzname für die Leiste oben (z. B. "THE GRINCH"); fehlt = aus dem Titel ohne Füllwörter (Schnitt)
   year: number;
   hook: string;
   scenes: Scene[];
