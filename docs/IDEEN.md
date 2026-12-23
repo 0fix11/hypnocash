@@ -21,7 +21,7 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 24.12. | 16:00 | How the Grinch Stole Christmas | Heiligabend |
 | 24.12. | 21:00 | The Nightmare Before Christmas | Heiligabend |
 | 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
-| 25.12. | 21:00 | Spider-Man | Weihnachten Familien-Highlight |
+| 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie (Story von Hand fertig) |
 | 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino |
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Titanic | Klassiker, Ferienzeit |
