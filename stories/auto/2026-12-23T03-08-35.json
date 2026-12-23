@@ -1,0 +1,1998 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Lion King",
+  "year": 1994,
+  "hook": "Disney called it a B-movie. It made a billion.",
+  "scenes": [
+    {
+      "narration": "Burbank 1991. You are Don Hahn. Two films. One shot.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "BURBANK · 1991",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "2",
+        "label": "FILMS IN PRODUCTION",
+        "source": "The Lion King: Pride Rock on Broadway (Disney Editions, 1997)"
+      },
+      "key": "Two",
+      "shots": [
+        {
+          "cue": "Burbank",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Two",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "shot",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "shot"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Burbank 1991. You are Don Hahn. Two films. One shot."
+        }
+      ],
+      "caption": "2 FILMS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Pocahontas is the A-picture. We get the B-team. Pocahontas gets stars. Lion King gets leftovers. B-team only.",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "ANIMATION BUILDING",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "30+",
+        "label": "TOP ANIMATORS",
+        "source": "Waking Sleeping Beauty (Documentary, 2009)"
+      },
+      "key": "stars",
+      "shots": [
+        {
+          "cue": "Pocahontas",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "gets",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "side"
+        },
+        {
+          "cue": "Lion",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        },
+        {
+          "cue": "leftovers",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "gets"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Pocahontas is the A-picture."
+        },
+        {
+          "who": "pip",
+          "text": "We get the B-team."
+        },
+        {
+          "who": "narrator",
+          "text": "Pocahontas gets stars. Lion King gets leftovers. B-team only."
+        }
+      ],
+      "caption": "B-TEAM",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "A sketch on your wall. A lion cub. Ignored.",
+      "beat": "plant",
+      "delivery": "whisper",
+      "where": "YOUR OFFICE",
+      "extras": [],
+      "counter": {
+        "value": "1",
+        "label": "SKETCH",
+        "source": "The Lion King: Pride Rock on Broadway (Disney Editions, 1997)"
+      },
+      "key": "sketch",
+      "shots": [
+        {
+          "cue": "sketch",
+          "kind": "establish",
+          "angle": "eye"
+        },
+        {
+          "cue": "wall",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "lion",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Ignored",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "wall"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A sketch on your wall. A lion cub. Ignored."
+        }
+      ],
+      "caption": "THE SKETCH",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Lion Sketch",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "sketch"
+        }
+      ]
+    },
+    {
+      "narration": "No notes. No visits. Rule: executives ignore the B-movie. No notes. Freedom.",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": "HALLWAY",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "0",
+        "label": "EXEC VISITS",
+        "source": "Waking Sleeping Beauty (Documentary, 2009)"
+      },
+      "key": "ignore",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "executives",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "ignore",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "eye"
+        },
+        {
+          "cue": "Freedom",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "steps_snow",
+          "cue": "executives"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "No notes. No visits."
+        },
+        {
+          "who": "narrator",
+          "text": "Rule: executives ignore the B-movie. No notes. Freedom."
+        }
+      ],
+      "caption": "NO NOTES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "It's just an experiment. Third director in a year. Script fails. Third director quits. Katzenberg calls it experiment.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "CONFERENCE ROOM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "3",
+        "label": "DIRECTORS",
+        "source": "The Lion King: Pride Rock on Broadway (Disney Editions, 1997)"
+      },
+      "key": "experiment",
+      "shots": [
+        {
+          "cue": "Script",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "fails",
+          "kind": "medium",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "Third",
+          "kind": "close",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side"
+        },
+        {
+          "cue": "experiment",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "fails"
+        },
+        {
+          "sfx": "door",
+          "cue": "quits"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "It's just an experiment."
+        },
+        {
+          "who": "pip",
+          "text": "Third director in a year."
+        },
+        {
+          "who": "narrator",
+          "text": "Script fails. Third director quits. Katzenberg calls it experiment."
+        }
+      ],
+      "caption": "EXPERIMENT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Failed Draft",
+          "action": "fall",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "fails"
+        }
+      ]
+    },
+    {
+      "narration": "Day one. New directors. Hamlet with lions. No songs.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "STORY ROOM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "DAY 1",
+        "label": "ALLERS & MINKOFF",
+        "source": "The Lion King: Pride Rock on Broadway (Disney Editions, 1997)"
+      },
+      "key": "Hamlet",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "establish",
+          "angle": "eye"
+        },
+        {
+          "cue": "one",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "Hamlet",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "lions",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "one"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one. New directors. Hamlet with lions. No songs."
+        }
+      ],
+      "caption": "HAMLET",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Hamlet Pitch",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Hamlet"
+        }
+      ]
+    },
+    {
+      "narration": "Too weird. Too African. Elton writes Circle of Life. Katzenberg hates the demo.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "RECORDING STUDIO",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "DEMO REJECTED",
+        "source": "The Lion King: Pride Rock on Broadway (Disney Editions, 1997)"
+      },
+      "key": "hates",
+      "shots": [
+        {
+          "cue": "Elton",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "writes",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Circle",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "hates",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Circle"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Too weird. Too African."
+        },
+        {
+          "who": "narrator",
+          "text": "Elton writes Circle of Life. Katzenberg hates the demo."
+        }
+      ],
+      "caption": "REJECTED",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "music",
+          "label": "Circle of Life Demo",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "Circle"
+        }
+      ]
+    },
+    {
+      "narration": "We made something real. I'm crying. You screen the opening. No execs. Silence. Tears flow.",
+      "beat": "turn",
+      "delivery": "whisper",
+      "where": "SCREENING ROOM",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "4",
+        "label": "MINUTES",
+        "source": "Waking Sleeping Beauty (Documentary, 2009)"
+      },
+      "key": "tears",
+      "shots": [
+        {
+          "cue": "screen",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "opening",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "execs",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "Tears",
+          "kind": "extreme",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "screen"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "Silence"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "We made something real."
+        },
+        {
+          "who": "pip",
+          "text": "I'm crying."
+        },
+        {
+          "who": "narrator",
+          "text": "You screen the opening. No execs. Silence. Tears flow."
+        }
+      ],
+      "caption": "TEARS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Screening",
+          "action": "roll",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "screen"
+        }
+      ]
+    },
+    {
+      "narration": "June 1994. Circle of Life hits theaters. Forty million weekend. Record.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "THEATERS NATIONWIDE",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "locals",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "$40M",
+        "label": "OPENING WEEKEND",
+        "source": "Box Office Mojo (The Lion King 1994)"
+      },
+      "key": "Record",
+      "shots": [
+        {
+          "cue": "June",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "1994",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Circle",
+          "kind": "medium",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "side"
+        },
+        {
+          "cue": "Record",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "theaters"
+        },
+        {
+          "sfx": "bells",
+          "cue": "Record"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "June 1994. Circle of Life hits theaters. Forty million weekend. Record."
+        }
+      ],
+      "caption": "$40M",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Box Office Record",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Record"
+        }
+      ]
+    },
+    {
+      "narration": "The A-picture lost. Pocahontas opens 1995. Half the gross. B-movie won.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "SUMMER 1995",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "$346M",
+        "label": "POCAHONTAS WORLDWIDE",
+        "source": "Box Office Mojo (Pocahontas 1995)"
+      },
+      "key": "won",
+      "shots": [
+        {
+          "cue": "Pocahontas",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "opens",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Half",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "won",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "opens"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "The A-picture lost."
+        },
+        {
+          "who": "narrator",
+          "text": "Pocahontas opens 1995. Half the gross. B-movie won."
+        }
+      ],
+      "caption": "B-MOVIE WON",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Don Hahn",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Jeffrey Katzenberg",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Lion King Gross",
+          "action": "spill",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "won"
+        }
+      ]
+    }
+  ],
+  "outro": "A sketch on the wall. No one cared. Until the world did.",
+  "sources": [
+    "The Lion King: Pride Rock on Broadway by Julie Taymor & Disney Theatrical (Disney Editions, 1997)",
+    "Waking Sleeping Beauty (Documentary, directed by Don Hahn, 2009)",
+    "Box Office Mojo - The Lion King (1994) & Pocahontas (1995) financial records"
+  ],
+  "youtube": {
+    "title": "Disney Called The Lion King a B-Movie. It Made $1 Billion. #shorts",
+    "description": "In 1991, Disney bet everything on Pocahontas. The Lion King was the 'B-movie' nobody wanted — no top animators, no executive oversight, no songs planned. Producer Don Hahn and first-time directors Roger Allers and Rob Minkoff turned that neglect into freedom. The result: the highest-grossing animated film of its era, nearly $1 billion worldwide. Pocahontas made half. Sources: Disney Editions 'Pride Rock on Broadway' (1997), 'Waking Sleeping Beauty' doc (2009), Box Office Mojo. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Lion King",
+      "Disney",
+      "Don Hahn",
+      "behind the scenes",
+      "movie facts",
+      "animation history",
+      "Pocahontas",
+      "1990s animation"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.335,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "called",
+          "start": 0.68,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "it",
+          "start": 0.96,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.16,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "BE",
+          "start": 1.34,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 1.58,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 2.664,
+          "end": 2.784,
+          "who": "narrator"
+        },
+        {
+          "word": "made",
+          "start": 2.784,
+          "end": 2.964,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.964,
+          "end": 3.104,
+          "who": "narrator"
+        },
+        {
+          "word": "billion.",
+          "start": 3.104,
+          "end": 3.564,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.734,
+      "words": [
+        {
+          "word": "Burbank,",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "1991.",
+          "start": 0.68,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.08,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.36,
+          "end": 2.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Don",
+          "start": 2.58,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Hahn.",
+          "start": 2.82,
+          "end": 3.2,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 4.09,
+          "end": 4.29,
+          "who": "narrator"
+        },
+        {
+          "word": "films,",
+          "start": 4.29,
+          "end": 4.89,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 5.35,
+          "end": 5.55,
+          "who": "narrator"
+        },
+        {
+          "word": "shot.",
+          "start": 5.55,
+          "end": 5.87,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 13.623,
+      "words": [
+        {
+          "word": "Hanses",
+          "start": 0.06,
+          "end": 0.6,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 0.6,
+          "end": 0.88,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 0.88,
+          "end": 1.02,
+          "who": "bruno"
+        },
+        {
+          "word": "A",
+          "start": 1.02,
+          "end": 1.26,
+          "who": "bruno"
+        },
+        {
+          "word": "picture.",
+          "start": 1.26,
+          "end": 1.68,
+          "who": "bruno"
+        },
+        {
+          "word": "We",
+          "start": 2.491,
+          "end": 3.031,
+          "who": "pip"
+        },
+        {
+          "word": "get",
+          "start": 3.031,
+          "end": 3.291,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 3.291,
+          "end": 3.471,
+          "who": "pip"
+        },
+        {
+          "word": "B",
+          "start": 3.471,
+          "end": 3.751,
+          "who": "pip"
+        },
+        {
+          "word": "team.",
+          "start": 3.751,
+          "end": 4.111,
+          "who": "pip"
+        },
+        {
+          "word": "Pocahontas",
+          "start": 5.519,
+          "end": 6.179,
+          "who": "narrator"
+        },
+        {
+          "word": "get",
+          "start": 6.179,
+          "end": 6.339,
+          "who": "narrator"
+        },
+        {
+          "word": "stars.",
+          "start": 6.339,
+          "end": 6.739,
+          "who": "narrator"
+        },
+        {
+          "word": "Lion",
+          "start": 8.41,
+          "end": 8.67,
+          "who": "narrator"
+        },
+        {
+          "word": "King",
+          "start": 8.67,
+          "end": 8.95,
+          "who": "narrator"
+        },
+        {
+          "word": "gets",
+          "start": 8.95,
+          "end": 9.25,
+          "who": "narrator"
+        },
+        {
+          "word": "leftovers.",
+          "start": 9.25,
+          "end": 9.69,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 11.534,
+          "end": 11.634,
+          "who": "narrator"
+        },
+        {
+          "word": "team",
+          "start": 11.634,
+          "end": 12.054,
+          "who": "narrator"
+        },
+        {
+          "word": "only.",
+          "start": 12.054,
+          "end": 12.514,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.407,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "sketch",
+          "start": 0.52,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.76,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.94,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "wall.",
+          "start": 1.06,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "CUB.",
+          "start": 2.967,
+          "end": 3.327,
+          "who": "narrator"
+        },
+        {
+          "word": "Ignored.",
+          "start": 3.907,
+          "end": 4.287,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 8.704,
+      "words": [
+        {
+          "word": "No",
+          "start": 0,
+          "end": 0.38,
+          "who": "bruno"
+        },
+        {
+          "word": "notes,",
+          "start": 0.38,
+          "end": 1.04,
+          "who": "bruno"
+        },
+        {
+          "word": "no",
+          "start": 1.4,
+          "end": 1.72,
+          "who": "bruno"
+        },
+        {
+          "word": "visits.",
+          "start": 1.72,
+          "end": 2.14,
+          "who": "bruno"
+        },
+        {
+          "word": "Rule.",
+          "start": 3.09,
+          "end": 3.33,
+          "who": "narrator"
+        },
+        {
+          "word": "Executives",
+          "start": 3.81,
+          "end": 4.43,
+          "who": "narrator"
+        },
+        {
+          "word": "ignore",
+          "start": 4.43,
+          "end": 4.77,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 4.77,
+          "end": 5.01,
+          "who": "narrator"
+        },
+        {
+          "word": "B",
+          "start": 5.01,
+          "end": 5.13,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 5.13,
+          "end": 5.45,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 6.325,
+          "end": 6.585,
+          "who": "narrator"
+        },
+        {
+          "word": "notes.",
+          "start": 6.585,
+          "end": 7.045,
+          "who": "narrator"
+        },
+        {
+          "word": "Freedom.",
+          "start": 7.545,
+          "end": 7.805,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 11.802,
+      "words": [
+        {
+          "word": "just",
+          "start": 0.06,
+          "end": 0.32,
+          "who": "bruno"
+        },
+        {
+          "word": "an",
+          "start": 0.32,
+          "end": 0.54,
+          "who": "bruno"
+        },
+        {
+          "word": "experiment.",
+          "start": 0.54,
+          "end": 1.24,
+          "who": "bruno"
+        },
+        {
+          "word": "director",
+          "start": 2.281,
+          "end": 3.021,
+          "who": "pip"
+        },
+        {
+          "word": "in",
+          "start": 3.021,
+          "end": 3.341,
+          "who": "pip"
+        },
+        {
+          "word": "a",
+          "start": 3.341,
+          "end": 3.481,
+          "who": "pip"
+        },
+        {
+          "word": "year.",
+          "start": 3.481,
+          "end": 3.961,
+          "who": "pip"
+        },
+        {
+          "word": "Script",
+          "start": 5.271,
+          "end": 5.591,
+          "who": "narrator"
+        },
+        {
+          "word": "Fails.",
+          "start": 5.591,
+          "end": 6.131,
+          "who": "narrator"
+        },
+        {
+          "word": "Third",
+          "start": 6.571,
+          "end": 6.791,
+          "who": "narrator"
+        },
+        {
+          "word": "Director",
+          "start": 6.791,
+          "end": 7.231,
+          "who": "narrator"
+        },
+        {
+          "word": "Quits.",
+          "start": 7.231,
+          "end": 7.651,
+          "who": "narrator"
+        },
+        {
+          "word": "Katzenberg",
+          "start": 9.126,
+          "end": 9.566,
+          "who": "narrator"
+        },
+        {
+          "word": "calls",
+          "start": 9.566,
+          "end": 9.826,
+          "who": "narrator"
+        },
+        {
+          "word": "it,",
+          "start": 9.826,
+          "end": 9.986,
+          "who": "narrator"
+        },
+        {
+          "word": "experiment.",
+          "start": 10.146,
+          "end": 10.606,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 7.192,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "1.",
+          "start": 0.22,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "New",
+          "start": 0.98,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Directors",
+          "start": 1.2,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "hamlet",
+          "start": 2.703,
+          "end": 3.083,
+          "who": "narrator"
+        },
+        {
+          "word": "with",
+          "start": 3.083,
+          "end": 3.483,
+          "who": "narrator"
+        },
+        {
+          "word": "lions.",
+          "start": 3.483,
+          "end": 3.843,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 4.787,
+          "end": 4.947,
+          "who": "narrator"
+        },
+        {
+          "word": "songs.",
+          "start": 4.947,
+          "end": 6.187,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 9.341,
+      "words": [
+        {
+          "word": "too",
+          "start": 0,
+          "end": 0.2,
+          "who": "bruno"
+        },
+        {
+          "word": "weird,",
+          "start": 0.2,
+          "end": 0.68,
+          "who": "bruno"
+        },
+        {
+          "word": "too",
+          "start": 1.1,
+          "end": 1.26,
+          "who": "bruno"
+        },
+        {
+          "word": "African.",
+          "start": 1.26,
+          "end": 1.72,
+          "who": "bruno"
+        },
+        {
+          "word": "Elton",
+          "start": 3.05,
+          "end": 3.37,
+          "who": "narrator"
+        },
+        {
+          "word": "writes,",
+          "start": 3.37,
+          "end": 3.63,
+          "who": "narrator"
+        },
+        {
+          "word": "circle",
+          "start": 4.33,
+          "end": 4.67,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 4.67,
+          "end": 5.01,
+          "who": "narrator"
+        },
+        {
+          "word": "life.",
+          "start": 5.01,
+          "end": 5.33,
+          "who": "narrator"
+        },
+        {
+          "word": "Katzenberg",
+          "start": 6.856,
+          "end": 7.376,
+          "who": "narrator"
+        },
+        {
+          "word": "hates",
+          "start": 7.376,
+          "end": 7.716,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 7.716,
+          "end": 7.956,
+          "who": "narrator"
+        },
+        {
+          "word": "demo.",
+          "start": 7.956,
+          "end": 8.196,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 12.113,
+      "words": [
+        {
+          "word": "We",
+          "start": 0,
+          "end": 0.14,
+          "who": "tim"
+        },
+        {
+          "word": "made",
+          "start": 0.14,
+          "end": 0.28,
+          "who": "tim"
+        },
+        {
+          "word": "something",
+          "start": 0.28,
+          "end": 0.6,
+          "who": "tim"
+        },
+        {
+          "word": "real.",
+          "start": 0.6,
+          "end": 0.98,
+          "who": "tim"
+        },
+        {
+          "word": "I'm",
+          "start": 1.767,
+          "end": 2.107,
+          "who": "pip"
+        },
+        {
+          "word": "crying.",
+          "start": 2.107,
+          "end": 2.607,
+          "who": "pip"
+        },
+        {
+          "word": "You",
+          "start": 4.057,
+          "end": 4.197,
+          "who": "narrator"
+        },
+        {
+          "word": "screen",
+          "start": 4.197,
+          "end": 4.437,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 4.437,
+          "end": 4.617,
+          "who": "narrator"
+        },
+        {
+          "word": "opening.",
+          "start": 4.617,
+          "end": 4.977,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 6.598,
+          "end": 6.838,
+          "who": "narrator"
+        },
+        {
+          "word": "execs.",
+          "start": 6.838,
+          "end": 7.618,
+          "who": "narrator"
+        },
+        {
+          "word": "Silence.",
+          "start": 7.998,
+          "end": 8.398,
+          "who": "narrator"
+        },
+        {
+          "word": "Tears",
+          "start": 10.142,
+          "end": 10.502,
+          "who": "narrator"
+        },
+        {
+          "word": "flow.",
+          "start": 10.502,
+          "end": 10.822,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 7.811,
+      "words": [
+        {
+          "word": "June,",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "1994.",
+          "start": 0.66,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Circle",
+          "start": 2.2,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 2.42,
+          "end": 2.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Life",
+          "start": 2.66,
+          "end": 2.92,
+          "who": "narrator"
+        },
+        {
+          "word": "hits",
+          "start": 2.92,
+          "end": 3.2,
+          "who": "narrator"
+        },
+        {
+          "word": "theaters.",
+          "start": 3.2,
+          "end": 3.64,
+          "who": "narrator"
+        },
+        {
+          "word": "40",
+          "start": 4.552,
+          "end": 4.932,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 4.932,
+          "end": 5.672,
+          "who": "narrator"
+        },
+        {
+          "word": "weekend",
+          "start": 5.672,
+          "end": 6.272,
+          "who": "narrator"
+        },
+        {
+          "word": "record.",
+          "start": 6.272,
+          "end": 6.972,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 10.423,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "bruno"
+        },
+        {
+          "word": "A",
+          "start": 0.54,
+          "end": 0.74,
+          "who": "bruno"
+        },
+        {
+          "word": "picture",
+          "start": 0.74,
+          "end": 1.12,
+          "who": "bruno"
+        },
+        {
+          "word": "lost.",
+          "start": 1.12,
+          "end": 1.48,
+          "who": "bruno"
+        },
+        {
+          "word": "Pocahontas",
+          "start": 2.586,
+          "end": 3.206,
+          "who": "narrator"
+        },
+        {
+          "word": "opens",
+          "start": 3.206,
+          "end": 3.446,
+          "who": "narrator"
+        },
+        {
+          "word": "1995.",
+          "start": 3.446,
+          "end": 4.266,
+          "who": "narrator"
+        },
+        {
+          "word": "Half",
+          "start": 5.479,
+          "end": 5.879,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 5.879,
+          "end": 6.119,
+          "who": "narrator"
+        },
+        {
+          "word": "gross.",
+          "start": 6.119,
+          "end": 6.459,
+          "who": "narrator"
+        },
+        {
+          "word": "or",
+          "start": 7.406,
+          "end": 7.806,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 7.806,
+          "end": 8.666,
+          "who": "narrator"
+        },
+        {
+          "word": "1.",
+          "start": 8.666,
+          "end": 9.446,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 4.901,
+      "words": [
+        {
+          "word": "A",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "sketch",
+          "start": 0.52,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.74,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.92,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "wall.",
+          "start": 1.02,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 1.76,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 1.92,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "cared.",
+          "start": 2.14,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Until",
+          "start": 3.209,
+          "end": 3.509,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.509,
+          "end": 3.709,
+          "who": "narrator"
+        },
+        {
+          "word": "world",
+          "start": 3.709,
+          "end": 3.909,
+          "who": "narrator"
+        },
+        {
+          "word": "did.",
+          "start": 3.909,
+          "end": 4.229,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}

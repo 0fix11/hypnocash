@@ -22,3 +22,5 @@
 - Use specific, citable works (e.g., 'DVD commentary') rather than general databases (e.g., 'Box Office Mojo') for qualitative claims.
 - Verify location-specific filming methods (hidden cameras vs. staged sets) before claiming real reactions.
 - Check behind-the-scenes numbers (crowd sizes, consumables) against primary sources to avoid exaggeration.
+- Always verify exact release months against reliable sources before stating them.
+- Clarify whether box office figures refer to initial run or lifetime gross when citing milestones.
