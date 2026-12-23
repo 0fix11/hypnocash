@@ -441,6 +441,7 @@ export function numbersIn(text: string): number[] {
   return out;
 }
 /** Zahl einer Einblendung ("20 MILLION", "HOUR 8", "$65M", "200+"), null = keine Zahl */
+const ILL = /\b(sick|ill|illness|fever|flu|vomit\w*|poison\w*|nause\w*|dysentery|disease|doctor|hospital|pain\w*|hurts?|burns?|itch\w*|glue|torture|freez\w*|frozen|cold|exhaust\w*|faint\w*|dizzy)\b/i;
 export const counterNumber = (v: string) => numbersIn(v.replace(/\$/g, " "))[0] ?? null;
 
 const POSE: [RegExp, (typeof ACTIONS)[number]][] = [[/\b(sit|sits|sitting|seated|sat)\b/i, "sit"], [/\b(lie|lies|lying|collapse[sd]?)\b/i, "lie"], [/\b(stand up|stands up|jump up|jumps up|get up|gets up)\b/i, "stand_up"], [/\bpunch\w* (your|his|her) (own )?leg\b/i, "punch_leg"]];
@@ -463,6 +464,11 @@ export function fitStaging(s: Story): string[] {
     if (idle.length && sc.cast.length > idle.length) { sc.cast = sc.cast.filter((c) => busy(c.who)); fixed.push(`${at}: ohne Aufgabe raus (${idle.map((c) => c.who).join(", ")})`); }
     // Raiders-Kostüm nur bei Raiders
     sc.cast.forEach((c) => { if (!raiders && c.outfit && RAIDERS_ONLY.has(c.outfit)) { c.outfit = "default"; fixed.push(`${at}: Raiders-Kostüm bei ${c.who} entfernt`); } });
+    // Krank (grünes Gesicht) nur, wenn die Geschichte von Krankheit, Schmerz oder Kälte handelt, sonst erschrocken
+    if (!ILL.test([s.hook, ...s.scenes.map((x) => x.narration)].join(" "))) {
+      const n = [...sc.cast, ...(sc.shots ?? [])].filter((c) => { const x = c as { action?: string; act?: string; sick?: boolean }; const hit = x.action === "sick" || x.act === "sick" || !!x.sick; if (x.action === "sick") x.action = "shocked"; if (x.act === "sick") x.act = "shocked"; if (x.sick) x.sick = false; return hit; }).length;
+      if (n) fixed.push(`${at}: krank ohne Grund, jetzt erschrocken`);
+    }
     // Haltung passend zum Satz (du = tim, sonst die erste Figur)
     const doer = sc.cast.find((c) => c.who === "tim") ?? sc.cast[0];
     for (const [re, pose] of POSE) {

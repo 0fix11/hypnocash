@@ -285,7 +285,7 @@
           "role": "director Jake Kasdan",
           "hat": "none",
           "outfit": "suit",
-          "action": "sick"
+          "action": "shocked"
         }
       ],
       "props": [
@@ -347,7 +347,7 @@
           "role": "director Jake Kasdan",
           "hat": "none",
           "outfit": "suit",
-          "action": "sick"
+          "action": "shocked"
         }
       ],
       "props": [
@@ -608,11 +608,6 @@
           "cue": "one"
         }
       ],
-      "counter": {
-        "value": "#1",
-        "label": "WEEKEND",
-        "source": "Fortune, Jan 7 2018"
-      },
       "extras": [
         {
           "kind": "cheer",
