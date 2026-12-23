@@ -1,0 +1,1294 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "How the Grinch Stole Christmas",
+  "year": 2000,
+  "hook": "Twenty million dollars. Would you give it back?",
+  "scenes": [
+    {
+      "narration": "Universal Studios, 1999. You are Jim Carrey.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "UNIVERSAL STUDIOS · 1999",
+      "extras": [],
+      "key": "Carrey",
+      "shots": [
+        {
+          "cue": "Universal",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "Studios",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "Carrey",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Universal"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Universal Studios, 1999."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Jim Carrey."
+        }
+      ],
+      "caption": "DAY ONE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "Carrey"
+        }
+      ]
+    },
+    {
+      "narration": "Your paycheck: twenty million dollars. For one green role!",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "20 MILLION",
+        "label": "PAYCHECK",
+        "source": "Fortune"
+      },
+      "key": "million",
+      "shots": [
+        {
+          "cue": "paycheck",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "million",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "role",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "million"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your paycheck: twenty million dollars."
+        },
+        {
+          "who": "pip",
+          "text": "For one green role!"
+        }
+      ],
+      "caption": "$20 MILLION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "paycheck",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "million"
+        }
+      ]
+    },
+    {
+      "narration": "Day one. You sit in the makeup chair.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "chair",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "sit",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "chair",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "sit"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one. You sit in the makeup chair."
+        }
+      ],
+      "caption": "MAKEUP CHAIR",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "camera operator",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "sit"
+        }
+      ]
+    },
+    {
+      "narration": "Glue. Green fur. Painful contact lenses. Don't move your face!",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "face",
+      "shots": [
+        {
+          "cue": "Glue",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        },
+        {
+          "cue": "fur",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "face",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "lenses"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Glue. Green fur. Painful contact lenses."
+        },
+        {
+          "who": "bruno",
+          "text": "Don't move your face!"
+        }
+      ],
+      "caption": "GLUE & FUR",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "paint_can",
+          "label": "glue",
+          "action": "swing",
+          "place": "air",
+          "holder": "bruno",
+          "cue": "Glue"
+        }
+      ]
+    },
+    {
+      "narration": "The Bee Gees play. Hour four.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "HOUR 4",
+        "label": "IN CHAIR",
+        "source": "Variety"
+      },
+      "key": "four",
+      "shots": [
+        {
+          "cue": "Bee",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "high"
+        },
+        {
+          "cue": "play",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "four",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The Bee Gees play. Hour four."
+        }
+      ],
+      "caption": "HOUR FOUR",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "DJ",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "music",
+          "label": "Bee Gees",
+          "action": "appear",
+          "place": "air",
+          "holder": "pip",
+          "cue": "play"
+        }
+      ]
+    },
+    {
+      "narration": "Hour eight. It feels like being buried alive.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "HOUR 8",
+        "label": "IN CHAIR",
+        "source": "Variety"
+      },
+      "key": "eight",
+      "shots": [
+        {
+          "cue": "Hour",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "eight",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        },
+        {
+          "cue": "buried",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "buried"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour eight. It feels like being buried alive."
+        }
+      ],
+      "caption": "HOUR EIGHT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Between takes, you lie on the floor. A paper bag. Breathe in. Breathe out.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "breathe",
+      "shots": [
+        {
+          "cue": "Between",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side"
+        },
+        {
+          "cue": "floor",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "Breathe",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "floor"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Between takes, you lie on the floor."
+        },
+        {
+          "who": "narrator",
+          "text": "A paper bag. Breathe in. Breathe out."
+        }
+      ],
+      "caption": "PAPER BAG",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "That night, in your trailer. I'm out. I'll pay it all back. With interest?!",
+      "beat": "turn",
+      "delivery": "loud",
+      "where": "",
+      "extras": [],
+      "key": "out",
+      "shots": [
+        {
+          "cue": "night",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "trailer",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "out",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "interest",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "trailer"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "That night, in your trailer."
+        },
+        {
+          "who": "tim",
+          "text": "I'm out. I'll pay it all back."
+        },
+        {
+          "who": "pip",
+          "text": "With interest?!"
+        }
+      ],
+      "caption": "I QUIT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "agent",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "contract",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "back"
+        }
+      ]
+    },
+    {
+      "narration": "But without you, there is no movie. Ninety-two days to go.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "92 DAYS",
+        "label": "SHOOT LEFT",
+        "source": "Wikipedia"
+      },
+      "key": "ninety-two",
+      "shots": [
+        {
+          "cue": "without",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "movie",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "ninety-two",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But without you, there is no movie."
+        },
+        {
+          "who": "narrator",
+          "text": "Ninety-two days to go."
+        }
+      ],
+      "caption": "92 DAYS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "schedule",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "ninety-two"
+        }
+      ]
+    },
+    {
+      "narration": "Quit on Monday. First, meet someone. Richard Marcinko. Founder of SEAL Team Six.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Marcinko",
+      "shots": [
+        {
+          "cue": "Monday",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "meet",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "Marcinko",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "meet"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Quit on Monday. First, meet someone."
+        },
+        {
+          "who": "narrator",
+          "text": "Richard Marcinko. Founder of SEAL Team Six."
+        }
+      ],
+      "caption": "SEAL TEAM SIX",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "intro",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "meet"
+        }
+      ]
+    },
+    {
+      "narration": "He teaches soldiers to survive torture. Now he teaches you.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "torture",
+      "shots": [
+        {
+          "cue": "teaches",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "soldiers",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "you",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "chains",
+          "cue": "torture"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He teaches soldiers to survive torture."
+        },
+        {
+          "who": "narrator",
+          "text": "Now he teaches you."
+        }
+      ],
+      "caption": "TORTURE TRAINING",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "trainer",
+          "hat": "bush_hat",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "timer",
+          "action": "count",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "teaches"
+        }
+      ]
+    },
+    {
+      "narration": "Punch your own leg. Eat everything in sight.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "leg",
+      "shots": [
+        {
+          "cue": "Punch",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        },
+        {
+          "cue": "leg",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "Eat",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "burp",
+          "cue": "Eat"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Punch your own leg. Eat everything in sight."
+        }
+      ],
+      "caption": "PUNCH & EAT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "pip",
+          "role": "trainer",
+          "hat": "bush_hat",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "soda_bottle",
+          "label": "food",
+          "action": "chugs",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Eat"
+        }
+      ]
+    },
+    {
+      "narration": "Monday comes. You sit back down. You stay all ninety-two days.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "92 DAYS",
+        "label": "COMPLETED",
+        "source": "Wikipedia"
+      },
+      "key": "Monday",
+      "shots": [
+        {
+          "cue": "Monday",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "sit",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "down",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "ninety-two",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "down"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Monday comes. You sit back down."
+        },
+        {
+          "who": "narrator",
+          "text": "You stay all ninety-two days."
+        }
+      ],
+      "caption": "MONDAY",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "down"
+        }
+      ]
+    },
+    {
+      "narration": "The makeup wins an Oscar. Nobody sees your face.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "makeup",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Oscar",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "face",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Oscar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The makeup wins an Oscar. Nobody sees your face."
+        }
+      ],
+      "caption": "OSCAR WIN",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jim Carrey",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "presenter",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "The glue dries. Eight hours to go.",
+  "sources": [
+    "https://fortune.com/2025/12/16/jim-carrey-quit-how-grinch-stole-christmas-20-million-paycheck-founder-seal-team-six-richard-marcinko",
+    "https://au.variety.com/2025/film/news/jim-carrey-quit-grinch-makeup-torture-expert-31039/",
+    "https://www.joblo.com/jim-carrey-grinch-makeup-torture/",
+    "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)"
+  ],
+  "youtube": {
+    "title": "Jim Carrey almost quit The Grinch and gave back $20 million #shorts",
+    "description": "Day one in the makeup chair took eight hours. Jim Carrey wanted out, until the producers brought in a man who trains soldiers to survive torture. Characters are cartoon dramatizations.",
+    "tags": [
+      "the grinch",
+      "jim carrey",
+      "grinch makeup",
+      "movie facts",
+      "behind the scenes",
+      "christmas movies",
+      "ron howard",
+      "true story"
+    ]
+  },
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Green fur? Grumpy?"
+      },
+      {
+        "who": "pip",
+        "text": "Not him again!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "The Grinch? Uh-oh."
+    }
+  },
+  "roulette": true
+}

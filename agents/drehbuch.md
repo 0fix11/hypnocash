@@ -13,6 +13,8 @@ Pick the one that has the most of these:
 - a deadline
 - one visible place where it happens (a set, a desert, a frozen street, a water tank)
 
+A clock AND an opponent are required. If a moment has no deadline or no opponent, pick another moment.
+
 Never set the story mainly in an office, on a phone call, at the box office or around sales numbers.
 Numbers are only allowed as stakes ("150 of 200 crew members sick"), never as the story itself.
 
