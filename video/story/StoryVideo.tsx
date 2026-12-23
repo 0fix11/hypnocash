@@ -15,7 +15,7 @@ import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
 import { P3, ROULETTE_F, Roulette3D } from "../three/Roulette3D";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
-import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Shot } from "./Camera";
+import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Gesture, type Shot } from "./Camera";
 import { has3D } from "../three/Sets3D";
 import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
@@ -199,7 +199,29 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
 };
 
 
-const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span; hit?: Reaction }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn, hit }) => {
+/* ---------- Haltungen (motion-design: Vorwegnahme, Aktion, Nachschwingen) ----------
+ * k: 0 -> kurz gegen die Richtung (-0,25, 4 Frames) -> Aktion mit Überschwingen (1,12) -> setzt sich (1) -> lebt leicht weiter. */
+const gestK = (t: number) => (t < 0 ? 0 : t < 4 ? -0.25 * (t / 4) : t < 10 ? interpolate(t, [4, 10], [-0.25, 1.12], { easing: Easing.out(Easing.cubic) }) : t < 18 ? interpolate(t, [10, 18], [1.12, 1], { easing: Easing.inOut(Easing.sin) }) : 1 + 0.04 * Math.sin(t / 9));
+const gesturePose = (p: Pose, g: { kind: Gesture; from: number; dir: number }, f: number): Pose => {
+  const t = f - g.from, k = gestK(t), d = g.dir;
+  const r = { ...p.rot };
+  const sh = { ...p.shift };
+  const body = (sh.body ?? [0, 0]) as [number, number];
+  const add = (o: Record<string, number>) => { for (const [id, v] of Object.entries(o)) r[id as keyof typeof r] = ((r[id as keyof typeof r] as number) ?? 0) + v * k; };
+  switch (g.kind) {
+    case "flinch": add({ arm_l: 60, forearm_l: 70, arm_r: -60, forearm_r: -70, head: -8, ear_l: -20, ear_r: 20 }); sh.body = [body[0], body[1] + 18 * k]; return { ...p, rot: r, shift: sh, expr: t > 2 ? "shocked" : p.expr };
+    case "recoil": add({ arm_l: 35, forearm_l: 50, arm_r: -35, forearm_r: -50, head: -10 * d, body: -6 * d }); sh.body = [body[0] - 34 * d * k, body[1] + 6 * k]; return { ...p, rot: r, shift: sh, expr: t > 2 ? "shocked" : p.expr };
+    case "hunch": add({ head: 14, arm_l: 18, arm_r: -18, ear_l: -14, ear_r: 14 }); sh.body = [body[0], body[1] + 22 * k]; return { ...p, rot: r, shift: sh };
+    case "jump": { const air = t < 4 ? 8 * (t / 4) : -64 * Math.sin(Math.min(1, (t - 4) / 12) * Math.PI); add({ arm_l: 120, arm_r: -120, forearm_l: 20, forearm_r: -20, ear_l: -10, ear_r: 10 }); sh.body = [body[0], body[1] + air]; return { ...p, rot: r, shift: sh, expr: "happy" }; }
+    case "point": add({ arm_back: -140, arm_r: -140, forearm_r: -30, head: -4 }); return { ...p, rot: r, point: k > 0.5 };
+    case "lean": add({ head: 8 * d, body: 5 * d, arm_back: -45, forearm_r: -40 }); sh.body = [body[0] + 16 * d * k, body[1] + 4 * k]; return { ...p, rot: r, shift: sh };
+    case "nod": r.head = (r.head ?? 0) + 9 * Math.sin(Math.max(0, t) / 4) * Math.min(1, Math.max(0, t) / 6); return { ...p, rot: r };
+    case "shrug": add({ arm_l: 50, forearm_l: -60, arm_r: -50, forearm_r: 60, head: 6 * d, ear_l: 10, ear_r: -10 }); sh.body = [body[0], body[1] - 6 * k]; return { ...p, rot: r, shift: sh };
+    case "listen": add({ head: 9 * d, ear_l: -12, ear_r: -12 }); return { ...p, rot: r, gaze: [d * 0.9, 0.1] };
+  }
+};
+
+const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; speaking?: boolean; gap?: boolean; beats?: Beat[]; hold?: Span; still?: boolean; act0?: number; drawn?: Span; hit?: Reaction; gest?: { kind: Gesture; from: number } }> = ({ c, i, n, clip, speaking = false, gap = false, beats = [], hold, still = false, act0, drawn, hit, gest }) => {
   const lip = useLip(clip, speaking, c.who);
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -219,7 +241,7 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
       <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx}px ${(1 - enter) * 700 + react.dy}px`, rotate: `${react.rot}deg`, transformOrigin: "50% 92%", filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
-        <C pose={{ ...posePlan(c, f, fps, lip, look, act0), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
+        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose(posePlan(c, f, fps, lip, look, act0), { ...gest, dir: x[i] < 540 ? 1 : -1 }, f) : posePlan(c, f, fps, lip, look, act0)), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
     </>
   );
@@ -619,7 +641,7 @@ const angleOf = (scene: Scene, angle: NonNullable<Scene["shots"]>[number]["angle
     case "reverse": return { yaw: (sh.who ? 170 * toward : 168), pitch: total ? -2 : 2 }; // Gegenschuss: andere Seite des Sets (z. B. Filmteam/kranke Crew)
     case "eye": return { yaw: 0, pitch: 0 };
     case "low": return { yaw: 8 * alt, pitch: -16 };
-    case "high": return total ? { yaw: 18 * alt, pitch: 6 } : { yaw: 10 * alt, pitch: 32 };
+    case "high": return total ? { yaw: 18 * alt, pitch: 6 } : { yaw: 10 * alt, pitch: 14 }; // nie steil von oben: Figur würde klein und rutscht an den Rand (ofix 23.12.)
     case "side": return total ? { yaw: 22, pitch: 4 } : { yaw: 60 * toward, pitch: 2 }; // Totale seitlich von rechts: kranke Crew links hinten frei (Szenerie)
   }
   switch (sh.kind) {
@@ -630,7 +652,7 @@ const angleOf = (scene: Scene, angle: NonNullable<Scene["shots"]>[number]["angle
     case "reaction": return { yaw: 26 * toward, pitch: 0 };
     case "extreme": return { yaw: 0, pitch: -9 };
     case "ots": return { yaw: 165 * toward, pitch: 2 }; // Gegenschuss: zeigt die andere Seite des Sets
-    case "insert": return { yaw: 12 * alt, pitch: 24 };
+    case "insert": return { yaw: 12 * alt, pitch: 12 };
     case "pov": return { yaw: 28, pitch: 16 }; // vorne-seitlich auf das Holster (rechte Hüfte = Bildseite rechts)
     default: return { yaw: 0, pitch: 0 };
   }
@@ -731,9 +753,13 @@ export const shotOk = (scene: Scene, sh: Shot, three: boolean) => {
   return hx >= SAFE.x0 && hx <= SAFE.x1 && hy >= SAFE.y0 && my <= SAFE.mouth && big;
 };
 const sameCam = (a: Shot, b: Shot) => a.kind === b.kind && a.who === b.who && Math.abs((a.yaw ?? 0) - (b.yaw ?? 0)) < 12 && Math.abs((a.pitch ?? 0) - (b.pitch ?? 0)) < 8;
-export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?: CastInScene["who"]): Shot[] => {
+export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?: CastInScene["who"], beats: Beat[] = []): Shot[] => {
   const out: Shot[] = [];
-  shots.forEach((sh) => {
+  shots.forEach((sh0) => {
+    const sh = isTotal(sh0) ? sh0 : { ...sh0, pitch: Math.min(18, sh0.pitch ?? 0) }; // keine steile Aufsicht außer in Totalen
+    // Detail auf eine Requisite erst, wenn sie im Bild ist (sonst kleine Figur von oben ohne Ding)
+    const b = sh.kind === "insert" ? beats.find((x) => x.prop === sh.beat) : undefined;
+    const early = sh.kind === "insert" && (!b || sh.from < b.frame - 6);
     const who = sh.who ?? speaker ?? scene.cast[0]?.who;
     const recent = out.slice(-4);
     const tries: Shot[] = [
@@ -744,18 +770,43 @@ export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?
       { ...sh, kind: "close", who, at: undefined, beat: undefined, yaw: -16, pitch: -2 },
       { ...sh, kind: "medium", who, at: undefined, beat: undefined, yaw: 0, pitch: 0 },
     ];
+    if (early) tries.splice(0, 3);
     const pick = tries.find((t) => shotOk(scene, t, three) && !recent.some((r) => sameCam(r, t))) ?? tries.find((t) => shotOk(scene, t, three)) ?? { ...sh, kind: "wide", who: undefined, at: undefined, yaw: (sh.yaw ?? 0) > 0 ? -14 : 14, pitch: -2 };
     out.push(pick);
   });
   return out;
 };
+/** Haltung je Einstellung nach Szene (beat), Vortrag (delivery), Krankheit und Rolle (Sprecher/Zuhörer); nie zweimal gleich hintereinander */
+const GEST: Record<string, Gesture[]> = {
+  setup: ["lean", "nod", "shrug", "point"], plant: ["point", "lean", "nod"], rule: ["nod", "point", "shrug"],
+  complication: ["flinch", "recoil", "hunch"], escalation: ["recoil", "flinch", "hunch"],
+  turn: ["jump", "point"], payoff: ["recoil", "jump", "flinch"], twist: ["shrug", "lean", "jump"],
+};
+export const withGestures = (scene: Scene, shots: Shot[], speaker?: CastInScene["who"]): Shot[] => {
+  const last: Partial<Record<string, Gesture>> = {};
+  return shots.map((sh, k) => {
+    const who = sh.kind === "insert" || sh.kind === "pov" ? undefined : sh.who ?? speaker;
+    if (!who) return sh;
+    const c = scene.cast.find((x) => x.who === who);
+    const tense = ["complication", "escalation", "payoff"].includes(scene.beat ?? "");
+    let pool: Gesture[] = c?.sick || c?.action === "sick" ? ["hunch", "flinch"]
+      : sh.kind === "reaction" && who !== speaker ? (tense ? ["flinch", "recoil", "listen"] : ["listen", "nod", "shrug"])
+      : scene.delivery === "whisper" ? ["lean", "listen", "nod"]
+      : GEST[scene.beat ?? "setup"] ?? GEST.setup;
+    if (scene.delivery === "loud" && !pool.includes("point")) pool = [...pool, "point"];
+    const pick = (() => { for (let i = 0; i < pool.length; i++) { const x = pool[(k + i) % pool.length]; if (x !== last[who]) return x; } return pool[0]; })();
+    last[who] = pick;
+    return { ...sh, gest: pick };
+  });
+};
+
 const scenePlan = (story: Story, scene: Scene, idx: number, dur: number, clip: VoiceClip | undefined, fps: number, three: boolean, guard = true) => {
   const speaker = speakerOf(scene.cast);
   const beats = beatsOf(scene, clip, fps);
   const scripted = scriptedShots(scene, clip, fps, beats);
   const hits = impactsOf(scene, clip, fps);
   const raw = autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats));
-  const plan = withImpacts(guard ? guardShots(scene, raw, three && has3D(scene.setting), speaker) : raw, hits, scene, fps);
+  const plan = withGestures(scene, withImpacts(guard ? guardShots(scene, raw, three && has3D(scene.setting), speaker, beats) : raw, hits, scene, fps), speaker);
   return { plan, scripted, hits, beats, speaker };
 };
 /** QA: alle Einstellungen einer Story mit Prüfergebnis (out/qa) */
@@ -794,7 +845,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
         {scene.cast.map((c, i) => {
           if (!inShot(shot, c.who)) return null;
           const act = actOf(scene, c.who, scripted, f);
-          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} hit={reactionOf(hits, c.who, scene.cast, gap)} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
+          return <Actor key={c.who} c={act ? { ...c, action: act.action } : c} i={i} n={scene.cast.length} clip={clip} still={story.mode === "you" || (!!scripted.length && !["establish", "wide"].includes(scripted[0].kind))} /* Du-Form: Figuren stehen schon da, kein Hochspringen bei jedem Szenenstart */ speaking={c.who === speaker && story.mode !== "you"} gap={gap} beats={beats} hold={holdSpan(scene, c.who, clip, fps)} act0={act?.from} hit={reactionOf(hits, c.who, scene.cast, gap)} gest={cur.shot.gest && (cur.shot.who ?? speaker) === c.who ? { kind: cur.shot.gest, from: cur.shot.from + 2 } : undefined} drawn={c.outfit === "explorer" && (scene.props ?? []).some((p) => (p.kind as string) === "pistol" && placeOf(p) === "hand" && p.holder === c.who) ? holdSpan(scene, c.who, clip, fps) : undefined} />;
         })}
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>

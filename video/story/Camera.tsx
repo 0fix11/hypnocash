@@ -14,7 +14,9 @@ export const stage = (n: number, gap: boolean) => (gap ? GAP[n] ?? GAP[3] : LAYO
 
 export type ShotKind = "wide" | "medium" | "close" | "reaction" | "insert" | "ots" | "establish" | "extreme" | "pov";
 /** beat = Index der Requisite, deren Handlung die Kamera verfolgt; show = Figuren, die im Detail mit im Bild sind (Halter, Fänger) */
-export type Shot = { yaw?: number; pitch?: number; kind: ShotKind; from: number; who?: CastInScene["who"]; at?: [number, number]; dutch?: number; snap?: boolean; beat?: number; show?: CastInScene["who"][] };
+export type Shot = { yaw?: number; pitch?: number; kind: ShotKind; from: number; who?: CastInScene["who"]; at?: [number, number]; dutch?: number; snap?: boolean; beat?: number; show?: CastInScene["who"][]; gest?: Gesture };
+/** Haltung der Figur in der Einstellung (Schnitt wählt sie nach Szene und Satz) */
+export type Gesture = "flinch" | "recoil" | "hunch" | "jump" | "point" | "lean" | "nod" | "shrug" | "listen";
 /** Requisiten-Handlung: Startframe (Stichwort), Dauer, Weltpunkt, Einstellung dafür, beteiligte Figuren */
 export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][]; hero?: boolean };
 
