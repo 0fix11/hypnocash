@@ -1009,7 +1009,8 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   // Du-Form: Hook in Einstellungen je Satz (Schnitt, Koordination 23.12.): 1. Satz = Bild zum Inhalt (Requisite),
   // 2. Satz = dein Gesicht mit Reaktion, am Ende kurz ein Vorgeschmack auf dein späteres Aussehen (ohne Auflösung)
   const words = clip?.words ?? [];
-  const n1 = story.hook.split(/(?<=[.!?])\s+/)[0].split(/\s+/).filter(Boolean).length;
+  const satz1 = story.hook.split(/(?<=[.!?])\s+/)[0].split(/\s+/).filter(Boolean).length;
+  const n1 = satz1 < words.length ? satz1 : Math.ceil(words.length / 2); // nur ein Satz: in der Mitte schneiden
   const s2 = you && hookProp && words.length > n1 ? Math.round(words[n1].start * fps) + LEAD - 2 : Infinity;
   const end = frames(story, fps)[0]; // echte Hook-Länge
   const later = you ? [...story.scenes].reverse().find((s) => s.cast.some((c) => c.who === "tim" && (c.outfit ?? "default") !== (role?.outfit ?? "default"))) : undefined;
@@ -1019,7 +1020,7 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      {you && f < s2 ? (
+      {you && Number.isFinite(s2) && f < s2 ? (
         // Du-Form, 1. Satz: Bild zum Inhalt (Geldsack in der Hand: Halbnah auf den Halter, Requisite spielt sofort)
         <Camera setting={ps.setting} shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -4, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -4, snap: true }} next={s2} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
           <SceneProps scene={hookScene} layer="back" start0 />
