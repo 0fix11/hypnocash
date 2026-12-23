@@ -28,3 +28,8 @@
 - Distinguish between literal funding and metaphorical 'paid for' claims in behind-the-scenes anecdotes.
 - Verify specific word counts and box office totals against primary sources before including them.
 - Distinguish between 'considered for a role' and 'was the choice' to avoid overstating casting history.
+- Verify exact box office numbers against official sources like Box Office Mojo to ensure precision.
+- Use the full official name of the award category to avoid ambiguity.
+- Ensure internal consistency between narration and on-screen counters.
+- Verify historical timelines (e.g., restoration completion dates) before claiming events happened 'before' deadlines.
+- Avoid labeling technology as 'untested' when it has been used in prior productions; use 'new' or 'pioneering' instead.
