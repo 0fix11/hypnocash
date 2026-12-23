@@ -12,7 +12,7 @@ export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "cl
 export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup", "drop", "switch_on", "slam", "count", "deny", "assemble", "spray"] as const;
 /** Wo die Requisite ist: im Wasser, auf dem Boden, in der Hand einer Figur (holder) oder frei (nur explosion/question/music) */
 export const PLACES = ["water", "ground", "hand", "air"] as const;
-export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location", "nyc_street_winter", "makeup_trailer", "stop_motion_stage", "nyc_parade", "construction_site"] as const;
+export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location", "nyc_street_winter", "makeup_trailer", "stop_motion_stage", "nyc_parade", "construction_site", "nyc_float"] as const;
 
 export type CastInScene = {
   who: (typeof WHO)[number];

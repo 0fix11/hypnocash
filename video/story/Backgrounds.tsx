@@ -1204,6 +1204,19 @@ const DEFS: Record<Scene["setting"], Def> = {
       </g>
     ),
   },
+  // Auf dem Parade-Wagen (Szenerie): 2D-Ersatz, Häuser und Menge wie nyc_parade, vorne das Wagendeck mit Thron
+  nyc_float: {
+    sky: ["#4E6E9E", "#D8E0EA"],
+    ground: "#E8E2D4",
+    mid: (t) => (
+      <g>
+        {DEFS.nyc_parade.mid(t)}
+        <rect x={340} y={930} width={400} height={250} fill="#A01E24" {...o} />
+        <rect x={330} y={920} width={420} height={24} fill="#E8C547" {...thin} />
+      </g>
+    ),
+    floor: () => <g><rect x={0} y={1180} width={1080} height={740} fill="#E8E2D4" /><rect x={0} y={1180} width={1080} height={40} fill="#2E6B3A" /></g>,
+  },
   // Baustelle mit Ramme (Szenerie): 2D-Ersatz, falls 3D aus ist
   construction_site: {
     sky: ["#5A6AA8", "#F6C49A"],
