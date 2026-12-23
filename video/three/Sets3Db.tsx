@@ -12,6 +12,7 @@ import { genSetC } from "./GenFrame";
 import { AnimStudio } from "./Rooms3D";
 import { CityNight } from "./CityNight3D";
 import { Jungle } from "./Jungle3D";
+import { Ocean } from "./Ocean3D";
 
 type SetC = React.FC<{ f: number }>;
 
@@ -128,37 +129,6 @@ const Space: SetC = ({ f }) => (
 );
 
 /* ---------- Meer (Strand vorn, Wasser dahinter) ---------- */
-const Ocean: SetC = ({ f }) => (
-  <>
-    <color attach="background" args={["#A8DCF8"]} />
-    <fog attach="fog" args={["#A8D8F4", 40, 160]} />
-    <Sky stops={[[0, "#7CC8F8"], [1, "#D2F0FF"]]} />
-    <hemisphereLight args={["#E8F6FF", "#C8A870", 1.0]} />
-    <Key c="#FFF4DA" i={2.2} />
-    <B p={[0, -0.05, 2]} s={[60, 0.1, 6]} c="#EED9A4" floor={0} />
-    <mesh position={[0, -0.02, -1.0]} rotation={[-Math.PI / 2 + 0.06, 0, 0]} renderOrder={-9}><planeGeometry args={[60, 1.2]} /><meshStandardMaterial color="#F6F2E6" depthWrite={false} /></mesh>
-    <mesh position={[0, -0.04, -30]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[200, 58]} /><meshStandardMaterial color="#2A6FB0" roughness={0.6} /></mesh>
-    {Array.from({ length: 40 }, (_, i) => {
-      const x = (rnd(i) - 0.5) * 24, z = -2 - rnd(i + 5) * 22;
-      return <Blob key={i} p={[x + Math.sin(f / 20 + i) * 0.2, 0.0, z]} s={[0.5 + rnd(i) * 0.6, 0.03, 0.12]} c={i % 3 ? "#5A9AD0" : "#F4FAFF"} d={0} />;
-    })}
-    {Array.from({ length: 14 }, (_, i) => <Blob key={`w${i}`} p={[-8 + i * 1.2, 0.01, -1.55 + Math.sin(f / 15 + i) * 0.08]} s={[0.7, 0.03, 0.12]} c="#FFFFFF" d={0} />)}
-    <Orb p={[18, 10, -70]} r={3.2} c="#FFF2B0" e="#FFE27A" ei={1.4} />
-    {/* Schiff am Horizont, Boje, Felsen, Seestern */}
-    <group position={[-8, 0, -40]}><B p={[0, 0.5, 0]} s={[4, 1, 1]} c="#555A70" /><B p={[0.5, 1.4, 0]} s={[1.4, 0.8, 0.8]} c="#555A70" /><Cyl p={[1, 2.2, 0]} r={0.15} h={1} c="#555A70" /></group>
-    <group position={[3.2, 0, -5]} rotation={[0.1 * Math.sin(f / 12), 0, 0.1 * Math.cos(f / 15)]}>
-      <Cyl p={[0, 0.3, 0]} r={0.28} r2={0.22} h={0.6} c="#C0392B" seg={10} />
-      <B p={[0, 0.35, 0]} s={[0.5, 0.1, 0.5]} c="#FFFFFF" />
-      <Ball p={[0, 0.72, 0]} r={0.08} c="#FFD23F" e="#FFC400" ei={f % 30 < 15 ? 2.5 : 0.3} />
-    </group>
-    <Blob p={[-3.4, 0.25, -3.2]} s={[0.9, 0.55, 0.7]} c="#7C7C8C" d={0} />
-    <Blob p={[-2.7, 0.15, -3.4]} s={[0.5, 0.3, 0.4]} c="#8A8A9A" d={0} />
-    <group position={[-1.6, 0.02, 1.4]} rotation={[-Math.PI / 2, 0, 0.4]}>
-      {[0, 1, 2, 3, 4].map((i) => <mesh key={i} rotation={[0, 0, (i / 5) * Math.PI * 2]} position={[Math.cos((i / 5) * Math.PI * 2 + Math.PI / 2) * 0.07, Math.sin((i / 5) * Math.PI * 2 + Math.PI / 2) * 0.07, 0]}><coneGeometry args={[0.04, 0.16, 4]} /><meshStandardMaterial color="#F28C5A" /></mesh>)}
-    </group>
-    <Palm p={[4.6, 0, -1.2]} h={3.2} lean={-0.15} />
-  </>
-);
 
 /* ---------- Gerichtssaal ---------- */
 const Courtroom: SetC = ({ f }) => (
