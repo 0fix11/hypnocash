@@ -990,6 +990,12 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       </Camera>
       </div>
       </MirrorCtx.Provider>
+      {(() => { // lights_out: auf dem Stichwort geht das Licht aus (dunkel, nur ein schwacher Schein in der Mitte bleibt)
+        const s = (scene.sounds ?? []).find((x) => x.sfx === "lights_out");
+        if (!s) return null;
+        const d = interpolate(f, [cueFrame(scene, { cue: s.cue } as PropInScene, clip, fps) - 1, cueFrame(scene, { cue: s.cue } as PropInScene, clip, fps) + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return d > 0 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 38% at 50% 42%, rgba(10,10,20,0.35), rgba(5,5,12,0.92) 75%)", opacity: d, pointerEvents: "none" }} /> : null;
+      })()}
       </ThroneCtx.Provider>
       </QuakeCtx.Provider>
       </MoodCtx.Provider>

@@ -174,12 +174,12 @@
       ],
       "props": [
         {
-          "kind": "toy",
-          "label": "COWBOY",
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
           "action": "appear",
           "place": "hand",
-          "cue": "cowboy",
-          "holder": "tim"
+          "holder": "tim",
+          "cue": "cowboy"
         }
       ],
       "sounds": [],
@@ -220,9 +220,9 @@
       ],
       "props": [
         {
-          "kind": "toy",
-          "label": "COWBOY",
-          "action": "appear",
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "frown",
           "place": "ground",
           "cue": "Sarcastic"
         }
@@ -283,11 +283,11 @@
       ],
       "props": [
         {
-          "kind": "toy",
-          "label": "SPACE TOY",
-          "action": "fall",
+          "kind": "space_toy",
+          "label": "rival",
+          "action": "toss",
           "place": "ground",
-          "cue": "throws"
+          "cue": "He"
         }
       ],
       "sounds": [
@@ -298,22 +298,16 @@
       ],
       "shots": [
         {
-          "cue": "throws",
-          "kind": "wide",
-          "angle": "reverse"
-        },
-        {
-          "cue": "window",
+          "cue": "He",
           "kind": "insert",
-          "angle": "high",
-          "on": "prop0"
+          "on": "prop0",
+          "angle": "eye"
         },
         {
           "cue": "purpose",
           "kind": "reaction",
-          "angle": "eye",
           "on": "bruno",
-          "act": "shocked"
+          "angle": "eye"
         }
       ],
       "narration": "He even throws his rival out the window. On purpose?!"
@@ -373,21 +367,21 @@
       "shots": [
         {
           "cue": "Disney",
-          "kind": "wide",
-          "angle": "high"
+          "kind": "medium",
+          "on": "pip",
+          "angle": "low"
+        },
+        {
+          "cue": "half",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye"
         },
         {
           "cue": "working",
           "kind": "close",
-          "angle": "low",
-          "on": "pip"
-        },
-        {
-          "cue": "isn't",
-          "kind": "reaction",
-          "angle": "side",
-          "on": "tim",
-          "act": "sick"
+          "on": "pip",
+          "angle": "side"
         }
       ],
       "narration": "Disney bosses watch the first half. It just isn't working."
@@ -413,12 +407,12 @@
       ],
       "props": [
         {
-          "kind": "toy",
-          "label": "COWBOY",
-          "action": "appear",
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "frown",
           "place": "hand",
-          "cue": "Woody",
-          "holder": "tim"
+          "holder": "tim",
+          "cue": "Woody"
         }
       ],
       "sounds": [],
@@ -617,16 +611,16 @@
       "sounds": [],
       "shots": [
         {
-          "cue": "Jobs",
+          "cue": "Steve",
           "kind": "medium",
-          "angle": "high",
-          "on": "pip"
+          "on": "pip",
+          "angle": "high"
         },
         {
           "cue": "pocket",
-          "kind": "insert",
-          "angle": "low",
-          "on": "prop0"
+          "kind": "close",
+          "on": "pip",
+          "angle": "eye"
         }
       ],
       "narration": "Steve Jobs pays out of his own pocket."
@@ -669,6 +663,14 @@
           "place": "hand",
           "cue": "rewrite",
           "holder": "tim"
+        },
+        {
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "smile",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "scared"
         }
       ],
       "sounds": [
@@ -691,9 +693,9 @@
         },
         {
           "cue": "scared",
-          "kind": "close",
+          "kind": "insert",
           "angle": "eye",
-          "on": "tim"
+          "on": "prop1"
         }
       ],
       "narration": "Day and night, you rewrite Woody. What if he's not mean? Just scared?"
