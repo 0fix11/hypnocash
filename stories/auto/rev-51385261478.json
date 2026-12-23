@@ -1,0 +1,800 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Nightmare Before Christmas",
+  "year": 1993,
+  "hook": "One bump ruins a week of work. Ready?",
+  "scenes": [
+    {
+      "narration": "San Francisco, early nineties. You are animator Mike Belzer.",
+      "beat": "setup",
+      "shots": [
+        {
+          "cue": "San",
+          "kind": "establish",
+          "angle": "eye"
+        },
+        {
+          "cue": "Mike",
+          "kind": "medium",
+          "angle": "low",
+          "on": "tim"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "San Francisco, early nineties."
+        },
+        {
+          "who": "narrator",
+          "text": "You are animator Mike Belzer."
+        }
+      ],
+      "caption": "SAN FRANCISCO",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "animator"
+        }
+      ],
+      "where": "SAN FRANCISCO · EARLY 90s",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "narration": "Your star: a skinny skeleton puppet. With a head for every face!",
+      "beat": "setup",
+      "shots": [
+        {
+          "cue": "puppet",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop1"
+        },
+        {
+          "cue": "head",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "face",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your star: a skinny skeleton puppet."
+        },
+        {
+          "who": "pip",
+          "text": "With a head for every face!"
+        }
+      ],
+      "caption": "SKELETON PUPPET",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "puppet maker",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "head_tray",
+          "label": "heads",
+          "action": "pickup",
+          "place": "ground",
+          "cue": "head"
+        },
+        {
+          "kind": "stop_motion_puppet",
+          "label": "puppet",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "puppet"
+        }
+      ]
+    },
+    {
+      "narration": "The rule: twenty-four tiny moves for one second of film.",
+      "beat": "rule",
+      "shots": [
+        {
+          "cue": "tiny",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim"
+        },
+        {
+          "cue": "second",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "moves"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The rule: twenty-four tiny moves for one second of film."
+        }
+      ],
+      "caption": "24 MOVES",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "animate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "1 SECOND",
+          "action": "count",
+          "place": "hand",
+          "cue": "twenty-four",
+          "holder": "tim"
+        }
+      ],
+      "counter": {
+        "value": "24",
+        "label": "MOVES PER SECOND",
+        "source": "Wikipedia"
+      }
+    },
+    {
+      "narration": "One bump, and the whole shot is lost. A week of work. Gone!",
+      "beat": "plant",
+      "shots": [
+        {
+          "cue": "One",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "lost",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "tim"
+        },
+        {
+          "cue": "Gone",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "lost"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "One bump, and the whole shot is lost."
+        },
+        {
+          "who": "bruno",
+          "text": "A week of work. Gone!"
+        }
+      ],
+      "caption": "ONE BUMP",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "fellow animator",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stop_motion_puppet",
+          "label": "puppet",
+          "action": "shake",
+          "place": "ground",
+          "cue": "One"
+        }
+      ],
+      "counter": {
+        "value": "1 WEEK",
+        "label": "OF WORK AT RISK"
+      }
+    },
+    {
+      "narration": "Today: the big snow song. Frame one. Perfect.",
+      "beat": "complication",
+      "shots": [
+        {
+          "cue": "Today",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "Perfect",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Perfect"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Today: the big snow song."
+        },
+        {
+          "who": "narrator",
+          "text": "Frame one. Perfect."
+        }
+      ],
+      "caption": "SNOW SONG",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "animate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "snow",
+          "action": "spray",
+          "place": "ground",
+          "cue": "snow"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "narration": "Frame two. The puppet shakes.",
+      "beat": "complication",
+      "shots": [
+        {
+          "cue": "Frame",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim"
+        },
+        {
+          "cue": "puppet",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "shakes"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Frame two. The puppet shakes."
+        }
+      ],
+      "caption": "IT SHAKES",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stop_motion_puppet",
+          "label": "puppet",
+          "action": "shake",
+          "place": "ground",
+          "cue": "puppet"
+        }
+      ],
+      "delivery": "low"
+    },
+    {
+      "narration": "You check every joint. Nothing is loose!",
+      "beat": "escalation",
+      "shots": [
+        {
+          "cue": "joint",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim"
+        },
+        {
+          "cue": "loose",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "tim"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You check every joint."
+        },
+        {
+          "who": "tim",
+          "text": "Nothing is loose!"
+        }
+      ],
+      "caption": "ALL JOINTS OK",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Then you hear it. Next door, a giant hammer pounds steel into the ground.",
+      "beat": "escalation",
+      "shots": [
+        {
+          "cue": "hear",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim"
+        },
+        {
+          "cue": "hammer",
+          "kind": "wide",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "pounds"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Then you hear it."
+        },
+        {
+          "who": "narrator",
+          "text": "Next door, a giant hammer pounds steel into the ground."
+        }
+      ],
+      "caption": "GIANT HAMMER",
+      "setting": "construction_site",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "where": "NEXT DOOR"
+    },
+    {
+      "narration": "A new building goes up. Every hit shakes your stage.",
+      "beat": "escalation",
+      "shots": [
+        {
+          "cue": "building",
+          "kind": "wide",
+          "angle": "reverse"
+        },
+        {
+          "cue": "stage",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A new building goes up. Every hit shakes your stage."
+        }
+      ],
+      "caption": "EVERY HIT",
+      "setting": "construction_site",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "delivery": "loud"
+    },
+    {
+      "narration": "Director Henry Selick has an idea. Shoot between the hits!",
+      "beat": "turn",
+      "shots": [
+        {
+          "cue": "Selick",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip"
+        },
+        {
+          "cue": "Shoot",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip"
+        },
+        {
+          "cue": "hits",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "idea"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Director Henry Selick has an idea."
+        },
+        {
+          "who": "pip",
+          "text": "Shoot between the hits!"
+        }
+      ],
+      "caption": "SHOOT BETWEEN",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "director Henry Selick",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "where": "BACK ON THE STAGE"
+    },
+    {
+      "narration": "Hit. Wait. The shaking stops. Click. Hit. Wait. Click.",
+      "beat": "escalation",
+      "shots": [
+        {
+          "cue": "Wait",
+          "kind": "close",
+          "angle": "high",
+          "on": "tim"
+        },
+        {
+          "cue": "Click",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "Hit"
+        },
+        {
+          "sfx": "camera",
+          "cue": "Click"
+        },
+        {
+          "sfx": "thud",
+          "cue": "Hit"
+        },
+        {
+          "sfx": "camera",
+          "cue": "Click"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hit. Wait. The shaking stops. Click."
+        },
+        {
+          "who": "narrator",
+          "text": "Hit. Wait. Click."
+        }
+      ],
+      "caption": "HIT · WAIT · CLICK",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "animate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "hand",
+          "cue": "Click",
+          "holder": "tim"
+        }
+      ],
+      "delivery": "whisper"
+    },
+    {
+      "narration": "Frame by frame, the snow song gets done. The shot survives.",
+      "beat": "payoff",
+      "shots": [
+        {
+          "cue": "Frame",
+          "kind": "wide",
+          "angle": "eye"
+        },
+        {
+          "cue": "survives",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "survives"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Frame by frame, the snow song gets done."
+        },
+        {
+          "who": "narrator",
+          "text": "The shot survives."
+        }
+      ],
+      "caption": "SHOT SURVIVES",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "snow_machine",
+          "label": "snow",
+          "action": "spray",
+          "place": "ground",
+          "cue": "snow"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "narration": "Look closely today. Where you missed the pause... a tiny blur.",
+      "beat": "twist",
+      "shots": [
+        {
+          "cue": "Look",
+          "kind": "medium",
+          "angle": "reverse",
+          "on": "tim"
+        },
+        {
+          "cue": "pause",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "blur"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Look closely today. Where you missed the pause..."
+        },
+        {
+          "who": "narrator",
+          "text": "a tiny blur."
+        }
+      ],
+      "caption": "A TINY BLUR",
+      "setting": "stop_motion_stage",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "animator Mike Belzer",
+          "hat": "none",
+          "outfit": "artist",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stop_motion_puppet",
+          "label": "blur",
+          "action": "blur",
+          "place": "ground",
+          "cue": "pause"
+        }
+      ]
+    }
+  ],
+  "outro": "Frame two. The puppet shakes.",
+  "sources": [
+    "https://www.thepinknews.com/2026/12/21/making-the-nightmare-before-christmas/",
+    "https://d23.com/25-years-of-making-nightmares/",
+    "https://cartoonresearch.com/index.php/capture-lightning-in-a-bottle-animation-production-on-the-nightmare-before-christmas/",
+    "https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas"
+  ],
+  "youtube": {
+    "title": "A pile driver almost wrecked The Nightmare Before Christmas #shorts",
+    "description": "Stop motion needs 24 tiny moves for one second of film. Then a pile driver next door started shaking the puppet, and the animator had to shoot between the hits. Characters are cartoon dramatizations.",
+    "tags": [
+      "nightmare before christmas",
+      "stop motion",
+      "henry selick",
+      "behind the scenes",
+      "movie facts",
+      "christmas movies",
+      "halloween",
+      "animation"
+    ]
+  },
+  "short": "NIGHTMARE",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Snow? Skeletons?"
+      },
+      {
+        "who": "bruno",
+        "text": "Halloween at Christmas?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Nightmare! Obviously."
+    }
+  },
+  "roulette": true,
+  "music": "tense"
+}
