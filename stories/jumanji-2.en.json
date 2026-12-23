@@ -152,7 +152,7 @@
           "text": "A new Jumanji!"
         }
       ],
-      "setting": "city_night",
+      "setting": "jungle",
       "caption": "A NEW JUMANJI",
       "cast": [
         {
@@ -207,7 +207,8 @@
           "act": "celebrate"
         }
       ],
-      "narration": "Your movie: a jungle video game. A new Jumanji!"
+      "narration": "Your movie: a jungle video game. A new Jumanji!",
+      "where": "INSIDE THE GAME"
     },
     {
       "beat": "rule",
@@ -234,7 +235,7 @@
           "label": "DEC 20",
           "action": "tear_off",
           "place": "ground",
-          "cue": "days"
+          "cue": "Five"
         }
       ],
       "sounds": [
@@ -251,7 +252,7 @@
       "delivery": "low",
       "shots": [
         {
-          "cue": "days",
+          "cue": "Five",
           "kind": "insert",
           "angle": "low",
           "on": "prop0"
@@ -264,7 +265,8 @@
           "act": "shocked"
         }
       ],
-      "narration": "Five days after the new Star Wars."
+      "narration": "Five days after the new Star Wars.",
+      "where": "HOLLYWOOD"
     },
     {
       "beat": "complication",
@@ -288,11 +290,11 @@
       ],
       "props": [
         {
-          "kind": "trophy",
-          "label": "STAR WARS",
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
           "action": "appear",
           "place": "ground",
-          "cue": "one"
+          "cue": "Jedi"
         }
       ],
       "sounds": [
@@ -315,17 +317,16 @@
           "angle": "high"
         },
         {
-          "cue": "one",
+          "cue": "Jedi",
           "kind": "insert",
-          "angle": "eye",
-          "on": "prop0"
+          "on": "prop0",
+          "angle": "eye"
         },
         {
-          "cue": "number",
+          "cue": "one",
           "kind": "reaction",
-          "angle": "reverse",
           "on": "tim",
-          "act": "sick"
+          "angle": "reverse"
         }
       ],
       "narration": "Opening weekend. The Last Jedi is number one."
@@ -351,9 +352,9 @@
       ],
       "props": [
         {
-          "kind": "popcorn",
-          "label": "POPCORN",
-          "action": "spill",
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "appear",
           "place": "ground",
           "cue": "second"
         }
@@ -406,7 +407,15 @@
           "action": "talk"
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Still"
+        }
+      ],
       "sounds": [
         {
           "sfx": "bells",
@@ -428,10 +437,9 @@
         },
         {
           "cue": "Still",
-          "kind": "close",
-          "angle": "reverse",
-          "on": "tim",
-          "act": "sick"
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye"
         }
       ],
       "narration": "Christmas weekend. Still second."
@@ -448,7 +456,7 @@
           "text": "Your movie barely drops!"
         }
       ],
-      "setting": "cinema",
+      "setting": "jungle",
       "caption": "THEY COME BACK",
       "cast": [
         {
@@ -466,15 +474,7 @@
           "action": "point"
         }
       ],
-      "props": [
-        {
-          "kind": "film_camera",
-          "label": "SCREEN",
-          "action": "roll",
-          "place": "ground",
-          "cue": "coming"
-        }
-      ],
+      "props": [],
       "sounds": [
         {
           "sfx": "crowd",
@@ -508,7 +508,8 @@
           "on": "pip"
         }
       ],
-      "narration": "But people keep coming back to the jungle. Your movie barely drops!"
+      "narration": "But people keep coming back to the jungle. Your movie barely drops!",
+      "where": "BACK TO THE JUNGLE"
     },
     {
       "beat": "escalation",
@@ -531,11 +532,11 @@
       ],
       "props": [
         {
-          "kind": "trophy",
-          "label": "STAR WARS",
-          "action": "fall",
+          "kind": "empty_seats",
+          "label": "empty seats",
+          "action": "empty",
           "place": "ground",
-          "cue": "loses"
+          "cue": "Star"
         }
       ],
       "sounds": [
@@ -546,7 +547,7 @@
       ],
       "shots": [
         {
-          "cue": "loses",
+          "cue": "Star",
           "kind": "insert",
           "angle": "low",
           "on": "prop0"
@@ -558,7 +559,8 @@
           "on": "tim"
         }
       ],
-      "narration": "Star Wars loses more than half its crowd."
+      "narration": "Star Wars loses more than half its crowd.",
+      "where": "STAR WARS SCREENS"
     },
     {
       "beat": "payoff",
@@ -593,12 +595,11 @@
       ],
       "props": [
         {
-          "kind": "trophy",
-          "label": "#1",
-          "action": "appear",
-          "place": "hand",
-          "cue": "one",
-          "holder": "tim"
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "swap",
+          "place": "ground",
+          "cue": "January"
         }
       ],
       "sounds": [
@@ -622,21 +623,21 @@
       "shots": [
         {
           "cue": "January",
-          "kind": "establish",
-          "angle": "high"
-        },
-        {
-          "cue": "one",
           "kind": "insert",
-          "angle": "eye",
-          "on": "prop0"
+          "on": "prop0",
+          "angle": "eye"
         },
         {
           "cue": "Jumanji",
           "kind": "reaction",
-          "angle": "reverse",
           "on": "pip",
-          "act": "celebrate"
+          "angle": "reverse"
+        },
+        {
+          "cue": "one",
+          "kind": "close",
+          "on": "tim",
+          "angle": "low"
         }
       ],
       "narration": "January 2018. Third weekend. Jumanji is number one!"
@@ -662,11 +663,11 @@
       ],
       "props": [
         {
-          "kind": "trophy",
-          "label": "STAR WARS",
-          "action": "fall",
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "slide",
           "place": "ground",
-          "cue": "falls"
+          "cue": "Star"
         }
       ],
       "sounds": [
@@ -677,7 +678,7 @@
       ],
       "shots": [
         {
-          "cue": "falls",
+          "cue": "Star",
           "kind": "insert",
           "angle": "low",
           "on": "prop0"
