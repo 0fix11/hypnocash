@@ -111,15 +111,15 @@ const Lamp: React.FC<{ p: V3; ry: number; h?: number }> = ({ p, ry, h = 1.9 }) =
 const RoomFixed: React.FC = () => (
   <>
     {/* Boden: dunkle Dielen mit Fugen und Klebemarke am Tisch */}
-    <B p={[0, -0.05, 0.3]} s={[9, 0.1, 10.6]} c="#5A4434" floor={0} />
-    {Array.from({ length: 16 }, (_, i) => <B key={i} p={[-4.2 + i * 0.55, 0.001, 0.3]} s={[0.015, 0.01, 10.6]} c="#46342A" shadow={false} floor={1} />)}
+    <B p={[0, -0.05, 0.3]} s={[9, 0.1, 10.6]} c="#7A5A42" floor={0} />
+    {Array.from({ length: 16 }, (_, i) => <B key={i} p={[-4.2 + i * 0.55, 0.001, 0.3]} s={[0.015, 0.01, 10.6]} c="#664A36" shadow={false} floor={1} />)}
     {/* Rückwand mit schwarzen Vorhängen links, Fenster rechts, Bildtafeln dazwischen */}
     {/* Rückwand mit Fensteröffnung (x 0,95 … 2,25, y 1,3 … 2,5) */}
-    <B p={[-1.775, 1.8, -4.6]} s={[5.45, 3.6, 0.2]} c="#4A3A38" />
-    <B p={[3.375, 1.8, -4.6]} s={[2.25, 3.6, 0.2]} c="#4A3A38" />
-    <B p={[1.6, 0.65, -4.6]} s={[1.3, 1.3, 0.2]} c="#4A3A38" />
-    <B p={[1.6, 3.05, -4.6]} s={[1.3, 1.1, 0.2]} c="#4A3A38" />
-    {Array.from({ length: 10 }, (_, i) => <B key={`v${i}`} p={[-4.0 + i * 0.42, 1.7, -4.42 + (i % 2) * 0.06]} s={[0.4, 3.3, 0.08]} c={i % 2 ? "#221A1E" : "#2A2026"} />)}
+    <B p={[-1.775, 1.8, -4.6]} s={[5.45, 3.6, 0.2]} c="#8A6A58" />
+    <B p={[3.375, 1.8, -4.6]} s={[2.25, 3.6, 0.2]} c="#8A6A58" />
+    <B p={[1.6, 0.65, -4.6]} s={[1.3, 1.3, 0.2]} c="#8A6A58" />
+    <B p={[1.6, 3.05, -4.6]} s={[1.3, 1.1, 0.2]} c="#8A6A58" />
+    {Array.from({ length: 10 }, (_, i) => <B key={`v${i}`} p={[-4.0 + i * 0.42, 1.7, -4.42 + (i % 2) * 0.06]} s={[0.4, 3.3, 0.08]} c={i % 2 ? "#3A2A32" : "#4A3640"} />)}
     {[[0.05, 2.15, "#C9A050"], [0.6, 2.2, "#8A4A6A"], [0.05, 1.45, "#4A6A8A"], [0.6, 1.5, "#E8E0D0"]].map(([x, y, c], i) => (
       <group key={`t${i}`} position={[x as number, y as number, -4.48]}>
         <B p={[0, 0, 0]} s={[0.5, 0.38, 0.02]} c="#F2EEE4" />
@@ -155,13 +155,27 @@ const RoomFixed: React.FC = () => (
       <Cone p={[0.42, 1.38, -0.12]} r={0.1} h={0.12} c="#2E4E3A" e="#FFC870" ei={0.3} seg={8} />
       <Cyl p={[0.42, 1.32, -0.12]} r={0.08} h={0.01} c="#FFF2C8" e="#FFE7A0" ei={2.5} seg={8} />
     </group>
+    {/* Boden: Klebeband-Marken, verstreute Skizzen, Kabelrolle */}
+    {[[-0.55, 0.35], [0.6, 0.3], [-1.5, -1.1], [0.9, -1.3]].map(([x, z], i) => <group key={`m${i}`} position={[x, 0.004, z]}>
+      <B p={[0, 0, 0]} s={[0.26, 0.008, 0.045]} c="#F2C230" ry={0.78} floor={2} shadow={false} />
+      <B p={[0, 0, 0]} s={[0.26, 0.008, 0.045]} c="#F2C230" ry={-0.78} floor={2} shadow={false} />
+    </group>)}
+    {[[-1.4, -0.5, 0.4], [-0.95, -1.6, -0.3], [1.45, -0.8, 0.9], [2.5, -0.4, -0.5], [-2.9, -1.8, 0.2], [1.6, 2.6, 0.3], [-1.9, 3.0, -0.6], [0.3, 0.9, 0.7]].map(([x, z, r], i) => <group key={`sk${i}`} position={[x, 0.006, z]} rotation={[0, r, 0]}>
+      <B p={[0, 0, 0]} s={[0.3, 0.006, 0.22]} c="#F4F0E4" floor={3} shadow={false} />
+      <B p={[0, 0.002, 0]} s={[0.12, 0.004, 0.1]} c={["#3A2A4A", "#8A4A4A", "#4A6A8A"][i % 3]} floor={4} shadow={false} />
+    </group>)}
+    <group position={[2.3, 0, 0.6]}>
+      <Cyl p={[0, 0.16, 0]} r={0.18} h={0.1} c="#111" rx={Math.PI / 2} seg={12} />
+      <Cyl p={[0, 0.16, 0]} r={0.1} h={0.12} c="#C0392B" rx={Math.PI / 2} seg={10} />
+    </group>
+    {[[2.3, 0.6, 0.9, -1.6], [-2.1, -2.4, -2.6, 1.4], [-0.9, 3.8, 1.0, 3.4]].map(([x0, z0, x1, z1], i) => <B key={`kb${i}`} p={[(x0 + x1) / 2, 0.012, (z0 + z1) / 2]} s={[0.025, 0.012, Math.hypot(x1 - x0, z1 - z0)]} ry={Math.atan2(x1 - x0, z1 - z0)} c="#1A1A1A" shadow={false} />)}
     {/* Kabel am Boden */}
     {[[-1.9, -3.4, -0.8, -1.9], [1.3, -2.0, 2.6, -2.8]].map(([x0, z0, x1, z1], i) => <B key={`k${i}`} p={[(x0 + x1) / 2, 0.012, (z0 + z1) / 2]} s={[0.025, 0.012, Math.hypot(x1 - x0, z1 - z0)]} ry={Math.atan2(x1 - x0, z1 - z0)} c="#111" shadow={false} />)}
     <OldCam p={[1.2, 0, -2.0]} ry={-2.3} />
     <Lamp p={[-2.1, 0, -2.4]} ry={2.2} h={2.0} />
     {/* Gegenschuss: Wand bei z 5,2, Werkbank mit Puppenteilen, Bildtafeln, Regal, Vorhang, zweite Kamera */}
-    <B p={[0, 1.8, 5.2]} s={[9, 3.6, 0.2]} c="#4A3A38" />
-    {Array.from({ length: 5 }, (_, i) => <B key={`w${i}`} p={[2.0 + i * 0.42, 1.7, 5.02 - (i % 2) * 0.06]} s={[0.4, 3.3, 0.08]} c={i % 2 ? "#221A1E" : "#2A2026"} />)}
+    <B p={[0, 1.8, 5.2]} s={[9, 3.6, 0.2]} c="#8A6A58" />
+    {Array.from({ length: 5 }, (_, i) => <B key={`w${i}`} p={[2.0 + i * 0.42, 1.7, 5.02 - (i % 2) * 0.06]} s={[0.4, 3.3, 0.08]} c={i % 2 ? "#3A2A32" : "#4A3640"} />)}
     {Array.from({ length: 6 }, (_, i) => (
       <group key={`bt${i}`} position={[-1.3 + (i % 3) * 0.62, 2.2 - Math.floor(i / 3) * 0.5, 5.08]}>
         <B p={[0, 0, 0]} s={[0.52, 0.4, 0.02]} c="#F2EEE4" />
@@ -216,9 +230,10 @@ export const StopMotionStage: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <color attach="background" args={["#1A1414"]} />
-      <fog attach="fog" args={["#2A2020", 9, 22]} />
-      <hemisphereLight args={["#FFE4C8", "#4A3A30", 1.25]} />
-      <Key c="#FFE2C0" i={1.9} />
+      <fog attach="fog" args={["#3A2C28", 11, 26]} />
+      <hemisphereLight args={["#FFE4C4", "#7A5A44", 2.2]} />
+      <Key c="#FFE2C0" i={2.2} />
+      <Spot p={[1.6, 2.4, -5.2]} to={[0.6, 0.4, -1.8]} a={0.5} i={14} c="#9EC4FF" />
       <Spot p={[-1.9, 2.3, -2.2]} to={[-0.4, 0.8, -2.4]} a={0.6} i={26} c="#FFD8A0" />
       <Spot p={[1.6, 3.2, 1.6]} to={[0, 0.6, 0]} a={0.55} i={20} c="#FFE8C8" />
       <Static><RoomFixed /></Static>

@@ -16,6 +16,7 @@ import { LivingRoom, SnowyStreet } from "./Xmas3D";
 import { Cinema, Office } from "./Rooms3D";
 import { FilmSet as FilmHall } from "./FilmSet3D";
 import { StopMotionStage } from "./StopMotion3D";
+import { ConstructionSite } from "./Construction3D";
 import { MakeupTrailer } from "./MakeupTrailer3D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
@@ -135,6 +136,7 @@ const RAW_SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; s
   office: { C: Office, swing: 0.1, lean: -1.4 },
   makeup_trailer: { C: MakeupTrailer, swing: 0.06, lean: -1.2 },
   stop_motion_stage: { C: StopMotionStage, swing: 0.06, lean: -1.3 },
+  construction_site: { C: ConstructionSite, swing: 0.08, lean: -1.4 },
   ...MORE_SETS, // alle übrigen Orte (Sets3Db.tsx)
 };
 /** Jedes Set zeichnet zusätzlich die Statisten der Szene (scene.extras über ExtrasCtx), ältere Sets dazu eine Rückseite (Backside3D) */

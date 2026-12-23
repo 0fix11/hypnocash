@@ -1204,6 +1204,29 @@ const DEFS: Record<Scene["setting"], Def> = {
       </g>
     ),
   },
+  // Baustelle mit Ramme (Szenerie): 2D-Ersatz, falls 3D aus ist
+  construction_site: {
+    sky: ["#5A6AA8", "#F6C49A"],
+    ground: "#8A6A4A",
+    far: () => <g>{[[40, 640, "#6A5A6A"], [300, 560, "#7A6A5A"], [760, 600, "#5A5A6A"]].map(([x, y, c], i) => <rect key={i} x={x as number} y={y as number} width={240} height={700} fill={c as string} {...o} />)}</g>,
+    mid: (t) => {
+      const ph = Math.floor(t) % 36, hy = ph < 30 ? 820 - ph * 14 : 400 + (ph - 30) * 70;
+      return (
+        <g>
+          {[0, 1, 2].map((i) => <rect key={i} x={680 + i * 110} y={560} width={16} height={620} fill="#C0482A" {...thin} />)}
+          {[640, 760, 880].map((y) => <rect key={y} x={670} y={y} width={250} height={14} fill="#A83A20" {...thin} />)}
+          <rect x={470} y={220} width={26} height={960} fill="#F2C230" {...thin} />
+          <rect x={540} y={220} width={26} height={960} fill="#F2C230" {...thin} />
+          <rect x={455} y={hy} width={126} height={190} fill="#E85A1E" {...o} />
+          {[30, 90, 150].map((d) => <rect key={d} x={455} y={hy + d} width={126} height={22} fill="#1E1E22" />)}
+          <rect x={490} y={1060} width={56} height={120} fill="#8A8E96" {...thin} />
+          <rect x={560} y={960} width={340} height={220} rx={18} fill="#E8A020" {...o} />
+          <rect x={700} y={880} width={150} height={110} fill="#F2B830" {...thin} />
+        </g>
+      );
+    },
+    floor: () => <g><rect x={0} y={1180} width={1080} height={740} fill="#8A6A4A" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 120} y={1200} width={110} height={90} fill={i % 2 ? "#C0392B" : "#F2F2F2"} {...thin} />)}</g>,
+  },
   // Trickfilm-Bühne (Szenerie): 2D-Ersatz, falls 3D aus ist. Vorhänge, Fenster zur Baustelle, Tisch mit Mini-Stadt
   stop_motion_stage: {
     sky: ["#2A2020", "#4A3A38"],

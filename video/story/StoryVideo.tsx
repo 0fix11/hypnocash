@@ -805,7 +805,7 @@ const reactPose = (hit: Reaction | undefined, f: number, fps: number) => {
 };
 
 /** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
-const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "nyc_parade", "makeup_trailer", "stop_motion_stage", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
+const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "nyc_parade", "makeup_trailer", "stop_motion_stage", "construction_site", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
 const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
   let prev: Shot | undefined;
   return shots.map((sh, k) => {
