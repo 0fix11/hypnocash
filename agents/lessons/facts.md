@@ -24,3 +24,5 @@
 - Check behind-the-scenes numbers (crowd sizes, consumables) against primary sources to avoid exaggeration.
 - Always verify exact release months against reliable sources before stating them.
 - Clarify whether box office figures refer to initial run or lifetime gross when citing milestones.
+- Verify studio policy claims against multiple sources before stating them as absolute rules.
+- Distinguish between literal funding and metaphorical 'paid for' claims in behind-the-scenes anecdotes.

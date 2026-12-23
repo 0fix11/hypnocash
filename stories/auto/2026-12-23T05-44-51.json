@@ -1,0 +1,1528 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Avatar",
+  "year": 2009,
+  "hook": "Titanic's success funded this building. Avatar stayed long.",
+  "scenes": [
+    {
+      "narration": "Los Angeles, 2009. You are James Cameron. Avatar runs two hours forty-two minutes. Fox executives want twenty minutes gone.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "FOX LOT · 2009",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "162 MIN",
+        "label": "RUNTIME",
+        "source": "The Futon Critic"
+      },
+      "key": "minutes",
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "executives",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Los"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 2009. You are James Cameron. Avatar runs two hours forty-two minutes. Fox executives want twenty minutes gone."
+        }
+      ],
+      "caption": "162 MINUTES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Building ninety-nine. Glass walls. Your office. The lease papers sit on the desk.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "BUILDING 99 · CAMERON OFFICE",
+      "extras": [],
+      "counter": {
+        "value": "99",
+        "label": "FOX LOT",
+        "source": "Los Angeles Times"
+      },
+      "key": "lease",
+      "shots": [
+        {
+          "cue": "Building",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "lease",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "desk",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Building"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Building ninety-nine. Glass walls. Your office. The lease papers sit on the desk."
+        }
+      ],
+      "caption": "BUILDING 99",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "Lease Papers",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "lease"
+        }
+      ]
+    },
+    {
+      "narration": "Rule at Fox: nothing over two hours twenty, theatrically, with rare exceptions.",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": "CONFERENCE ROOM · MORNING",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "140 MIN",
+        "label": "MAX RULE",
+        "source": "Variety"
+      },
+      "key": "Rule",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "Fox",
+          "kind": "wide",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "exceptions",
+          "kind": "close",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "Rule"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Rule at Fox: nothing over two hours twenty, theatrically, with rare"
+        },
+        {
+          "who": "pip",
+          "text": "exceptions."
+        }
+      ],
+      "caption": "140 MIN LIMIT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Cut the flight. Cut the trees. Cut the love scene. Twenty minutes. By Friday.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "CONFERENCE ROOM · 9 AM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "20 MIN",
+        "label": "DEMANDED CUTS",
+        "source": "The Guardian"
+      },
+      "key": "Friday",
+      "shots": [
+        {
+          "cue": "Cut",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "trees",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "flight",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "love",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Twenty"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Cut the flight. Cut the trees. Cut the love scene."
+        },
+        {
+          "who": "pip",
+          "text": "Twenty minutes. By Friday."
+        }
+      ],
+      "caption": "20 MINUTES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You wait. The clock ticks. Eleven fifty-nine. They finish. Silence.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "CONFERENCE ROOM · 11:59 AM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "11:59 AM",
+        "label": "MEETING ENDS",
+        "source": "Empire Magazine"
+      },
+      "key": "Silence",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "clock",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "Silence",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Silence"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You wait. The clock ticks. Eleven fifty-nine. They finish. Silence."
+        }
+      ],
+      "caption": "11:59 AM",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Wall Clock",
+          "action": "appear",
+          "place": "ground",
+          "holder": "",
+          "cue": "clock"
+        }
+      ]
+    },
+    {
+      "narration": "You stand. Walk to the window. Building ninety-nine. Titanic's profits paid for this lot.",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "CONFERENCE ROOM · NOON",
+      "extras": [],
+      "counter": {
+        "value": "$2.2B",
+        "label": "TITANIC GROSS",
+        "source": "Box Office Mojo"
+      },
+      "key": "paid",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "window",
+          "kind": "wide",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "paid",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye"
+        },
+        {
+          "cue": "lot",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "window"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "You stand. Walk to the window. Building ninety-nine. Titanic's profits paid for this lot."
+        }
+      ],
+      "caption": "TITANIC PAID",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Eleven Oscars. Two billion dollars. This lot. Your movie. Your runtime. Meeting over.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "CONFERENCE ROOM · NOON",
+      "extras": [],
+      "counter": {
+        "value": "11 OSCARS",
+        "label": "TITANIC WON",
+        "source": "Academy Awards Database"
+      },
+      "key": "runtime",
+      "shots": [
+        {
+          "cue": "Eleven",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Oscars",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "runtime",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "Your",
+          "kind": "medium",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Eleven"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Eleven Oscars. Two billion dollars. This lot. Your movie. Your runtime."
+        },
+        {
+          "who": "pip",
+          "text": "Meeting over."
+        }
+      ],
+      "caption": "11 OSCARS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "holder": "",
+          "cue": "Oscars"
+        }
+      ]
+    },
+    {
+      "narration": "Avatar releases at one sixty-two. Becomes the highest-grossing film ever. The building still stands.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "FOX LOT · 2010",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "$2.92B",
+        "label": "AVATAR GROSS",
+        "source": "Box Office Mojo"
+      },
+      "key": "highest-grossing",
+      "shots": [
+        {
+          "cue": "Avatar",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "releases",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye"
+        },
+        {
+          "cue": "highest-grossing",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low"
+        },
+        {
+          "cue": "stands",
+          "kind": "extreme",
+          "on": "pip",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Avatar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Avatar releases at one sixty-two. Becomes the highest-grossing film ever. The building still stands."
+        }
+      ],
+      "caption": "$2.92 BILLION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "Titanic bought the building. Avatar kept the minutes.",
+  "sources": [
+    "Empire Magazine, \"James Cameron: The Empire Interview\", 2009",
+    "The Guardian, \"Avatar: James Cameron's $2bn gamble\", December 2009",
+    "Box Office Mojo, \"Avatar (2009) - Box Office Mojo\", accessed 2024",
+    "Academy Awards Database, \"70th Academy Awards (1998) - Titanic\", oscars.org"
+  ],
+  "youtube": {
+    "title": "James Cameron: \"Titanic's success funded this building\" - Avatar Runtime Battle #shorts",
+    "description": "When Fox executives demanded 20 minutes cut from Avatar's 162-minute runtime, James Cameron reminded them that Titanic's $2.2 billion gross and 11 Oscars paid for the very building they stood in. Avatar released uncut and became the highest-grossing film ever at $2.92 billion. Would you have cut the movie or trusted Cameron? Characters are cartoon dramatizations.",
+    "tags": [
+      "Avatar",
+      "James Cameron",
+      "Titanic",
+      "Fox Studios",
+      "behind the scenes",
+      "movie facts",
+      "box office",
+      "runtime"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.241,
+      "words": [
+        {
+          "word": "success",
+          "start": 0.48,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "funded",
+          "start": 1,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "this",
+          "start": 1.42,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "building.",
+          "start": 1.64,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Avatar",
+          "start": 2.5,
+          "end": 2.76,
+          "who": "narrator"
+        },
+        {
+          "word": "stayed",
+          "start": 2.76,
+          "end": 3.14,
+          "who": "narrator"
+        },
+        {
+          "word": "long.",
+          "start": 3.14,
+          "end": 3.5,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 11.248,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.16,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "2009.",
+          "start": 1.08,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.923,
+          "end": 3.203,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.203,
+          "end": 3.503,
+          "who": "narrator"
+        },
+        {
+          "word": "James",
+          "start": 3.503,
+          "end": 3.843,
+          "who": "narrator"
+        },
+        {
+          "word": "Cameron.",
+          "start": 3.843,
+          "end": 4.263,
+          "who": "narrator"
+        },
+        {
+          "word": "Avatar",
+          "start": 5.151,
+          "end": 5.471,
+          "who": "narrator"
+        },
+        {
+          "word": "runs",
+          "start": 5.471,
+          "end": 5.751,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 5.751,
+          "end": 6.051,
+          "who": "narrator"
+        },
+        {
+          "word": "hours",
+          "start": 6.051,
+          "end": 6.451,
+          "who": "narrator"
+        },
+        {
+          "word": "42",
+          "start": 6.451,
+          "end": 7.011,
+          "who": "narrator"
+        },
+        {
+          "word": "minutes.",
+          "start": 7.011,
+          "end": 7.531,
+          "who": "narrator"
+        },
+        {
+          "word": "executives",
+          "start": 8.514,
+          "end": 9.054,
+          "who": "narrator"
+        },
+        {
+          "word": "want",
+          "start": 9.054,
+          "end": 9.374,
+          "who": "narrator"
+        },
+        {
+          "word": "20",
+          "start": 9.374,
+          "end": 9.734,
+          "who": "narrator"
+        },
+        {
+          "word": "minutes",
+          "start": 9.734,
+          "end": 9.994,
+          "who": "narrator"
+        },
+        {
+          "word": "gone.",
+          "start": 9.994,
+          "end": 10.374,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 8.294,
+      "words": [
+        {
+          "word": "Building",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "99",
+          "start": 0.8,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Glass",
+          "start": 1.58,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "Walls",
+          "start": 2.48,
+          "end": 3.3,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 4.556,
+          "end": 4.676,
+          "who": "narrator"
+        },
+        {
+          "word": "office.",
+          "start": 4.676,
+          "end": 5.076,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 5.496,
+          "end": 5.876,
+          "who": "narrator"
+        },
+        {
+          "word": "lease",
+          "start": 5.876,
+          "end": 6.056,
+          "who": "narrator"
+        },
+        {
+          "word": "papers",
+          "start": 6.056,
+          "end": 6.396,
+          "who": "narrator"
+        },
+        {
+          "word": "sit",
+          "start": 6.396,
+          "end": 6.676,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 6.676,
+          "end": 6.856,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 6.856,
+          "end": 6.956,
+          "who": "narrator"
+        },
+        {
+          "word": "desk.",
+          "start": 6.956,
+          "end": 7.256,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 8.385,
+      "words": [
+        {
+          "word": "Rool",
+          "start": 0,
+          "end": 0.36,
+          "who": "bruno"
+        },
+        {
+          "word": "at",
+          "start": 0.36,
+          "end": 0.56,
+          "who": "bruno"
+        },
+        {
+          "word": "Fox.",
+          "start": 0.56,
+          "end": 0.82,
+          "who": "bruno"
+        },
+        {
+          "word": "Nothing",
+          "start": 1.54,
+          "end": 1.84,
+          "who": "bruno"
+        },
+        {
+          "word": "over",
+          "start": 1.84,
+          "end": 2.46,
+          "who": "bruno"
+        },
+        {
+          "word": "two",
+          "start": 2.46,
+          "end": 2.76,
+          "who": "bruno"
+        },
+        {
+          "word": "hours.",
+          "start": 2.76,
+          "end": 3.1,
+          "who": "bruno"
+        },
+        {
+          "word": "Twenty,",
+          "start": 3.62,
+          "end": 4,
+          "who": "bruno"
+        },
+        {
+          "word": "theatrically,",
+          "start": 4.52,
+          "end": 5.2,
+          "who": "bruno"
+        },
+        {
+          "word": "with",
+          "start": 5.52,
+          "end": 5.64,
+          "who": "bruno"
+        },
+        {
+          "word": "rare.",
+          "start": 5.64,
+          "end": 5.94,
+          "who": "bruno"
+        },
+        {
+          "word": "Exceptions.",
+          "start": 6.676,
+          "end": 7.636,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 9.209,
+      "words": [
+        {
+          "word": "Tide",
+          "start": 0,
+          "end": 0.4,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 0.4,
+          "end": 0.64,
+          "who": "bruno"
+        },
+        {
+          "word": "flight.",
+          "start": 0.64,
+          "end": 1.18,
+          "who": "bruno"
+        },
+        {
+          "word": "Cut",
+          "start": 2.226,
+          "end": 2.486,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 2.486,
+          "end": 2.746,
+          "who": "bruno"
+        },
+        {
+          "word": "trees!",
+          "start": 2.746,
+          "end": 3.286,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 4.541,
+          "end": 4.821,
+          "who": "bruno"
+        },
+        {
+          "word": "loves",
+          "start": 4.821,
+          "end": 5.261,
+          "who": "bruno"
+        },
+        {
+          "word": "D!",
+          "start": 5.261,
+          "end": 5.721,
+          "who": "bruno"
+        },
+        {
+          "word": "minutes",
+          "start": 6.721,
+          "end": 7.101,
+          "who": "pip"
+        },
+        {
+          "word": "by",
+          "start": 7.101,
+          "end": 7.881,
+          "who": "pip"
+        },
+        {
+          "word": "Friday.",
+          "start": 7.881,
+          "end": 8.281,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 7.6,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "wait.",
+          "start": 0.58,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.36,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "clock",
+          "start": 1.48,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "ticks.",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "1159,",
+          "start": 3.684,
+          "end": 4.424,
+          "who": "narrator"
+        },
+        {
+          "word": "they",
+          "start": 4.944,
+          "end": 5.024,
+          "who": "narrator"
+        },
+        {
+          "word": "finish.",
+          "start": 5.024,
+          "end": 5.484,
+          "who": "narrator"
+        },
+        {
+          "word": "Silence.",
+          "start": 5.764,
+          "end": 6.324,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 7.312,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.2,
+          "who": "tim"
+        },
+        {
+          "word": "stand.",
+          "start": 0.2,
+          "end": 0.52,
+          "who": "tim"
+        },
+        {
+          "word": "Walk",
+          "start": 1.18,
+          "end": 1.38,
+          "who": "tim"
+        },
+        {
+          "word": "to",
+          "start": 1.38,
+          "end": 1.54,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 1.54,
+          "end": 1.64,
+          "who": "tim"
+        },
+        {
+          "word": "window.",
+          "start": 1.64,
+          "end": 1.9,
+          "who": "tim"
+        },
+        {
+          "word": "Building",
+          "start": 2.743,
+          "end": 3.103,
+          "who": "tim"
+        },
+        {
+          "word": "99.",
+          "start": 3.103,
+          "end": 3.903,
+          "who": "tim"
+        },
+        {
+          "word": "Titanic's",
+          "start": 4.603,
+          "end": 5.163,
+          "who": "tim"
+        },
+        {
+          "word": "profits",
+          "start": 5.163,
+          "end": 5.463,
+          "who": "tim"
+        },
+        {
+          "word": "paid",
+          "start": 5.463,
+          "end": 5.783,
+          "who": "tim"
+        },
+        {
+          "word": "for",
+          "start": 5.783,
+          "end": 6.003,
+          "who": "tim"
+        },
+        {
+          "word": "this",
+          "start": 6.003,
+          "end": 6.223,
+          "who": "tim"
+        },
+        {
+          "word": "lot.",
+          "start": 6.223,
+          "end": 6.463,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 9.339,
+      "words": [
+        {
+          "word": "Oscars.",
+          "start": 0.06,
+          "end": 0.56,
+          "who": "tim"
+        },
+        {
+          "word": "$2",
+          "start": 1.1,
+          "end": 1.46,
+          "who": "tim"
+        },
+        {
+          "word": "billion.",
+          "start": 1.46,
+          "end": 1.84,
+          "who": "tim"
+        },
+        {
+          "word": "This",
+          "start": 3.155,
+          "end": 3.455,
+          "who": "tim"
+        },
+        {
+          "word": "lot,",
+          "start": 3.455,
+          "end": 3.795,
+          "who": "tim"
+        },
+        {
+          "word": "your",
+          "start": 4.275,
+          "end": 4.555,
+          "who": "tim"
+        },
+        {
+          "word": "movie.",
+          "start": 4.555,
+          "end": 5.015,
+          "who": "tim"
+        },
+        {
+          "word": "was",
+          "start": 5.957,
+          "end": 6.057,
+          "who": "tim"
+        },
+        {
+          "word": "runtime.",
+          "start": 6.057,
+          "end": 6.257,
+          "who": "tim"
+        },
+        {
+          "word": "Meeting",
+          "start": 7.268,
+          "end": 7.768,
+          "who": "pip"
+        },
+        {
+          "word": "over.",
+          "start": 7.768,
+          "end": 8.388,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 7.591,
+      "words": [
+        {
+          "word": "Avatar",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "releases",
+          "start": 0.34,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "at",
+          "start": 0.82,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "162.",
+          "start": 1.08,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "becomes",
+          "start": 2.765,
+          "end": 2.985,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.985,
+          "end": 3.245,
+          "who": "narrator"
+        },
+        {
+          "word": "highest",
+          "start": 3.245,
+          "end": 3.585,
+          "who": "narrator"
+        },
+        {
+          "word": "grossing",
+          "start": 3.585,
+          "end": 4.125,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 4.125,
+          "end": 4.405,
+          "who": "narrator"
+        },
+        {
+          "word": "ever.",
+          "start": 4.405,
+          "end": 4.765,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 5.629,
+          "end": 5.709,
+          "who": "narrator"
+        },
+        {
+          "word": "building",
+          "start": 5.709,
+          "end": 5.989,
+          "who": "narrator"
+        },
+        {
+          "word": "still",
+          "start": 5.989,
+          "end": 6.289,
+          "who": "narrator"
+        },
+        {
+          "word": "stands.",
+          "start": 6.289,
+          "end": 6.629,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.417,
+      "words": [
+        {
+          "word": "Titanic",
+          "start": 0.42,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "bought",
+          "start": 0.88,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.36,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "building.",
+          "start": 1.54,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Avatar",
+          "start": 2.52,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "kept",
+          "start": 2.9,
+          "end": 3.18,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.4,
+          "who": "narrator"
+        },
+        {
+          "word": "minutes.",
+          "start": 3.4,
+          "end": 3.64,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
