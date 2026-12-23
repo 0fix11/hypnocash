@@ -14,6 +14,7 @@ import { BACKS, Backside } from "./Backside3D";
 import { StudioStage } from "./Studio3D";
 import { LivingRoom, SnowyStreet } from "./Xmas3D";
 import { Cinema, Office } from "./Rooms3D";
+import { FilmSet as FilmHall } from "./FilmSet3D";
 import { MakeupTrailer } from "./MakeupTrailer3D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
@@ -122,93 +123,13 @@ const Beam: React.FC<{ from: V3; to: V3; r: number; c: string; o?: number }> = (
 };
 
 /* ---------- Filmset (Halle mit Kulisse, Scheinwerfern, Kamera, Regiestuhl) ---------- */
-const Tripod: React.FC<{ h: number; c?: string }> = ({ h, c = "#1E1E26" }) => (
-  <>{[0, 2.1, 4.2].map((a) => <Cyl key={a} p={[Math.sin(a) * 0.22, h / 2, Math.cos(a) * 0.22]} r={0.018} h={h * 1.04} c={c} rx={Math.cos(a) * 0.22} rz={-Math.sin(a) * 0.22} seg={5} />)}</>
-);
-const FilmSet: React.FC<{ f: number }> = ({ f }) => (
-  <>
-    <color attach="background" args={["#120d1c"]} />
-    <fog attach="fog" args={["#1a1228", 7, 17]} />
-    <hemisphereLight args={["#c9b8ff", "#2a1a24", 1.0]} />
-    <Key c="#FFE9D0" i={2.0} />
-    <Spot p={[-1.5, 3.1, -1.4]} to={[-0.6, 0, 0.3]} a={0.55} i={30} c="#FFE7B8" />
-    <Spot p={[1.5, 3.1, -1.4]} to={[0.6, 0, 0.3]} a={0.55} i={24} c="#D8C8FF" />
-    <Spot p={[0, 3.2, -1.6]} to={[-0.3, 1.4, -3.0]} a={0.7} i={18} c="#FFD0E8" />
-    <Planks cs={["#3B2C2A", "#43322E", "#382A28"]} w={0.6} />
-    {/* Klebeband-Markierungen */}
-    {[[-0.6, 0.5], [0.7, 0.4], [0, 1.0]].map(([x, z], i) => (
-      <group key={i} position={[x, 0.005, z]}>
-        <B p={[0, 0, 0]} s={[0.3, 0.01, 0.05]} c="#F2C230" ry={0.78} floor={1} />
-        <B p={[0, 0, 0]} s={[0.3, 0.01, 0.05]} c="#F2C230" ry={-0.78} floor={1} />
-      </group>
-    ))}
-    {/* Hallenwand hinten */}
-    <B p={[0, 2.5, -4.2]} s={[12, 5, 0.2]} c="#2A2036" />
-    {/* Kulissenwand (Wohnzimmer-Kulisse) mit Tapete, Fenster, Bild und Stützen */}
-    <group position={[-0.3, 0, -3.0]}>
-      <B p={[0, 1.4, 0]} s={[4.2, 2.8, 0.08]} c="#3E2850" />
-      {Array.from({ length: 12 }, (_, i) => <B key={i} p={[-1.95 + i * 0.355, 1.55, 0.045]} s={[0.06, 2.5, 0.01]} c="#4B3262" shadow={false} />)}
-      <B p={[0, 0.08, 0.06]} s={[4.2, 0.16, 0.04]} c="#22162E" />
-      <B p={[-1.0, 1.65, 0.06]} s={[0.9, 1.1, 0.04]} c="#E3D3B5" />
-      <B p={[-1.0, 1.65, 0.08]} s={[0.78, 0.98, 0.02]} c="#6E86B8" e="#6E86B8" ei={0.4} shadow={false} />
-      <B p={[-1.0, 1.65, 0.1]} s={[0.04, 0.98, 0.02]} c="#E3D3B5" shadow={false} />
-      <B p={[1.0, 1.75, 0.06]} s={[0.7, 0.5, 0.04]} c="#B08D57" />
-      <B p={[1.0, 1.75, 0.085]} s={[0.6, 0.4, 0.01]} c="#7A3B3B" shadow={false} />
-      <B p={[2.15, 1.4, -0.3]} s={[0.08, 2.8, 0.6]} c="#8A6A44" ry={0.4} />
-      <B p={[-2.15, 1.4, -0.3]} s={[0.08, 2.8, 0.6]} c="#8A6A44" ry={-0.4} />
-    </group>
-    {/* Licht-Traverse mit Scheinwerfern und Strahlen */}
-    <B p={[0, 3.6, -1.6]} s={[7, 0.08, 0.08]} c="#888" />
-    <B p={[0, 3.3, -1.6]} s={[7, 0.08, 0.08]} c="#888" />
-    {Array.from({ length: 14 }, (_, i) => <B key={i} p={[-3.25 + i * 0.5, 3.45, -1.6]} s={[0.03, 0.36, 0.03]} c="#888" rz={i % 2 ? 0.8 : -0.8} shadow={false} />)}
-    {[-2.2, -0.8, 0.8, 2.2].map((x, i) => (
-      <group key={i} position={[x, 3.1, -1.6]} rotation={[0.5, 0, x * -0.08]}>
-        <Cyl p={[0, 0, 0]} r={0.14} h={0.36} c="#1E1E26" />
-        <Cyl p={[0, -0.19, 0]} r={0.12} h={0.02} c="#FFF2C8" e="#FFE7A0" ei={3} />
-      </group>
-    ))}
-
-    {/* Lichtstativ links mit Flügeltoren */}
-    <group position={[-2.0, 0, -0.9]} rotation={[0, 0.6, 0]}>
-      <Tripod h={0.7} />
-      <Cyl p={[0, 1.2, 0]} r={0.025} h={1.1} c="#1E1E26" seg={6} />
-      <B p={[0, 1.85, 0]} s={[0.42, 0.36, 0.3]} c="#22222A" />
-      <B p={[0, 1.85, 0.16]} s={[0.36, 0.3, 0.02]} c="#FFF6DA" e="#FFF0C0" ei={2.5} shadow={false} />
-      <B p={[0, 2.07, 0.24]} s={[0.4, 0.02, 0.16]} c="#22222A" rz={0} ry={0} />
-      <pointLight position={[0, 1.85, 0.5]} intensity={2.5} distance={4} color="#FFEFD0" />
-    </group>
-    {/* Regiestuhl rechts */}
-    <group position={[1.95, 0, -1.0]} rotation={[0, -0.5, 0]}>
-      {[-1, 1].map((sd) => <group key={sd}>
-        <B p={[sd * 0.25, 0.25, 0]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" rz={0.5} />
-        <B p={[sd * 0.25, 0.25, 0]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" rz={-0.5} />
-        <B p={[sd * 0.25, 0.75, -0.2]} s={[0.04, 0.6, 0.04]} c="#6B4A2B" />
-      </group>)}
-      <B p={[0, 0.5, 0]} s={[0.5, 0.03, 0.4]} c="#7A1E2A" />
-      <B p={[0, 0.88, -0.2]} s={[0.52, 0.22, 0.02]} c="#7A1E2A" />
-      <B p={[0, 0.88, -0.19]} s={[0.36, 0.05, 0.01]} c="#F2E6C8" shadow={false} />
-    </group>
-    {/* Filmkamera auf Stativ */}
-    <group position={[2.5, 0, -2.4]} rotation={[0, -0.8, 0]}>
-      <Tripod h={1.1} />
-      <B p={[0, 1.25, 0]} s={[0.3, 0.3, 0.5]} c="#2A2A30" />
-      <Cyl p={[0, 1.25, 0.35]} r={0.09} r2={0.11} h={0.25} c="#111" rx={Math.PI / 2} />
-      {[[-0.16, 0], [0.18, 0]].map(([z], i) => <Cyl key={i} p={[0, 1.55, z]} r={0.17} h={0.06} c="#3A3A42" rx={0} rz={Math.PI / 2} seg={14} />)}
-      <B p={[0.08, 1.3, 0.1]} s={[0.04, 0.04, 0.04]} c="#FF3030" e="#FF2020" ei={Math.sin(f / 6) > 0 ? 3 : 0.3} />
-    </group>
-    {/* Kabel und Sandsäcke */}
-    {Array.from({ length: 8 }, (_, i) => <Cyl key={i} p={[-1.6 + i * 0.3, 0.02, 0.9 + Math.sin(i) * 0.2]} r={0.015} h={0.34} c="#111" rz={Math.PI / 2} rx={0} seg={4} />)}
-    {[[-1.9, -0.2], [2.4, -1.9]].map(([x, z], i) => <B key={i} p={[x, 0.06, z]} s={[0.3, 0.12, 0.18]} c="#6B5A3A" ry={i} />)}
-    <B p={[1.4, 0.12, -1.8]} s={[0.5, 0.24, 0.3]} c="#9A7A4A" ry={0.3} />
-  </>
-);
 
 // lean: Neigung des Bodenschattens (negativ = nach links), passend zur Hauptlichtrichtung des Sets
 const RAW_SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; swing: number; lean: number }>> = {
   living_room_xmas: { C: LivingRoom, swing: 0.1, lean: -1.6 },
   snowy_street: { C: SnowyStreet, swing: 0.08, lean: -1.4 },
   studio: { C: StudioStage, swing: 0.06, lean: -0.9 },
-  film_set: { C: FilmSet, swing: 0.1, lean: -1.4 },
+  film_set: { C: FilmHall, swing: 0.1, lean: -1.4 },
   cinema: { C: Cinema, swing: 0.08, lean: -1.4 },
   office: { C: Office, swing: 0.1, lean: -1.4 },
   makeup_trailer: { C: MakeupTrailer, swing: 0.06, lean: -1.2 },

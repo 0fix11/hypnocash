@@ -183,10 +183,10 @@ const StudioFixed: React.FC = () => (
     </group>
     {/* Mikrofone links und rechts der Figuren */}
     <MicStand p={[-1.45, 0, -1.7]} ry={0.7} />
-    <MicStand p={[1.5, 0, -2.0]} ry={-0.6} h={1.3} />
+    <MicStand p={[1.3, 0, -1.4]} ry={-0.6} h={1.3} />
     {/* Studio-Lautsprecher auf Ständern hinten */}
     {[-1, 1].map((sd) => (
-      <group key={sd} position={[sd * 1.85, 0, -3.0]} rotation={[0, -sd * 0.35, 0]}>
+      <group key={sd} position={[sd * 2.3, 0, -3.4]} rotation={[0, -sd * 0.35, 0]}>
         <Cyl p={[0, 0.6, 0]} r={0.025} h={1.2} c="#1A1A1E" seg={6} />
         {[0, 2.1, 4.2].map((a) => <Seg key={a} a={[Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3]} b={[0, 0.3, 0]} r={0.015} c="#1A1A1E" />)}
         <B p={[0, 1.55, 0]} s={[0.45, 0.75, 0.38]} c="#18181C" />
@@ -195,13 +195,21 @@ const StudioFixed: React.FC = () => (
         <Cyl p={[0, 1.78, 0.195]} r={0.05} h={0.01} c="#34343A" rx={Math.PI / 2} seg={10} />
       </group>
     ))}
+    {/* Programm-Monitor auf Ständer mit Farbbalken */}
+    <group position={[-1.25, 0, -2.4]} rotation={[0, 0.3, 0]}>
+      <Cyl p={[0, 0.65, 0]} r={0.025} h={1.3} c="#1A1A1E" seg={6} />
+      {[0, 2.1, 4.2].map((a) => <Seg key={a} a={[Math.sin(a) * 0.25, 0, Math.cos(a) * 0.25]} b={[0, 0.25, 0]} r={0.015} c="#1A1A1E" />)}
+      <B p={[0, 1.55, 0]} s={[0.7, 0.45, 0.08]} c="#111116" />
+      {["#E8E8E8", "#E8C547", "#5AC8E8", "#5AE87A", "#E85AC8", "#E85A5A", "#3A5AE8"].map((c, i) => <B key={i} p={[-0.27 + i * 0.09, 1.58, 0.045]} s={[0.09, 0.3, 0.01]} c={c} e={c} ei={0.9} shadow={false} />)}
+      <B p={[0, 1.38, 0.045]} s={[0.63, 0.06, 0.01]} c="#222" shadow={false} />
+    </group>
     {/* Galgenmikrofon: Stange (das Mikro am Ende schwingt) */}
-    <Seg a={[2.25, 1.55, -1.2]} b={[0.75, 2.85, -0.9]} r={0.016} c="#9A9AA2" />
-    <Desk p={[-2.75, 0, -1.6]} ry={0.9} />
-    <PedestalCam p={[2.6, 0, 0.6]} ry={-0.9} />
+    <Seg a={[1.85, 1.55, -1.9]} b={[0.6, 2.7, -1.4]} r={0.016} c="#9A9AA2" />
+    <Desk p={[-1.75, 0, -3.1]} ry={0.35} />
+    <PedestalCam p={[1.65, 0, -2.7]} ry={Math.PI - 0.4} />
     {/* Scheinwerfer auf Stativen, Kisten am Rand */}
-    <FilmLight p={[-2.4, 0, 0.9]} ry={-2.3} h={2.2} />
-    <FilmLight p={[3.2, 0, -2.4]} ry={-0.9} h={2.4} />
+    <FilmLight p={[-2.2, 0, -1.6]} ry={-1.2} h={2.2} />
+    <FilmLight p={[2.35, 0, -2.0]} ry={2.0} h={2.4} />
     <Crate p={[-3.4, 0, -2.4]} ry={0.3} />
     <Crate p={[-3.5, 0.5, -2.3]} ry={0.1} s={0.7} />
     <Crate p={[3.5, 0, -0.2]} ry={-0.4} s={0.9} />
@@ -232,7 +240,7 @@ export const StudioStage: React.FC<{ f: number }> = ({ f }) => {
     <>
       <color attach="background" args={["#100308"]} />
       <fog attach="fog" args={["#120409", 8, 18]} />
-      <hemisphereLight args={["#ffd9d0", "#3a1a14", 0.6]} />
+      <hemisphereLight args={["#ffe4dc", "#4a2a24", 1.0]} />
       <Key c="#FFE6C8" i={1.6} />
       <Static><StudioFixed /></Static>
       {/* Was sich bewegt: Bodenstrahler wechseln die Farbe, ON AIR blinkt, Pegel, Kameralämpchen, Galgenmikro, zwei wandernde Lichtkegel */}
@@ -241,9 +249,9 @@ export const StudioStage: React.FC<{ f: number }> = ({ f }) => {
         return <Cyl key={x} p={[x, 0.33, CZ + 0.5]} r={0.065} h={0.01} c={hue} e={hue} ei={2.5} rx={-0.6} seg={8} />;
       })}
       <B p={[1.35, 2.62, CZ + 0.645]} s={[0.7, 0.19, 0.01]} c={onAir ? "#FF3A3A" : "#4A1414"} e={onAir ? "#FF2A2A" : undefined} ei={2.2} shadow={false} />
-      <DeskLive p={[-2.75, 0, -1.6]} ry={0.9} f={f} />
-      <group position={[2.6, 0, 0.6]} rotation={[0, -0.9, 0]}><B p={[0.12, 1.6, -0.2]} s={[0.05, 0.03, 0.05]} c="#FF2A2A" e="#FF2A2A" ei={Math.sin(f / 8) > -0.4 ? 3 : 0.3} shadow={false} /></group>
-      <group position={[0.7, 2.8, -0.9]} rotation={[0, 0, 0.3 + Math.sin(f / 50) * 0.05]}>
+      <DeskLive p={[-1.75, 0, -3.1]} ry={0.35} f={f} />
+      <group position={[1.65, 0, -2.7]} rotation={[0, Math.PI - 0.4, 0]}><B p={[0.12, 1.6, -0.2]} s={[0.05, 0.03, 0.05]} c="#FF2A2A" e="#FF2A2A" ei={Math.sin(f / 8) > -0.4 ? 3 : 0.3} shadow={false} /></group>
+      <group position={[0.55, 2.66, -1.4]} rotation={[0, 0, 0.3 + Math.sin(f / 50) * 0.05]}>
         <Cyl p={[0, 0, 0]} r={0.06} h={0.42} c="#5A5A62" rz={Math.PI / 2} seg={10} />
       </group>
       {[-1, 1].map((sd, k) => {
@@ -254,15 +262,15 @@ export const StudioStage: React.FC<{ f: number }> = ({ f }) => {
         </group>;
       })}
       {/* Team am Rand: Tonmann mit Angel, Tontechniker am Pult, Kameramann, Aufnahmeleiterin, Bühnenhelfer */}
-      <Extra p={[2.45, 0, -1.3]} kind="watch" l={BOOM} f={f} i={60} />
-      <Extra p={[-2.2, 0, -0.85]} kind="watch" l={SOUND} f={f} i={61} />
-      <Extra p={[3.1, 0, 1.1]} kind="watch" l={CAMOP} f={f} i={62} />
+      <Extra p={[1.95, 0, -1.95]} kind="watch" l={BOOM} f={f} i={60} />
+      <Extra p={[-2.35, 0, -2.55]} kind="watch" l={SOUND} f={f} i={61} />
+      <Extra p={[2.1, 0, -3.25]} kind="watch" l={CAMOP} f={f} i={62} />
       <Extra p={[-2.9, 0, -3.1]} kind="point" l={PA} f={f} i={63} />
       <Extra p={[2.9, 0, -3.2]} kind="watch" l={FLOOR} f={f} i={64} />
       {/* Spotlicht von oben: Kreis auf Boden und Vorhang, harte Figurenschatten */}
       <spotLight position={[0.6, 5.2, 2.8]} angle={0.42} penumbra={0.45} intensity={80} distance={14} decay={1.3} color="#FFF1D6" />
-      <pointLight position={[-2.6, 2.6, -2.4]} intensity={7} distance={6} color="#FF6A7A" />
-      <pointLight position={[2.6, 2.6, -2.4]} intensity={7} distance={6} color="#FF8A5A" />
+      <pointLight position={[-2.0, 2.4, -2.2]} intensity={10} distance={6} color="#FF5AB0" />
+      <pointLight position={[2.0, 2.4, -2.2]} intensity={10} distance={6} color="#5AC8FF" />
       <pointLight position={[0, 0.4, 1.8]} intensity={4} distance={5} color="#FFD9A0" />
     </>
   );

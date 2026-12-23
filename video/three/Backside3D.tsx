@@ -8,6 +8,7 @@ import { B, Cyl, rnd } from "./Sets3D";
 import { Blob, Glow, House, Palm, Pine } from "./Dioramas";
 import { Crate, DirectorChair, DollyCamera, FilmLight, Reflector } from "./Crew3D";
 import { CREW, Extra } from "./Extras2D";
+import { Static } from "./Merge3D";
 
 export type Back =
   | { kind: "room"; floor: string; wall: string; trim: string; cold?: boolean }
@@ -18,21 +19,46 @@ export type Back =
 
 const CREW_COAT = [{ ...CREW[1], coat: true }, { ...CREW[0], coat: true, scarf: "#C0392B" }, { ...CREW[2], coat: true }];
 
-/** Filmteam hinter der Kamera, für alle Varianten gleich */
+/** Filmteam hinter der Kamera, für alle Varianten gleich. Feste Teile verschmolzen (Merge3D), nur Bildschirme, Licht und Leute einzeln. */
+const TeamFixed: React.FC = () => (
+  <>
+    <DollyCamera p={[0.9, 0, 4.7]} ry={Math.PI - 0.15} f={0} rails={3} />
+    <FilmLight p={[3.2, 0, 5.0]} ry={Math.PI + 0.5} h={2.4} />
+    <FilmLight p={[-2.9, 0, 4.8]} ry={Math.PI - 0.5} h={2.1} />
+    <Reflector p={[2.6, 0, 3.9]} ry={Math.PI + 0.7} />
+    <DirectorChair p={[-1.9, 0, 4.3]} ry={Math.PI - 0.3} />
+    <Crate p={[2.4, 0, 5.9]} ry={0.2} />
+    <Crate p={[2.6, 0.5, 6.0]} ry={-0.1} s={0.7} />
+    {/* nah am Gegenschuss (z > 3,6, hinter den Seitenkameras): Monitorwagen, Flächenleuchte, Kabel */}
+    <group position={[0.45, 0, 3.9]} rotation={[0, 0.2, 0]}>
+      <B p={[0, 0.45, 0]} s={[0.8, 0.06, 0.5]} c="#2A2A30" />
+      <B p={[0, 0.12, 0]} s={[0.8, 0.06, 0.5]} c="#2A2A30" />
+      {[[-0.37, -0.22], [0.37, -0.22], [-0.37, 0.22], [0.37, 0.22]].map(([x, z], i) => <B key={i} p={[x, 0.3, z]} s={[0.04, 0.6, 0.04]} c="#4A4A52" />)}
+      {[-0.2, 0.2].map((x) => <B key={x} p={[x, 0.75, -0.1]} s={[0.38, 0.26, 0.05]} c="#111116" ry={x * 0.6} />)}
+      <B p={[0.25, 0.5, 0.1]} s={[0.2, 0.05, 0.15]} c="#3A3A42" />
+    </group>
+    <group position={[-1.7, 0, 4.0]} rotation={[0, -0.5, 0]}>
+      {[0, 2.1, 4.2].map((a) => <B key={a} p={[Math.sin(a) * 0.2, 0.3, Math.cos(a) * 0.2]} s={[0.03, 0.62, 0.03]} c="#1E1E26" rz={Math.sin(a) * 0.3} />)}
+      <B p={[0, 1.2, 0]} s={[0.03, 1.2, 0.03]} c="#1E1E26" />
+      <B p={[0, 1.9, 0]} s={[0.8, 0.6, 0.08]} c="#22222A" />
+      <B p={[0, 1.9, -0.045]} s={[0.72, 0.52, 0.01]} c="#FFF4E0" e="#FFF0D8" ei={1.8} shadow={false} />
+    </group>
+    {[[1.4, 3.6, 2.0, 5.2], [-1.4, 3.8, -0.4, 5.0]].map(([x0, z0, x1, z1], i) => <B key={`k${i}`} p={[(x0 + x1) / 2, 0.012, (z0 + z1) / 2]} s={[0.03, 0.012, Math.hypot(x1 - x0, z1 - z0)]} ry={Math.atan2(x1 - x0, z1 - z0)} c="#111" shadow={false} />)}
+  </>
+);
 const Team: React.FC<{ f: number; cold?: boolean }> = ({ f, cold }) => {
   const look = cold ? CREW_COAT : CREW;
   return (
     <>
-      <DollyCamera p={[0.9, 0, 4.7]} ry={Math.PI - 0.15} f={f} rails={3} />
-      <FilmLight p={[3.2, 0, 5.0]} ry={Math.PI + 0.5} h={2.4} />
-      <FilmLight p={[-2.9, 0, 4.8]} ry={Math.PI - 0.5} h={2.1} />
-      <Reflector p={[2.6, 0, 3.9]} ry={Math.PI + 0.7} />
-      <DirectorChair p={[-1.9, 0, 4.3]} ry={Math.PI - 0.3} />
-      <Crate p={[2.4, 0, 5.9]} ry={0.2} />
-      <Crate p={[2.6, 0.5, 6.0]} ry={-0.1} s={0.7} />
+      <Static><TeamFixed /></Static>
+      <group position={[0.45, 0, 3.9]} rotation={[0, 0.2, 0]}>
+        {[-0.2, 0.2].map((x, i) => <B key={x} p={[x, 0.75, -0.13]} s={[0.33, 0.21, 0.01]} ry={x * 0.6} c={i ? "#3A8FD8" : "#E8A040"} e={i ? "#5AAFFF" : "#FFB45A"} ei={1.2 + 0.3 * Math.sin(f / 7 + i)} shadow={false} />)}
+      </group>
       <Extra p={[-0.3, 0, 5.5]} kind="point" l={look[0]} f={f} i={70} />
       <Extra p={[1.9, 0, 5.8]} kind="watch" l={look[1]} f={f} i={71} />
       <Extra p={[-2.4, 0, 5.6]} kind="amazed" l={look[2]} f={f} i={72} />
+      <Extra p={[1.3, 0, 4.35]} kind="watch" l={look[1]} f={f} i={73} h={1.25} />
+      {/* kein eigenes Licht: kostet in jedem Bild jedes Sets */}
     </>
   );
 };
@@ -150,11 +176,13 @@ export const Backside: React.FC<{ back: Back; f: number }> = ({ back, f }) => {
   const cold = (back.kind === "street" && back.snow) || (back.kind === "room" && back.cold);
   return (
     <>
-      {back.kind === "room" && <Room {...back} />}
-      {back.kind === "street" && <Street {...back} />}
-      {back.kind === "forest" && <Forest {...back} />}
-      {back.kind === "beach" && <Beach {...back} />}
-      {back.kind === "stage" && <Stage {...back} />}
+      <Static>
+        {back.kind === "room" && <Room {...back} />}
+        {back.kind === "street" && <Street {...back} />}
+        {back.kind === "forest" && <Forest {...back} />}
+        {back.kind === "beach" && <Beach {...back} />}
+        {back.kind === "stage" && <Stage {...back} />}
+      </Static>
       <Team f={f} cold={cold} />
     </>
   );

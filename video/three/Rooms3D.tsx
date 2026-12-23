@@ -96,7 +96,8 @@ const OfficeFixed: React.FC = () => (
       <B p={[-0.3, 1.02, -0.15]} s={[0.5, 0.42, 0.45]} c="#D8D2C2" />
       <B p={[-0.3, 0.78, 0.25]} s={[0.45, 0.03, 0.16]} c="#E8E2D2" />
       {[0, 1, 2, 3, 4].map((i) => <B key={i} p={[0.45, 0.78 + i * 0.012, 0.05]} s={[0.3, 0.01, 0.4]} c="#FFFFFF" ry={i * 0.08} />)}
-      <B p={[0.85, 0.82, 0.15]} s={[0.2, 0.08, 0.14]} c="#1A1A1A" />
+      <B p={[0.85, 0.82, 0.15]} s={[0.2, 0.08, 0.14]} c="#C0392B" />
+      <B p={[0.85, 0.88, 0.15]} s={[0.22, 0.04, 0.05]} c="#A02A20" />
       <Mug p={[0.65, 0.77, 0.25]} />
       <Cyl p={[-0.85, 0.95, -0.1]} r={0.015} h={0.4} c="#2A2A2A" rz={0.3} />
       <Cone p={[-0.78, 1.15, -0.1]} r={0.1} h={0.14} c="#2E6B4A" rx={Math.PI} e="#FFE7A0" ei={0.3} />
@@ -106,7 +107,7 @@ const OfficeFixed: React.FC = () => (
       <Crumples pts={[[-1.28, 0.2], [-1.12, 0.45], [-1.45, 0.5], [-0.9, 0.7]]} />
     </group>
     {/* zweiter Schreibtisch links hinten mit Kollegin */}
-    <group position={[-2.3, 0, -2.4]} rotation={[0, 0.5, 0]}>
+    <group position={[-1.85, 0, -3.15]} rotation={[0, 0.25, 0]}>
       <B p={[0, 0.74, 0]} s={[1.6, 0.06, 0.75]} c="#8A5A33" />
       {[-0.72, 0.72].map((x) => <B key={x} p={[x, 0.37, 0]} s={[0.1, 0.74, 0.7]} c="#7A4E2C" />)}
       <B p={[0.1, 1.0, -0.15]} s={[0.46, 0.38, 0.4]} c="#D8D2C2" />
@@ -115,6 +116,24 @@ const OfficeFixed: React.FC = () => (
       <Mug p={[0.55, 0.77, 0.2]} c="#2E6DB4" />
       <Chair p={[0, 0, 0.6]} ry={Math.PI + 0.3} c="#3A4A6A" />
     </group>
+    {/* Aktenregal links an der Rückwand, Wandregal mit Pokalen rechts, Hängelampen, Lichtstreifen der Jalousie */}
+    <group position={[-3.0, 0, -4.05]}>
+      <B p={[0, 1.1, 0]} s={[1.3, 2.2, 0.4]} c="#6A7484" />
+      {[0.45, 1.05, 1.65].map((y) => <B key={y} p={[0, y - 0.22, 0.05]} s={[1.25, 0.04, 0.35]} c="#8A94A4" />)}
+      {[0.45, 1.05, 1.65].map((y, r) => Array.from({ length: 8 }, (_, i) => <B key={`${r}${i}`} p={[-0.52 + i * 0.15, y, 0.12]} s={[0.11, 0.38, 0.26]} c={["#C0392B", "#2E6DB4", "#E8C547", "#3A8A5A", "#E8E2D4", "#8E5AA8"][(i + r * 2) % 6]} shadow={false} />))}
+    </group>
+    <group position={[1.75, 2.0, -4.22]}>
+      <B p={[0, 0, 0]} s={[0.9, 0.04, 0.22]} c="#8A5A33" />
+      <Cyl p={[-0.28, 0.12, 0]} r={0.05} r2={0.03} h={0.2} c="#E0B33A" seg={8} />
+      <Ball p={[-0.28, 0.27, 0]} r={0.06} c="#E0B33A" />
+      {[0, 1, 2].map((i) => <B key={i} p={[0.05 + i * 0.1, 0.12, 0]} s={[0.07, 0.22, 0.16]} c={["#2E4E8C", "#7A2E2E", "#2E6B4A"][i]} />)}
+    </group>
+    {[-1.4, 1.5].map((x) => <group key={x} position={[x, 0, -2.8]}>
+      <Cyl p={[0, 2.9, 0]} r={0.006} h={0.6} c="#333" seg={4} />
+      <Cone p={[0, 2.55, 0]} r={0.2} h={0.18} c="#2E4E3A" seg={10} />
+      <Cyl p={[0, 2.46, 0]} r={0.12} h={0.01} c="#FFF2C8" e="#FFE7A0" ei={1.6} seg={10} />
+    </group>)}
+    {Array.from({ length: 6 }, (_, i) => <B key={`ls${i}`} p={[-0.7 + i * 0.08, 0.008, -3.5 + i * 0.32]} s={[1.5, 0.006, 0.09]} c="#9DB0C6" ry={-0.15} shadow={false} floor={5} />)}
     {/* Wasserspender, Garderobe, Umzugskartons, Kabelkanal */}
     <group position={[3.3, 0, -1.4]}>
       <B p={[0, 0.5, 0]} s={[0.4, 1.0, 0.4]} c="#E8ECF0" />
@@ -134,7 +153,7 @@ const OfficeFixed: React.FC = () => (
       </group>
     ))}
     <B p={[0, 0.03, -4.2]} s={[10, 0.06, 0.08]} c="#C8C0B0" />
-    {[[-0.9, -1.2], [0.4, -2.9], [-1.4, -0.3]].map(([x, z], i) => <B key={`pp${i}`} p={[x, 0.008, z]} s={[0.21, 0.01, 0.3]} ry={rnd(i + 30) * 2} c="#FFFFFF" shadow={false} floor={4} />)}
+    {[[0.4, -2.9]].map(([x, z], i) => <B key={`pp${i}`} p={[x, 0.008, z]} s={[0.21, 0.01, 0.3]} ry={rnd(i + 30) * 2} c="#FFFFFF" shadow={false} floor={4} />)}
     {/* Vordergrund an den unteren Bildecken: Tischecke mit Becher und Notizblock links, Pflanze rechts */}
     <group position={[-1.25, 0, 0.9]}>
       <B p={[0, 0.72, 0]} s={[0.9, 0.06, 0.6]} c="#8A5A33" />
@@ -149,7 +168,7 @@ const OfficeFixed: React.FC = () => (
   </>
 );
 
-const OFFICE_FOLK = [{ ...LOCALS[3] }, { ...LOCALS[1], cloth: undefined }];
+const OFFICE_FOLK = [{ ...LOCALS[3] }, { ...LOCALS[1], cloth: undefined }, { ...CREW[4], crew: false, cap: undefined, shirt: "#E8E2D4" }];
 
 export const Office: React.FC<{ f: number }> = ({ f }) => {
   const fan = f * 0.25;
@@ -184,7 +203,8 @@ export const Office: React.FC<{ f: number }> = ({ f }) => {
       <B p={[1.6, 1.03, -1.92]} s={[0.4, 0.32, 0.01]} c="#2D4F6E" e="#4A7FAE" ei={0.6 + 0.1 * Math.sin(f / 5)} shadow={false} />
       {[0, 1, 2].map((i) => { const k = (f / 50 + i / 3) % 1; return <Ball key={i} p={[3.3 + Math.sin(i * 2) * 0.05, 1.02 + k * 0.45, -1.4]} r={0.025} c="#E8F6FF" d={0} />; })}
       <pointLight position={[1.15, 1.0, -2.0]} intensity={0.8} distance={1.8} color="#FFE2A8" />
-      <Extra p={[-2.0, 0, -1.85]} kind="watch" l={OFFICE_FOLK[1]} f={f} i={30} h={1.25} />
+      <Extra p={[-1.35, 0, -3.55]} kind="watch" l={OFFICE_FOLK[1]} f={f} i={30} h={1.2} />
+      <Extra p={[1.3, 0, -3.2]} kind="point" l={OFFICE_FOLK[2]} f={f} i={32} h={1.25} />
       <Extra p={[2.9, 0, -3.1]} kind="point" l={OFFICE_FOLK[0]} f={f} i={31} h={1.3} />
     </>
   );
@@ -208,7 +228,7 @@ const CinemaFixed: React.FC = () => (
     {/* Teppichmuster im Gang */}
     {Array.from({ length: 22 }, (_, i) => <B key={`d${i}`} p={[0, 0.016, 3.5 - i * 0.6]} s={[0.18, 0.01, 0.18]} ry={0.785} c="#C9A227" shadow={false} floor={3} />)}
     {/* Popcorn verschüttet, Becher, Eintrittskarten */}
-    {Array.from({ length: 26 }, (_, i) => <Ball key={`pc${i}`} p={[-0.55 + rnd(i + 3) * 0.5 + (i > 16 ? 0.9 : 0), 0.025, 0.6 - rnd(i + 9) * 0.9 - (i > 16 ? 1.6 : 0)]} r={0.022} c={i % 4 ? "#FFF2C8" : "#F2D27A"} d={0} />)}
+    {Array.from({ length: 12 }, (_, i) => <Ball key={`pc${i}`} p={[-0.55 + rnd(i + 3) * 0.5 + (i > 16 ? 0.9 : 0), 0.025, 0.6 - rnd(i + 9) * 0.9 - (i > 16 ? 1.6 : 0)]} r={0.022} c={i % 4 ? "#FFF2C8" : "#F2D27A"} d={0} />)}
     <group position={[-0.35, 0, 0.75]} rotation={[0, 0, 1.4]}>
       <Cyl p={[0.1, 0.1, 0]} r={0.09} r2={0.07} h={0.24} c="#F4F1EA" seg={10} />
       {[0, 1, 2].map((i) => <B key={i} p={[0.1, 0.1 - 0.06 + i * 0.06, 0.08]} s={[0.24, 0.025, 0.01]} c="#C0392B" />)}
@@ -256,7 +276,16 @@ const CinemaFixed: React.FC = () => (
     <B p={[-4.25, 2.6, -2.5]} s={[0.05, 0.2, 0.5]} c="#1E8C4A" e="#2EE07A" ei={1.5} />
     <B p={[4.25, 2.6, 3.0]} s={[0.05, 0.2, 0.5]} c="#1E8C4A" e="#2EE07A" ei={1.5} />
     <B p={[0, 2.5, 4.8]} s={[9, 5, 0.2]} c="#2A1014" />
-    <B p={[0, 3.6, 4.68]} s={[1.0, 0.6, 0.04]} c="#BFD0FF" e="#CFE0FF" ei={1.4} shadow={false} />
+    <B p={[0, 3.6, 4.68]} s={[1.2, 0.7, 0.04]} c="#BFD0FF" e="#E0ECFF" ei={2.6} shadow={false} />
+    <B p={[0, 3.6, 4.7]} s={[1.4, 0.9, 0.04]} c="#1A1A1A" />
+    {[[-1.6, "#2E4E8C", "#E8C547"], [1.6, "#7A1E2A", "#F4F1EA"], [3.0, "#2E6B4A", "#E85A5A"]].map(([x, c1, c2], i) => (
+      <group key={`pl${i}`} position={[x as number, 1.8, 4.68]}>
+        <B p={[0, 0, 0]} s={[0.8, 1.15, 0.04]} c="#C9A227" e="#C9A227" ei={0.3} />
+        <B p={[0, 0, -0.025]} s={[0.7, 1.05, 0.01]} c={c1 as string} e={c1 as string} ei={0.5} shadow={false} />
+        <Ball p={[0, 0.15, -0.03]} r={0.16} c={c2 as string} e={c2 as string} ei={0.5} d={1} />
+        <B p={[0, -0.35, -0.03]} s={[0.5, 0.08, 0.01]} c={c2 as string} e={c2 as string} ei={0.5} shadow={false} />
+      </group>
+    ))}
     <B p={[-2.6, 1.05, 4.68]} s={[1.0, 2.1, 0.05]} c="#5A1A20" />
     <B p={[-2.6, 2.25, 4.66]} s={[0.6, 0.18, 0.03]} c="#1E8C4A" e="#2EE07A" ei={1.5} />
     <B p={[0, 5.1, -2]} s={[9, 0.1, 14]} c="#120608" />
@@ -269,7 +298,7 @@ export const Cinema: React.FC<{ f: number }> = ({ f }) => {
     <>
       <color attach="background" args={["#0d0507"]} />
       <fog attach="fog" args={["#1a0a0c", 8, 20]} />
-      <hemisphereLight args={["#ffb0b0", "#200808", 0.25]} />
+      <hemisphereLight args={["#d0c8ff", "#301010", 0.6]} />
       <Key c="#FFD9B8" i={1.3} />
       <Static><CinemaFixed /></Static>
       {/* Bewegung: Leinwand flackert und wechselt die Farbe, Projektorstrahl, Staub darin */}
@@ -283,6 +312,9 @@ export const Cinema: React.FC<{ f: number }> = ({ f }) => {
         const t = ((f / 400 + rnd(i)) % 1), z = 4 - t * 13;
         return <Ball key={i} p={[(rnd(i + 3) - 0.5) * (0.3 + t * 3), 3.55 - t * 0.7 + Math.sin(f / 30 + i) * 0.1, z]} r={0.012} c="#E8F0FF" e="#E8F0FF" ei={1.5} d={0} />;
       })}
+      {[[-2.85, 1.22, "amazed"], [-2.35, 3.42, "watch"], [-1.85, 3.42, "point"], [-2.35, 2.32, "watch"]].map(([x, z, k], i) => (
+        <Extra key={`z${i}`} p={[x as number, 0.45, z as number]} kind={k as "watch"} l={LOCALS[i % LOCALS.length]} f={f} i={90 + i} h={1.05} />
+      ))}
       {[-1, 1].map((sd) => [-1, -4, -7].map((z, i) => <pointLight key={`${sd}${i}`} position={[sd * 4.0, 2.4, z]} intensity={1.2} distance={3} color="#FFB070" />))}
     </>
   );
@@ -291,7 +323,7 @@ export const Cinema: React.FC<{ f: number }> = ({ f }) => {
 /* ============ Animationsstudio ============ */
 const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
   <>
-    <B p={[0, -0.05, -2]} s={[14, 0.1, 14]} c="#6A7894" floor={0} />
+    <B p={[0, -0.05, -2]} s={[14, 0.1, 14]} c="#8A7A68" floor={0} />
     {/* Teppichinsel mit Kreisen, Papier, Kabel */}
     <B p={[0, 0.004, -0.9]} s={[3.2, 0.01, 2.4]} c="#E8C547" floor={1} />
     <B p={[0, 0.006, -0.9]} s={[3.0, 0.01, 2.2]} c="#4A5A7A" floor={2} />
@@ -304,10 +336,11 @@ const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
     ))}
     <Crumples pts={[[1.45, -0.7], [-1.5, -0.3], [1.6, -0.2]]} />
     {/* Wände: Rückwand bei z −4,4 */}
-    <B p={[0, 1.7, -4.4]} s={[12, 3.4, 0.2]} c="#5A6A88" />
+    <B p={[0, 1.7, -4.4]} s={[12, 3.4, 0.2]} c="#E6D6BC" />
+    {["#E85A5A", "#E8C547", "#5AC8A0", "#5A9AE8", "#B05AE8"].map((c, i) => <B key={`ws${i}`} p={[-4 + i * 2, 0.55, -4.28]} s={[2, 0.5, 0.02]} c={c} shadow={false} />)}
     <B p={[0, 3.4, -1]} s={[12, 0.1, 7]} c="#2A3448" />
     {[-1.6, 1.6].map((x) => <B key={x} p={[x, 3.34, -1.4]} s={[1.4, 0.04, 0.4]} c="#FFFFFF" e="#E8F0FF" ei={1.4} shadow={false} />)}
-    {[-5.2, 5.2].map((x) => <B key={x} p={[x, 1.7, -2.2]} s={[0.2, 3.4, 4.6]} c="#526080" />)}
+    {[-5.2, 5.2].map((x) => <B key={x} p={[x, 1.7, -2.2]} s={[0.2, 3.4, 4.6]} c="#D8C6A8" />)}
     {/* Storyboard-Wand */}
     <group position={[-2.0, 1.9, -4.28]}>
       <B p={[0, 0, 0]} s={[2.4, 1.4, 0.04]} c="#C8A878" />
@@ -331,8 +364,8 @@ const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
       })}
     </group>
     {/* Schreibtische außerhalb des Kameragangs: Bildschirm, Zeichentablett, Stiftebecher, Becher */}
-    {[-2.0, 2.0].map((x, k) => (
-      <group key={x} position={[x, 0, -2.4]} rotation={[0, x < 0 ? 0.35 : -0.35, 0]}>
+    {[-1.75, 1.75].map((x, k) => (
+      <group key={x} position={[x, 0, -3.1]} rotation={[0, x < 0 ? 0.3 : -0.3, 0]}>
         <B p={[0, 0.74, 0]} s={[1.6, 0.05, 0.7]} c="#D8D2C8" />
         {[-0.7, 0.7].map((dx) => <B key={dx} p={[dx, 0.37, 0]} s={[0.05, 0.74, 0.6]} c="#9A9AA6" />)}
         <B p={[0, 1.15, -0.15]} s={[0.9, 0.55, 0.04]} c="#1A1A22" />
@@ -343,6 +376,10 @@ const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
         <Cyl p={[0.55, 0.82, 0.1]} r={0.05} h={0.12} c="#C0392B" seg={8} />
         {[0, 1, 2].map((i) => <Cyl key={i} p={[0.54 + i * 0.015, 0.92, 0.1]} r={0.006} h={0.14} c={["#E8C547", "#3A8FD8", "#111"][i]} rz={(i - 1) * 0.15} seg={4} />)}
         <Mug p={[-0.6, 0.77, 0.18]} c="#F4F1EA" />
+        <Seg a={[0.7, 0.77, -0.2]} b={[0.6, 1.25, -0.05]} r={0.012} c="#2A2A30" />
+        <Seg a={[0.6, 1.25, -0.05]} b={[0.4, 1.3, 0.1]} r={0.012} c="#2A2A30" />
+        <Cone p={[0.38, 1.24, 0.12]} r={0.09} h={0.12} c="#E8A040" e="#FFC870" ei={0.6} seg={8} />
+        <Cyl p={[0.38, 1.18, 0.12]} r={0.07} h={0.01} c="#FFF2C8" e="#FFE7A0" ei={2.5} seg={8} />
         {[0, 1, 2].map((i) => <B key={`n${i}`} p={[-0.3 + i * 0.12, 1.45, -0.13]} s={[0.08, 0.08, 0.005]} c={["#FFF27A", "#FFB0C8", "#9AE0FF"][i]} rz={(rnd(i + k) - 0.5) * 0.4} shadow={false} />)}
         <Chair p={[0, 0, 0.6]} ry={Math.PI + (k ? -0.3 : 0.3)} c="#2A3A5A" />
       </group>
@@ -368,9 +405,18 @@ const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
     </group>
     {[0, 1, 2, 3, 4, 5].map((i) => <B key={`ps${i}`} p={[1.15, 0.015 + i * 0.02, 0.9]} s={[0.3, 0.02, 0.4]} ry={i * 0.1 - 0.2} c={i % 2 ? "#FAFAF4" : "#EDE6D6"} />)}
     {/* Rückseite: Kaffeeküche mit Tür und Pinnwand (für Gegenschuss) */}
-    <B p={[0, 1.7, 4.8]} s={[12, 3.4, 0.2]} c="#4E5C7A" />
-    <B p={[-2.4, 1.05, 4.68]} s={[1.0, 2.1, 0.05]} c="#2A3448" />
-    <group position={[2.2, 0, 4.4]}>
+    <B p={[0, 1.7, 4.8]} s={[12, 3.4, 0.2]} c="#D8C6A8" />
+    {[[-0.9, "#E85A5A"], [0.9, "#5A9AE8"], [-3.6, "#E8C547"]].map(([x, c], i) => <group key={`ap${i}`} position={[x as number, 2.0, 4.68]}>
+      <B p={[0, 0, 0]} s={[0.7, 0.95, 0.03]} c={c as string} />
+      <Ball p={[0, 0.1, -0.03]} r={0.15} c="#FAFAF4" d={1} />
+      <Ball p={[0, 0.32, -0.03]} r={0.09} c="#FAFAF4" d={1} />
+    </group>)}
+    <B p={[-2.9, 0.9, 4.4]} s={[0.7, 1.8, 0.6]} c="#E8ECF0" />
+    <B p={[-2.6, 1.2, 4.09]} s={[0.04, 0.4, 0.02]} c="#9A9AA6" />
+    <Cyl p={[-3.6, 0.25, 4.3]} r={0.22} r2={0.28} h={0.5} c="#C96F3E" seg={10} />
+    {Array.from({ length: 7 }, (_, i) => <Cone key={`kp${i}`} p={[-3.6 + Math.sin(i) * 0.1, 0.85, 4.3 + Math.cos(i) * 0.1]} r={0.07} h={0.7} c="#3B9447" rx={Math.cos(i) * 0.4} rz={-Math.sin(i) * 0.4} seg={4} />)}
+    <B p={[1.2, 1.05, 4.68]} s={[1.0, 2.1, 0.05]} c="#6A4A30" />
+    <group position={[-1.2, 0, 4.4]}>
       <B p={[0, 0.45, 0]} s={[2.0, 0.9, 0.6]} c="#D8D2C8" />
       <B p={[0, 0.92, 0]} s={[2.05, 0.04, 0.65]} c="#9A9AA6" />
       <B p={[-0.5, 1.15, 0]} s={[0.3, 0.4, 0.3]} c="#2A2A30" />
@@ -384,12 +430,12 @@ const AnimFixed: React.FC<{ curve: THREE.Texture }> = ({ curve }) => (
   </>
 );
 
-const ANIMATORS = [{ ...CREW[3] }, { ...LOCALS[4], cloth: undefined }];
+const ANIMATORS = [{ ...CREW[3] }, { ...LOCALS[4], cloth: undefined }, { ...LOCALS[0], cloth: undefined }];
 
 export const AnimStudio: React.FC<{ f: number }> = ({ f }) => {
   const curve = useMemo(() => tex(256, 160, (g) => {
-    g.fillStyle = "#0E1A2A"; g.fillRect(0, 0, 256, 160);
-    g.strokeStyle = "#2A4060"; g.lineWidth = 1; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, 160); g.stroke(); g.beginPath(); g.moveTo(0, i * 10); g.lineTo(256, i * 10); g.stroke(); }
+    g.fillStyle = "#FFF4D8"; g.fillRect(0, 0, 256, 160); [["#E85A5A", 40, 70], ["#5AC8A0", 120, 60], ["#5A9AE8", 200, 90]].forEach(([c, x, y]) => { g.fillStyle = c as string; g.beginPath(); g.arc(x as number, y as number, 26, 0, 7); g.fill(); g.beginPath(); g.arc(x as number, (y as number) - 34, 16, 0, 7); g.fill(); });
+    g.strokeStyle = "#E8D8B0"; g.lineWidth = 1; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, 160); g.stroke(); g.beginPath(); g.moveTo(0, i * 10); g.lineTo(256, i * 10); g.stroke(); }
     g.lineWidth = 4; [["#FF6A6A", 0], ["#6AFF9A", 1], ["#6AB8FF", 2]].forEach(([c, k]) => { g.strokeStyle = c as string; g.beginPath(); for (let x = 0; x <= 256; x += 4) g.lineTo(x, 80 + Math.sin(x / 30 + (k as number) * 2) * 40 * (1 - x / 400)); g.stroke(); });
   }), []);
   // springender Ball auf dem großen Bildschirm (klassische Animationsübung)
@@ -397,9 +443,9 @@ export const AnimStudio: React.FC<{ f: number }> = ({ f }) => {
   const squash = t < 0.08 || t > 0.92 ? 0.7 : 1;
   return (
     <>
-      <color attach="background" args={["#2E3850"]} />
-      <fog attach="fog" args={["#2E3850", 9, 24]} />
-      <hemisphereLight args={["#D8E4FF", "#3A4256", 1.3]} />
+      <color attach="background" args={["#3A3028"]} />
+      <fog attach="fog" args={["#4A4036", 9, 24]} />
+      <hemisphereLight args={["#FFF0DC", "#6A5A48", 1.45]} />
       <Key c="#E8F0FF" i={1.8} />
       <pointLight position={[0, 2.8, 0.5]} intensity={5} distance={7} color="#F0F4FF" />
       <Static><AnimFixed curve={curve} /></Static>
@@ -417,8 +463,10 @@ export const AnimStudio: React.FC<{ f: number }> = ({ f }) => {
           <B p={[0, 0, 0.15]} s={[0.21, 0.004, 0.3]} c="#EDE6D6" shadow={false} />
         </group>
       </group>
-      <Extra p={[-1.75, 0, -1.8]} kind="watch" l={ANIMATORS[0]} f={f} i={20} h={1.25} />
-      <Extra p={[2.9, 0, -1.0]} kind="point" l={ANIMATORS[1]} f={f} i={21} h={1.25} />
+      <Extra p={[-1.55, 0, -3.65]} kind="watch" l={ANIMATORS[0]} f={f} i={20} h={1.2} />
+      <Extra p={[1.6, 0, -3.7]} kind="point" l={ANIMATORS[1]} f={f} i={21} h={1.2} />
+      <Extra p={[-2.3, 0, 3.9]} kind="watch" l={ANIMATORS[2]} f={f} i={22} h={1.25} />
+      <Extra p={[-0.6, 0, 3.8]} kind="cheer" l={ANIMATORS[0]} f={f} i={23} h={1.2} />
     </>
   );
 };
