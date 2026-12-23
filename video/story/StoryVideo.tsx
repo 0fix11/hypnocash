@@ -1128,10 +1128,10 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
     const echo = story.scenes.find((x) => !!story.outro && x.narration.includes(story.outro)); // Outro wiederholt eine Szene wörtlich: genau dieses Bild
     const last = ride ? { ...ride, props: (ride.props ?? []).filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : echo ?? story.scenes[story.scenes.length - 1];
     const wasSick = story.scenes.some((x) => x.cast.some((c) => c.who === "tim" && (c.sick || c.action === "sick"))); // krank nur, wenn er es in der Story war
-    const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: c.who === "tim" && wasSick ? "sick" : echo ? c.action : c.who === "tim" ? "shocked" : "idle" }));
+    const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: echo ? c.action : c.who === "tim" && wasSick ? "sick" : c.who === "tim" ? "shocked" : "idle" }));
     const foe = lc.find((c) => c.who !== "tim")?.who;
     const thing = echo && (echo.props ?? [])[0];
-    const ys: Shot[] = thing ? [{ kind: "medium", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "insert", from: wideAt, at: anchorOf(echo, thing, 0) }] : [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
+    const ys: Shot[] = thing ? [{ kind: "medium", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "insert", from: wideAt, at: beatsOf(echo, undefined, fps).find((b) => b.prop === 0)?.at }] : [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
     const cs = current(ride ? [{ kind: "close", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "wide", from: wideAt, yaw: -12, pitch: 4 }] : ys, f, dur);
     const sword = story.scenes.flatMap((x) => x.props ?? []).find((p) => (p.kind as string) === "sword" && placeOf(p) === "hand");
     const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: ride || echo ? last.props : sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };

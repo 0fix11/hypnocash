@@ -402,7 +402,8 @@
           "role": "writer Andrew Stanton",
           "hat": "none",
           "outfit": "cardigan",
-          "action": "sick"
+          "action": "shocked",
+          "sick": false
         }
       ],
       "props": [
@@ -428,7 +429,7 @@
           "kind": "close",
           "angle": "reverse",
           "on": "tim",
-          "act": "sick"
+          "act": "shocked"
         }
       ],
       "narration": "Even Tom Hanks thinks Woody is a jerk."
