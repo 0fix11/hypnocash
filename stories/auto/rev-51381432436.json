@@ -1,0 +1,2279 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "A Christmas Story",
+  "short": "CHRISTMAS STORY",
+  "year": 1983,
+  "hook": "Would you put your tongue on a frozen pole?",
+  "scenes": [
+    {
+      "narration": "Canada, winter 1983. You are Scott Schwartz. Fourteen years old.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "CANADA · WINTER 1983",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "fourteen",
+      "shots": [
+        {
+          "cue": "Canada",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "1983",
+          "t": 1.18,
+          "auto": true
+        },
+        {
+          "cue": "Scott",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.257
+        },
+        {
+          "cue": "Fourteen",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 4.92
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Canada"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Canada, winter 1983."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Scott Schwartz. Fourteen years old."
+        }
+      ],
+      "caption": "WINTER 1983",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your job today: lick a frozen flagpole. In this cold?!",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "flagpole",
+      "shots": [
+        {
+          "cue": "job",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "flagpole",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.72
+        },
+        {
+          "cue": "cold",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side",
+          "t": 3.85
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "steps_snow",
+          "cue": "job"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your job today: lick a frozen flagpole."
+        },
+        {
+          "who": "pip",
+          "text": "In this cold?!"
+        }
+      ],
+      "caption": "THE JOB",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "friend",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "flagpole"
+        }
+      ]
+    },
+    {
+      "narration": "A real blizzard. With wind chill, twenty below zero.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "below",
+      "shots": [
+        {
+          "cue": "blizzard",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "wind",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side",
+          "t": 2.186
+        },
+        {
+          "cue": "below",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 3.766
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "blizzard"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A real blizzard. With wind chill, twenty below zero."
+        }
+      ],
+      "caption": "TWENTY BELOW",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "sick"
+        }
+      ],
+      "props": [],
+      "counter": {
+        "value": "20 BELOW",
+        "label": "WIND CHILL",
+        "source": "Yahoo"
+      }
+    },
+    {
+      "narration": "Relax, kid. The pole has a secret. It's plastic. One tiny hole. And a hidden vacuum.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "vacuum",
+      "shots": [
+        {
+          "cue": "Relax",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "secret",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 2.3
+        },
+        {
+          "cue": "plastic",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 3.576
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "hole",
+          "t": 5.156,
+          "auto": true
+        },
+        {
+          "cue": "vacuum",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 6.716
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "plastic"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Relax, kid. The pole has a secret."
+        },
+        {
+          "who": "narrator",
+          "text": "It's plastic. One tiny hole. And a hidden vacuum."
+        }
+      ],
+      "caption": "THE SECRET",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "hole"
+        }
+      ]
+    },
+    {
+      "narration": "The motor hums. Your tongue sticks. Never try a real one!",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "sticks",
+      "shots": [
+        {
+          "cue": "motor",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "tongue",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye",
+          "t": 1.732
+        },
+        {
+          "cue": "Never",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "side",
+          "t": 3.024
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "hum",
+          "cue": "hums",
+          "vol": 0.2
+        },
+        {
+          "sfx": "ice",
+          "cue": "sticks"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The motor hums. Your tongue sticks."
+        },
+        {
+          "who": "pip",
+          "text": "Never try a real one!"
+        }
+      ],
+      "caption": "TONGUE STUCK",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        },
+        {
+          "who": "pip",
+          "role": "friend",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "motor"
+        }
+      ]
+    },
+    {
+      "narration": "Camera rolls. Hour one. The wind bites your face.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "point",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "one",
+      "shots": [
+        {
+          "cue": "Camera",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "one",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side",
+          "t": 1.84
+        },
+        {
+          "cue": "bites",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye",
+          "t": 3.25
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Camera"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Camera rolls. Hour one. The wind bites your face."
+        }
+      ],
+      "caption": "HOUR ONE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Camera"
+        },
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Camera"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 1",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Hour five. Your tongue is fine. The rest of you is freezing.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "freezing",
+      "shots": [
+        {
+          "cue": "Hour",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "tongue",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side",
+          "t": 1.84
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "fine",
+          "t": 3.1095,
+          "auto": true
+        },
+        {
+          "cue": "freezing",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low",
+          "t": 4.379
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "freezing"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour five. Your tongue is fine. The rest of you is freezing."
+        }
+      ],
+      "caption": "HOUR FIVE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter_frozen",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "HOUR 5",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Hour"
+        },
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 5",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Hour eleven. One last take. Cut! We got it!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "eleven",
+      "shots": [
+        {
+          "cue": "eleven",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "eleven",
+          "t": 0.8066666666666668,
+          "auto": true
+        },
+        {
+          "cue": "take",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye",
+          "t": 1.78
+        },
+        {
+          "cue": "Cut",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 2.824
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Cut"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour eleven. One last take."
+        },
+        {
+          "who": "bruno",
+          "text": "Cut! We got it!"
+        }
+      ],
+      "caption": "HOUR ELEVEN",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter_frozen",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 11",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Then the film comes back from the lab. Too dark. Useless.",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "SCREENING ROOM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "dark",
+      "shots": [
+        {
+          "cue": "film",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "lab",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.9
+        },
+        {
+          "cue": "dark",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low",
+          "t": 3.4
+        },
+        {
+          "cue": "Useless",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 4.26
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "dark"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Then the film comes back from the lab."
+        },
+        {
+          "who": "narrator",
+          "text": "Too dark. Useless."
+        }
+      ],
+      "caption": "TOO DARK",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "So we're done? No. So we do it all again.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "again",
+      "shots": [
+        {
+          "cue": "done",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "No",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 1.23
+        },
+        {
+          "cue": "again",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 2.55
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "No"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "So we're done?"
+        },
+        {
+          "who": "bruno",
+          "text": "No. So we do it all again."
+        }
+      ],
+      "caption": "AGAIN",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Same pole. Same cold. From the very first take.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "CANADA · TAKE TWO",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "same",
+      "shots": [
+        {
+          "cue": "Same",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "cold",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.88
+        },
+        {
+          "cue": "first",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 3.634
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Same"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Same pole. Same cold. From the very first take."
+        }
+      ],
+      "caption": "ROUND TWO",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "pole"
+        }
+      ],
+      "counter": {
+        "value": "20 BELOW",
+        "label": "WIND CHILL",
+        "source": "Yahoo"
+      }
+    },
+    {
+      "narration": "You step up. Tongue out. The motor hums. This time, the picture is perfect.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "perfect",
+      "shots": [
+        {
+          "cue": "step",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "low",
+          "cue": "up",
+          "t": 0.76,
+          "auto": true
+        },
+        {
+          "cue": "Tongue",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side",
+          "t": 1.847
+        },
+        {
+          "cue": "motor",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.887
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "time",
+          "t": 4.282,
+          "auto": true
+        },
+        {
+          "cue": "perfect",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye",
+          "t": 5.722
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "hum",
+          "cue": "hums",
+          "vol": 0.2
+        },
+        {
+          "sfx": "bells",
+          "cue": "perfect"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You step up. Tongue out. The motor hums."
+        },
+        {
+          "who": "narrator",
+          "text": "This time, the picture is perfect."
+        }
+      ],
+      "caption": "PERFECT",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "motor"
+        }
+      ]
+    },
+    {
+      "narration": "Today there's a bronze statue in Indiana. It's you. Fourteen. Still stuck.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "INDIANA · TODAY",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "stuck",
+      "shots": [
+        {
+          "cue": "bronze",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "in",
+          "t": 1.66,
+          "auto": true
+        },
+        {
+          "cue": "you",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side",
+          "t": 3.239
+        },
+        {
+          "cue": "stuck",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye",
+          "t": 5.681
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "ice",
+          "cue": "stuck"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Today there's a bronze statue in Indiana."
+        },
+        {
+          "who": "narrator",
+          "text": "It's you. Fourteen. Still stuck."
+        }
+      ],
+      "caption": "THE STATUE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "statue",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "statue"
+        }
+      ]
+    }
+  ],
+  "outro": "And every winter, somebody asks:",
+  "sources": [
+    "https://www.kcur.org/2011-12-23/flicks-favorite-memories-from-a-christmas-story",
+    "https://www.yahoo.com/entertainment/triple-dog-dare-christmas-story-pulled-off-infamous-scene-140001654.html",
+    "https://www.mentalfloss.com/holidays/christmas/a-christmas-story-flagpole-scene-how-it-was-filmed",
+    "https://uk.news.yahoo.com/peter-billingsley-christmas-story-frozen-pole-tongue-scene-secret-elf-cameo-170022961.html"
+  ],
+  "youtube": {
+    "title": "The frozen pole scene in A Christmas Story had to be filmed twice #shorts",
+    "description": "Eleven hours in the bitter cold with his tongue on a flagpole, then the footage came back too dark. How A Christmas Story filmed its most famous dare. The pole was a trick prop: never try this with a real one! Characters are cartoon dramatizations.",
+    "tags": [
+      "a christmas story",
+      "triple dog dare",
+      "flagpole scene",
+      "scott schwartz",
+      "movie facts",
+      "behind the scenes",
+      "christmas movies",
+      "true story"
+    ]
+  },
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Snow? Someone's stuck?"
+      },
+      {
+        "who": "pip",
+        "text": "Not the tongue thing!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "A Christmas Story! Ouch."
+    }
+  },
+  "roulette": true,
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.08,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.6,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "put",
+          "start": 0.74,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.92,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "tongue",
+          "start": 1.12,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1.38,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.54,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "frozen",
+          "start": 1.62,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "pole?",
+          "start": 1.94,
+          "end": 2.28,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.708,
+      "words": [
+        {
+          "word": "Canada,",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "winter",
+          "start": 0.94,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "1983.",
+          "start": 1.18,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.537,
+          "end": 2.837,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.837,
+          "end": 3.257,
+          "who": "narrator"
+        },
+        {
+          "word": "Scott",
+          "start": 3.257,
+          "end": 3.577,
+          "who": "narrator"
+        },
+        {
+          "word": "Schwartz.",
+          "start": 3.577,
+          "end": 4.077,
+          "who": "narrator"
+        },
+        {
+          "word": "Fourteen",
+          "start": 4.92,
+          "end": 5.62,
+          "who": "narrator"
+        },
+        {
+          "word": "years",
+          "start": 5.62,
+          "end": 5.9,
+          "who": "narrator"
+        },
+        {
+          "word": "old.",
+          "start": 5.9,
+          "end": 6.24,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.933,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "job",
+          "start": 0.1,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "today:",
+          "start": 0.34,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "lick",
+          "start": 1.22,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.32,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "frozen",
+          "start": 1.44,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "flagpole.",
+          "start": 1.72,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "In",
+          "start": 2.83,
+          "end": 3.21,
+          "who": "pip"
+        },
+        {
+          "word": "this",
+          "start": 3.21,
+          "end": 3.85,
+          "who": "pip"
+        },
+        {
+          "word": "cold?!",
+          "start": 3.85,
+          "end": 4.57,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.296,
+      "words": [
+        {
+          "word": "A",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "real",
+          "start": 0.52,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "blizzard.",
+          "start": 0.8,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "With",
+          "start": 1.986,
+          "end": 2.186,
+          "who": "narrator"
+        },
+        {
+          "word": "wind",
+          "start": 2.186,
+          "end": 2.546,
+          "who": "narrator"
+        },
+        {
+          "word": "chill,",
+          "start": 2.546,
+          "end": 2.846,
+          "who": "narrator"
+        },
+        {
+          "word": "twenty",
+          "start": 2.846,
+          "end": 3.766,
+          "who": "narrator"
+        },
+        {
+          "word": "below",
+          "start": 3.766,
+          "end": 4.086,
+          "who": "narrator"
+        },
+        {
+          "word": "zero.",
+          "start": 4.086,
+          "end": 4.546,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 8,
+      "words": [
+        {
+          "word": "Relax,",
+          "start": 0,
+          "end": 0.4,
+          "who": "bruno"
+        },
+        {
+          "word": "kid.",
+          "start": 0.4,
+          "end": 0.86,
+          "who": "bruno"
+        },
+        {
+          "word": "The",
+          "start": 1.3,
+          "end": 1.52,
+          "who": "bruno"
+        },
+        {
+          "word": "pole",
+          "start": 1.52,
+          "end": 1.88,
+          "who": "bruno"
+        },
+        {
+          "word": "has",
+          "start": 1.88,
+          "end": 2.16,
+          "who": "bruno"
+        },
+        {
+          "word": "a",
+          "start": 2.16,
+          "end": 2.3,
+          "who": "bruno"
+        },
+        {
+          "word": "secret.",
+          "start": 2.3,
+          "end": 2.74,
+          "who": "bruno"
+        },
+        {
+          "word": "It's",
+          "start": 3.396,
+          "end": 3.576,
+          "who": "narrator"
+        },
+        {
+          "word": "plastic.",
+          "start": 3.576,
+          "end": 4.016,
+          "who": "narrator"
+        },
+        {
+          "word": "One",
+          "start": 4.556,
+          "end": 4.876,
+          "who": "narrator"
+        },
+        {
+          "word": "tiny",
+          "start": 4.876,
+          "end": 5.156,
+          "who": "narrator"
+        },
+        {
+          "word": "hole.",
+          "start": 5.156,
+          "end": 5.376,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 6.056,
+          "end": 6.356,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 6.356,
+          "end": 6.516,
+          "who": "narrator"
+        },
+        {
+          "word": "hidden",
+          "start": 6.516,
+          "end": 6.716,
+          "who": "narrator"
+        },
+        {
+          "word": "vacuum.",
+          "start": 6.716,
+          "end": 7.176,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.071,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.02,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "motor",
+          "start": 0.28,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "hums.",
+          "start": 0.54,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 1.592,
+          "end": 1.732,
+          "who": "narrator"
+        },
+        {
+          "word": "tongue",
+          "start": 1.732,
+          "end": 2.012,
+          "who": "narrator"
+        },
+        {
+          "word": "sticks.",
+          "start": 2.012,
+          "end": 2.312,
+          "who": "narrator"
+        },
+        {
+          "word": "Never",
+          "start": 3.024,
+          "end": 3.424,
+          "who": "pip"
+        },
+        {
+          "word": "try",
+          "start": 3.424,
+          "end": 3.864,
+          "who": "pip"
+        },
+        {
+          "word": "a",
+          "start": 3.864,
+          "end": 4.084,
+          "who": "pip"
+        },
+        {
+          "word": "real",
+          "start": 4.084,
+          "end": 4.304,
+          "who": "pip"
+        },
+        {
+          "word": "one!",
+          "start": 4.304,
+          "end": 4.584,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.782,
+      "words": [
+        {
+          "word": "Camera",
+          "start": 0.44,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "rolls.",
+          "start": 0.72,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Hour",
+          "start": 1.6,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "one.",
+          "start": 1.84,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.85,
+          "end": 2.95,
+          "who": "narrator"
+        },
+        {
+          "word": "wind",
+          "start": 2.95,
+          "end": 3.25,
+          "who": "narrator"
+        },
+        {
+          "word": "bites",
+          "start": 3.25,
+          "end": 3.53,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 3.53,
+          "end": 3.73,
+          "who": "narrator"
+        },
+        {
+          "word": "face.",
+          "start": 3.73,
+          "end": 4.01,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.668,
+      "words": [
+        {
+          "word": "Hour",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "five.",
+          "start": 0.7,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 1.66,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "tongue",
+          "start": 1.84,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.16,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "fine.",
+          "start": 2.42,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 3.599,
+          "end": 3.719,
+          "who": "narrator"
+        },
+        {
+          "word": "rest",
+          "start": 3.719,
+          "end": 3.939,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 3.939,
+          "end": 4.099,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 4.099,
+          "end": 4.219,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 4.219,
+          "end": 4.379,
+          "who": "narrator"
+        },
+        {
+          "word": "freezing.",
+          "start": 4.379,
+          "end": 4.719,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.361,
+      "words": [
+        {
+          "word": "Hour",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "eleven.",
+          "start": 0.32,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "One",
+          "start": 1.24,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "last",
+          "start": 1.46,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "take.",
+          "start": 1.78,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Cut!",
+          "start": 2.824,
+          "end": 3.304,
+          "who": "bruno"
+        },
+        {
+          "word": "We",
+          "start": 3.764,
+          "end": 3.964,
+          "who": "bruno"
+        },
+        {
+          "word": "got",
+          "start": 3.964,
+          "end": 4.224,
+          "who": "bruno"
+        },
+        {
+          "word": "it!",
+          "start": 4.224,
+          "end": 4.404,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.496,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.62,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 0.8,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "comes",
+          "start": 1.04,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 1.3,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "from",
+          "start": 1.52,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.74,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "lab.",
+          "start": 1.9,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Too",
+          "start": 2.94,
+          "end": 3.4,
+          "who": "narrator"
+        },
+        {
+          "word": "dark.",
+          "start": 3.4,
+          "end": 3.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Useless.",
+          "start": 4.26,
+          "end": 4.58,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.491,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.16,
+          "who": "tim"
+        },
+        {
+          "word": "we're",
+          "start": 0.16,
+          "end": 0.36,
+          "who": "tim"
+        },
+        {
+          "word": "done?",
+          "start": 0.36,
+          "end": 0.54,
+          "who": "tim"
+        },
+        {
+          "word": "No.",
+          "start": 1.23,
+          "end": 1.87,
+          "who": "bruno"
+        },
+        {
+          "word": "So",
+          "start": 1.87,
+          "end": 1.99,
+          "who": "bruno"
+        },
+        {
+          "word": "we",
+          "start": 1.99,
+          "end": 2.11,
+          "who": "bruno"
+        },
+        {
+          "word": "do",
+          "start": 2.11,
+          "end": 2.27,
+          "who": "bruno"
+        },
+        {
+          "word": "it",
+          "start": 2.27,
+          "end": 2.41,
+          "who": "bruno"
+        },
+        {
+          "word": "all",
+          "start": 2.41,
+          "end": 2.55,
+          "who": "bruno"
+        },
+        {
+          "word": "again.",
+          "start": 2.55,
+          "end": 2.83,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 5.074,
+      "words": [
+        {
+          "word": "Same",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "pole.",
+          "start": 0.68,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "Same",
+          "start": 1.58,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "cold.",
+          "start": 1.88,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "From",
+          "start": 3.154,
+          "end": 3.274,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.274,
+          "end": 3.394,
+          "who": "narrator"
+        },
+        {
+          "word": "very",
+          "start": 3.394,
+          "end": 3.634,
+          "who": "narrator"
+        },
+        {
+          "word": "first",
+          "start": 3.634,
+          "end": 3.914,
+          "who": "narrator"
+        },
+        {
+          "word": "take.",
+          "start": 3.914,
+          "end": 4.274,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 7.478,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "step",
+          "start": 0.26,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "up.",
+          "start": 0.76,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Tongue",
+          "start": 1.847,
+          "end": 2.107,
+          "who": "narrator"
+        },
+        {
+          "word": "out.",
+          "start": 2.107,
+          "end": 2.287,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.747,
+          "end": 2.887,
+          "who": "narrator"
+        },
+        {
+          "word": "motor",
+          "start": 2.887,
+          "end": 3.087,
+          "who": "narrator"
+        },
+        {
+          "word": "hums.",
+          "start": 3.087,
+          "end": 3.447,
+          "who": "narrator"
+        },
+        {
+          "word": "This",
+          "start": 4.062,
+          "end": 4.282,
+          "who": "narrator"
+        },
+        {
+          "word": "time,",
+          "start": 4.282,
+          "end": 4.622,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 5.002,
+          "end": 5.082,
+          "who": "narrator"
+        },
+        {
+          "word": "picture",
+          "start": 5.082,
+          "end": 5.362,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 5.362,
+          "end": 5.722,
+          "who": "narrator"
+        },
+        {
+          "word": "perfect.",
+          "start": 5.722,
+          "end": 6.342,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 6.713,
+      "words": [
+        {
+          "word": "Today",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "there's",
+          "start": 0.58,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.76,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "bronze",
+          "start": 0.84,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "statue",
+          "start": 1.1,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.66,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Indiana.",
+          "start": 1.92,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "It's",
+          "start": 2.999,
+          "end": 3.239,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 3.239,
+          "end": 3.479,
+          "who": "narrator"
+        },
+        {
+          "word": "Fourteen.",
+          "start": 4.119,
+          "end": 4.699,
+          "who": "narrator"
+        },
+        {
+          "word": "Still",
+          "start": 5.441,
+          "end": 5.681,
+          "who": "narrator"
+        },
+        {
+          "word": "stuck.",
+          "start": 5.681,
+          "end": 6.041,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-14.wav",
+      "duration": 2.967,
+      "words": [
+        {
+          "word": "And",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "every",
+          "start": 0.6,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "winter,",
+          "start": 0.94,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "somebody",
+          "start": 1.6,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "asks:",
+          "start": 1.92,
+          "end": 2.34,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Snow?",
+          "start": 0,
+          "end": 0.632,
+          "who": "bruno"
+        },
+        {
+          "word": "Someone's",
+          "start": 0.632,
+          "end": 1.539,
+          "who": "bruno"
+        },
+        {
+          "word": "stuck?",
+          "start": 1.539,
+          "end": 2.073,
+          "who": "bruno"
+        },
+        {
+          "word": "Not",
+          "start": 2.511,
+          "end": 2.754,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 2.754,
+          "end": 2.932,
+          "who": "pip"
+        },
+        {
+          "word": "tongue",
+          "start": 2.932,
+          "end": 3.207,
+          "who": "pip"
+        },
+        {
+          "word": "thing!",
+          "start": 3.207,
+          "end": 3.466,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "A",
+          "start": 0,
+          "end": 0.08,
+          "who": "tim"
+        },
+        {
+          "word": "Christmas",
+          "start": 0.08,
+          "end": 0.304,
+          "who": "tim"
+        },
+        {
+          "word": "Story!",
+          "start": 0.304,
+          "end": 0.624,
+          "who": "tim"
+        },
+        {
+          "word": "Ouch.",
+          "start": 1.024,
+          "end": 1.184,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
