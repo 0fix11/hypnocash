@@ -1,0 +1,1849 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Finding Nemo",
+  "year": 2003,
+  "hook": "Disney execs called Nemo a flop.",
+  "scenes": [
+    {
+      "narration": "Pixar screening room. Early 2003. You are Andrew Stanton. The film is half finished.",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "PIXAR · 2003",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "50%",
+        "label": "COMPLETE",
+        "source": "The Pixar Touch"
+      },
+      "key": "half",
+      "shots": [
+        {
+          "cue": "Pixar",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "half",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "screening"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Pixar screening room. Early 2003."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Andrew Stanton."
+        },
+        {
+          "who": "narrator",
+          "text": "The film is half finished."
+        }
+      ],
+      "caption": "50% COMPLETE",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "screening",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "screening"
+        }
+      ]
+    },
+    {
+      "narration": "Rough animation. Missing water. Placeholder voices. Dory reads the trench address.",
+      "beat": "setup",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "0",
+        "label": "EFFECTS DONE",
+        "source": "The Pixar Story"
+      },
+      "key": "trench",
+      "shots": [
+        {
+          "cue": "Rough",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "water",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "trench",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rough animation. Missing water."
+        },
+        {
+          "who": "narrator",
+          "text": "Placeholder voices."
+        },
+        {
+          "who": "narrator",
+          "text": "Dory reads the trench address."
+        }
+      ],
+      "caption": "NO WATER",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "trench scene",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "trench"
+        }
+      ]
+    },
+    {
+      "narration": "Dory reads the address. Sydney. 42 Wallaby Way. You memorize it.",
+      "beat": "plant",
+      "delivery": "normal",
+      "extras": [],
+      "counter": {
+        "value": "42",
+        "label": "WALLABY WAY",
+        "source": "Finding Nemo script"
+      },
+      "key": "address",
+      "shots": [
+        {
+          "cue": "Dory",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Sydney",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "memorize",
+          "kind": "pov",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Dory reads the address."
+        },
+        {
+          "who": "narrator",
+          "text": "Sydney. 42 Wallaby Way."
+        },
+        {
+          "who": "narrator",
+          "text": "You memorize it."
+        }
+      ],
+      "caption": "42 WALLABY WAY",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "address page",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "address"
+        }
+      ]
+    },
+    {
+      "narration": "Disney executives shift. Arms crossed. Silence. This is a disaster.",
+      "beat": "complication",
+      "delivery": "whisper",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "6",
+        "label": "MONTHS LEFT",
+        "source": "Variety 2003"
+      },
+      "key": "Silence",
+      "shots": [
+        {
+          "cue": "Disney",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Arms",
+          "kind": "close",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "Silence",
+          "kind": "wide",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Silence"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Disney executives shift."
+        },
+        {
+          "who": "narrator",
+          "text": "Arms crossed."
+        },
+        {
+          "who": "narrator",
+          "text": "Silence."
+        },
+        {
+          "who": "bruno",
+          "text": "This is a disaster."
+        }
+      ],
+      "caption": "DISASTER",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney marketing chief",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Marketing chief writes memo. First Pixar flop predicted. We cannot sell this.",
+      "beat": "rule",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "FLOP",
+        "label": "PREDICTED",
+        "source": "The Pixar Touch"
+      },
+      "key": "memo",
+      "shots": [
+        {
+          "cue": "Marketing",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "writes",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "memo",
+          "kind": "pov",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "writes"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marketing chief writes memo."
+        },
+        {
+          "who": "narrator",
+          "text": "First Pixar flop predicted."
+        },
+        {
+          "who": "bruno",
+          "text": "We cannot sell this."
+        }
+      ],
+      "caption": "FLOP PREDICTED",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney marketing chief",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "flop memo",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "writes"
+        }
+      ]
+    },
+    {
+      "narration": "Deadline looms. Six months. Trust the story.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "6",
+        "label": "MONTHS",
+        "source": "The Pixar Touch"
+      },
+      "key": "Trust",
+      "shots": [
+        {
+          "cue": "Deadline",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "Six",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Trust",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "looms"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Deadline looms."
+        },
+        {
+          "who": "narrator",
+          "text": "Six months."
+        },
+        {
+          "who": "tim",
+          "text": "Trust the story."
+        }
+      ],
+      "caption": "6 MONTHS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "deadline",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Six"
+        }
+      ]
+    },
+    {
+      "narration": "May 2003. Premiere. The trench plays complete. Water looks real.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "PREMIERE · MAY 2003",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "100%",
+        "label": "FINISHED",
+        "source": "Finding Nemo credits"
+      },
+      "key": "complete",
+      "shots": [
+        {
+          "cue": "May",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "trench",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "real",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Premiere"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "May 2003. Premiere."
+        },
+        {
+          "who": "narrator",
+          "text": "The trench plays complete."
+        },
+        {
+          "who": "pip",
+          "text": "Water looks real."
+        }
+      ],
+      "caption": "PREMIERE NIGHT",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "premiere screen",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "trench"
+        }
+      ]
+    },
+    {
+      "narration": "Dory whispers the address. Sydney. 42 Wallaby Way. They bought it.",
+      "beat": "turn",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "42",
+        "label": "ADDRESS",
+        "source": "Finding Nemo script"
+      },
+      "key": "whispers",
+      "shots": [
+        {
+          "cue": "Dory",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "whispers",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "bought",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "whispers"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Dory whispers the address."
+        },
+        {
+          "who": "tim",
+          "text": "Sydney. 42 Wallaby Way."
+        },
+        {
+          "who": "bruno",
+          "text": "They bought it."
+        }
+      ],
+      "caption": "THEY BOUGHT IT",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "address page",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "whispers"
+        }
+      ]
+    },
+    {
+      "narration": "Opening weekend. About seventy million dollars. Animation record. The memo burns.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "BOX OFFICE · MAY 30 2003",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "$70M",
+        "label": "OPENING",
+        "source": "Box Office Mojo"
+      },
+      "key": "million",
+      "shots": [
+        {
+          "cue": "Opening",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "seventy",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "burns",
+          "kind": "insert",
+          "on": "prop1",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Opening"
+        },
+        {
+          "sfx": "gunshot",
+          "cue": "burns"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Opening weekend."
+        },
+        {
+          "who": "narrator",
+          "text": "About seventy million dollars."
+        },
+        {
+          "who": "pip",
+          "text": "Animation record. The memo burns."
+        }
+      ],
+      "caption": "$70 MILLION",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "opening gross",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "seventy"
+        },
+        {
+          "kind": "memo_pad",
+          "label": "flop memo",
+          "action": "drop",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "burns"
+        }
+      ]
+    },
+    {
+      "narration": "Nine hundred forty million worldwide. Best Animated Feature Oscar. The predicted flop wins.",
+      "beat": "twist",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "$940M",
+        "label": "WORLDWIDE",
+        "source": "Box Office Mojo"
+      },
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "Nine",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "Oscar",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "wins",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Oscar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Nine hundred forty million worldwide."
+        },
+        {
+          "who": "narrator",
+          "text": "Best Animated Feature Oscar."
+        },
+        {
+          "who": "narrator",
+          "text": "The predicted flop wins."
+        }
+      ],
+      "caption": "BEST ANIMATED FEATURE OSCAR",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Andrew Stanton",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Disney exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "Six months earlier they wrote you off.",
+  "sources": [
+    "David Price, The Pixar Touch: The Making of a Company, Knopf, 2008",
+    "The Pixar Story, documentary directed by Leslie Iwerks, 2007",
+    "Variety, 'Finding Nemo sets animation record', June 2, 2003"
+  ],
+  "youtube": {
+    "title": "Disney Predicted Finding Nemo Would Be Pixar's First Flop #shorts",
+    "description": "After an early 2003 test screening with half-finished animation, Disney's marketing chief wrote a memo predicting Finding Nemo would be Pixar's first box office failure. Six months later it opened to $70 million — an animation record — and earned $940 million worldwide, winning Best Animated Feature. The address Dory memorizes (42 Wallaby Way, Sydney) was planted early and paid off at the premiere. Characters are cartoon dramatizations.",
+    "tags": [
+      "Finding Nemo",
+      "Pixar",
+      "Andrew Stanton",
+      "Disney",
+      "behind the scenes",
+      "movie facts",
+      "box office",
+      "animation history"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.643,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "execs",
+          "start": 0.74,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "called",
+          "start": 1.3,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "Nemo,",
+          "start": 1.52,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.2,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "flop.",
+          "start": 2.28,
+          "end": 2.6,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 11.223,
+      "words": [
+        {
+          "word": "Pixar",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "Screening",
+          "start": 0.76,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Room.",
+          "start": 1.34,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "early",
+          "start": 3.084,
+          "end": 3.444,
+          "who": "narrator"
+        },
+        {
+          "word": "2003.",
+          "start": 3.444,
+          "end": 4.464,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 6.141,
+          "end": 6.361,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 6.361,
+          "end": 6.601,
+          "who": "narrator"
+        },
+        {
+          "word": "Andrew",
+          "start": 6.601,
+          "end": 7.001,
+          "who": "narrator"
+        },
+        {
+          "word": "Stanton.",
+          "start": 7.001,
+          "end": 7.541,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 9.01,
+          "end": 9.11,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 9.11,
+          "end": 9.39,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 9.39,
+          "end": 9.55,
+          "who": "narrator"
+        },
+        {
+          "word": "half",
+          "start": 9.55,
+          "end": 9.73,
+          "who": "narrator"
+        },
+        {
+          "word": "finished.",
+          "start": 9.73,
+          "end": 10.05,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 9.043,
+      "words": [
+        {
+          "word": "Rough",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "animation,",
+          "start": 0.6,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Missing",
+          "start": 1.74,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "Water.",
+          "start": 2.06,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Placeholder",
+          "start": 3.897,
+          "end": 4.417,
+          "who": "narrator"
+        },
+        {
+          "word": "Voices.",
+          "start": 4.417,
+          "end": 5.057,
+          "who": "narrator"
+        },
+        {
+          "word": "Dory",
+          "start": 6.547,
+          "end": 6.867,
+          "who": "narrator"
+        },
+        {
+          "word": "reads",
+          "start": 6.867,
+          "end": 7.207,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 7.207,
+          "end": 7.387,
+          "who": "narrator"
+        },
+        {
+          "word": "trench",
+          "start": 7.387,
+          "end": 7.647,
+          "who": "narrator"
+        },
+        {
+          "word": "address.",
+          "start": 7.647,
+          "end": 7.867,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 7.078,
+      "words": [
+        {
+          "word": "Dory",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "reads",
+          "start": 0.32,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.64,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "address.",
+          "start": 0.78,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "Sydney",
+          "start": 2.07,
+          "end": 2.47,
+          "who": "narrator"
+        },
+        {
+          "word": "42",
+          "start": 2.47,
+          "end": 3.57,
+          "who": "narrator"
+        },
+        {
+          "word": "Wallaby",
+          "start": 3.57,
+          "end": 4.29,
+          "who": "narrator"
+        },
+        {
+          "word": "Way",
+          "start": 4.29,
+          "end": 4.53,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 5.335,
+          "end": 5.515,
+          "who": "narrator"
+        },
+        {
+          "word": "memorize",
+          "start": 5.515,
+          "end": 5.935,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 5.935,
+          "end": 6.255,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 10.943,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0.42,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Executives",
+          "start": 0.78,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Shift.",
+          "start": 1.58,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "Arms",
+          "start": 3.75,
+          "end": 4.01,
+          "who": "narrator"
+        },
+        {
+          "word": "crossed.",
+          "start": 4.01,
+          "end": 4.31,
+          "who": "narrator"
+        },
+        {
+          "word": "Hmm...",
+          "start": 6.007,
+          "end": 6.787,
+          "who": "narrator"
+        },
+        {
+          "word": "Silence.",
+          "start": 6.787,
+          "end": 7.087,
+          "who": "narrator"
+        },
+        {
+          "word": "This",
+          "start": 8.445,
+          "end": 8.805,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 8.805,
+          "end": 9.125,
+          "who": "bruno"
+        },
+        {
+          "word": "a",
+          "start": 9.125,
+          "end": 9.305,
+          "who": "bruno"
+        },
+        {
+          "word": "disaster.",
+          "start": 9.305,
+          "end": 9.965,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 8.298,
+      "words": [
+        {
+          "word": "Marketing",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "Chief",
+          "start": 0.76,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "writes",
+          "start": 1.14,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "memo.",
+          "start": 1.38,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "First,",
+          "start": 3.309,
+          "end": 3.529,
+          "who": "narrator"
+        },
+        {
+          "word": "picks",
+          "start": 3.669,
+          "end": 3.829,
+          "who": "narrator"
+        },
+        {
+          "word": "our",
+          "start": 3.829,
+          "end": 3.989,
+          "who": "narrator"
+        },
+        {
+          "word": "flop",
+          "start": 3.989,
+          "end": 4.229,
+          "who": "narrator"
+        },
+        {
+          "word": "predicted.",
+          "start": 4.229,
+          "end": 4.669,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 5.835,
+          "end": 6.035,
+          "who": "bruno"
+        },
+        {
+          "word": "cannot",
+          "start": 6.035,
+          "end": 6.515,
+          "who": "bruno"
+        },
+        {
+          "word": "sell",
+          "start": 6.515,
+          "end": 7.075,
+          "who": "bruno"
+        },
+        {
+          "word": "this.",
+          "start": 7.075,
+          "end": 7.375,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 7.234,
+      "words": [
+        {
+          "word": "Deadline",
+          "start": 0.06,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Looms.",
+          "start": 0.62,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Urgao!",
+          "start": 1.925,
+          "end": 2.545,
+          "who": "narrator"
+        },
+        {
+          "word": "Six",
+          "start": 2.865,
+          "end": 3.285,
+          "who": "narrator"
+        },
+        {
+          "word": "months!",
+          "start": 3.285,
+          "end": 3.465,
+          "who": "narrator"
+        },
+        {
+          "word": "Hmm,",
+          "start": 4.491,
+          "end": 4.891,
+          "who": "tim"
+        },
+        {
+          "word": "trust",
+          "start": 5.471,
+          "end": 5.811,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 5.811,
+          "end": 6.031,
+          "who": "tim"
+        },
+        {
+          "word": "story.",
+          "start": 6.031,
+          "end": 6.411,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 7.565,
+      "words": [
+        {
+          "word": "May",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "2003.",
+          "start": 0.26,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Premier.",
+          "start": 1.78,
+          "end": 2.54,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 3.395,
+          "end": 3.515,
+          "who": "narrator"
+        },
+        {
+          "word": "trench",
+          "start": 3.515,
+          "end": 3.835,
+          "who": "narrator"
+        },
+        {
+          "word": "plays",
+          "start": 3.835,
+          "end": 4.115,
+          "who": "narrator"
+        },
+        {
+          "word": "complete.",
+          "start": 4.115,
+          "end": 4.515,
+          "who": "narrator"
+        },
+        {
+          "word": "Water",
+          "start": 5.445,
+          "end": 5.885,
+          "who": "pip"
+        },
+        {
+          "word": "looks",
+          "start": 5.885,
+          "end": 6.325,
+          "who": "pip"
+        },
+        {
+          "word": "real.",
+          "start": 6.325,
+          "end": 6.865,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 7.558,
+      "words": [
+        {
+          "word": "Dory",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "whispers",
+          "start": 0.38,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "address.",
+          "start": 1.36,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "Sydney",
+          "start": 2.499,
+          "end": 2.879,
+          "who": "tim"
+        },
+        {
+          "word": "42",
+          "start": 2.879,
+          "end": 3.999,
+          "who": "tim"
+        },
+        {
+          "word": "Wallaby",
+          "start": 3.999,
+          "end": 4.819,
+          "who": "tim"
+        },
+        {
+          "word": "Way",
+          "start": 4.819,
+          "end": 5.079,
+          "who": "tim"
+        },
+        {
+          "word": "They",
+          "start": 5.938,
+          "end": 6.138,
+          "who": "bruno"
+        },
+        {
+          "word": "bought",
+          "start": 6.138,
+          "end": 6.578,
+          "who": "bruno"
+        },
+        {
+          "word": "it!",
+          "start": 6.578,
+          "end": 6.818,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 8.645,
+      "words": [
+        {
+          "word": "Opening",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Weekend",
+          "start": 0.42,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "about",
+          "start": 1.903,
+          "end": 2.143,
+          "who": "narrator"
+        },
+        {
+          "word": "$70",
+          "start": 2.143,
+          "end": 2.863,
+          "who": "narrator"
+        },
+        {
+          "word": "million.",
+          "start": 2.863,
+          "end": 3.623,
+          "who": "narrator"
+        },
+        {
+          "word": "Animation",
+          "start": 5.095,
+          "end": 5.775,
+          "who": "pip"
+        },
+        {
+          "word": "record,",
+          "start": 5.775,
+          "end": 6.295,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 6.675,
+          "end": 6.775,
+          "who": "pip"
+        },
+        {
+          "word": "Memo",
+          "start": 6.775,
+          "end": 7.255,
+          "who": "pip"
+        },
+        {
+          "word": "Burns.",
+          "start": 7.255,
+          "end": 7.615,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 8.565,
+      "words": [
+        {
+          "word": "940",
+          "start": 0,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 0.9,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "worldwide.",
+          "start": 1.36,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "Best",
+          "start": 2.943,
+          "end": 3.203,
+          "who": "narrator"
+        },
+        {
+          "word": "animated",
+          "start": 3.203,
+          "end": 3.703,
+          "who": "narrator"
+        },
+        {
+          "word": "feature,",
+          "start": 3.703,
+          "end": 4.143,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar.",
+          "start": 4.623,
+          "end": 4.943,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 6.249,
+          "end": 6.349,
+          "who": "narrator"
+        },
+        {
+          "word": "predicted",
+          "start": 6.349,
+          "end": 6.729,
+          "who": "narrator"
+        },
+        {
+          "word": "flop",
+          "start": 6.729,
+          "end": 7.089,
+          "who": "narrator"
+        },
+        {
+          "word": "wins.",
+          "start": 7.089,
+          "end": 7.409,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 3.163,
+      "words": [
+        {
+          "word": "Six",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "months",
+          "start": 0.62,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "earlier,",
+          "start": 0.82,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "they",
+          "start": 1.52,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "wrote",
+          "start": 1.62,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.86,
+          "end": 2.1,
+          "who": "narrator"
+        },
+        {
+          "word": "off.",
+          "start": 2.1,
+          "end": 2.42,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
