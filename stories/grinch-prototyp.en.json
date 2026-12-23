@@ -365,7 +365,7 @@
       ]
     },
     {
-      "narration": "The Bee Gees play. Hour four.",
+      "narration": "The clock crawls. Hour four.",
       "beat": "escalation",
       "delivery": "normal",
       "where": "",
@@ -384,32 +384,35 @@
       "key": "four",
       "shots": [
         {
-          "cue": "Bee",
-          "kind": "wide",
-          "on": "tim",
-          "act": "sick",
+          "cue": "clock",
+          "kind": "insert",
+          "on": "prop0",
           "angle": "high"
         },
         {
-          "cue": "play",
+          "cue": "crawls",
           "kind": "close",
-          "on": "pip",
-          "act": "idle",
-          "angle": "eye"
+          "on": "tim",
+          "angle": "eye",
+          "act": "sick"
         },
         {
           "cue": "four",
-          "kind": "insert",
-          "on": "prop0",
-          "act": "idle",
-          "angle": "low"
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "side"
         }
       ],
-      "sounds": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "crawls"
+        }
+      ],
       "lines": [
         {
           "who": "narrator",
-          "text": "The Bee Gees play. Hour four."
+          "text": "The clock crawls. Hour four."
         }
       ],
       "caption": "HOUR FOUR",
@@ -445,12 +448,11 @@
       ],
       "props": [
         {
-          "kind": "music",
-          "label": "Bee Gees",
-          "action": "appear",
-          "place": "air",
-          "holder": "pip",
-          "cue": "play"
+          "kind": "clock",
+          "label": "HOUR 4",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "clock"
         }
       ]
     },
@@ -715,7 +717,7 @@
       ]
     },
     {
-      "narration": "But without you, there is no movie. Ninety-two days to go.",
+      "narration": "But without you, there is no movie. Ninety-two shooting days to go.",
       "beat": "complication",
       "delivery": "low",
       "where": "",
@@ -757,7 +759,7 @@
         },
         {
           "who": "narrator",
-          "text": "Ninety-two days to go."
+          "text": "Ninety-two shooting days to go."
         }
       ],
       "caption": "92 DAYS",
@@ -976,7 +978,7 @@
       ]
     },
     {
-      "narration": "Punch your own leg. Eat everything in sight.",
+      "narration": "Punch your own leg. Eat everything. Play the Bee Gees.",
       "beat": "escalation",
       "delivery": "normal",
       "where": "",
@@ -1020,7 +1022,7 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "Punch your own leg. Eat everything in sight."
+          "text": "Punch your own leg. Eat everything. Play the Bee Gees."
         }
       ],
       "caption": "PUNCH & EAT",
@@ -1047,17 +1049,16 @@
       ],
       "props": [
         {
-          "kind": "soda_bottle",
-          "label": "food",
-          "action": "chugs",
-          "place": "hand",
-          "holder": "tim",
-          "cue": "Eat"
+          "kind": "music",
+          "label": "BEE GEES",
+          "action": "appear",
+          "place": "air",
+          "cue": "Bee"
         }
       ]
     },
     {
-      "narration": "Monday comes. You sit back down. You stay all ninety-two days.",
+      "narration": "Monday comes. You sit back down. You stay. All ninety-two shooting days.",
       "beat": "payoff",
       "delivery": "normal",
       "where": "",
@@ -1070,7 +1071,7 @@
       ],
       "counter": {
         "value": "92 DAYS",
-        "label": "COMPLETED",
+        "label": "SHOOTING DAYS",
         "source": "Wikipedia"
       },
       "key": "Monday",
@@ -1117,7 +1118,7 @@
         },
         {
           "who": "narrator",
-          "text": "You stay all ninety-two days."
+          "text": "You stay. All ninety-two shooting days."
         }
       ],
       "caption": "MONDAY",
@@ -1258,7 +1259,8 @@
     "https://fortune.com/2025/12/16/jim-carrey-quit-how-grinch-stole-christmas-20-million-paycheck-founder-seal-team-six-richard-marcinko",
     "https://au.variety.com/2025/film/news/jim-carrey-quit-grinch-makeup-torture-expert-31039/",
     "https://www.joblo.com/jim-carrey-grinch-makeup-torture/",
-    "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)"
+    "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)",
+    "https://www.snopes.com/fact-check/jim-carrey-torture-cia-grinch-makeup/"
   ],
   "youtube": {
     "title": "Jim Carrey almost quit The Grinch and gave back $20 million #shorts",
