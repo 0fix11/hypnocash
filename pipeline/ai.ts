@@ -40,10 +40,12 @@ async function gemini(model: string, parts: Part[], o: AskOpts): Promise<string>
   return r.text ?? "";
 }
 
-// Kennt ein Modell die Denkzeit-Einstellung nicht (400), einmal ohne sie
-const withoutThink = async (f: (o: AskOpts) => Promise<string>, o: AskOpts) => {
+// Kennt ein Modell die Denkzeit-Einstellung nicht (400), einmal ohne sie.
+// Ist das Schema für Gemini zu groß (400 "too many states", große Story mit allen Listen), einmal mit dem Schema nur im Prompt.
+const withoutThink = async (f: (o: AskOpts) => Promise<string>, o: AskOpts): Promise<string> => {
   try { return await f(o); } catch (e: any) {
-    if (o.think && e?.status === 400 && /think|reason/i.test(String(e?.message))) return f({ ...o, think: undefined });
+    if (o.think && e?.status === 400 && /think|reason/i.test(String(e?.message))) return withoutThink(f, { ...o, think: undefined });
+    if (o.schema && /too many states/i.test(String(e?.message))) return f({ ...o, schema: undefined, system: `${o.system ?? ""}\n\nAnswer ONLY with one JSON object matching this JSON schema:\n${JSON.stringify(o.schema)}` });
     throw e;
   }
 };

@@ -3,13 +3,13 @@
 // Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
 import { readFileSync } from "node:fs";
 import { ask } from "./ai.ts";
-import { writeStory } from "./gemini.ts";
+import { applyRewrites, critique, stageStory, writeScript } from "./gemini.ts";
 import { addRules, audience, lessons } from "./lessons.ts";
-import { checkShape, cleanStory, genPropPrompt, polishStory, qualityIssues, storyJsonSchema, validateStory, type Story } from "./story-schema.ts";
+import { checkShape, cleanStory, genPropPrompt, mergeScript, polishStory, qualityIssues, storyJsonSchema, validateStory, type Script, type Story } from "./story-schema.ts";
 
 export type Issue = { where: string; claim: string; verdict: string; fix: string };
 export type Check = { verdict: "pass" | "fix"; issues: Issue[]; rules?: string[] };
-export type CheckLog = { round: number; check: Check; validation: string[]; applied?: number; missed?: string[] }[];
+export type CheckLog = { round: number; check: Check; validation: string[]; applied?: number; missed?: string[]; critic?: object; angle?: string }[];
 
 const checkSchema = {
   type: "object",
@@ -45,12 +45,12 @@ export async function checkFacts(story: Story): Promise<Check> {
 }
 
 export async function reviseStory(topic: string, draft: Story, problems: string[]): Promise<Story> {
-  return cleanStory(JSON.parse(await ask("story",
+  return cleanStory(JSON.parse(await ask("staging",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `The validator found these form problems. Fix only these, change as few words as possible, ` +
       `and keep everything else word for word (facts, story arc, hook, loop, props, cast). ` +
       `If a cue or key word is missing from the narration, pick a word that is already there. Never add a word to the narration just to match a cue; every sentence must make sense when read aloud.\n- ${problems.join("\n- ")}`,
-    { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, think: "low", check: checkShape })));
+    { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, check: checkShape })));
 }
 
 // Felder, die nur Technik sind: dort wird nie ersetzt
@@ -105,26 +105,36 @@ export function syncLines(sc: Story["scenes"][number], before: string) {
   sc.narration = out.map((l) => l.text).join(" ");
 }
 
-/** Story schreiben → Zahlen und Fakten einmal prüfen → nur die Fehler im Text ersetzen. */
+/** Drehbuch (A) → Kritiker → Faktenprüfung → Regie (B) → Text aus A zurückkopieren → Form prüfen (ofix 23.12.2026: Spannung zuerst). */
 export async function writeCheckedStory(topic: string): Promise<{ story: Story; log: CheckLog; passed: boolean }> {
-  const draft = await writeStory(topic);
-  const check = await checkFacts(draft);
-  const { story: fixed, applied, missed } = applyFixes(draft, check.issues);
-  // Erst ungültige Beigaben im Code streichen: sonst hängt ein schwaches Modell Stichwörter als sinnlose Einzelwörter an den Text (Elf 22.12.2026: „Rule.“, „Rebels.“)
-  let story = polishStory(fixed);
+  let script = await writeScript(topic);
+  // Kritiker fällt aus (Kontingent): ohne ihn weiter, statt den Lauf zu stoppen
+  const noCrit: import("./gemini.ts").Critique = { scores: { tension: 10, clarity: 0, stakes: 0, escalation: 0, ending: 0 }, rewrites: [] };
+  let crit = await critique(script).catch((e) => (console.log(`   Kritiker nicht erreichbar: ${String(e).slice(0, 80)}`), noCrit));
+  console.log(`   Kritiker: ${JSON.stringify(crit.scores)}, ${applyRewrites(script, crit.rewrites)} Zeilen neu`);
+  if ((crit.scores?.tension ?? 10) < 7) {
+    console.log(`   Spannung unter 7: neues Drehbuch mit anderem Winkel${crit.better_angle ? ` (${crit.better_angle})` : ""}`);
+    script = await writeScript(topic, script.angle + (crit.better_angle ? ` Better idea: ${crit.better_angle}` : ""));
+    crit = await critique(script).catch(() => noCrit);
+    console.log(`   Kritiker: ${JSON.stringify(crit.scores)}, ${applyRewrites(script, crit.rewrites)} Zeilen neu`);
+  }
+  const check = await checkFacts(script as unknown as Story);
+  const fx = applyFixes(script as unknown as Story, check.issues), applied = fx.applied, missed = fx.missed;
+  script = fx.story as unknown as Script;
+  console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
+  let story = polishStory(mergeScript(await stageStory(script), script));
   let validation = validateStory(story);
   const quality = qualityIssues(story);
-  console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
-  // Formfehler und Qualitätslücken (Du-Form) gesammelt in EINE Reparatur-Runde, keine weiteren KI-Anfragen
+  // Formfehler und Qualitätslücken gesammelt in EINE Reparatur-Runde der Regie, Text bleibt danach wörtlich aus dem Drehbuch
   if (validation.length || quality.length) {
-    console.log(`   ${validation.length} Formfehler, ${quality.length} Qualitätslücken, Autor bessert nach`);
-    story = await reviseStory(topic, story, [...validation, ...quality]);
+    console.log(`   ${validation.length} Formfehler, ${quality.length} Qualitätslücken, Regie bessert nach`);
+    story = mergeScript(await reviseStory(topic, story, [...validation, ...quality]), script);
   }
   story = polishStory(story); // Rest im Code auffüllen (Winkel, Shots, Drehort, Ort-Badge)
   validation = validateStory(story);
   const left = qualityIssues(story);
   if (left.length) console.log(`   Qualität offen (blockiert nicht): ${left.join("; ")}`);
-  const log: CheckLog = [{ round: 1, check, validation: [...validation, ...left.map((x) => `Qualität: ${x}`)], applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`) }];
+  const log: CheckLog = [{ round: 1, check, validation: [...validation, ...left.map((x) => `Qualität: ${x}`)], applied: applied.length, missed: missed.map((i) => `${i.where}: "${i.claim}" → ${i.fix}`), critic: crit.scores, angle: script.angle } as CheckLog[number]];
   if (check.issues.length) addRules("facts", check.rules ?? []); // Regeln kommen gleich mit der Prüfung (keine eigene Lern-Anfrage)
   return { story, log, passed: !missed.length && !validation.length };
 }

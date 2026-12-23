@@ -8,6 +8,7 @@ import { lessons } from "./lessons.ts";
 import { ACTIONS, ANGLES, BEATS, DELIVERY, genPropPrompt, HATS, MUSIC, OUTFITS, PLACES, polishStory, PROP_ACTIONS, PROPS, qualityIssues, SETTINGS, SFX, SHOT_KINDS, validateStory, WHO, type Story } from "./story-schema.ts";
 import { syncLines } from "./factcheck.ts";
 import { GEN } from "../video/story/gen/index.ts";
+import { introPlan } from "../video/story/StoryVideo.tsx";
 
 const [src, dir] = process.argv.slice(2);
 const notes: { text: string; t?: number }[] = JSON.parse(process.env.NOTES || "[]");
@@ -15,9 +16,9 @@ if (!src || !dir || !notes.length) throw new Error("Aufruf: NOTES='[…]' npx ts
 const old: Story = JSON.parse(readFileSync(src, "utf8"));
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-// Zeitleiste wie StoryVideo.tsx: Roulette 178 Frames, je Abschnitt 8 Frames Vorlauf + Sprechdauer + 0,45 s
+// Zeitleiste wie StoryVideo.tsx: Roulette-Länge aus introPlan (mit Intro-Stimme länger), je Abschnitt 8 Frames Vorlauf + Sprechdauer + 0,45 s
 const parts = ["hook", ...old.scenes.map((_, i) => `scene ${i + 1}`), "outro"];
-let t = old.roulette !== false ? 178 / 30 : 0;
+let t = introPlan(old).len / 30;
 const timeline = old.voice?.length === parts.length
   ? [...(t ? [`0:00–${mmss(t)} roulette intro`] : []), ...parts.map((p, i) => { const a = t; t += 8 / 30 + old.voice![i].duration + 0.45; return `${mmss(a)}–${mmss(t)} ${p}`; })]
   : ["(no timings: map notes by their content)"];

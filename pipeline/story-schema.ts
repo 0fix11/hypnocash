@@ -35,7 +35,7 @@ export type PropInScene = {
  *  establish = Ort weit, extreme = Augen/Gesicht (Spannung), insert = Detail auf prop0/prop1, ots = über die Schulter von "on". */
 export const SHOT_KINDS = ["establish", "wide", "medium", "close", "extreme", "insert", "ots", "reaction", "pov"] as const; // pov = eigene Pfote/Hand groß (on = Figur)
 export const ANGLES = ["eye", "low", "high", "side", "reverse"] as const; // Blickwinkel im 3D-Set: Augenhöhe, von unten, von oben, seitlich, Gegenschuss (andere Seite des Sets)
-export type ScriptedShot = { angle?: (typeof ANGLES)[number]; cue: string; kind: (typeof SHOT_KINDS)[number]; on?: (typeof WHO)[number] | "prop0" | "prop1"; act?: (typeof ACTIONS)[number] };
+export type ScriptedShot = { t?: number; auto?: boolean; angle?: (typeof ANGLES)[number]; cue: string; kind: (typeof SHOT_KINDS)[number]; on?: (typeof WHO)[number] | "prop0" | "prop1"; act?: (typeof ACTIONS)[number] };
 /** Erzähl-Takt der Szene (Skript): hilft Schnitt und Ton, Spannung zu bauen. */
 export const BEATS = ["setup", "plant", "rule", "complication", "escalation", "turn", "payoff", "twist"] as const;
 /** Dialogzeile: wer spricht (Figur aus der Szene oder "narrator" = Tims Erzählstimme) und was. narration = alle Zeilen hintereinander. */
@@ -74,7 +74,82 @@ export type Story = {
   sources: string[];
   youtube: { title: string; description: string; tags: string[] };
   voice?: VoiceClip[]; // [Hook, Szene 1..n, Outro]; fehlt = stummes Video mit geschätzten Zeiten
+  intro?: Intro; // Figuren rätseln während des Roulettes, dann Reaktion mit Filmname (ofix 23.12.2026)
+  introVoice?: { spin: VoiceClip; reveal: VoiceClip }; // füllt die Stimme-Sitzung
 };
+export type Intro = { spin: Line[]; reveal: Line };
+
+/** Schritt A „Drehbuch“ (agents/drehbuch.md): nur Text, kleines Schema. Schritt B „Regie“ macht daraus die volle Story. */
+export type Script = {
+  movie: string; year: number; candidates?: string[]; angle: string; stakes: string; clock: string;
+  hook: string; intro?: Intro; scenes: { beat: (typeof BEATS)[number]; lines: Line[]; narration?: string }[];
+  outro: string; sources: string[]; youtube?: Story["youtube"];
+};
+const lineSchema = { type: "object", properties: { who: { type: "string", enum: [...WHO, "narrator"] }, text: { type: "string" } }, required: ["who", "text"] };
+export const scriptJsonSchema = {
+  type: "object",
+  properties: {
+    candidates: { type: "array", items: { type: "string" } },
+    angle: { type: "string" }, stakes: { type: "string" }, clock: { type: "string" },
+    movie: { type: "string" }, year: { type: "integer" }, hook: { type: "string" },
+    intro: { type: "object", properties: { spin: { type: "array", items: lineSchema }, reveal: lineSchema }, required: ["spin", "reveal"] },
+    scenes: { type: "array", items: { type: "object", properties: { beat: { type: "string", enum: BEATS }, lines: { type: "array", items: lineSchema } }, required: ["beat", "lines"] } },
+    outro: { type: "string" },
+    sources: { type: "array", items: { type: "string" } },
+    youtube: { type: "object", properties: { title: { type: "string" }, description: { type: "string" }, tags: { type: "array", items: { type: "string" } } }, required: ["title", "description", "tags"] },
+  },
+  required: ["candidates", "angle", "stakes", "clock", "movie", "year", "hook", "intro", "scenes", "outro", "sources", "youtube"],
+};
+
+/** Ist das Drehbuch brauchbar? Wirft, dann nimmt der Router das nächste Modell. Füllt narration je Szene. */
+export function checkScript(s: Script) {
+  if (!s?.hook || !s.outro || !s.movie || !Array.isArray(s.scenes)) throw new Error("Drehbuch unvollständig");
+  s.scenes = s.scenes.filter((sc) => Array.isArray(sc?.lines) && (sc.lines = sc.lines.filter((l) => l?.text?.trim() && [...WHO, "narrator"].includes(l.who))).length);
+  if (s.scenes.length < 8) throw new Error(`Drehbuch hat nur ${s.scenes.length} Szenen`);
+  s.scenes = s.scenes.slice(0, MAX_SCENES);
+  s.scenes.forEach((sc) => { if (!BEATS.includes(sc.beat)) sc.beat = "escalation"; sc.narration = sc.lines.map((l) => l.text.trim()).join(" "); });
+}
+
+const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+/** Intro prüfen; fehlt es oder ist es zu lang: Ersatzzeilen, je Film eine andere */
+export function fixIntro(s: { movie: string; intro?: Intro }): Intro {
+  const ok = (l?: Line) => l && WHO.includes(l.who as (typeof WHO)[number]) && l.text?.trim();
+  const i = s.intro;
+  if (i && Array.isArray(i.spin) && i.spin.length >= 1 && i.spin.length <= 2 && i.spin.every(ok) && words(i.spin.map((l) => l.text).join(" ")) <= 7 && ok(i.reveal) && words(i.reveal.text) <= 3) return i; // Roulette max 6,5 s, gemessen von Stimme: spin ≤ 7, reveal ≤ 3 Wörter
+  const spins: Line[][] = [
+    [{ who: "bruno", text: "Which movie is it?" }],
+    [{ who: "pip", text: "Ooh, I know this one!" }],
+    [{ who: "bruno", text: "Spin, spin, spin…" }, { who: "pip", text: "Stop!" }],
+    [{ who: "pip", text: "Please be a good one…" }],
+  ];
+  const h = [...s.movie].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const name = s.movie.split(":")[0].trim();
+  return { spin: i?.spin?.length && i.spin.every(ok) && words(i.spin.map((l) => l.text).join(" ")) <= 7 ? i.spin.slice(0, 2) : spins[h % spins.length], reveal: { who: "tim", text: words(name) <= 3 ? `${name}!` : "Oh, this one!" } };
+}
+
+/** Text aus dem Drehbuch wörtlich zurück in die inszenierte Story: Regie (B) darf kein Wort ändern. */
+export function mergeScript(staged: Story, script: Script): Story {
+  const out = JSON.parse(JSON.stringify(staged ?? {})) as Story;
+  out.mode = "you";
+  out.movie = script.movie; out.year = script.year; out.hook = script.hook; out.outro = script.outro;
+  out.sources = script.sources?.length ? script.sources : out.sources ?? [];
+  out.youtube = script.youtube?.title ? script.youtube : out.youtube ?? { title: `${script.movie}: the true story`, description: "", tags: [] };
+  out.intro = fixIntro(script);
+  const old = Array.isArray(out.scenes) ? out.scenes : [];
+  out.scenes = script.scenes.map((t, i) => {
+    const b = old[i] ?? { caption: "", setting: old[i - 1]?.setting ?? old[0]?.setting ?? "film_set", cast: [], props: [], shots: [] } as unknown as Scene;
+    const sc = { ...b, beat: t.beat, lines: t.lines.map((l) => ({ who: l.who, text: l.text.trim() })) } as Scene;
+    sc.narration = sc.lines!.map((l) => l.text).join(" ");
+    sc.cast = Array.isArray(sc.cast) ? sc.cast : [];
+    for (const l of sc.lines!) if (l.who !== "narrator" && !sc.cast.some((c) => c.who === l.who)) {
+      if (sc.cast.length >= 3) sc.cast.splice(sc.cast.findIndex((c) => !sc.lines!.some((x) => x.who === c.who)), 1);
+      sc.cast.push({ who: l.who, role: "", hat: "none", action: "talk" });
+    }
+    if (!sc.cast.length) sc.cast = [{ who: "tim", role: "", hat: "none", action: "talk" }];
+    return sc;
+  });
+  return out;
+}
 
 /** Erzählform "you"/"cast" braucht mehr Szenen (Geschichte statt Bericht, ofix 21.12.2026): bis ca. 75 s */
 export const MAX_SCENES = 14;
@@ -198,6 +273,7 @@ export function validateStory(s: Story): string[] {
       if (sh.on && !(who as string[]).includes(sh.on) && !(sh.on === "prop0" && sc.props?.[0]) && !(sh.on === "prop1" && sc.props?.[1])) e.push(`${at}: "${sh.on}" ist nicht in der Szene`);
       if (sh.kind === "insert" && !sh.on?.startsWith("prop")) e.push(`${at}: insert braucht on = prop0/prop1`);
       if (sh.act && !ACTIONS.includes(sh.act)) e.push(`${at}: act "${sh.act}" unbekannt`);
+      if (sh.t !== undefined && !(typeof sh.t === "number" && sh.t >= 0)) e.push(`${at}: t muss eine Zahl ≥ 0 sein`);
     });
     (sc.props ?? []).forEach((p, k) => {
       const at = `Szene ${i + 1}, Requisite ${k + 1}`;
