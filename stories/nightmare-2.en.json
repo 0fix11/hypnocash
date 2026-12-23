@@ -3,7 +3,7 @@
   "mode": "you",
   "movie": "The Nightmare Before Christmas",
   "year": 1993,
-  "hook": "Can you animate while the floor shakes?",
+  "hook": "One bump ruins a week of work. Ready?",
   "scenes": [
     {
       "narration": "San Francisco, early nineties. You are animator Mike Belzer.",
@@ -33,7 +33,7 @@
         }
       ],
       "caption": "SAN FRANCISCO",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -73,6 +73,12 @@
         },
         {
           "cue": "head",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop1"
+        },
+        {
+          "cue": "face",
           "kind": "reaction",
           "angle": "side",
           "on": "pip"
@@ -90,7 +96,7 @@
         }
       ],
       "caption": "SKELETON PUPPET",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -109,12 +115,19 @@
       ],
       "props": [
         {
-          "kind": "toy",
+          "kind": "stop_motion_puppet",
           "label": "puppet",
           "action": "appear",
           "place": "hand",
-          "cue": "puppet",
-          "holder": "tim"
+          "holder": "tim",
+          "cue": "puppet"
+        },
+        {
+          "kind": "head_tray",
+          "label": "heads",
+          "action": "appear",
+          "place": "ground",
+          "cue": "head"
         }
       ]
     },
@@ -148,14 +161,14 @@
         }
       ],
       "caption": "24 MOVES",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
           "role": "animator Mike Belzer",
           "hat": "none",
           "outfit": "artist",
-          "action": "sit"
+          "action": "animate"
         }
       ],
       "props": [
@@ -214,7 +227,7 @@
         }
       ],
       "caption": "ONE BUMP",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -233,9 +246,9 @@
       ],
       "props": [
         {
-          "kind": "toy",
+          "kind": "stop_motion_puppet",
           "label": "puppet",
-          "action": "fall",
+          "action": "shake",
           "place": "ground",
           "cue": "bump"
         }
@@ -274,14 +287,14 @@
         }
       ],
       "caption": "SNOW SONG",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
           "role": "animator Mike Belzer",
           "hat": "none",
           "outfit": "artist",
-          "action": "sit"
+          "action": "animate"
         }
       ],
       "props": [
@@ -313,8 +326,14 @@
         },
         {
           "cue": "shakes",
-          "kind": "close",
+          "kind": "insert",
           "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "shakes",
+          "kind": "reaction",
+          "angle": "eye",
           "on": "tim",
           "act": "shocked"
         }
@@ -332,7 +351,7 @@
         }
       ],
       "caption": "IT SHAKES",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -342,7 +361,15 @@
           "action": "shocked"
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "kind": "stop_motion_puppet",
+          "label": "puppet",
+          "action": "shake",
+          "place": "ground",
+          "cue": "shakes"
+        }
+      ],
       "delivery": "low"
     },
     {
@@ -374,7 +401,7 @@
         }
       ],
       "caption": "ALL JOINTS OK",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -387,7 +414,7 @@
       "props": []
     },
     {
-      "narration": "Then you hear it. Next door, a pile driver.",
+      "narration": "Then you hear it. Next door, a giant hammer pounds steel into the ground.",
       "beat": "escalation",
       "shots": [
         {
@@ -397,25 +424,29 @@
           "on": "tim"
         },
         {
-          "cue": "driver",
+          "cue": "hammer",
           "kind": "wide",
           "angle": "reverse"
         }
       ],
       "sounds": [
         {
-          "sfx": "knock",
-          "cue": "driver"
+          "sfx": "thud",
+          "cue": "pounds"
         }
       ],
       "lines": [
         {
           "who": "narrator",
-          "text": "Then you hear it. Next door, a pile driver."
+          "text": "Then you hear it."
+        },
+        {
+          "who": "narrator",
+          "text": "Next door, a giant hammer pounds steel into the ground."
         }
       ],
-      "caption": "PILE DRIVER",
-      "setting": "animation_studio",
+      "caption": "GIANT HAMMER",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -453,7 +484,7 @@
       ],
       "sounds": [
         {
-          "sfx": "knock",
+          "sfx": "thud",
           "cue": "hit"
         }
       ],
@@ -464,7 +495,7 @@
         }
       ],
       "caption": "EVERY HIT",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -524,7 +555,7 @@
         }
       ],
       "caption": "SHOOT BETWEEN",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -562,7 +593,7 @@
       ],
       "sounds": [
         {
-          "sfx": "knock",
+          "sfx": "thud",
           "cue": "Hit"
         },
         {
@@ -581,14 +612,14 @@
         }
       ],
       "caption": "HIT · WAIT · CLICK",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
           "role": "animator Mike Belzer",
           "hat": "none",
           "outfit": "artist",
-          "action": "sit"
+          "action": "animate"
         }
       ],
       "props": [
@@ -637,7 +668,7 @@
         }
       ],
       "caption": "SHOT SURVIVES",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -698,7 +729,7 @@
         }
       ],
       "caption": "A TINY BLUR",
-      "setting": "animation_studio",
+      "setting": "stop_motion_stage",
       "cast": [
         {
           "who": "tim",
@@ -710,7 +741,7 @@
       ],
       "props": [
         {
-          "kind": "toy",
+          "kind": "stop_motion_puppet",
           "label": "blur",
           "action": "appear",
           "place": "ground",
