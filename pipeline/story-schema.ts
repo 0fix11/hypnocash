@@ -50,7 +50,7 @@ export type Counter = { value: string; label: string; source?: string };
 /** veraltet, durch where/counter ersetzt; bleibt, bis StoryVideo umgestellt ist */
 export type Hud = { place?: string; counter?: string };
 /** Statisten dieser Szene (Szenerie zeichnet sie in jedem Set): was die Leute am Drehort gerade tun */
-export const EXTRA_KINDS = ["lying", "sit", "bucket", "watch", "recoil", "amazed", "point"] as const;
+export const EXTRA_KINDS = ["lying", "sit", "bucket", "watch", "recoil", "amazed", "point", "run", "cheer"] as const; // run = läuft vom Bildrand weg, cheer = springt jubelnd (Szenerie 14c06ce)
 export const EXTRA_LOOKS = ["crew", "locals", "winter"] as const;
 export type Extra = { kind: (typeof EXTRA_KINDS)[number]; look: (typeof EXTRA_LOOKS)[number]; n: number };
 export type Scene = { extras?: Extra[]; hud?: Hud; where?: string; counter?: Counter; key?: string; delivery?: (typeof DELIVERY)[number]; sounds?: Sound[]; narration: string; caption: string; setting: (typeof SETTINGS)[number]; cast: CastInScene[]; props: PropInScene[]; shots?: ScriptedShot[]; beat?: (typeof BEATS)[number]; lines?: Line[] };
