@@ -121,7 +121,7 @@
       "props": []
     },
     {
-      "narration": "One problem: Macy's never agreed to this movie.",
+      "narration": "One problem: Macy's hasn't said yes to this movie.",
       "beat": "plant",
       "delivery": "low",
       "key": "problem",
@@ -145,10 +145,10 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "One problem: Macy's never agreed to this movie."
+          "text": "One problem: Macy's hasn't said yes to this movie."
         }
       ],
-      "caption": "NO AGREEMENT",
+      "caption": "NO YES YET",
       "setting": "nyc_street_winter",
       "cast": [
         {
