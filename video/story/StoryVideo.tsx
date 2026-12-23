@@ -409,6 +409,7 @@ const lastHud = (story: Story, idx: number, key: "place" | "counter") => {
     const sc = story.scenes[i];
     const v = key === "place" ? sc.where ?? sc.hud?.place : sc.counter ? `${sc.counter.label}: ${sc.counter.value}` : sc.hud?.counter;
     if (v) return { v, fresh: i === idx, source: key === "counter" ? sc.counter?.source : undefined };
+    if (key === "counter" && (sc.where ?? sc.hud?.place)) return undefined; // neuer Ort ohne eigenen Zähler: alter Kasten verschwindet
   }
   return undefined;
 };

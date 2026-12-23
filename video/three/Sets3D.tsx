@@ -216,7 +216,7 @@ const Refresh: React.FC<{ ver: number; onDone: () => void }> = ({ ver, onDone })
 };
 
 /** Ganze Einstellung in 3D: Set + Spielebene (play = Requisiten und Figuren in Stage-Koordinaten) */
-export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, number]; zoom: number; roll: number; play: React.ReactNode; yaw?: number; pitch?: number }> = ({ setting, look, zoom, roll, play, yaw = 0, pitch = 0 }) => {
+export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, number]; zoom: number; roll: number; play: React.ReactNode; yaw?: number; pitch?: number; ground?: string }> = ({ setting, look, zoom, roll, play, yaw = 0, pitch = 0, ground }) => {
   const f = useCurrentFrame();
   const set = SETS[setting]!;
   const cap = useRef<HTMLDivElement>(null);
@@ -262,6 +262,8 @@ export const Stage3D: React.FC<{ setting: Scene["setting"]; look: [number, numbe
       <ThreeCanvas width={SW} height={SH} shadows gl={{ antialias: true }}>
         <CameraRig f={f} swing={set.swing} look={look} zoom={zoom} roll={roll} yaw={yaw} pitch={pitch} />
         <set.C f={f} />
+        {/* Auffangboden unter jedem Set (Schnitt): wo der Set-Boden vor der Kamera endet, kein schwarzer Streifen am Bildrand */}
+        {ground && <mesh rotation-x={-Math.PI / 2} position={[0, -0.12, 0]} receiveShadow><planeGeometry args={[600, 600]} /><meshStandardMaterial color={ground} roughness={1} /></mesh>}
         <PlayPlane tex={tex} rotY={(yaw * Math.PI) / 180} px={(look[0] - SW / 2) / K} />
         <DropShadow tex={shadow} lean={set.lean} />
         <Refresh ver={ver} onDone={onDone} />

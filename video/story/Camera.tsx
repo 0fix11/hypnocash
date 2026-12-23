@@ -2,6 +2,7 @@
 // Jede Szene wird in 2–3 Einstellungen geschnitten, Schnitte liegen auf Wortgrenzen der Stimme.
 import React, { useContext } from "react";
 import { has3D, Stage3D, stageToScreen, Use3D } from "../three/Sets3D";
+import { groundOf } from "./Backgrounds";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { CastInScene, Scene, VoiceClip } from "../../pipeline/story-schema";
 
@@ -99,7 +100,7 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
     const look: [number, number] = [(W / 2 - m.x) / z, (H / 2 - m.y) / z];
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} yaw={shot.yaw} pitch={shot.pitch} play={<>{bg}{children}</>} />
+        <Stage3D setting={setting!} look={look} zoom={z} roll={rot} yaw={shot.yaw} pitch={shot.pitch} ground={groundOf(setting!)} play={<>{bg}{children}</>} />
         {fg && <div style={layer(...Object.values(place(zf, fx, fy, tx, ty)) as [number, number], zf)}>{fg}</div>}
       </div>
     );

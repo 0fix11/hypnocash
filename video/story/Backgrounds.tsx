@@ -106,7 +106,7 @@ const Building: React.FC<{ x: number; y: number; w: number; c: string; t: number
 
 /** Schneefall in einer Tiefe: Hintergrund klein und langsam, Vordergrund groß, schnell, weich (Parallaxe) */
 export const Snowfall: React.FC<{ t: number; n: number; r: number; speed: number; seed?: number; blur?: boolean; maxY?: number }> = ({ t, n, r, speed, seed = 0, blur, maxY = 2000 }) => (
-  <g style={blur ? { filter: "blur(2px)" } : undefined}>
+  <g opacity={blur ? 0.8 : 1} /* kein CSS-Blur: über der 3D-Leinwand ließ er unten einen schwarzen Streifen (Schnitt) */>
     {Array.from({ length: n }, (_, i) => {
       const j = i + seed * 31;
       const x = ((j * 211 + Math.sin(t / 25 + j) * 30) % 1080 + 1080) % 1080;
@@ -1255,6 +1255,7 @@ export const Background: React.FC<{ setting: Scene["setting"] }> = ({ setting })
 /* ---------- Anker für Requisiten (Schnittstelle zu Props.tsx / Schnitt) ---------- */
 /** Bodenlinie der Spielebene: Füße und Unterkante von Requisiten auf "ground" */
 export const FLOOR_Y = 1300;
+export const groundOf = (setting: Scene["setting"]) => DEFS[setting]?.ground; // Bodenfarbe (auch Auffangboden in 3D)
 export const WATER_Y: Partial<Record<Scene["setting"], number>> = { ocean: 960 };
 /** Wasserlinie für Requisiten auf "water"; undefined = Ort hat kein Wasser */
 export const waterY = (setting: Scene["setting"]) => WATER_Y[setting];
