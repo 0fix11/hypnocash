@@ -48,7 +48,8 @@ export async function reviseStory(topic: string, draft: Story, problems: string[
   return cleanStory(JSON.parse(await ask("story",
       `Movie story: ${topic}\n\nYour draft:\n${JSON.stringify(draft, null, 1)}\n\n` +
       `The validator found these form problems. Fix only these, change as few words as possible, ` +
-      `and keep everything else word for word (facts, story arc, hook, loop, props, cast).\n- ${problems.join("\n- ")}`,
+      `and keep everything else word for word (facts, story arc, hook, loop, props, cast). ` +
+      `If a cue or key word is missing from the narration, pick a word that is already there. Never add a word to the narration just to match a cue; every sentence must make sense when read aloud.\n- ${problems.join("\n- ")}`,
     { system: prompt("story-autor") + genPropPrompt() + lessons("facts") + audience("story"), json: true, schema: storyJsonSchema, think: "low", check: checkShape })));
 }
 
@@ -109,7 +110,8 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
   const draft = await writeStory(topic);
   const check = await checkFacts(draft);
   const { story: fixed, applied, missed } = applyFixes(draft, check.issues);
-  let story = fixed;
+  // Erst ungültige Beigaben im Code streichen: sonst hängt ein schwaches Modell Stichwörter als sinnlose Einzelwörter an den Text (Elf 22.12.2026: „Rule.“, „Rebels.“)
+  let story = polishStory(fixed);
   let validation = validateStory(story);
   const quality = qualityIssues(story);
   console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
