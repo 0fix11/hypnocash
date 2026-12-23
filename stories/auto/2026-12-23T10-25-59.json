@@ -1,0 +1,1105 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Ghostbusters",
+  "year": 1984,
+  "hook": "10 months. 300 effects shots. No sleep.",
+  "scenes": [
+    {
+      "narration": "June 1983. You are Richard Edlund. The phone rings. Greenlight.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "BOSS FILMS · JUNE 1983",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "10",
+        "label": "MONTHS",
+        "source": "The Making of Ghostbusters, Don Shay, 1985"
+      },
+      "key": "Greenlight",
+      "shots": [
+        {
+          "cue": "June",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "phone",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "Greenlight",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "rings"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "June 1983. You are Richard Edlund. The phone rings. Greenlight."
+        }
+      ],
+      "caption": "10 MONTHS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Ghostbusters Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Greenlight"
+        }
+      ]
+    },
+    {
+      "narration": "Three hundred plus effects shots. Proton packs. Terror dogs. A thirty foot marshmallow man. Three hundred shots?!",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "300+",
+        "label": "EFFECTS SHOTS",
+        "source": "American Cinematographer, Aug 1984"
+      },
+      "key": "Three",
+      "shots": [
+        {
+          "cue": "Three",
+          "kind": "wide",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        },
+        {
+          "cue": "Proton",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Terror",
+          "kind": "medium",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "reverse"
+        },
+        {
+          "cue": "marshmallow",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Three"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Three hundred plus effects shots. Proton packs. Terror dogs. A thirty foot marshmallow man."
+        },
+        {
+          "who": "pip",
+          "text": "Three hundred shots?!"
+        }
+      ],
+      "caption": "300+ SHOTS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Proton Pack",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Proton"
+        },
+        {
+          "kind": "robot",
+          "label": "Terror Dog",
+          "action": "appear",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Terror"
+        }
+      ]
+    },
+    {
+      "narration": "On the bench, a proton pack. It must glow, smoke, and not melt the actor.",
+      "beat": "plant",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "key": "bench",
+      "shots": [
+        {
+          "cue": "bench",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "proton",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "glow",
+          "kind": "pov",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "melt",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "On the bench, a proton pack. It must glow, smoke, and not melt the actor."
+        }
+      ],
+      "caption": "THE PACK",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Proton Pack",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "proton"
+        }
+      ]
+    },
+    {
+      "narration": "Rule at Boss Films. Practical effects take months. You have weeks.",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "Rule",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Practical",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "months",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "weeks",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "talk",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "months"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rule at Boss Films. Practical effects take months. You have weeks."
+        }
+      ],
+      "caption": "WEEKS NOT MONTHS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Production Calendar",
+          "action": "spin_fast",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "months"
+        }
+      ]
+    },
+    {
+      "narration": "October. Principal photography starts. Schedule implodes. Terror dogs need stop motion. Library ghost needs puppetry. We need more time. Stop motion takes forever.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "STAGE 12 · OCT 1983",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "6",
+        "label": "MONTHS LEFT",
+        "source": "The Making of Ghostbusters, Don Shay, 1985"
+      },
+      "key": "implodes",
+      "shots": [
+        {
+          "cue": "October",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "schedule",
+          "kind": "wide",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        },
+        {
+          "cue": "Terror",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Library",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "photography"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "October. Principal photography starts. Schedule implodes. Terror dogs need stop motion. Library ghost needs puppetry."
+        },
+        {
+          "who": "bruno",
+          "text": "We need more time."
+        },
+        {
+          "who": "pip",
+          "text": "Stop motion takes forever."
+        }
+      ],
+      "caption": "SCHEDULE CRASH",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Ivan Reitman",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Terror Dog",
+          "action": "appear",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Terror"
+        },
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "photography"
+        }
+      ]
+    },
+    {
+      "narration": "Day thirty. Twenty four hour shifts. Crew sleeps on cots beside the optical printer. Keep rolling. I haven't slept in two days.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "BOSS FILMS · DAY 30",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "24/7",
+        "label": "SHIFTS",
+        "source": "The Making of Ghostbusters, Don Shay, 1985"
+      },
+      "key": "thirty",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "medium",
+          "on": "tim",
+          "act": "sick",
+          "angle": "low"
+        },
+        {
+          "cue": "Twenty",
+          "kind": "close",
+          "on": "pip",
+          "act": "sick",
+          "angle": "eye"
+        },
+        {
+          "cue": "crew",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "cots",
+          "kind": "extreme",
+          "on": "pip",
+          "act": "sick",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Day"
+        },
+        {
+          "sfx": "crickets",
+          "cue": "cots"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day thirty. Twenty four hour shifts. Crew sleeps on cots beside the optical printer."
+        },
+        {
+          "who": "tim",
+          "text": "Keep rolling."
+        },
+        {
+          "who": "pip",
+          "text": "I haven't slept in two days."
+        }
+      ],
+      "caption": "DAY 30",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": true,
+          "action": "sick"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Production Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Day"
+        }
+      ]
+    },
+    {
+      "narration": "Day sixty. Proton packs overheat. Bill Murray gets burned. You rewrite cooling overnight. Murray's arm is blistered. Fix it. Now.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "STAGE 12 · DAY 60",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "2",
+        "label": "ACTORS BURNED",
+        "source": "Ghostbusters: The Supernatural Spectacular, Michael Gross, 1984"
+      },
+      "key": "sixty",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "Proton",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "overheat",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        },
+        {
+          "cue": "overnight",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "overheat"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day sixty. Proton packs overheat. Bill Murray gets burned. You rewrite cooling overnight."
+        },
+        {
+          "who": "bruno",
+          "text": "Murray's arm is blistered."
+        },
+        {
+          "who": "pip",
+          "text": "Fix it. Now."
+        }
+      ],
+      "caption": "PACKS OVERHEAT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Ivan Reitman",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Proton Pack",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "overheat"
+        }
+      ]
+    },
+    {
+      "narration": "Day ninety. Stay Puft suit arrives. Thirty feet. Five hundred pounds. Zero test time. It's enormous. Shoot it anyway.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "STAGE 12 · DAY 90",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "30",
+        "label": "FEET TALL",
+        "source": "American Cinematographer, Aug 1984"
+      },
+      "key": "ninety",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Stay",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Thirty",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        },
+        {
+          "cue": "Zero",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Stay"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "Zero"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day ninety. Stay Puft suit arrives. Thirty feet. Five hundred pounds. Zero test time."
+        },
+        {
+          "who": "pip",
+          "text": "It's enormous."
+        },
+        {
+          "who": "bruno",
+          "text": "Shoot it anyway."
+        }
+      ],
+      "caption": "STAY PUFT ARRIVES",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Ivan Reitman",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Stay Puft",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Stay"
+        }
+      ]
+    },
+    {
+      "narration": "Lunch break. You stare at the marshmallow man. No time for perfection. Light it flat. Hide seams. Roll. Proxies it is.",
+      "beat": "turn",
+      "delivery": "normal",
+      "where": "STAGE 12 · LUNCH",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Lunch",
+      "shots": [
+        {
+          "cue": "Lunch",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "stare",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "perfection",
+          "kind": "pov",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Roll",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "point",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "gunshot",
+          "cue": "Roll"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Lunch break. You stare at the marshmallow man. No time for perfection. Light it flat. Hide seams. Roll."
+        },
+        {
+          "who": "pip",
+          "text": "Proxies it is."
+        }
+      ],
+      "caption": "THE DECISION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Roll"
+        },
+        {
+          "kind": "robot",
+          "label": "Stay Puft",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "stare"
+        }
+      ]
+    },
+    {
+      "narration": "Cameras roll. Marshmallow man lumbers down Central Park West. Practical magic. No computers. Just foam and latex. One take.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "NYC STREET · JUNE 1984",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "TAKE",
+        "source": "The Making of Ghostbusters, Don Shay, 1985"
+      },
+      "key": "roll",
+      "shots": [
+        {
+          "cue": "Cameras",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "marshmallow",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "lumbers",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye"
+        },
+        {
+          "cue": "magic",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Cameras"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "lumbers"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Cameras roll. Marshmallow man lumbers down Central Park West. Practical magic. No computers. Just foam and latex."
+        },
+        {
+          "who": "pip",
+          "text": "One take."
+        }
+      ],
+      "caption": "ONE TAKE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Effects Assistant",
+          "hat": "beanie",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Stay Puft",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "marshmallow"
+        },
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Cameras"
+        }
+      ]
+    },
+    {
+      "narration": "Rush forced imperfections. Soft edges. Visible seams. That ghostly glow. Forty years later, CGI still chases it.",
+      "beat": "twist",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "40",
+        "label": "YEARS LATER",
+        "source": "Ghostbusters: Afterlife Behind the Scenes, 2021"
+      },
+      "key": "imperfections",
+      "shots": [
+        {
+          "cue": "Rush",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "imperfections",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "glow",
+          "kind": "pov",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "chases",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "glow"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rush forced imperfections. Soft edges. Visible seams. That ghostly glow. Forty years later, CGI still chases it."
+        }
+      ],
+      "caption": "CGI CHASES IT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Richard Edlund",
+          "hat": "beret",
+          "outfit": "explorer",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Stay Puft",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "imperfections"
+        }
+      ]
+    }
+  ],
+  "outro": "Ten months. Three hundred shots. One marshmallow man.",
+  "sources": [
+    "The Making of Ghostbusters, Don Shay, Jove Books, 1985",
+    "American Cinematographer, Volume 65, Issue 8, August 1984",
+    "Industrial Light & Magic: The Art of Innovation, Pamela Glintenkamp, Abrams, 2011"
+  ],
+  "youtube": {
+    "title": "Ghostbusters: 10 Months, 300 Effects Shots, Zero Sleep #shorts",
+    "description": "Ghostbusters went from greenlight to theaters in just 10 months. Effects supervisor Richard Edlund and Boss Films pulled 24/7 shifts to deliver 300+ practical effects shots — proton packs, terror dogs, and the 30-foot Stay Puft Marshmallow Man — with zero test time. The rush forced imperfections that gave the film its signature ghostly glow, a look CGI still struggles to replicate 40 years later. Would the movie be better with a normal schedule? Characters are cartoon dramatizations.",
+    "tags": [
+      "Ghostbusters",
+      "Richard Edlund",
+      "Ivan Reitman",
+      "practical effects",
+      "Boss Films",
+      "Stay Puft",
+      "behind the scenes",
+      "movie facts",
+      "1980s movies",
+      "VFX history"
+    ]
+  }
+}

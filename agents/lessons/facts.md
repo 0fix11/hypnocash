@@ -28,3 +28,4 @@
 - Distinguish between literal funding and metaphorical 'paid for' claims in behind-the-scenes anecdotes.
 - Verify exact box office numbers against official sources like Box Office Mojo to ensure precision.
 - Use the full official name of the award category to avoid ambiguity.
+- Ensure internal consistency between narration and on-screen counters.
