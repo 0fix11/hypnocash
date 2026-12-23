@@ -8,7 +8,8 @@
 // Gang |x| < 1,2 bei z 0 bis −2,8 und der Bereich bis z +3,4 bleiben frei (Kameras). Eigene, generische Gestaltung.
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { B, Cyl, Key, Snow, rnd, type V3 } from "./Sets3D";
+import { B, Ball, Cone, Cyl, Key, Snow, rnd, type V3 } from "./Sets3D";
+import { Static } from "./Merge3D";
 import { Blob, Glow, Seg } from "./Dioramas";
 import { Crate, DirectorChair, DollyCamera, FilmLight, SkyDome } from "./Crew3D";
 import { CREW, Extra, WINTER, type ExtraKind } from "./Extras2D";
@@ -218,7 +219,114 @@ const SnowBank: React.FC<{ x0: number; x1: number; z: number; seed: number }> = 
   <>{Array.from({ length: Math.round((x1 - x0) / 1.4) }, (_, i) => <Blob key={i} p={[x0 + i * 1.4 + rnd(seed + i) * 0.4, 0, z + (rnd(seed + i + 9) - 0.5) * 0.2]} s={[0.7 + rnd(seed + i) * 0.4, 0.22 + rnd(seed + i + 3) * 0.18, 0.35]} c="#EEF3F9" />)}</>
 );
 
-export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
+/* ---------- Parade-Tag 1946 (nyc_parade, Miracle on 34th Street): Straße gesperrt, Wagen, Ballon, Zuschauer hinter Absperrungen ---------- */
+const PARKA = ["#2E3A5A", "#6A2A2A", "#3A4A3A", "#5A4A3A", "#4A4A5A", "#7A5A3A", "#2A2A30", "#8A6A4A"];
+const HATS = ["#1E1E26", "#8E2A2A", "#2E4E8C", "#5A4A3A", "#E8E2D4"];
+/** Zuschauermenge als einfache Körper (verschmolzen), Arme teils hoch */
+const Crowd: React.FC<{ x0: number; x1: number; z: number; rows: number; seed: number }> = ({ x0, x1, z, rows, seed }) => (
+  <>
+    {Array.from({ length: rows }, (_, r) => Array.from({ length: Math.floor((x1 - x0) / 0.55) }, (_, i) => {
+      const k = seed + r * 37 + i, x = x0 + i * 0.55 + rnd(k) * 0.25 + (r % 2) * 0.27, h = 1.15 + rnd(k + 1) * 0.35, zz = z + r * 0.45 * Math.sign(z);
+      const c = PARKA[Math.floor(rnd(k + 2) * PARKA.length)], up = rnd(k + 3) > 0.6;
+      return (
+        <group key={`${r}-${i}`} position={[x, 0, zz]}>
+          <B p={[0, h * 0.42, 0]} s={[0.36, h * 0.84, 0.26]} c={c} />
+          <Ball p={[0, h * 0.92, 0]} r={0.12} c={["#F0C8A0", "#C89A70", "#8A5A3A", "#E8B890"][k % 4]} d={0} />
+          <B p={[0, h * 1.02, 0]} s={[0.24, 0.08, 0.24]} c={HATS[k % HATS.length]} />
+          {up && <B p={[0.2, h * 1.02, 0]} s={[0.07, 0.4, 0.07]} c={c} rz={-0.3} />}
+          {k % 5 === 0 && <B p={[0, h * 0.78, 0.14]} s={[0.3, 0.07, 0.02]} c="#C0392B" />}
+        </group>
+      );
+    }))}
+  </>
+);
+/** Holzabsperrung der Polizei am Bordstein */
+const Barrier: React.FC<{ x0: number; x1: number; z: number }> = ({ x0, x1, z }) => (
+  <>
+    {Array.from({ length: Math.floor((x1 - x0) / 2) }, (_, i) => (
+      <group key={i} position={[x0 + 1 + i * 2, 0, z]}>
+        <B p={[0, 0.85, 0]} s={[1.8, 0.14, 0.05]} c={i % 2 ? "#E8E2D4" : "#2E4E8C"} />
+        {[-0.8, 0.8].map((dx) => <group key={dx}><B p={[dx, 0.42, 0.12]} s={[0.05, 0.9, 0.05]} c="#6B5A3A" rz={0} /><B p={[dx, 0.42, -0.12]} s={[0.05, 0.9, 0.05]} c="#6B5A3A" /></group>)}
+      </group>
+    ))}
+  </>
+);
+/** Parade-Wagen: Plattform mit Rock und Girlande, verschneiter Hügel, Tannen, Geschenke, leerer Schlitten-Thron für den Weihnachtsmann */
+const FloatFixed: React.FC = () => (
+  <>
+    <B p={[0, 0.55, 0]} s={[5.2, 0.3, 2.3]} c="#E8E2D4" />
+    <B p={[0, 0.3, 0]} s={[5.3, 0.5, 2.4]} c="#2E6B3A" />
+    {Array.from({ length: 12 }, (_, i) => <Ball key={i} p={[-2.4 + i * 0.44, 0.62, 1.22]} r={0.07} c={["#C0392B", "#E8C547", "#F2F6FB"][i % 3]} e={["#C0392B", "#E8C547", "#F2F6FB"][i % 3]} ei={0.4} d={0} />)}
+    <Blob p={[-1.5, 0.7, -0.4]} s={[1.0, 0.5, 0.7]} c="#F2F6FB" />
+    <Blob p={[1.7, 0.7, -0.5]} s={[0.8, 0.45, 0.6]} c="#EEF3F9" />
+    {[[-2.0, -0.5, 1.4], [-1.1, -0.7, 1.8], [2.1, -0.6, 1.3], [1.3, -0.8, 1.0]].map(([x, z, h], i) => (
+      <group key={`t${i}`} position={[x, 0.7, z]}>
+        {[0, 1, 2].map((k) => <Cone key={k} p={[0, 0.3 + k * h * 0.25, 0]} r={0.42 - k * 0.11} h={h * 0.4} c={k === 2 ? "#F2F6FB" : "#2E6B3A"} seg={8} />)}
+      </group>
+    ))}
+    {[[-0.9, 0.6, "#C0392B"], [-1.6, 0.55, "#2E6DB4"], [1.0, 0.7, "#E8C547"], [1.8, 0.5, "#8E5AA8"]].map(([x, z, c], i) => (
+      <group key={`g${i}`} position={[x as number, 0.9, z as number]} rotation={[0, i * 0.5, 0]}>
+        <B p={[0, 0, 0]} s={[0.42, 0.42, 0.42]} c={c as string} />
+        <B p={[0, 0, 0]} s={[0.44, 0.44, 0.08]} c="#F2F6FB" />
+        <B p={[0, 0, 0]} s={[0.08, 0.44, 0.44]} c="#F2F6FB" />
+      </group>
+    ))}
+    {/* Schlitten-Thron (leer, Platz für den Weihnachtsmann) */}
+    <group position={[0, 0.7, 0]}>
+      <B p={[0, 0.35, 0]} s={[1.4, 0.4, 0.8]} c="#A01E24" />
+      <B p={[0, 0.85, -0.38]} s={[1.4, 0.8, 0.12]} c="#A01E24" />
+      <B p={[0, 1.27, -0.38]} s={[1.5, 0.08, 0.16]} c="#E8C547" />
+      {[-0.72, 0.72].map((x) => <B key={x} p={[x, 0.65, 0]} s={[0.1, 0.35, 0.8]} c="#E8C547" />)}
+      <B p={[0, 0.58, 0.05]} s={[1.2, 0.08, 0.6]} c="#F2E6C8" />
+      {[-0.5, 0.5].map((x) => <B key={`k${x}`} p={[x, 0.08, 0]} s={[0.06, 0.06, 1.2]} c="#E8C547" />)}
+      <B p={[0, 0.08, 0.62]} s={[1.06, 0.06, 0.06]} c="#E8C547" />
+    </group>
+    {/* Räder */}
+    {[-2.0, 2.0].map((x) => [-1.15, 1.15].map((z) => <Cyl key={`${x}${z}`} p={[x, 0.25, z]} r={0.25} h={0.15} c="#1E1E22" rx={Math.PI / 2} seg={12} />))}
+  </>
+);
+/** Filmkamera der 40er auf Stativ (für die Kameras entlang der Strecke) */
+const RouteCam: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    {[0, 2.1, 4.2].map((a) => <Seg key={a} a={[Math.sin(a) * 0.32, 0, Math.cos(a) * 0.32]} b={[0, 1.25, 0]} r={0.02} c="#6B4A2B" />)}
+    <B p={[0, 1.4, 0]} s={[0.26, 0.3, 0.42]} c="#2A2A30" />
+    <Cyl p={[0, 1.4, 0.28]} r={0.07} r2={0.09} h={0.16} c="#111" rx={Math.PI / 2} seg={10} />
+    {[-0.12, 0.14].map((z) => <Cyl key={z} p={[0, 1.68, z]} r={0.14} h={0.05} c="#3A3A42" rz={Math.PI / 2} seg={12} />)}
+  </group>
+);
+const ParadeFixed: React.FC = () => (
+  <>
+    <Barrier x0={-14} x1={-1.25} z={-2.05} />
+    <Barrier x0={1.3} x1={14} z={-2.05} />
+    <Barrier x0={-14} x1={14} z={-8.0} />
+    <Crowd x0={-12} x1={12} z={-8.55} rows={3} seed={3} />
+    <Crowd x0={-12} x1={-2.3} z={-1.15} rows={1} seed={50} />
+    <Crowd x0={2.6} x1={12} z={-1.15} rows={1} seed={70} />
+    <RouteCam p={[-2.2, 0, -2.6]} ry={2.4} />
+    <RouteCam p={[4.2, 0, -8.6]} ry={0.5} />
+    <RouteCam p={[-5.5, 0.9, -9.2]} ry={0.3} />
+    <B p={[-5.5, 0.45, -9.2]} s={[1.2, 0.9, 1.0]} c="#6B5A3A" />
+    {/* Fahnen-Girlande quer über die Straße */}
+    {Array.from({ length: 14 }, (_, i) => <B key={`fl${i}`} p={[-1.5 + Math.sin(i) * 0.2, 4.7 - Math.sin((i / 13) * Math.PI) * 0.5, -1.8 - i * 0.5]} s={[0.25, 0.3, 0.02]} c={["#C0392B", "#F2F6FB", "#2E6B3A", "#E8C547"][i % 4]} ry={Math.PI / 2} shadow={false} />)}
+  </>
+);
+/** Riesenballon (eigenes Motiv: lächelnder Schneestern) mit Halteleinen und Helfern */
+const Balloon: React.FC<{ f: number }> = ({ f }) => {
+  const bob = Math.sin(f / 40) * 0.12, tilt = Math.sin(f / 55) * 0.06;
+  return (
+    <group position={[-1.6, 3.7 + bob, -7.0]} rotation={[0, 0.3, tilt]}>
+      <Ball p={[0, 0, 0]} r={1.0} c="#F2F6FB" />
+      {Array.from({ length: 5 }, (_, i) => { const a = (i / 5) * Math.PI * 2; return <Cone key={i} p={[Math.sin(a) * 1.15, Math.cos(a) * 1.15, 0]} r={0.35} h={0.7} c="#E8C547" rx={0} rz={-a} seg={6} />; })}
+      <Ball p={[-0.3, 0.2, 0.92]} r={0.12} c="#1E1E26" d={0} />
+      <Ball p={[0.3, 0.2, 0.92]} r={0.12} c="#1E1E26" d={0} />
+      <B p={[0, -0.25, 0.95]} s={[0.5, 0.08, 0.04]} c="#C0392B" />
+      <Cone p={[0, 0.05, 1.0]} r={0.1} h={0.3} c="#E8892E" rx={Math.PI / 2} seg={6} />
+      {[[-0.6, -1.6], [0.6, -1.8], [-1.2, -0.9], [1.0, -0.8]].map(([dx, dz], i) => <Seg key={`r${i}`} a={[0, -0.8, 0]} b={[dx, -3.7 - bob, dz]} r={0.012} c="#E8E2D4" />)}
+    </group>
+  );
+};
+
+export const NycStreetWinter: React.FC<{ f: number; parade?: boolean }> = ({ f, parade }) => {
   const drive = (speed: number, off: number) => ((f * speed + off) % 60) - 30;
   return (
     <>
@@ -263,9 +371,9 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
       <SnowBank x0={-30} x1={30} z={-8.15} seed={9} />
 
       {/* ---------- vorne: Straße und Häuserzeile gegenüber ---------- */}
-      <Taxi p={[drive(0.07, 0), 0, -3.6]} ry={0} />
+      {!parade && <Taxi p={[drive(0.07, 0), 0, -3.6]} ry={0} />}
       {/* Stau: Autos dicht hintereinander, Bremslichter, ab und zu ruckt einer an */}
-      {Array.from({ length: 11 }, (_, i) => {
+      {!parade && Array.from({ length: 11 }, (_, i) => {
         const x = -16 + i * 2.95 + Math.max(0, Math.sin(f / 23 + i * 1.9)) * 0.12;
         return <Taxi key={`j${i}`} p={[x, 0, -6.2]} ry={Math.PI} c={["#F2C230", "#8E2A2A", "#F2C230", "#2E4E8C", "#D9DEE6", "#F2C230", "#3A5A3A"][i % 7]} brake={Math.sin(f / 15 + i) > -0.3} />;
       })}
@@ -277,7 +385,13 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
         <DollyCamera p={[-0.5, 0.35, -0.5]} ry={0} f={f} />
       </group>
       <Extra p={[3.4, 0, -8.9]} kind="point" l={CREW_W[1]} f={f} i={40} />
-      <Taxi p={[-4.2, 0, -7.6]} ry={Math.PI} />
+      {!parade && <Taxi p={[-4.2, 0, -7.6]} ry={Math.PI} />}
+      {parade && <>
+        <Static><ParadeFixed /></Static>
+        <group position={[1.3 + Math.min(f, 400) * 0.004, 0, -5.4]}><Static><FloatFixed /></Static></group>
+        <Balloon f={f} />
+        {[[-2.4, -7.5], [-0.8, -7.6], [-3.2, -3.9], [-2.4, -3.2]].map(([x, z], i) => <Extra key={`bh${i}`} p={[x, 0, z]} kind="watch" l={WINTER[(i + 1) % WINTER.length]} f={f} i={60 + i} h={1.3} />)}
+      </>}
       <Steam p={[-0.6, 0, -4.6]} f={f} />
       {Array.from({ length: 9 }, (_, i) => {
         const w = 3.2 + rnd(i + 40) * 1.2, x = -16 + i * 4.1;
@@ -341,3 +455,6 @@ export const NycStreetWinter: React.FC<{ f: number }> = ({ f }) => {
     </>
   );
 };
+
+/** Parade-Tag 1946: gesperrte Straße mit Wagen, Ballon, Zuschauern und Kameras */
+export const NycParade: React.FC<{ f: number }> = ({ f }) => <NycStreetWinter f={f} parade />;

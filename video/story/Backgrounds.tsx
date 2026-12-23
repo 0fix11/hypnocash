@@ -1178,6 +1178,32 @@ const DEFS: Record<Scene["setting"], Def> = {
 
     floor: () => <rect x={0} y={1180} width={1080} height={740} fill="#5E4A40" />,
   },
+  // Parade-Tag 1946 (Szenerie): Winterstraße wie nyc_street_winter, dazu Parade-Wagen mit leerem Schlitten, Ballon, Zuschauer
+  nyc_parade: {
+    sky: ["#4E6E9E", "#D8E0EA"],
+    ground: "#D9DEE6",
+    mid: (t) => (
+      <g>
+        {DEFS.nyc_street_winter.mid(t)}
+        {Array.from({ length: 22 }, (_, i) => <g key={i}><rect x={i * 50} y={1150 - (i % 3) * 12} width={40} height={110} rx={12} fill={["#2E3A5A", "#6A2A2A", "#3A4A3A", "#5A4A3A"][i % 4]} {...thin} /><circle cx={i * 50 + 20} cy={1135 - (i % 3) * 12} r={17} fill={["#F0C8A0", "#C89A70", "#8A5A3A"][i % 3]} {...thin} /></g>)}
+        <g transform={`translate(${-60 + drift(t, 20, 90)} ${300 + drift(t, 14, 40)})`}><circle cx={200} cy={0} r={90} fill="#F2F6FB" {...o} /><circle cx={170} cy={-15} r={10} fill="#1E1E26" /><circle cx={230} cy={-15} r={10} fill="#1E1E26" /><path d="M175 25 Q200 45 225 25" stroke="#C0392B" strokeWidth={8} fill="none" /></g>
+      </g>
+    ),
+    floor: (t) => (
+      <g>
+        {DEFS.nyc_street_winter.floor(t)}
+        <g transform="translate(140 1180)">
+          <rect x={0} y={0} width={800} height={90} fill="#2E6B3A" {...o} />
+          <rect x={0} y={-20} width={800} height={30} fill="#E8E2D4" {...thin} />
+          <rect x={300} y={-150} width={200} height={130} fill="#A01E24" {...o} />
+          <rect x={290} y={-160} width={220} height={20} fill="#E8C547" {...thin} />
+          <path d="M40 -20 L120 -170 L200 -20 Z M600 -20 L680 -150 L760 -20 Z" fill="#2E6B3A" {...thin} />
+          <rect x={210} y={-80} width={60} height={60} fill="#2E6DB4" {...thin} />
+          <rect x={530} y={-70} width={56} height={50} fill="#E8C547" {...thin} />
+        </g>
+      </g>
+    ),
+  },
   // Trickfilm-Bühne (Szenerie): 2D-Ersatz, falls 3D aus ist. Vorhänge, Fenster zur Baustelle, Tisch mit Mini-Stadt
   stop_motion_stage: {
     sky: ["#2A2020", "#4A3A38"],

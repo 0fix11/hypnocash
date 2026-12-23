@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { B, Ball, Cone, Cyl, Key, Planks, Roof, Snow, Spot, rnd, type V3 } from "./Sets3D";
 import { Blob, Glow, House, Orb, Palm, Pine, Seg, Tube } from "./Dioramas";
 import { DesertLocation } from "./DesertLocation3D";
-import { NycStreetWinter } from "./NycStreetWinter3D";
+import { NycParade, NycStreetWinter } from "./NycStreetWinter3D";
 import { GEN_SETS } from "./gen";
 import { genSetC } from "./GenFrame";
 import { AnimStudio } from "./Rooms3D";
@@ -472,6 +472,7 @@ const Workshop: SetC = ({ f }) => (
 export const MORE_SETS: Record<string, { C: SetC; swing: number; lean: number }> = {
   desert: { C: Desert, swing: 0.1, lean: -1.4 },
   desert_location: { C: DesertLocation, swing: 0.1, lean: -1.4 }, // Drehort in Wüstenstadt, rundum bespielbar
+  nyc_parade: { C: NycParade, swing: 0.1, lean: -1.4 }, // Miracle: Parade-Tag 1946, gesperrte Straße mit Wagen
   nyc_street_winter: { C: NycStreetWinter, swing: 0.1, lean: -1.4 }, // Elf: Winterstraße New York, rundum
   ...Object.fromEntries(Object.values(GEN_SETS).map((g) => [g.name, { C: genSetC(g), swing: 0.1, lean: -1.4 }])), // KI-Drehorte (pipeline/build-set.ts)
   city_night: { C: CityNight, swing: 0.08, lean: -1.4 },
