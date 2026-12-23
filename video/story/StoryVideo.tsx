@@ -257,6 +257,10 @@ const POLE_DX = 0.3; // Mast steht so weit rechts der Figur (Anteil der Figurbre
 const ANIM_PUP: [number, number] = [215, 420]; // Puppe bei "animate" in Rig-Einheiten (vor dem Bauch, auf Handhöhe)
 const SIT_DY = 30; // so weit sinkt eine sitzende Figur ein (Rig-Einheiten)
 const SEATED = ["sit", "stand_up"];
+/** Requisiten, die direkt bei der Hauptfigur stehen und in jeder Einstellung mit im Bild sind (Mast neben dem Gesicht, Thron-Wagen hinter ihr) */
+const AT_HERO = new Set(["flagpole", "santa_float"]);
+/** Sitzt die Figur auf einem Thron-Wagen? Dann kein Maskenstuhl */
+const ThroneCtx = React.createContext(false);
 
 /** Maskenstuhl hinter (back) bzw. vor (front) der Figur, gleiche Koordinaten wie das Rig */
 const ChairArt: React.FC<{ size: number; front: boolean; away?: number }> = ({ size, front, away = 0 }) => (
@@ -296,7 +300,8 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
   const C = CHAR[c.who];
   const react = reactPose(hit, f, fps);
   const sick = c.action === "sick" ? interpolate(f, [act0 ?? 0, (act0 ?? 0) + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0; // wird grün
-  const seated = SEATED.includes(c.action), lying = c.action === "lie";
+  const throne = React.useContext(ThroneCtx);
+  const seated = SEATED.includes(c.action) && !throne, lying = c.action === "lie";
   // Kälte (winter/winter_frozen + krank): bläulich statt grün; Statue: Bronze, steht still (kein Atmen, kein Blinzeln)
   const cold = c.outfit === "winter_frozen" ? 2 : c.outfit === "winter" && (c.sick || c.action === "sick") ? 1 : 0;
   const fp = c.outfit === "statue" ? 0 : f;
@@ -310,7 +315,7 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
       <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + hop + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: c.outfit === "statue" ? STATUE : cold ? `saturate(0.85) hue-rotate(${cold > 1 ? -18 : -8}deg) brightness(1.04)` : sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
         <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit", "animate"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose({ ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }, { ...gest, dir: x[i] < 540 ? 1 : -1 }, fp) : { ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
-      {SEATED.includes(c.action) && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front away={chairAway} /></div>}
+      {seated && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front away={chairAway} /></div>}
       {c.action === "tongue" && (() => { // lange rosa Zunge vom Mund bis zum Mast, dehnt sich beim Ziehen
         const pull = Math.max(0, Math.sin((c.outfit === "statue" ? 0 : f) / 13)) ** 2;
         const mx = 236 - 18 * pull * 2.2, my = 262, px = 200 + POLE_DX * 440;
@@ -596,7 +601,10 @@ const anchorOf = (scene: Scene, p: PropInScene, slot: number): [number, number] 
   switch (placeOf(p)) {
     case "water": return [slot ? (g.spot > 540 ? 260 : 820) : g.spot, waterY(scene.setting) ?? 960];
     case "ground":
+      if ((p.kind as string) === "santa_float") { const w = scene.cast.find((c) => c.who === "tim") ?? scene.cast[0]; return [actorSpot(scene.cast, w.who, hasGap(scene)).x, FLOOR_Y + 6]; } // Thron genau hinter der Figur
       if ((p.kind as string) === "flagpole") { const w = scene.cast.find((c) => c.who === "tim") ?? scene.cast[0]; const a = actorSpot(scene.cast, w.who, hasGap(scene)); return [a.x + stage(scene.cast.length, hasGap(scene)).size * POLE_DX, FLOOR_Y + 6]; } // Mast direkt neben dem Gesicht
+      if ((p.kind as string) === "crowd_front") return [540, FLOOR_Y + 300]; // Menge ganz vorn unten, über die ganze Breite
+      if (slot && AT_HERO.has((scene.props?.[0]?.kind ?? "") as string)) return [g.spot, FLOOR_Y + 6]; // neben dem Wagen/Mast frei: in die Lücke
       if (isHero(p)) return [g.spot, FLOOR_Y + 6]; // Höhepunkt (Auto beim Computer, Rüstung) steht in der Lücke
       return slot ? [g.spot > 540 ? 300 : 800, FLOOR_Y + 120] : [g.spot, FLOOR_Y + 6]; // Unterkante steht auf der Bodenkante
     case "hand": {
@@ -688,16 +696,17 @@ const SceneProps: React.FC<{ scene: Scene; clip?: VoiceClip; layer: "bg" | "back
       {(scene.props ?? []).slice(0, 2).map((p, i) => {
         const place = placeOf(p);
         const want = place === "water" ? "bg" : place === "hand" || (place === "air" && p.holder) ? "front" : "back";
-        if (want !== layer) return null;
+        const sleigh = layer === "front" && (p.kind as string) === "santa_float"; // Thron-Wagen: Schlittenfront vor den Beinen der sitzenden Figur
+        if (want !== layer && !sleigh) return null;
         // Boden/Luft nur in Totale und Detail (sonst am Rand angeschnitten); Hand immer mit der Figur; Wasser gehört zum Hintergrund
-        if (shot && (place === "ground" || place === "air") && !p.holder && shot.kind !== "wide" && shot.kind !== "insert" && (p.kind as string) !== "flagpole") return null; // Mast steht neben dem Gesicht: in jeder Einstellung
+        if (shot && (place === "ground" || place === "air") && !p.holder && shot.kind !== "wide" && shot.kind !== "insert" && !AT_HERO.has(p.kind as string)) return null; // Mast steht neben dem Gesicht: in jeder Einstellung
         // Hand-Requisite nie ohne die Figur, die sie hält (oder fängt)
         const people = [p.holder, catcherOf(scene, p)];
         if (shot && place === "hand" && shot.kind !== "wide" && !people.some((w) => w && (shot.who === w || shot.show?.includes(w)))) return null;
         const [x, y] = anchorOf(scene, p, i);
         const pu = pickupOf(scene, clip, fps);
         return (
-          <PropActor key={i} p={p} slot={slotOf(p, i)} setting={scene.setting} cast={scene.cast} start={start0 ? 0 : cueFrame(scene, p, clip, fps)} anchor={{ x, y }}
+          <PropActor key={i} p={sleigh ? ({ ...p, place: "front" } as unknown as PropInScene) : p} slot={slotOf(p, i)} setting={scene.setting} cast={scene.cast} start={start0 ? 0 : cueFrame(scene, p, clip, fps)} anchor={{ x, y }}
             to={pu?.car === i ? pu.to : flyTo(scene, p)} hideAt={pu?.comp === i && !start0 ? pu.hideAt : undefined} />
         );
       })}
@@ -965,6 +974,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <ExtrasCtx.Provider value={scene.extras}>
       <MoodCtx.Provider value={moodOf(story, idx)}>
       <QuakeCtx.Provider value={thuds}>
+      <ThroneCtx.Provider value={(scene.props ?? []).some((p) => (p.kind as string) === "santa_float")}>
       <MirrorCtx.Provider value={three && has3D(scene.setting) && Math.abs(shot.yaw ?? 0) > 90}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
@@ -979,6 +989,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       </Camera>
       </div>
       </MirrorCtx.Provider>
+      </ThroneCtx.Provider>
       </QuakeCtx.Provider>
       </MoodCtx.Provider>
       </ExtrasCtx.Provider>
@@ -1106,22 +1117,25 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
   const { shot, next } = current(shots, f, dur);
   if (story.mode === "you") {
     // Du-Form: kein Studio. Schleife zurück an den Anfang: am letzten Drehort, Tim krank (extreme), dann der Schwertkämpfer von unten
-    const last = story.scenes[story.scenes.length - 1];
-    const lc: CastInScene[] = last.cast.map((c) => ({ ...c, action: c.who === "tim" ? "sick" : "idle" }));
+    const ride = [...story.scenes].reverse().find((x) => (x.props ?? []).some((p) => (p.kind as string) === "santa_float")); // Schleife: zurück auf den Wagen, er fährt los
+    const last = ride ? { ...ride, props: ride.props!.filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : story.scenes[story.scenes.length - 1];
+    const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: c.who === "tim" ? "sick" : "idle" }));
     const foe = lc.find((c) => c.who !== "tim")?.who;
     const ys: Shot[] = [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
-    const cs = current(ys, f, dur);
+    const cs = current(ride ? [{ kind: "close", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "wide", from: wideAt, yaw: -12, pitch: 4 }] : ys, f, dur);
     const sword = story.scenes.flatMap((x) => x.props ?? []).find((p) => (p.kind as string) === "sword" && placeOf(p) === "hand");
-    const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };
+    const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: ride ? last.props : sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };
     return (
       <AbsoluteFill style={{ overflow: "hidden" }}>
         <VoiceTrack clip={clip} />
         <HeatHaze on={last.setting.startsWith("desert")}>
+          <ThroneCtx.Provider value={!!ride}>
           <Camera setting={last.setting} shot={cs.shot} next={cs.next} cast={lc} gap={false} bg={<Background setting={last.setting} />}>
             <SceneProps scene={sc} layer="back" start0 />
             {lc.map((c, i) => inShot(cs.shot, c.who) && <Actor key={c.who} c={c} i={i} n={lc.length} clip={clip} still hold={sword && c.who === sword.holder ? [0, Infinity, 0] : undefined} />)}
             <SceneProps scene={sc} layer="front" start0 />
           </Camera>
+          </ThroneCtx.Provider>
         </HeatHaze>
         <StoryHud story={story} idx={story.scenes.length - 1} />
         <PunchCaptions scene={sc} clip={clip} />

@@ -241,16 +241,14 @@
       "shots": [
         {
           "cue": "It's",
-          "kind": "medium",
+          "kind": "close",
           "on": "tim",
           "act": "idle",
           "angle": "low"
         },
         {
           "cue": "climb",
-          "kind": "close",
-          "on": "tim",
-          "act": "talk",
+          "kind": "wide",
           "angle": "eye"
         }
       ],
@@ -276,10 +274,18 @@
           "outfit": "santa",
           "glasses": false,
           "sick": false,
-          "action": "idle"
+          "action": "sit"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "santa_float",
+          "label": "float",
+          "action": "appear",
+          "place": "ground",
+          "cue": "It's"
+        }
+      ]
     },
     {
       "narration": "Nine cameras wait along the route. Miss a shot, and it's gone forever.",
@@ -295,7 +301,7 @@
         {
           "cue": "Nine",
           "kind": "wide",
-          "on": "prop0",
+          "on": "prop1",
           "act": "idle",
           "angle": "high"
         },
@@ -328,13 +334,20 @@
           "outfit": "santa",
           "glasses": false,
           "sick": false,
-          "action": "shocked"
+          "action": "sit"
         }
       ],
       "props": [
         {
-          "kind": "film_camera",
-          "label": "Camera",
+          "kind": "santa_float",
+          "label": "float",
+          "action": "move",
+          "place": "ground",
+          "cue": "Nine"
+        },
+        {
+          "kind": "camera_row",
+          "label": "cameras",
           "action": "roll",
           "place": "ground",
           "cue": "Nine"
@@ -393,10 +406,25 @@
           "outfit": "santa",
           "glasses": false,
           "sick": false,
-          "action": "celebrate"
+          "action": "sit"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "santa_float",
+          "label": "float",
+          "action": "move",
+          "place": "ground",
+          "cue": "The"
+        },
+        {
+          "kind": "crowd_front",
+          "label": "crowd",
+          "action": "cheer",
+          "place": "ground",
+          "cue": "The"
+        }
+      ]
     },
     {
       "narration": "The parade ends. Every scene is in the can.",
@@ -508,7 +536,16 @@
           "action": "shocked"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "contract",
+          "label": "no deal",
+          "action": "wait",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "still"
+        }
+      ]
     },
     {
       "narration": "March 1947. The film is finished. They can still say no!",
@@ -672,9 +709,25 @@
           "glasses": true,
           "sick": false,
           "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "contract",
+          "label": "yes",
+          "action": "sign",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "yes"
+        }
+      ]
     },
     {
       "narration": "And you win an Oscar for playing Santa.",
