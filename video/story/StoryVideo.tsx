@@ -15,7 +15,8 @@ import { mouthAt, wordIndexAt } from "../characters/lipsync";
 import { Background, FLOOR_Y, Use3D, WeatherFront, waterY } from "./Backgrounds";
 import { P3, ROULETTE_F, Roulette3D } from "../three/Roulette3D";
 import { ACTION_LEN, PICKUP_ARRIVE, PICKUP_LOAD, PropActor, actionFocus, spotAt } from "./Props";
-import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, planShots, stage, type Beat, type Shot } from "./Camera";
+import { Camera, FEET_Y, GAP, OtsForeground, actorSpot, onScreen, planShots, stage, type Beat, type Shot } from "./Camera";
+import { has3D } from "../three/Sets3D";
 import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
 import { GEN_SET_NAMES } from "../three/gen/names";
@@ -28,7 +29,7 @@ const POP = Easing.bezier(0.175, 0.885, 0.32, 1.275); // Signatur-Easing: leicht
 
 const LEAD = 8; // Frames, bevor die Stimme einsetzt (Figuren springen erst ins Bild)
 /** Abschnittslängen: mit Stimme = Sprechdauer + Atempause + Überblendung, ohne Stimme = geschätzte Lesezeit */
-const frames = (story: Story, fps: number) => {
+export const frames = (story: Story, fps: number) => {
   const silent = [HOOK_S, ...story.scenes.map(sceneSeconds), OUTRO_S];
   const tight = story.mode === "you" || story.mode === "cast"; // Storytelling: Tempo, Pause am Segmentende kürzen (ab letztem Wort)
   return silent.map((s, i) => {
@@ -705,15 +706,72 @@ const current = (shots: Shot[], f: number, dur: number) => {
   return { shot: shots[k], next: shots[k + 1]?.from ?? dur };
 };
 
+/* ---------- Bildprüfung (ofix 23.12.): jede Einstellung muss ihr Ziel zeigen ----------
+ * Gesicht (bzw. Requisite) projiziert im sicheren Bereich: nicht unter der HUD, nicht unter den Untertiteln (ab y 1180), nicht am Rand.
+ * Sonst nächste Variante: gerader Winkel, Halbnah, Nah, zuletzt Totale. Dieselbe Kamera erst nach 4 anderen Einstellungen wieder. */
+const SAFE = { x0: 90, x1: 990, y0: 300, mouth: 1120 };
+const isTotal = (sh: Shot) => sh.kind === "wide" || sh.kind === "establish";
+export const shotOk = (scene: Scene, sh: Shot, three: boolean) => {
+  if (isTotal(sh)) return true;
+  const gap = hasGap(scene);
+  if (sh.kind === "pov" && scene.cast.find((c) => c.who === sh.show?.[0])?.outfit !== "explorer") return false; // eigene Sicht nur mit Holster (Raiders); sonst sieht man Bauch und Schwanz
+  if (sh.kind === "insert" || sh.kind === "pov") {
+    if (!sh.at) return false;
+    const [x, y] = onScreen(sh, scene.cast, gap, three, sh.at);
+    return x >= SAFE.x0 && x <= SAFE.x1 && y >= SAFE.y0 && y <= SAFE.mouth;
+  }
+  if (!sh.who) return false;
+  const a = actorSpot(scene.cast, sh.who, gap);
+  const [hx, hy] = onScreen(sh, scene.cast, gap, three, [a.x, a.head]);
+  const [, my] = onScreen(sh, scene.cast, gap, three, [a.x, a.head + (a.chest - a.head) * 0.5]);
+  const [, cy] = onScreen(sh, scene.cast, gap, three, [a.x, a.chest]);
+  // Größe: Kopf bis Brust im Bild mindestens so groß wie in einer geraden Halbnah (steile Aufsicht macht die Figur winzig)
+  const big = cy - hy >= (a.chest - a.head) * (sh.kind === "medium" || sh.kind === "ots" ? 1.6 : 2.2);
+  return hx >= SAFE.x0 && hx <= SAFE.x1 && hy >= SAFE.y0 && my <= SAFE.mouth && big;
+};
+const sameCam = (a: Shot, b: Shot) => a.kind === b.kind && a.who === b.who && Math.abs((a.yaw ?? 0) - (b.yaw ?? 0)) < 12 && Math.abs((a.pitch ?? 0) - (b.pitch ?? 0)) < 8;
+export const guardShots = (scene: Scene, shots: Shot[], three: boolean, speaker?: CastInScene["who"]): Shot[] => {
+  const out: Shot[] = [];
+  shots.forEach((sh) => {
+    const who = sh.who ?? speaker ?? scene.cast[0]?.who;
+    const recent = out.slice(-4);
+    const tries: Shot[] = [
+      sh,
+      { ...sh, yaw: -(sh.yaw ?? 0) || 24, pitch: sh.pitch },
+      { ...sh, yaw: 0, pitch: 0 },
+      { ...sh, kind: "medium", who, at: undefined, beat: undefined, yaw: 10, pitch: -6 },
+      { ...sh, kind: "close", who, at: undefined, beat: undefined, yaw: -16, pitch: -2 },
+      { ...sh, kind: "medium", who, at: undefined, beat: undefined, yaw: 0, pitch: 0 },
+    ];
+    const pick = tries.find((t) => shotOk(scene, t, three) && !recent.some((r) => sameCam(r, t))) ?? tries.find((t) => shotOk(scene, t, three)) ?? { ...sh, kind: "wide", who: undefined, at: undefined, yaw: (sh.yaw ?? 0) > 0 ? -14 : 14, pitch: -2 };
+    out.push(pick);
+  });
+  return out;
+};
+const scenePlan = (story: Story, scene: Scene, idx: number, dur: number, clip: VoiceClip | undefined, fps: number, three: boolean, guard = true) => {
+  const speaker = speakerOf(scene.cast);
+  const beats = beatsOf(scene, clip, fps);
+  const scripted = scriptedShots(scene, clip, fps, beats);
+  const hits = impactsOf(scene, clip, fps);
+  const raw = autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats));
+  const plan = withImpacts(guard ? guardShots(scene, raw, three && has3D(scene.setting), speaker) : raw, hits, scene, fps);
+  return { plan, scripted, hits, beats, speaker };
+};
+/** QA: alle Einstellungen einer Story mit Prüfergebnis (out/qa) */
+export const storyShots = (story: Story, fps = 30, guard = true) => {
+  const segs = frames(story, fps);
+  return story.scenes.flatMap((s, i) => {
+    const three = story.three !== false && has3D(s.setting);
+    return scenePlan(story, s, i, segs[i + 1], story.voice?.[i + 1], fps, three, guard).plan.map((sh) => ({ scene: i, sh, ok: shotOk(s, sh, three), from: sh.from }));
+  });
+};
+
 const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: number; clip?: VoiceClip }> = ({ scene, story, idx, dur, clip }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const speaker = speakerOf(scene.cast);
-  const beats = beatsOf(scene, clip, fps);
   const gap = hasGap(scene);
-  const scripted = scriptedShots(scene, clip, fps, beats);
-  const hits = impactsOf(scene, clip, fps);
-  const plan = withImpacts(autoAngles(scene, idx, scripted.length ? scripted : planShots(scene, idx, speaker, clip, dur, LEAD, fps, beats)), hits, scene, fps);
+  const three = React.useContext(Use3D);
+  const { plan, scripted, hits, beats, speaker } = scenePlan(story, scene, idx, dur, clip, fps, three);
   const cur = current(plan, f, dur);
   const kick = hits.reduce((k, h) => { const d = f - h.frame; return d >= 0 && d < 12 ? k + 22 * Math.exp(-d / 3.5) : k; }, 0); // Kamerastoß beim Treffer
   const follow = followAt(scene, cur.shot, f, clip, fps);

@@ -35,30 +35,29 @@ const cutTimes = (shots: Shot[], words: Word[]) => {
 const lengths = (cuts: number[], len: number) => cuts.map((c, i) => (cuts[i + 1] ?? len) - c);
 
 /** Zielwerte nach Spannung: Steigerung schneller, Höhepunkt harte kurze Schnitte, Wende mit kurzem Halt davor */
-const target = (beat?: string) => (beat === "payoff" ? { mean: 1.3, max: 2.0 } : beat === "escalation" || beat === "complication" ? { mean: 1.7, max: 2.4 } : { mean: 2.0, max: 2.95 });
+// Ziel gesamt 1,8–2,0 s (Raiders 1,9 s): Ruhe am Anfang und in Wende/Twist, schnell nur in Steigerung (1,5 s) und Höhepunkt (1,3 s)
+const target = (beat?: string) => (beat === "payoff" ? { mean: 1.45, max: 2.4 } : beat === "escalation" ? { mean: 1.6, max: 2.5 } : beat === "complication" ? { mean: 1.9, max: 2.7 } : { mean: 2.6, max: 3.0 });
 
 /** Nächste Einstellung: immer andere Größe/Art als davor, reihum Gesicht, Reaktion, Detail, über die Schulter, eigene Sicht */
-const nextShot = (scene: Scene, prev: Shot, k: number, beat?: string): Omit<Shot, "cue"> => {
+const nextShot = (scene: Scene, prev: Shot, k: number, beat?: string, recent: Shot[] = [prev]): Omit<Shot, "cue"> => {
   const cast = scene.cast.map((c) => c.who);
   const props = scene.props ?? [];
   const lead = (prev.on && cast.includes(prev.on as never) ? prev.on : cast[0]) as Shot["on"];
   const other = (cast.find((w) => w !== lead) ?? lead) as Shot["on"];
-  const hand = props.findIndex((p) => p.place === "hand");
-  const pool: Omit<Shot, "cue">[] = beat === "payoff"
+    const pool: Omit<Shot, "cue">[] = beat === "payoff"
     ? [{ kind: "extreme", on: lead }, { kind: "reaction", on: other }, { kind: "close", on: other, angle: "low" }, { kind: "medium", on: lead, angle: "low" }]
     : [
         { kind: "close", on: lead, angle: "side" },
         ...(cast.length > 1 ? [{ kind: "reaction" as const, on: other }] : []),
         ...(props.length ? [{ kind: "insert" as const, on: "prop0" as const, angle: "high" as const }] : []),
         ...(cast.length > 1 ? [{ kind: "ots" as const, on: other }] : []),
-        ...(hand >= 0 && props[hand].holder ? [{ kind: "pov" as const, on: props[hand].holder }] : []),
         { kind: "medium", on: lead, angle: "low" },
         { kind: "wide", angle: "side" },
       ];
-  for (let i = 0; i < pool.length; i++) {
-    const c = pool[(k + i) % pool.length];
-    if (c.kind !== prev.kind || c.on !== prev.on) if (c.angle !== prev.angle || c.kind !== prev.kind) return c;
-  }
+  // dieselbe Kamera (Art + Ziel) erst nach 4 anderen Einstellungen wieder; notfalls nur anders als die direkt davor
+  const seen = (c: Omit<Shot, "cue">, list: Shot[]) => list.some((r) => r.kind === c.kind && r.on === c.on);
+  for (const list of [recent.slice(-4), [prev]])
+    for (let i = 0; i < pool.length; i++) { const c = pool[(k + i) % pool.length]; if (!seen(c, list)) return c; }
   return pool[0];
 };
 
@@ -71,9 +70,12 @@ const fillScene = (story: Story, scene: Scene, words: Word[], duration: number, 
   let after = -1;
   base.forEach((s, k) => {
     if (k === 0) { s.t = 0; return; }
-    const w = words.find((x) => norm(x.word) === norm(s.cue) && x.start > after);
+    let w = words.find((x) => norm(x.word) === norm(s.cue) && x.start > after);
+    // Stimme hat das Wort anders erkannt: Wort an derselben Stelle im Text nehmen (wie cueFrame in StoryVideo)
+    if (!w) { const nar = scene.narration.split(/\s+/), i = nar.findIndex((x) => norm(x) === norm(s.cue)); if (i >= 0) w = words[Math.round((i * words.length) / nar.length)]; }
     if (w) { s.t = w.start; after = w.start; }
   });
+  base.splice(1, base.length, ...base.slice(1).filter((s) => s.t !== undefined).sort((x, y) => x.t! - y.t!)); // nicht auffindbare Stichwörter: Einstellung fällt weg (sonst 1-s-Rest am Ende)
   const goal = target(scene.beat);
   const hold = nextBeat === "turn" ? 1 : 0; // vor der Wende: letzte Einstellung bleibt stehen (kurzer Halt)
   let shots = base;
@@ -85,7 +87,8 @@ const fillScene = (story: Story, scene: Scene, words: Word[], duration: number, 
     if (l <= goal.max && mean <= goal.mean) break;
     if (l < 2 * MIN + 0.1) break;
     // Wortgrenze nahe der Mitte der Einstellung, mit Abstand zu beiden Rändern
-    const a = cuts[i], b = cuts[i + 1] ?? len, mid = (a + b) / 2;
+    // so wenige Stücke wie nötig: bei L > max das erste Stück L/ceil(L/max) lang (sonst Halbieren -> zu viele kurze Schnitte)
+    const a = cuts[i], b = cuts[i + 1] ?? len, mid = a + (b - a) / Math.max(2, Math.ceil((b - a) / goal.max));
     const cand = words.filter((w) => LEAD + w.start - 0.1 - a >= MIN && b - (LEAD + w.start - 0.1) >= MIN).sort((x, y) => Math.abs(LEAD + x.start - mid) - Math.abs(LEAD + y.start - mid))[0];
     // keine passende Wortgrenze (lange Pause): mitten in der Pause schneiden, Stichwort = letztes Wort davor
     const tc = cand ? cand.start : mid - LEAD + 0.1;
@@ -94,7 +97,7 @@ const fillScene = (story: Story, scene: Scene, words: Word[], duration: number, 
     const k = shots.findIndex((_, j) => j > 0 && (shots[j].t ?? Infinity) > tc);
     const at = k < 0 ? shots.length : k;
     const prev = shots[at - 1];
-    const ns: Shot = { ...nextShot(scene, prev, at + shots.length, scene.beat), cue: cw.word.replace(/[^\w']/g, ""), t: tc, auto: true };
+    const ns: Shot = { ...nextShot(scene, prev, at + shots.length, scene.beat, shots.slice(Math.max(0, at - 4), at)), cue: cw.word.replace(/[^\w']/g, ""), t: tc, auto: true };
     shots = [...shots.slice(0, at), ns, ...shots.slice(at)];
   }
   return shots;

@@ -1,7 +1,7 @@
 // Virtuelle 2D-Kamera und Einstellungs-Planung (Skills: editing-montage, shot-composition).
 // Jede Szene wird in 2–3 Einstellungen geschnitten, Schnitte liegen auf Wortgrenzen der Stimme.
 import React, { useContext } from "react";
-import { has3D, Stage3D, Use3D } from "../three/Sets3D";
+import { has3D, Stage3D, stageToScreen, Use3D } from "../three/Sets3D";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { CastInScene, Scene, VoiceClip } from "../../pipeline/story-schema";
 
@@ -18,7 +18,7 @@ export type Shot = { yaw?: number; pitch?: number; kind: ShotKind; from: number;
 /** Requisiten-Handlung: Startframe (Stichwort), Dauer, Weltpunkt, Einstellung dafür, beteiligte Figuren */
 export type Beat = { frame: number; len: number; at: [number, number]; prop: number; view: "insert" | "medium" | "wide"; holder?: CastInScene["who"]; show: CastInScene["who"][]; hero?: boolean };
 
-const SET = { wide: 1.5, establish: 1.5, medium: 2.0, ots: 1.8, close: 2.8, reaction: 3.0, extreme: 4.2, insert: 2.6, pov: 5.4 } as const;
+const SET = { wide: 1.6, establish: 1.6, medium: 2.0, ots: 1.8, close: 2.8, reaction: 3.0, extreme: 4.2, insert: 2.6, pov: 5.4 } as const;
 const IO = Easing.bezier(0.65, 0, 0.35, 1); // Kamera: ease-in-out
 const POP = Easing.bezier(0.175, 0.885, 0.32, 1.275);
 
@@ -27,12 +27,14 @@ export const actorSpot = (cast: CastInScene[], who: CastInScene["who"], gap = fa
   const n = cast.length, i = Math.max(0, cast.findIndex((c) => c.who === who));
   const { x, size } = stage(n, gap);
   const h = (size * 680) / 440, top = FEET_Y - h * 0.92;
-  return { x: x[i], head: top + h * 0.3, chest: top + h * 0.45 };
+  // Pip (Fennek): Kopf sitzt tiefer, über ihm die langen Ohren (Rig: Hals bei 400 statt 300 von 680)
+  const low = who === "pip" ? h * 0.147 : 0;
+  return { x: x[i], head: top + h * 0.3 + low, chest: top + h * 0.45 + low * 0.5 };
 };
 
 /** Brennpunkt und Zoom der Einstellung */
 const target = (shot: Shot, cast: CastInScene[], gap: boolean) => {
-  const z = SET[shot.kind];
+  const z = (shot.kind === "wide" || shot.kind === "establish") && cast.length >= 3 ? 1.2 : SET[shot.kind]; // drei Figuren: weiter weg, keiner angeschnitten
   if (shot.kind === "insert" || shot.kind === "pov") return { z, fx: shot.at?.[0] ?? W / 2, fy: shot.at?.[1] ?? H / 2 };
   if (shot.kind === "wide" || shot.kind === "establish" || !shot.who) return { z, fx: W / 2, fy: H / 2 };
   const a = actorSpot(cast, shot.who, gap);
@@ -46,6 +48,24 @@ const place = (z: number, fx: number, fy: number, tx: number, ty: number) => {
   return { x: cl(tx - fx * z, W - W * z), y: cl(ty - fy * z, H - H * z) };
 };
 
+/** Bildposition (Drittel-Linie) des Brennpunkts je Einstellung */
+const aim = (shot: Shot, fx: number) => {
+  const tx = shot.kind === "establish" ? W * 0.62 : shot.kind === "wide" || shot.kind === "extreme" || shot.kind === "pov" ? W / 2 : fx < W / 2 - 40 ? W * 0.4 : fx > W / 2 + 40 ? W * 0.6 : W / 2;
+  // Figuren tief und groß, Füße angeschnitten: kein leerer Boden in der unteren Bildhälfte (ofix 23.12.); oben bleibt Platz für die HUD
+  const ty = H * (shot.kind === "insert" ? 0.46 : shot.kind === "extreme" ? 0.42 : shot.kind === "medium" ? 0.5 : shot.kind === "ots" ? 0.46 : shot.kind === "close" || shot.kind === "reaction" ? 0.39 : shot.kind === "wide" ? 0.56 : shot.kind === "establish" ? 0.52 : 0.36);
+  return { tx, ty };
+};
+
+/** Wo landet ein Punkt der Spielebene zu Beginn der Einstellung im Bild (2D oder 3D)? Bildprüfung im Schnitt */
+export const onScreen = (shot: Shot, cast: CastInScene[], gap: boolean, three: boolean, pt: [number, number]): [number, number] => {
+  const { z: z0, fx, fy } = target(shot, cast, gap);
+  const z = z0 * (shot.kind === "establish" ? 1.14 : 1);
+  const { tx, ty } = aim(shot, fx);
+  const m = place(z, fx, fy, tx, ty);
+  if (!three) return [m.x + pt[0] * z, m.y + pt[1] * z];
+  return stageToScreen([(W / 2 - m.x) / z, (H / 2 - m.y) / z], z, shot.yaw ?? 0, shot.pitch ?? 0, shot.dutch ?? 0, pt);
+};
+
 /** Kamera über Hintergrund (Parallaxe 0.5) und Spielebene. Eine Bewegung pro Einstellung: langsames Ranfahren. */
 export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; gap?: boolean; bg: React.ReactNode; fg?: React.ReactNode; children: React.ReactNode; setting?: Scene["setting"] }> = ({ shot, next, cast, gap = false, bg, fg, children, setting }) => {
   const f = useCurrentFrame();
@@ -56,9 +76,7 @@ export const Camera: React.FC<{ shot: Shot; next: number; cast: CastInScene[]; g
   // establish: Ort zeigen, langsam aufziehen (Reveal); sonst langsam ranfahren, extreme kriecht stärker (Spannung)
   const z = z0 * snap * (shot.kind === "establish" ? 1.14 - 0.14 * p : 1 + (shot.kind === "extreme" ? 0.1 : 0.06) * p);
   // Figur links -> auf die linke Drittel-Linie, rechts -> rechte (Blickraum zur Bildmitte)
-  const tx = shot.kind === "establish" ? W * 0.62 : shot.kind === "wide" || shot.kind === "extreme" || shot.kind === "pov" ? W / 2 : fx < W / 2 - 40 ? W * 0.4 : fx > W / 2 + 40 ? W * 0.6 : W / 2;
-  // Figuren tief und groß, Füße angeschnitten: kein leerer Boden in der unteren Bildhälfte (ofix 23.12.); oben bleibt Platz für die HUD
-  const ty = H * (shot.kind === "insert" ? 0.46 : shot.kind === "extreme" ? 0.42 : shot.kind === "medium" ? 0.5 : shot.kind === "ots" ? 0.46 : shot.kind === "close" || shot.kind === "reaction" ? 0.42 : shot.kind === "wide" ? 0.56 : shot.kind === "establish" ? 0.52 : 0.36);
+  const { tx, ty } = aim(shot, fx);
   const m = place(z, fx, fy, tx, ty);
   const zb = 1 + (z - 1) * 0.5; // Hintergrund bewegt sich halb so stark: Tiefe
   const b = place(zb, fx, fy, tx, ty);

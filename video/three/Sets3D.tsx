@@ -690,6 +690,22 @@ const CameraRig: React.FC<{ f: number; swing: number; look: [number, number]; zo
   return null;
 };
 
+/** Wo landet ein Punkt der 2D-Spielebene (px) im Bild? Gleiche Rechnung wie CameraRig + PlayPlane (ohne swing). Für die Bildprüfung im Schnitt. */
+export const stageToScreen = (look: [number, number], zoom: number, yaw: number, pitch: number, roll: number, pt: [number, number]): [number, number] => {
+  const a = (yaw * Math.PI) / 180, d = DIST / zoom;
+  const X = (look[0] - SW / 2) / K, Y = (FEET - look[1]) / K + LIFT;
+  const cam = new THREE.PerspectiveCamera(FOV, SW / SH, 0.05, 200);
+  const up = d * Math.tan(Math.max(-0.5, Math.min(1.1, TILT + (pitch * Math.PI) / 180)));
+  cam.position.set(X + Math.sin(a) * d, Math.max(0.04, Math.max(0.12, Y) + up), Math.cos(a) * d);
+  cam.lookAt(X, Math.max(0.12, Y), 0);
+  cam.rotateZ((roll * Math.PI) / 180);
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const r = Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a;
+  const lx = (pt[0] - SW / 2) / K - X, ly = (FEET - pt[1]) / K + LIFT;
+  const v = new THREE.Vector3(X + lx * Math.cos(r), ly, -lx * Math.sin(r)).project(cam);
+  return [((v.x + 1) / 2) * SW, ((1 - v.y) / 2) * SH];
+};
+
 /** Spielebene im Raum: Textur aus der 2D-Ebene, wirft Schatten in Form der Figuren */
 const PlayPlane: React.FC<{ tex: THREE.CanvasTexture; rotY?: number; px?: number }> = ({ tex, rotY = 0, px = 0 }) => {
   const m = useMemo(() => ({
