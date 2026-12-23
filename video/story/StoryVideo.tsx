@@ -261,6 +261,7 @@ const SEATED = ["sit", "stand_up"];
 const AT_HERO = new Set(["flagpole", "santa_float"]);
 /** Sitzt die Figur auf einem Thron-Wagen? Dann kein Maskenstuhl */
 const ThroneCtx = React.createContext(false);
+const onThrone = (scene: Scene) => (scene.setting as string) === "nyc_float" || (scene.props ?? []).some((p) => (p.kind as string) === "santa_float");
 
 /** Maskenstuhl hinter (back) bzw. vor (front) der Figur, gleiche Koordinaten wie das Rig */
 const ChairArt: React.FC<{ size: number; front: boolean; away?: number }> = ({ size, front, away = 0 }) => (
@@ -567,8 +568,8 @@ const placeOf = (p: PropInScene) => p.place ?? "air"; // alte Storys ohne Ort
 /** Steht die Haupt-Requisite am Boden oder im Wasser, rücken die Figuren zur Seite, sonst verdecken sie sie in der Totale */
 /** Höhepunkt-Requisiten am Boden: volle Größe, frei in der Lücke zwischen den Figuren (nie dahinter) */
 const isHero = (p: PropInScene) => placeOf(p) === "ground" && ((p.kind === "car" && p.action === "pickup") || (p.kind === "armor" && p.action === "assemble"));
-const hasGap = (scene: Scene) =>
-  ["ground", "water"].includes(placeOf((scene.props ?? [])[0] ?? ({} as PropInScene))) || (scene.props ?? []).slice(0, 2).some(isHero);
+const hasGap = (scene: Scene) => (scene.setting as string) !== "nyc_float" /* Thron in der Bildmitte: Hauptfigur bleibt mittig darauf */ && (
+  ["ground", "water"].includes(placeOf((scene.props ?? [])[0] ?? ({} as PropInScene))) || (scene.props ?? []).slice(0, 2).some(isHero));
 
 /** Frame der Szene, an dem Tim das Stichwort sagt (Wort-Zeiten der Stimme; ohne Stimme geschätzt) */
 const cueFrame = (scene: Scene, p: PropInScene, clip: VoiceClip | undefined, fps: number) => {
@@ -974,7 +975,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <ExtrasCtx.Provider value={scene.extras}>
       <MoodCtx.Provider value={moodOf(story, idx)}>
       <QuakeCtx.Provider value={thuds}>
-      <ThroneCtx.Provider value={(scene.props ?? []).some((p) => (p.kind as string) === "santa_float")}>
+      <ThroneCtx.Provider value={onThrone(scene)}>
       <MirrorCtx.Provider value={three && has3D(scene.setting) && Math.abs(shot.yaw ?? 0) > 90}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
@@ -1117,8 +1118,8 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
   const { shot, next } = current(shots, f, dur);
   if (story.mode === "you") {
     // Du-Form: kein Studio. Schleife zurück an den Anfang: am letzten Drehort, Tim krank (extreme), dann der Schwertkämpfer von unten
-    const ride = [...story.scenes].reverse().find((x) => (x.props ?? []).some((p) => (p.kind as string) === "santa_float")); // Schleife: zurück auf den Wagen, er fährt los
-    const last = ride ? { ...ride, props: ride.props!.filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : story.scenes[story.scenes.length - 1];
+    const ride = [...story.scenes].reverse().find(onThrone); // Schleife: zurück auf den Wagen, er fährt los
+    const last = ride ? { ...ride, props: (ride.props ?? []).filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : story.scenes[story.scenes.length - 1];
     const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: c.who === "tim" ? "sick" : "idle" }));
     const foe = lc.find((c) => c.who !== "tim")?.who;
     const ys: Shot[] = [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
