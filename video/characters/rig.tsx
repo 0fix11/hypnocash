@@ -21,6 +21,7 @@ export type Pose = {
   blink?: number; // 0 offen .. 1 zu
   hat?: Hat;
   sick?: boolean; // krank: grünlicher Schleier im Gesicht, Schweiß
+  frozen?: boolean; // Kälte Stufe 2 (winter_frozen): Eiszapfen, bläulich (Schnitt)
   back?: boolean; // Rückansicht (z. B. Schulter im Gegenschuss): Hinterkopf ohne Gesicht, Kostüm von hinten
   holsterEmpty?: boolean; // Revolver ist gezogen: Holster leer
   glasses?: boolean; // Brille, sitzt im Kopf-Teil und bewegt sich mit

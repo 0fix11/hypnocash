@@ -8,7 +8,7 @@ export const SW = 7;
 export type Expr = "smug" | "happy" | "shocked";
 export type Hat = "none" | "beret" | "cowboy" | "crown" | "tophat" | "police" | "beanie" | "santa" | "fedora" | "bush_hat" | "head_wrap" | "elf_hat";
 /** Kostüm über der Grundkleidung (eigene Rig-Teile "costume" und "scarf") */
-export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist" | "explorer" | "swordsman" | "elf" | "trainer" | "grinch_half" | "grinch_full";
+export type Outfit = "default" | "winter" | "suit" | "santa" | "cardigan" | "artist" | "explorer" | "swordsman" | "elf" | "trainer" | "grinch_half" | "grinch_full" | "statue" | "winter_frozen";
 
 const line = { stroke: OUT, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 export const outlined = (fill: string) => ({ fill, ...line });

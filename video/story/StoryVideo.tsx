@@ -200,6 +200,12 @@ const posePlan = (c: CastInScene, f: number, fps: number, lip?: MouthShape | nul
       const hit = t >= 9 && t < 13;
       return { ...base, expr: hit ? "shocked" : "smug", sick: c.sick, mouth: hit ? "wide" : talk, rot: { ...r, arm_front: up > 0 ? 65 * up : 150 * up /* holt seitlich aus, schlägt quer aufs Bein */, arm_back: -20 * Math.max(0, up), head: hit ? 8 : -4 * Math.max(0, up), ear_l: hit ? -18 : 0, ear_r: hit ? 18 : 0 }, shift: { ...base.shift, body: [0, hit ? 14 : 0] } };
     }
+    case "tongue": {
+      // Zunge klebt am Mast (Actor zeichnet Zunge): vorgebeugt zum Mast, Augen weit, zittert, zieht zurück und die Zunge dehnt sich
+      const pull = Math.max(0, Math.sin(f / 13)) ** 2; // zieht immer wieder
+      const shiver = Math.sin(f * 2.7) * 2.5;
+      return { ...base, expr: "shocked", mouth: "wide", gaze: [0.6, 0], sick: c.sick, rot: { ...r, body: 6 - 5 * pull, head: 12 - 6 * pull + shiver * 0.6, arm_front: 25 + 10 * pull, arm_back: -35 - 25 * pull, ear_l: -18, ear_r: 18 }, shift: { ...base.shift, body: [shiver - 18 * pull, 0] } };
+    }
     case "stand_up": {
       // springt vom Stuhl auf: sitzt, holt Schwung, steht mit Sprung und Überschwingen
       const t = f - (act0 ?? 0);
@@ -239,6 +245,8 @@ const gesturePose = (p: Pose, g: { kind: Gesture; from: number; dir: number }, f
   }
 };
 
+const STATUE = "grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(0.82) contrast(1.25)"; // Bronze
+const POLE_DX = 0.3; // Mast steht so weit rechts der Figur (Anteil der Figurbreite), Zunge reicht bis dorthin
 const SIT_DY = 30; // so weit sinkt eine sitzende Figur ein (Rig-Einheiten)
 const SEATED = ["sit", "stand_up"];
 
@@ -280,16 +288,31 @@ const Actor: React.FC<{ c: CastInScene; i: number; n: number; clip?: VoiceClip; 
   const react = reactPose(hit, f, fps);
   const sick = c.action === "sick" ? interpolate(f, [act0 ?? 0, (act0 ?? 0) + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0; // wird grün
   const seated = SEATED.includes(c.action), lying = c.action === "lie";
+  // Kälte (winter/winter_frozen + krank): bläulich statt grün; Statue: Bronze, steht still (kein Atmen, kein Blinzeln)
+  const cold = c.outfit === "winter_frozen" ? 2 : c.outfit === "winter" && (c.sick || c.action === "sick") ? 1 : 0;
+  const fp = c.outfit === "statue" ? 0 : f;
+  const cw: CastInScene = c.outfit === "winter_frozen" ? { ...c, outfit: "winter", sick: true } : c;
   // aufgesprungen: Stuhl bleibt stehen, rutscht ein Stück zur Seite, damit man ihn hinter der Figur sieht
   const chairAway = c.action === "stand_up" ? interpolate(f - (act0 ?? 0), [6, 14], [0, x[i] < 540 ? -0.55 : 0.55], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   return (
     <>
       <div style={{ position: "absolute", left: x[i] - size * 0.32, top: FEET_Y - 22, width: size * 0.64, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.25)", scale: String(enter) }} />
       {seated && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front={false} away={chairAway} /></div>}
-      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
-        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose(posePlan(c, f, fps, lip, look, act0), { ...gest, dir: x[i] < 540 ? 1 : -1 }, f) : posePlan(c, f, fps, lip, look, act0)), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
+      <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size, translate: `${react.dx + (lying ? LIE.dx * h : 0)}px ${(1 - enter) * 700 + react.dy + (lying ? -LIE.dy * size : 0)}px`, rotate: `${react.rot + (lying ? -90 : 0)}deg`, transformOrigin: "50% 92%", filter: c.outfit === "statue" ? STATUE : cold ? `saturate(0.85) hue-rotate(${cold > 1 ? -18 : -8}deg) brightness(1.04)` : sick > 0 ? `sepia(${0.15 * sick}) hue-rotate(${20 * sick}deg) saturate(${1 - 0.15 * sick})` : undefined }}>
+        <C pose={{ ...(gest && !look?.hold && !["shocked", "celebrate", "point", "punch_leg", "stand_up", "lie", "sit"].includes(c.action) /* diese bewegen sich schon selbst */ ? gesturePose({ ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }, { ...gest, dir: x[i] < 540 ? 1 : -1 }, fp) : { ...posePlan(cw, fp, fps, c.outfit === "statue" ? undefined : lip, look, act0), ...(cold > 1 ? { frozen: true } : {}) }), ...(drawn && f >= drawn[0] ? { holsterEmpty: true } : {}) /* Revolver gezogen: Holster leer */ }} size={size} />
       </div>
       {SEATED.includes(c.action) && <div style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, width: size }}><ChairArt size={size} front away={chairAway} /></div>}
+      {c.action === "tongue" && (() => { // lange rosa Zunge vom Mund bis zum Mast, dehnt sich beim Ziehen
+        const pull = Math.max(0, Math.sin((c.outfit === "statue" ? 0 : f) / 13)) ** 2;
+        const mx = 236 - 18 * pull * 2.2, my = 262, px = 200 + POLE_DX * 440;
+        return (
+          <svg viewBox="-20 -20 440 680" width={size} height={h} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, overflow: "visible", filter: c.outfit === "statue" ? STATUE : undefined }}>
+            <path d={`M${mx} ${my - 9} Q${(mx + px) / 2} ${my - 6 - 4 * pull} ${px - 6} ${my - 12} L${px - 4} ${my + 12} Q${(mx + px) / 2} ${my + 10 + 4 * pull} ${mx} ${my + 9} Z`} fill="#F07A9A" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            <path d={`M${mx + 8} ${my} Q${(mx + px) / 2} ${my + 2} ${px - 10} ${my}`} stroke="#C8506E" strokeWidth={3} fill="none" />
+            <ellipse cx={px - 6} cy={my} rx={7} ry={13} fill="#DDEEFF" stroke={OUT} strokeWidth={3} />
+          </svg>
+        );
+      })()}
       {c.action === "punch_leg" && (f - (act0 ?? 0)) % 16 >= 9 && (f - (act0 ?? 0)) % 16 < 13 && ( // Treffer: Aufprall-Stern am Oberschenkel
         <svg viewBox="-20 -20 440 680" width={size} height={h} style={{ position: "absolute", left: x[i] - size / 2, top: FEET_Y - h * 0.92, overflow: "visible" }}>
           <path d={`M170 540 ${Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2, rr = k % 2 ? 34 : 78 + 8 * ((f % 16) - 8); return `L${170 + Math.cos(a) * rr} ${540 + Math.sin(a) * rr * 0.8}`; }).join(" ")} Z`} fill="#FFE14D" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
@@ -557,6 +580,7 @@ const anchorOf = (scene: Scene, p: PropInScene, slot: number): [number, number] 
   switch (placeOf(p)) {
     case "water": return [slot ? (g.spot > 540 ? 260 : 820) : g.spot, waterY(scene.setting) ?? 960];
     case "ground":
+      if ((p.kind as string) === "flagpole") { const w = scene.cast.find((c) => c.who === "tim") ?? scene.cast[0]; const a = actorSpot(scene.cast, w.who, hasGap(scene)); return [a.x + stage(scene.cast.length, hasGap(scene)).size * POLE_DX, FLOOR_Y + 6]; } // Mast direkt neben dem Gesicht
       if (isHero(p)) return [g.spot, FLOOR_Y + 6]; // Höhepunkt (Auto beim Computer, Rüstung) steht in der Lücke
       return slot ? [g.spot > 540 ? 300 : 800, FLOOR_Y + 120] : [g.spot, FLOOR_Y + 6]; // Unterkante steht auf der Bodenkante
     case "hand": {
@@ -650,7 +674,7 @@ const SceneProps: React.FC<{ scene: Scene; clip?: VoiceClip; layer: "bg" | "back
         const want = place === "water" ? "bg" : place === "hand" || (place === "air" && p.holder) ? "front" : "back";
         if (want !== layer) return null;
         // Boden/Luft nur in Totale und Detail (sonst am Rand angeschnitten); Hand immer mit der Figur; Wasser gehört zum Hintergrund
-        if (shot && (place === "ground" || place === "air") && !p.holder && shot.kind !== "wide" && shot.kind !== "insert") return null;
+        if (shot && (place === "ground" || place === "air") && !p.holder && shot.kind !== "wide" && shot.kind !== "insert" && (p.kind as string) !== "flagpole") return null; // Mast steht neben dem Gesicht: in jeder Einstellung
         // Hand-Requisite nie ohne die Figur, die sie hält (oder fängt)
         const people = [p.holder, catcherOf(scene, p)];
         if (shot && place === "hand" && shot.kind !== "wide" && !people.some((w) => w && (shot.who === w || shot.show?.includes(w)))) return null;

@@ -1,0 +1,1074 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "A Christmas Story",
+  "short": "CHRISTMAS STORY",
+  "year": 1983,
+  "hook": "Would you put your tongue on a frozen pole?",
+  "scenes": [
+    {
+      "narration": "Canada, winter 1983. You are Scott Schwartz. Fourteen years old.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "CANADA · WINTER 1983",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "fourteen",
+      "shots": [
+        {
+          "cue": "Canada",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high"
+        },
+        {
+          "cue": "Scott",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Fourteen",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Canada"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Canada, winter 1983."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Scott Schwartz. Fourteen years old."
+        }
+      ],
+      "caption": "WINTER 1983",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your job today: lick a frozen flagpole. In this cold?!",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "flagpole",
+      "shots": [
+        {
+          "cue": "job",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "flagpole",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "cold",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "steps_snow",
+          "cue": "job"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your job today: lick a frozen flagpole."
+        },
+        {
+          "who": "pip",
+          "text": "In this cold?!"
+        }
+      ],
+      "caption": "THE JOB",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "friend",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "flagpole"
+        }
+      ]
+    },
+    {
+      "narration": "A real blizzard. With wind chill, twenty below zero.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "below",
+      "shots": [
+        {
+          "cue": "blizzard",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "high"
+        },
+        {
+          "cue": "wind",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side"
+        },
+        {
+          "cue": "below",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "blizzard"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A real blizzard. With wind chill, twenty below zero."
+        }
+      ],
+      "caption": "TWENTY BELOW",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "sick"
+        }
+      ],
+      "props": [],
+      "counter": {
+        "value": "20 BELOW",
+        "label": "WIND CHILL",
+        "source": "Yahoo"
+      }
+    },
+    {
+      "narration": "Relax, kid. The pole has a secret. It's plastic. One tiny hole. And a hidden vacuum.",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "vacuum",
+      "shots": [
+        {
+          "cue": "Relax",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "secret",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "plastic",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "vacuum",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "plastic"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Relax, kid. The pole has a secret."
+        },
+        {
+          "who": "narrator",
+          "text": "It's plastic. One tiny hole. And a hidden vacuum."
+        }
+      ],
+      "caption": "THE SECRET",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "hole"
+        }
+      ]
+    },
+    {
+      "narration": "The motor hums. Your tongue sticks. Never try a real one!",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "sticks",
+      "shots": [
+        {
+          "cue": "motor",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "tongue",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye"
+        },
+        {
+          "cue": "Never",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "ice",
+          "cue": "sticks"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The motor hums. Your tongue sticks."
+        },
+        {
+          "who": "pip",
+          "text": "Never try a real one!"
+        }
+      ],
+      "caption": "TONGUE STUCK",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        },
+        {
+          "who": "pip",
+          "role": "friend",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "motor"
+        }
+      ]
+    },
+    {
+      "narration": "Camera rolls. Hour one. The wind bites your face.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "point",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "one",
+      "shots": [
+        {
+          "cue": "Camera",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "one",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side"
+        },
+        {
+          "cue": "bites",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Camera"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Camera rolls. Hour one. The wind bites your face."
+        }
+      ],
+      "caption": "HOUR ONE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Camera"
+        },
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Camera"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 1",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Hour five. Your tongue is fine. The rest of you is freezing.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "freezing",
+      "shots": [
+        {
+          "cue": "Hour",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "tongue",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side"
+        },
+        {
+          "cue": "freezing",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "freezing"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour five. Your tongue is fine. The rest of you is freezing."
+        }
+      ],
+      "caption": "HOUR FIVE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter_frozen",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "HOUR 5",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Hour"
+        },
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 5",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Hour eleven. One last take. Cut! We got it!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "eleven",
+      "shots": [
+        {
+          "cue": "eleven",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low"
+        },
+        {
+          "cue": "take",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye"
+        },
+        {
+          "cue": "Cut",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Cut"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hour eleven. One last take."
+        },
+        {
+          "who": "bruno",
+          "text": "Cut! We got it!"
+        }
+      ],
+      "caption": "HOUR ELEVEN",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter_frozen",
+          "glasses": false,
+          "sick": true,
+          "action": "tongue"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "Hour"
+        }
+      ],
+      "counter": {
+        "value": "HOUR 11",
+        "label": "IN THE COLD",
+        "source": "NPR"
+      }
+    },
+    {
+      "narration": "Then the film comes back from the lab. Too dark. Useless.",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "SCREENING ROOM",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "winter",
+          "n": 2
+        }
+      ],
+      "key": "dark",
+      "shots": [
+        {
+          "cue": "film",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "lab",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "dark",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low"
+        },
+        {
+          "cue": "Useless",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "dark"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Then the film comes back from the lab."
+        },
+        {
+          "who": "narrator",
+          "text": "Too dark. Useless."
+        }
+      ],
+      "caption": "TOO DARK",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "So we're done? No. So we do it all again.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "key": "again",
+      "shots": [
+        {
+          "cue": "done",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "No",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low"
+        },
+        {
+          "cue": "again",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "No"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "So we're done?"
+        },
+        {
+          "who": "bruno",
+          "text": "No. So we do it all again."
+        }
+      ],
+      "caption": "AGAIN",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "film crew",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Same pole. Same cold. From the very first take.",
+      "beat": "escalation",
+      "delivery": "whisper",
+      "where": "CANADA · TAKE TWO",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "same",
+      "shots": [
+        {
+          "cue": "Same",
+          "kind": "wide",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side"
+        },
+        {
+          "cue": "cold",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "first",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Same"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Same pole. Same cold. From the very first take."
+        }
+      ],
+      "caption": "ROUND TWO",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "pole"
+        }
+      ],
+      "counter": {
+        "value": "20 BELOW",
+        "label": "WIND CHILL",
+        "source": "Yahoo"
+      }
+    },
+    {
+      "narration": "You step up. Tongue out. The motor hums. This time, the picture is perfect.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "perfect",
+      "shots": [
+        {
+          "cue": "step",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "Tongue",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side"
+        },
+        {
+          "cue": "motor",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "perfect",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "perfect"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You step up. Tongue out. The motor hums."
+        },
+        {
+          "who": "narrator",
+          "text": "This time, the picture is perfect."
+        }
+      ],
+      "caption": "PERFECT",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        },
+        {
+          "who": "pip",
+          "role": "friend",
+          "hat": "none",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "suck",
+          "place": "ground",
+          "cue": "motor"
+        }
+      ]
+    },
+    {
+      "narration": "Today there's a bronze statue in Indiana. It's you. Fourteen. Still stuck.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "INDIANA · TODAY",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "winter",
+          "n": 3
+        }
+      ],
+      "key": "stuck",
+      "shots": [
+        {
+          "cue": "bronze",
+          "kind": "wide",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "low"
+        },
+        {
+          "cue": "you",
+          "kind": "close",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "side"
+        },
+        {
+          "cue": "stuck",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "tongue",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "ice",
+          "cue": "stuck"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Today there's a bronze statue in Indiana."
+        },
+        {
+          "who": "narrator",
+          "text": "It's you. Fourteen. Still stuck."
+        }
+      ],
+      "caption": "THE STATUE",
+      "setting": "snowy_street",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Scott Schwartz",
+          "hat": "none",
+          "outfit": "statue",
+          "glasses": false,
+          "sick": false,
+          "action": "tongue"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "pole",
+          "action": "appear",
+          "place": "ground",
+          "cue": "statue"
+        }
+      ]
+    }
+  ],
+  "outro": "And every winter, somebody asks:",
+  "sources": [
+    "https://www.kcur.org/2011-12-23/flicks-favorite-memories-from-a-christmas-story",
+    "https://www.yahoo.com/entertainment/triple-dog-dare-christmas-story-pulled-off-infamous-scene-140001654.html",
+    "https://www.mentalfloss.com/holidays/christmas/a-christmas-story-flagpole-scene-how-it-was-filmed",
+    "https://uk.news.yahoo.com/peter-billingsley-christmas-story-frozen-pole-tongue-scene-secret-elf-cameo-170022961.html"
+  ],
+  "youtube": {
+    "title": "The frozen pole scene in A Christmas Story had to be filmed twice #shorts",
+    "description": "Eleven hours in the bitter cold with his tongue on a flagpole, then the footage came back too dark. How A Christmas Story filmed its most famous dare. The pole was a trick prop: never try this with a real one! Characters are cartoon dramatizations.",
+    "tags": [
+      "a christmas story",
+      "triple dog dare",
+      "flagpole scene",
+      "scott schwartz",
+      "movie facts",
+      "behind the scenes",
+      "christmas movies",
+      "true story"
+    ]
+  },
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Snow? Someone's stuck?"
+      },
+      {
+        "who": "pip",
+        "text": "Not the tongue thing!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "A Christmas Story! Ouch."
+    }
+  },
+  "roulette": true
+}

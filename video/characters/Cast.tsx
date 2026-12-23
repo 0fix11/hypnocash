@@ -270,8 +270,16 @@ const Scarf: React.FC<{ pose: Pose; fit: Fit }> = ({ pose, fit: { neck: [nx, ny]
   );
 
 /** Krank: grünlich-blasser Schleier, dunkle Augenringe, Schweißtropfen (im Kopf-Teil, bewegt sich mit) */
-const Sick: React.FC<{ on?: boolean; l: number; r: number; y: number; rad: number }> = ({ on, l, r, y, rad }) =>
-  !on ? null : (
+const Sick: React.FC<{ on?: boolean; cold?: number; l: number; r: number; y: number; rad: number }> = ({ on, cold = 0, l, r, y, rad }) =>
+  !on ? null : cold ? (
+    // Kälte statt Übelkeit (Schnitt): rote Nase und Wangen, Raureif auf Brauen und Fell; Stufe 2 dazu Eiszapfen am Kinn
+    <g>
+      {[l, r].map((x) => <ellipse key={x} cx={x} cy={y + rad * 1.9} rx={rad * 1.1} ry={rad * 0.7} fill="#E8506A" opacity={0.45} />)}
+      <circle cx={(l + r) / 2} cy={y + rad * 2.1} r={rad * 0.75} fill="#E83A4A" opacity={0.85} />
+      {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={l - rad * 1.4 + (i * (r - l + rad * 2.8)) / 11} cy={y - rad * 1.6 + (i % 3) * 5} r={3 + (i % 2) * 2} fill="#FFFFFF" opacity={0.9} />)}
+      {cold > 1 && [-0.6, -0.2, 0.25, 0.6].map((k, i) => <path key={i} d={`M${(l + r) / 2 + k * (r - l)} ${y + rad * 4.1} l7 0 l-3.5 ${20 + (i % 2) * 14} Z`} fill="#DDF2FF" stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />)}
+    </g>
+  ) : (
     <g>
       <ellipse cx={(l + r) / 2} cy={y + rad * 0.6} rx={(r - l) * 0.95} ry={rad * 2.6} fill="#9CCB6A" opacity={0.32} />
       {[l, r].map((x) => <path key={x} d={`M${x - rad * 0.9} ${y + rad * 1.05} Q${x} ${y + rad * 1.6} ${x + rad * 0.9} ${y + rad * 1.05}`} stroke="#6E7F52" strokeWidth={4} fill="none" opacity={0.8} />)}
@@ -421,7 +429,7 @@ const timArt: PartArt = {
       <ellipse cx={195} cy={254} rx={4} ry={2.5} fill="#fff" opacity={0.8} />
       <Strokes d="M172 262 l-14 -2 M172 270 l-12 4 M228 262 l14 -2 M228 270 l12 4" w={2.5} />
       <Face pose={pose} eyes={[167, 233, 194]} r={20} lid={furOf(pose).fur} arc={furOf(pose).belly} brow={160} browW={38} browColor={furOf(pose).patch} mouth={[202, 281, 30]} />
-      <Sick on={pose.sick} l={167} r={233} y={194} rad={20} />
+      <Sick on={pose.sick} cold={pose.outfit === "winter" ? (pose.frozen ? 2 : 1) : 0} l={167} r={233} y={194} rad={20} />
       <GrinchMask pose={pose} />
       <Glasses on={pose.glasses} l={167} r={233} y={194} rad={20} />
       <HatAt hat={hatOf(pose)} x={200} y={122} s={1} />
@@ -556,7 +564,7 @@ const brunoArt: PartArt = {
       <ellipse cx={222} cy={250} rx={9} ry={13} fill={OUT} />
       <Strokes d="M150 270 l-16 -4 M150 280 l-14 4 M250 270 l16 -4 M250 280 l14 4" w={2.5} />
       <Face pose={pose} eyes={[160, 240, 184]} r={18} lid={CAPY} iris="#3B2614" brow={152} browW={38} browColor={darken(CAPY_D, 0.6)} mouth={[200, 284, 34]} />
-      <Sick on={pose.sick} l={160} r={240} y={184} rad={18} />
+      <Sick on={pose.sick} cold={pose.outfit === "winter" ? (pose.frozen ? 2 : 1) : 0} l={160} r={240} y={184} rad={18} />
       <Glasses on={pose.glasses} l={160} r={240} y={184} rad={18} />
       <HatAt hat={hatOf(pose)} x={200} y={130} s={1.25} />
     </g>
@@ -654,7 +662,7 @@ const pipArt: PartArt = {
       <ellipse cx={197} cy={360} rx={3} ry={2} fill="#fff" />
       <Strokes d="M180 368 l-18 -2 M180 376 l-16 4 M220 368 l18 -2 M220 376 l16 4" w={2.5} />
       <Face pose={pose} eyes={[172, 228, 326]} r={20} lid={FEN} iris="#9A5B1E" brow={294} browW={30} browColor="#8C5A2B" mouth={[200, 384, 22]} />
-      <Sick on={pose.sick} l={172} r={228} y={326} rad={17} />
+      <Sick on={pose.sick} cold={pose.outfit === "winter" ? (pose.frozen ? 2 : 1) : 0} l={172} r={228} y={326} rad={17} />
       <Glasses on={pose.glasses} l={172} r={228} y={326} rad={17} />
       <HatAt hat={hatOf(pose)} x={200} y={276} s={0.85} />
     </g>

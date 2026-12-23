@@ -1,6 +1,7 @@
 // Wird von pipeline/build-prop.ts neu geschrieben. Nicht von Hand pflegen.
 import type { GenProp } from "./types";
 import contact_lens from "./contact_lens";
+import flagpole from "./flagpole";
 import gift_box from "./gift_box";
 import glue_brush from "./glue_brush";
 import lunch_box from "./lunch_box";
@@ -13,4 +14,4 @@ import soda_can from "./soda_can";
 import sword from "./sword";
 import whip from "./whip";
 
-export const GEN: Record<string, GenProp> = { contact_lens, gift_box, glue_brush, lunch_box, memo_pad, microphone, paper_bag, pistol, soda_bottle, soda_can, sword, whip };
+export const GEN: Record<string, GenProp> = { contact_lens, flagpole, gift_box, glue_brush, lunch_box, memo_pad, microphone, paper_bag, pistol, soda_bottle, soda_can, sword, whip };
