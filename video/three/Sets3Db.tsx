@@ -11,6 +11,7 @@ import { GEN_SETS } from "./gen";
 import { genSetC } from "./GenFrame";
 import { AnimStudio } from "./Rooms3D";
 import { CityNight } from "./CityNight3D";
+import { Jungle } from "./Jungle3D";
 
 type SetC = React.FC<{ f: number }>;
 
@@ -211,30 +212,6 @@ const Courtroom: SetC = ({ f }) => (
 );
 
 /* ---------- Dschungel ---------- */
-const Jungle: SetC = ({ f }) => (
-  <>
-    <color attach="background" args={["#8CCB90"]} />
-    <fog attach="fog" args={["#7CB880", 6, 30]} />
-    <Sky stops={[[0, "#BFEAB0"], [1, "#7CC98A"]]} />
-    <hemisphereLight args={["#E0FFD0", "#2A4A20", 1.0]} />
-    <Key c="#FFF4C8" i={1.8} />
-    <B p={[0, -0.05, -10]} s={[50, 0.1, 50]} c="#4E7A3A" floor={0} />
-    {/* Wasserfall hinten */}
-    <B p={[-1.2, 2.4, -9]} s={[3, 4.8, 1.5]} c="#5E6A52" />
-    <mesh position={[-1.0, 2.2, -8.2]}><planeGeometry args={[1.0, 4.4]} /><meshStandardMaterial color="#CFEFFF" emissive="#9FD8FF" emissiveIntensity={0.5} transparent opacity={0.85} /></mesh>
-    {Array.from({ length: 6 }, (_, i) => <Blob key={i} p={[-1.0 + (rnd(i) - 0.5) * 0.8, 0.12, -8 + rnd(i + 2) * 0.4]} s={[0.3, 0.12 + 0.04 * Math.sin(f / 4 + i), 0.2]} c="#FFFFFF" d={0} />)}
-    {/* Palmen, Farne, Lianen, Felsen */}
-    {[[-3.4, -2.5, 3.6, 0.15], [3.2, -3.0, 4.2, -0.12], [-5.5, -6, 4.8, 0.1], [5.2, -7, 5, -0.1], [1.8, -9.5, 4.4, 0.05], [-3.6, -11, 4, 0.1]].map(([x, z, h, l], i) => <Palm key={i} p={[x, 0, z]} h={h} lean={l} />)}
-    {Array.from({ length: 18 }, (_, i) => {
-      const x = (rnd(i) - 0.5) * 12, z = -1.4 - rnd(i + 7) * 9, s = 0.5 + rnd(i + 3) * 0.6;
-      return <group key={i} position={[x, 0, z]}>{[0, 1, 2, 3, 4].map((k) => <Cone key={k} p={[Math.cos(k * 1.26) * s * 0.3, s * 0.4, Math.sin(k * 1.26) * s * 0.3]} r={s * 0.12} h={s * 0.9} c={k % 2 ? "#2E7A2E" : "#3C9440"} rx={Math.sin(k * 1.26) * 0.6} rz={-Math.cos(k * 1.26) * 0.6} seg={4} />)}</group>;
-    })}
-    {[[-2.6, -1.8], [2.8, -2.2], [0.8, -5]].map(([x, z], i) => <Blob key={i} p={[x, 0.2, z]} s={[0.5, 0.35, 0.4]} c={i % 2 ? "#6A7A5A" : "#5A6E4A"} d={0} />)}
-    <Tube pts={[[-3.4, 3.5, -2.5], [-2.6, 2.6, -2.2], [-1.8, 3.2, -2.4]]} r={0.025} c="#3A5A2A" />
-    <Tube pts={[[3.2, 4.0, -3.0], [2.4, 2.8, -2.8], [1.6, 3.6, -3.2]]} r={0.025} c="#3A5A2A" />
-    {[0, 1, 2].map((i) => <Ball key={i} p={[-2 + i * 2 + Math.sin(f / 15 + i) * 0.3, 1.8 + Math.sin(f / 7 + i) * 0.2, -2 - i]} r={0.04} c={["#FF5A5A", "#FFD23F", "#5AC8FF"][i]} />)}
-  </>
-);
 
 /* ---------- Schneelandschaft mit Hütte ---------- */
 const SnowField: SetC = ({ f }) => (
