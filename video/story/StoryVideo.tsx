@@ -21,6 +21,7 @@ import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
 import { GEN_SET_NAMES } from "../three/gen/names";
 import { MoodCtx } from "../three/MakeupTrailer3D";
+import { QuakeCtx } from "../three/StopMotion3D";
 
 export const HOOK_S = 3.5;
 export const OUTRO_S = 3.5;
@@ -790,7 +791,7 @@ const reactPose = (hit: Reaction | undefined, f: number, fps: number) => {
 };
 
 /** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
-const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "makeup_trailer", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
+const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "makeup_trailer", "stop_motion_stage", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
 const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
   let prev: Shot | undefined;
   return shots.map((sh, k) => {
@@ -946,6 +947,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
       <ExtrasCtx.Provider value={scene.extras}>
       <MoodCtx.Provider value={moodOf(story, idx)}>
+      <QuakeCtx.Provider value={(scene.sounds ?? []).flatMap((s) => { const w = s.sfx === "thud" ? clip?.words.find((x) => cueWord(x.word) === cueWord(s.cue)) : undefined; return w ? [LEAD + Math.round(w.start * fps)] : []; })}>
       <MirrorCtx.Provider value={three && has3D(scene.setting) && Math.abs(shot.yaw ?? 0) > 90}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
@@ -960,6 +962,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       </Camera>
       </div>
       </MirrorCtx.Provider>
+      </QuakeCtx.Provider>
       </MoodCtx.Provider>
       </ExtrasCtx.Provider>
       </HeatHaze>

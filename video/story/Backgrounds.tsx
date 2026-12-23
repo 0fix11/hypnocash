@@ -1178,6 +1178,29 @@ const DEFS: Record<Scene["setting"], Def> = {
 
     floor: () => <rect x={0} y={1180} width={1080} height={740} fill="#5E4A40" />,
   },
+  // Trickfilm-Bühne (Szenerie): 2D-Ersatz, falls 3D aus ist. Vorhänge, Fenster zur Baustelle, Tisch mit Mini-Stadt
+  stop_motion_stage: {
+    sky: ["#2A2020", "#4A3A38"],
+    ground: "#5A4434",
+    mid: () => (
+      <g>
+        <rect x={0} y={380} width={1080} height={800} fill="#4A3A38" {...o} />
+        {Array.from({ length: 8 }, (_, i) => <rect key={i} x={i * 70} y={380} width={66} height={800} fill={i % 2 ? "#221A1E" : "#2A2026"} />)}
+        <rect x={700} y={500} width={300} height={240} fill="#E89A6A" stroke="#8A7A62" strokeWidth={14} />
+        <rect x={830} y={520} width={18} height={200} fill="#E8B830" />
+        <rect x={60} y={960} width={760} height={30} fill="#6B4A30" {...o} />
+        {[[120, 50, 70, "#6A5A8A"], [220, 40, 100, "#8A4A4A"], [320, 46, 60, "#4A6A7A"], [420, 36, 140, "#5A4A6A"], [520, 44, 80, "#7A6A40"], [640, 40, 64, "#6A4A6A"]].map(([x, w, h, c], i) => (
+          <g key={i}>
+            <rect x={x as number} y={960 - (h as number)} width={w as number} height={h as number} fill={c as string} {...thin} />
+            <path d={`M${(x as number) - 6} ${960 - (h as number)} L${(x as number) + (w as number) / 2} ${940 - (h as number)} L${(x as number) + (w as number) + 6} ${960 - (h as number)} Z`} fill="#F4F6FA" {...thin} />
+            <rect x={(x as number) + (w as number) / 2 - 7} y={960 - (h as number) / 2} width={14} height={14} fill="#FFD27A" />
+          </g>
+        ))}
+        <rect x={40} y={990} width={800} height={190} fill="#1A1418" />
+      </g>
+    ),
+    floor: () => <rect x={0} y={1180} width={1080} height={740} fill="#5A4434" />,
+  },
   desert_location: {
     sky: ["#8CC2EC", "#F6C48A"],
     ground: "#D29E62",

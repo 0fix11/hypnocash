@@ -12,7 +12,7 @@ export const PROPS = ["shark", "boat", "barrel", "film_camera", "money_bag", "cl
 export const PROP_ACTIONS = ["appear", "sink", "surface", "swim", "attach_barrels", "break", "roll", "explode", "spill", "spin_fast", "tear_off", "fall", "stamp", "swing", "grow", "fly", "delete", "wrap", "drive", "vanish", "pickup", "drop", "switch_on", "slam", "count", "deny", "assemble", "spray"] as const;
 /** Wo die Requisite ist: im Wasser, auf dem Boden, in der Hand einer Figur (holder) oder frei (nur explosion/question/music) */
 export const PLACES = ["water", "ground", "hand", "air"] as const;
-export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location", "nyc_street_winter", "makeup_trailer"] as const;
+export const SETTINGS = ["film_set", "office", "desert", "city_night", "space", "ocean", "courtroom", "studio", "jungle", "snow", "snowy_street", "living_room_xmas", "animation_studio", "home_office", "night_road", "highrise", "workshop", "cinema", "desert_location", "nyc_street_winter", "makeup_trailer", "stop_motion_stage"] as const;
 
 export type CastInScene = {
   who: (typeof WHO)[number];
@@ -43,7 +43,7 @@ export type Line = { who: (typeof WHO)[number] | "narrator"; text: string };
 /** Spannungsstufe der Stimme (Ton-Sitzung, tts_cb.py); fehlt = Ton leitet sie selbst ab */
 export const DELIVERY = ["whisper", "low", "normal", "loud"] as const;
 /** Geräusche als Teil der Geschichte: SFX startet auf dem Stichwort (wie props.cue). Lautmalerei nie sprechen lassen, sondern hier. */
-export const SFX = ["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow", "riser"] as const;
+export const SFX = ["bells", "knock", "chains", "wind", "door", "glass", "heartbeat", "lights_out", "swoosh", "gunshot", "crowd", "traffic", "burp", "camera", "phone", "crickets", "train", "ice", "steps_snow", "riser", "thud", "hum"] as const;
 export type Sound = { sfx: (typeof SFX)[number]; cue: string };
 /** Einblendung (Schnitt): where = Ort/Zeit-Badge (bleibt, bis eine Szene ein neues hat), counter = roter Zähler-Kasten, key = Wort aus narration, im Untertitel rot */
 export type Counter = { value: string; label: string; source?: string };
