@@ -195,7 +195,6 @@ export const BACKS: Record<string, Back> = {
   office: { kind: "room", floor: "#7B8FA6", wall: "#E4D9C6", trim: "#8A7A62" },
   living_room_xmas: { kind: "room", floor: "#5E3B22", wall: "#6E2A26", trim: "#3A2014", cold: true },
   snowy_street: { kind: "street", floor: "#E8EDF3", night: true, snow: true },
-  city_night: { kind: "street", floor: "#2A2E3E", night: true },
   jungle: { kind: "forest", floor: "#4E7A3A", tropical: true },
   ocean: { kind: "beach", floor: "#EED9A4" },
 };

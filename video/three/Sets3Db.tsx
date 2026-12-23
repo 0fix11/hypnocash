@@ -10,6 +10,7 @@ import { NycFloat, NycParade, NycStreetWinter } from "./NycStreetWinter3D";
 import { GEN_SETS } from "./gen";
 import { genSetC } from "./GenFrame";
 import { AnimStudio } from "./Rooms3D";
+import { CityNight } from "./CityNight3D";
 
 type SetC = React.FC<{ f: number }>;
 
@@ -89,38 +90,6 @@ const Desert: SetC = ({ f }) => (
 );
 
 /* ---------- Stadt bei Nacht ---------- */
-const CityNight: SetC = ({ f }) => (
-  <>
-    <color attach="background" args={["#141A3A"]} />
-    <fog attach="fog" args={["#1E2048", 10, 45]} />
-    <Sky stops={[[0, "#0E1330"], [1, "#2E2A5C"]]} />
-    <Stars n={160} />
-    <Orb p={[10, 20, -75]} r={2.2} c="#FFF6E0" e="#FFF0C8" ei={1.2} />
-    <hemisphereLight args={["#7A84C8", "#20202A", 0.6]} />
-    <Key c="#A8B8FF" i={0.9} />
-    <B p={[0, -0.05, -10]} s={[40, 0.1, 50]} c="#2A2A35" floor={0} />
-    <B p={[0, -0.04, -2.6]} s={[40, 0.1, 1.4]} c="#4A4A55" floor={1} />
-    {Array.from({ length: 12 }, (_, i) => <B key={i} p={[-11 + i * 2, 0.002, 1.2]} s={[1, 0.01, 0.12]} c="#E8D27A" floor={2} shadow={false} />)}
-    {/* Häuserzeile hinten */}
-    {Array.from({ length: 9 }, (_, i) => <Tower key={i} p={[-8 + i * 2, 0, -7 - rnd(i) * 1.5]} s={[1.8, 2.5 + rnd(i + 3) * 3, 1.6]} seed={i + 3} c={["#2A3644", "#32303E", "#283A48"][i % 3]} />)}
-    {Array.from({ length: 6 }, (_, i) => <Tower key={`f${i}`} p={[-12 + i * 5, 0, -16]} s={[3, 6 + rnd(i + 9) * 8, 2.5]} seed={i + 20} lit={0.35} />)}
-    {/* Leuchtreklame und Laternen */}
-    <B p={[-2.2, 2.6, -4.1]} s={[1.2, 0.35, 0.08]} c="#FF5FA0" e="#FF3A8A" ei={f % 50 < 3 ? 0.4 : 2.4} />
-    <B p={[2.6, 3.2, -4.6]} s={[0.3, 1.2, 0.08]} c="#5FE0FF" e="#2AC8FF" ei={2.2} />
-    <Lamp p={[-3.2, 0, -1.6]} light />
-    <Lamp p={[3.6, 0, -2.2]} light />
-    {/* geparktes Auto, Hydrant */}
-    <group position={[2.4, 0, -3.0]} rotation={[0, -0.1, 0]}>
-      <B p={[0, 0.35, 0]} s={[1.8, 0.4, 0.8]} c="#7A2A3A" />
-      <B p={[-0.1, 0.7, 0]} s={[1.0, 0.35, 0.74]} c="#6A2232" />
-      <B p={[0.42, 0.7, 0]} s={[0.02, 0.28, 0.66]} c="#9FC4E8" shadow={false} />
-      {[[-0.6, 0.4], [0.6, 0.4], [-0.6, -0.4], [0.6, -0.4]].map(([x, z], i) => <Cyl key={i} p={[x, 0.17, z]} r={0.17} h={0.1} c="#111" rx={Math.PI / 2} seg={12} />)}
-      <B p={[0.91, 0.38, 0.25]} s={[0.02, 0.08, 0.14]} c="#FFF6D0" e="#FFF0B0" ei={2} />
-      <B p={[0.91, 0.38, -0.25]} s={[0.02, 0.08, 0.14]} c="#FFF6D0" e="#FFF0B0" ei={2} />
-    </group>
-    <group position={[-1.6, 0, -2.4]}><Cyl p={[0, 0.25, 0]} r={0.1} h={0.5} c="#C62828" seg={10} /><Ball p={[0, 0.52, 0]} r={0.1} c="#C62828" /></group>
-  </>
-);
 
 /* ---------- Weltraum (Mondoberfläche) ---------- */
 const Space: SetC = ({ f }) => (
