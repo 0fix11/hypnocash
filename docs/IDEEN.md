@@ -7,7 +7,8 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 
 **Auswahlregeln**
 - Film, den Amerikaner kennen (Weltpublikum Englisch), Geschichte mit **einem** starken Rohstoff: Zahl, Unfall, Rettung in letzter Sekunde.
-- Gut belegt (Bücher, Making-of, Interviews der Beteiligten). Keine Legenden, keine Tragödien (Todesfälle, Unfälle mit Verletzten) als Pointe.
+- Gut belegt (Bücher, Making-of, Interviews der Beteiligten). Keine Legenden, keine Tragödien (Todesfälle, Unfälle mit Verletzten) als Pointe. Auch keine Anschläge, Kriege oder Katastrophen (z. B. 9/11) als Thema, schon gar nicht an Feiertagen.
+- **Fertige Geschichten bleiben:** Einträge mit „Story von Hand fertig“ in der Spalte „Warum jetzt“ nie ersetzen oder verschieben.
 - Jede Idee braucht eine **Requisite, die etwas tut** (ofix, 09.12.): sie sinkt, bricht, fällt, wird gelöscht, nicht nur schwebend.
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
@@ -22,7 +23,7 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 24.12. | 21:00 | The Nightmare Before Christmas | Heiligabend |
 | 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
 | 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie (Story von Hand fertig) |
-| 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino |
+| 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino (Story von Hand fertig) |
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Titanic | Klassiker, Ferienzeit |
 | 27.12. | 21:00 | Star Wars | Klassiker |
