@@ -44,13 +44,14 @@ const Paw: React.FC<{ x: number; y: number; fill: string; point?: boolean }> = (
 );
 
 /* ================= Kostüme (eigene Rig-Teile "costume" über dem Körper, "scarf" unter dem Kopf) ================= */
+const CAMO = "#5F6B3C", CAMO_D = "#3E4728", CAMO_L = "#8C8A5A";
 const SUIT = "#3A3F4B", SANTA = "#C62828", KNIT = "#8C6BB1", SMOCK = "#EDE6D6", KHAKI = "#D8C79A", VEST = "#6E7448", ROBE = "#2B2833", SASH = "#9E2B25", ELF = "#2E4E9C", TIGHTS = "#F2C230";
 /** Beinfarbe: Elfen tragen gelbe Strumpfhose */
 const legs = (pose: Pose, base: string) => (pose.outfit === "elf" ? TIGHTS : base);
 /** Ärmelfarbe passend zum Kostüm */
-const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : pose.outfit === "elf" ? ELF : base);
+const sleeve = (pose: Pose, base: string) => (pose.outfit === "suit" ? SUIT : pose.outfit === "santa" ? SANTA : pose.outfit === "cardigan" ? KNIT : pose.outfit === "artist" ? SMOCK : pose.outfit === "explorer" ? KHAKI : pose.outfit === "swordsman" ? ROBE : pose.outfit === "elf" ? ELF : pose.outfit === "trainer" ? CAMO : base);
 /** Hut: ausdrücklicher Hut gewinnt, sonst bringt das Kostüm seine Mütze mit */
-const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : pose.outfit === "explorer" ? "bush_hat" : pose.outfit === "swordsman" ? "head_wrap" : pose.outfit === "elf" ? "elf_hat" : "none");
+const hatOf = (pose: Pose): Hat => (pose.hat && pose.hat !== "none" ? pose.hat : pose.outfit === "winter" ? "beanie" : pose.outfit === "santa" ? "santa" : pose.outfit === "explorer" ? "bush_hat" : pose.outfit === "swordsman" ? "head_wrap" : pose.outfit === "elf" ? "elf_hat" : pose.outfit === "trainer" ? "beret" : "none");
 
 type Fit = { torso: string; neck: [number, number]; bottom: number; w: number };
 const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: { torso, neck: [nx, ny], bottom, w }, base }) => {
@@ -70,6 +71,22 @@ const Costume: React.FC<{ pose: Pose; fit: Fit; base: string }> = ({ pose, fit: 
         </g>
         <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
         <path d={`M${nx - w * 0.4} ${ny} Q${nx} ${ny + 16} ${nx + w * 0.4} ${ny}`} fill="none" stroke={pose.outfit === "explorer" ? "#C0392B" : darken(main, 0.7)} strokeWidth={pose.outfit === "explorer" ? 14 : 8} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (pose.outfit === "trainer") {
+    // Trainer (eigene Gestaltung): schlichtes Tarnhemd mit Flecken, Brusttaschen, Kragen offen
+    return (
+      <g>
+        <Part d={torso} fill={CAMO} dx={-16} />
+        <clipPath id={id}><path d={torso} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          {Array.from({ length: 14 }, (_, i) => <ellipse key={i} cx={nx - w * 1.2 + ((i * 37) % 100) / 100 * w * 2.4} cy={ny + 20 + ((i * 53) % 100) / 100 * h} rx={w * 0.28} ry={w * 0.16} transform={`rotate(${(i * 47) % 180} ${nx - w * 1.2 + ((i * 37) % 100) / 100 * w * 2.4} ${ny + 20 + ((i * 53) % 100) / 100 * h})`} fill={i % 2 ? CAMO_D : CAMO_L} opacity={0.9} />)}
+          {[-1, 1].map((s) => <rect key={s} x={nx + s * w * 0.55 - w * 0.28} y={ny + h * 0.18} width={w * 0.56} height={h * 0.2} rx={4} fill="none" stroke={CAMO_D} strokeWidth={5} />)}
+          <path d={`M${nx} ${ny + 30} V${bottom}`} stroke={CAMO_D} strokeWidth={5} />
+        </g>
+        <path d={torso} fill="none" stroke={OUT} strokeWidth={SW} />
+        <path d={`M${nx - w * 0.5} ${ny} L${nx} ${ny + 34} L${nx + w * 0.5} ${ny}`} fill="none" stroke={CAMO_D} strokeWidth={10} strokeLinejoin="round" />
       </g>
     );
   }
@@ -296,14 +313,50 @@ export const timRig: Rig = {
   ],
 };
 
+/* ---------- Maske (Schnitt, Maskenwagen): eigene Gestaltung eines grünen Zottelwesens, kein Nachbau ----------
+ * grinch_half: Fellstücke kleben auf Stirn und Wangen, grüne Farbstriche, glänzender Kleber.
+ * grinch_full: ganzer Kopf grün und zottelig, schwere müde Lider. */
+const G_FUR = "#6E9A34", G_FUR_D = "#4C7322", G_BELLY = "#B9CF6A", G_PATCH = "#2F4A16";
+const GrinchMask: React.FC<{ pose: Pose }> = ({ pose }) => {
+  if (pose.outfit === "grinch_half") return (
+    <g>
+      {[[150, 150, 0.9], [236, 132, 0.8], [140, 232, 0.8], [252, 226, 0.9]].map(([x, y, s], i) => (
+        <g key={i}>
+          <ellipse cx={x} cy={y} rx={30 * s} ry={22 * s} fill={G_FUR} stroke={OUT} strokeWidth={3} transform={`rotate(${i * 37 - 30} ${x} ${y})`} />
+          <path d={`M${x - 20 * s} ${y + 6} l6 -14 l6 12 l6 -16 l6 14 l6 -12`} stroke={G_FUR_D} strokeWidth={3} fill="none" />
+        </g>
+      ))}
+      <path d="M176 118 q14 10 30 0 M214 122 q10 12 22 4" stroke={G_FUR} strokeWidth={9} strokeLinecap="round" fill="none" opacity={0.9} />
+      <ellipse cx={242} cy={226} rx={8} ry={4} fill="#FFFFFF" opacity={0.7} />
+      <ellipse cx={148} cy={154} rx={7} ry={3.5} fill="#FFFFFF" opacity={0.7} />
+    </g>
+  );
+  if (pose.outfit !== "grinch_full") return null;
+  return (
+    <g>
+      {/* Zotteln rund um den Kopf und über der Stirn */}
+      {Array.from({ length: 11 }, (_, i) => {
+        const a = Math.PI * (1.05 + (i / 10) * 0.9), x = 200 + Math.cos(a) * 82, y = 198 + Math.sin(a) * 96;
+        return <path key={i} d={`M${x - 12} ${y + 8} L${x + Math.cos(a) * 26} ${y + Math.sin(a) * 30} L${x + 12} ${y + 8} Z`} fill={i % 2 ? G_FUR : G_FUR_D} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />;
+      })}
+      {[[128, 236], [272, 236], [150, 262], [250, 262]].map(([x, y], i) => <path key={`c${i}`} d={`M${x} ${y - 10} l${i % 2 ? 18 : -18} 14 l${i % 2 ? -10 : 10} 4 l${i % 2 ? 14 : -14} 12`} stroke={G_FUR_D} strokeWidth={5} fill="none" strokeLinecap="round" />)}
+      <path d="M170 128 q30 -24 60 0 q-12 -6 -30 -2 q-18 -4 -30 2 Z" fill={G_FUR_D} stroke={OUT} strokeWidth={3} />
+      {/* müde, schwere Lider über beiden Augen */}
+      {[167, 233].map((x) => <path key={x} d={`M${x - 24} ${190} Q${x} ${170} ${x + 24} ${190} L${x + 24} ${196} Q${x} ${186} ${x - 24} ${196} Z`} fill={G_FUR} stroke={OUT} strokeWidth={4} />)}
+      {[167, 233].map((x) => <path key={`b${x}`} d={`M${x - 16} ${216} Q${x} ${224} ${x + 16} ${216}`} stroke={G_PATCH} strokeWidth={4} fill="none" opacity={0.7} />)}
+    </g>
+  );
+};
+const furOf = (pose: Pose) => (pose.outfit === "grinch_full" ? { fur: G_FUR, furD: G_FUR_D, belly: G_BELLY, patch: G_PATCH } : { fur: FUR, furD: FUR_D, belly: BELLY, patch: PATCH });
+
 const timArt: PartArt = {
   costume: ({ pose }) => <Costume pose={pose} fit={TIM_FIT} base={JACKET} />,
   scarf: ({ pose }) => <Scarf pose={pose} fit={TIM_FIT} />,
   holster: ({ pose }) => <Holster pose={pose} fit={TIM_FIT} />,
-  tail: () => (
+  tail: ({ pose }) => (
     <g>
-      <Part d="M250 500 Q350 505 345 390 Q343 372 356 368 Q378 420 360 480 Q336 548 250 538 Z" fill={FUR} />
-      <path d="M356 368 Q367 380 369 402 L349 398 Q346 378 356 368 Z" fill={PATCH} />
+      <Part d="M250 500 Q350 505 345 390 Q343 372 356 368 Q378 420 360 480 Q336 548 250 538 Z" fill={furOf(pose).fur} />
+      <path d="M356 368 Q367 380 369 402 L349 398 Q346 378 356 368 Z" fill={furOf(pose).patch} />
     </g>
   ),
   body: ({ pose }) => (
@@ -348,27 +401,28 @@ const timArt: PartArt = {
     </g>
   ) : (
     <g>
-      <Part d={ell(128, 178, 20, 20)} fill={FUR_D} />
-      <Part d={ell(272, 178, 20, 20)} fill={FUR_D} />
-      <circle cx={131} cy={180} r={9} fill={PATCH} />
-      <circle cx={269} cy={180} r={9} fill={PATCH} />
-      <path d="M186 108 L192 84 L200 100 L210 82 L214 108 Z" {...outlined(FUR_D)} />
+      <Part d={ell(128, 178, 20, 20)} fill={furOf(pose).furD} />
+      <Part d={ell(272, 178, 20, 20)} fill={furOf(pose).furD} />
+      <circle cx={131} cy={180} r={9} fill={furOf(pose).patch} />
+      <circle cx={269} cy={180} r={9} fill={furOf(pose).patch} />
+      <path d="M186 108 L192 84 L200 100 L210 82 L214 108 Z" {...outlined(furOf(pose).furD)} />
       <Part
         d="M134 205 Q122 108 200 102 Q278 108 266 205 L280 216 L264 222 L272 236 L254 240 Q240 272 222 288 Q200 302 178 288 Q160 272 146 240 L128 236 L136 222 L120 216 Z"
-        fill={FUR}
+        fill={furOf(pose).fur}
         dx={-14}
         dy={-12}
       />
-      <path d="M182 108 Q200 148 218 108 Q200 103 182 108 Z" fill={FUR_D} />
-      <Strokes d="M150 140 l8 6 M244 140 l-8 6 M196 132 v10 M206 132 v10" w={3} color={FUR_D} />
-      <path d="M164 238 Q200 216 236 238 Q236 276 200 294 Q164 276 164 238 Z" fill={BELLY} />
-      <ellipse cx={166} cy={196} rx={30} ry={24} transform="rotate(-18 166 196)" fill={PATCH} />
-      <ellipse cx={234} cy={196} rx={30} ry={24} transform="rotate(18 234 196)" fill={PATCH} />
+      <path d="M182 108 Q200 148 218 108 Q200 103 182 108 Z" fill={furOf(pose).furD} />
+      <Strokes d="M150 140 l8 6 M244 140 l-8 6 M196 132 v10 M206 132 v10" w={3} color={furOf(pose).furD} />
+      <path d="M164 238 Q200 216 236 238 Q236 276 200 294 Q164 276 164 238 Z" fill={furOf(pose).belly} />
+      <ellipse cx={166} cy={196} rx={30} ry={24} transform="rotate(-18 166 196)" fill={furOf(pose).patch} />
+      <ellipse cx={234} cy={196} rx={30} ry={24} transform="rotate(18 234 196)" fill={furOf(pose).patch} />
       <path d="M187 254 Q200 247 213 254 Q207 269 200 271 Q193 269 187 254 Z" {...outlined(OUT)} />
       <ellipse cx={195} cy={254} rx={4} ry={2.5} fill="#fff" opacity={0.8} />
       <Strokes d="M172 262 l-14 -2 M172 270 l-12 4 M228 262 l14 -2 M228 270 l12 4" w={2.5} />
-      <Face pose={pose} eyes={[167, 233, 194]} r={20} lid={FUR} arc={BELLY} brow={160} browW={38} browColor={PATCH} mouth={[202, 281, 30]} />
+      <Face pose={pose} eyes={[167, 233, 194]} r={20} lid={furOf(pose).fur} arc={furOf(pose).belly} brow={160} browW={38} browColor={furOf(pose).patch} mouth={[202, 281, 30]} />
       <Sick on={pose.sick} l={167} r={233} y={194} rad={20} />
+      <GrinchMask pose={pose} />
       <Glasses on={pose.glasses} l={167} r={233} y={194} rad={20} />
       <HatAt hat={hatOf(pose)} x={200} y={122} s={1} />
     </g>

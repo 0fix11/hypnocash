@@ -36,7 +36,7 @@ const lengths = (cuts: number[], len: number) => cuts.map((c, i) => (cuts[i + 1]
 
 /** Zielwerte nach Spannung: Steigerung schneller, Höhepunkt harte kurze Schnitte, Wende mit kurzem Halt davor */
 // Ziel gesamt 1,8–2,0 s (Raiders 1,9 s): Ruhe am Anfang und in Wende/Twist, schnell nur in Steigerung (1,5 s) und Höhepunkt (1,3 s)
-const target = (beat?: string) => (beat === "payoff" ? { mean: 1.45, max: 2.4 } : beat === "escalation" ? { mean: 1.6, max: 2.5 } : beat === "complication" ? { mean: 1.9, max: 2.7 } : { mean: 2.6, max: 3.0 });
+const target = (beat?: string) => (beat === "payoff" ? { mean: 1.45, max: 2.4 } : beat === "escalation" ? { mean: 1.75, max: 2.5 } : beat === "complication" ? { mean: 2.0, max: 2.7 } : { mean: 2.6, max: 3.0 });
 
 /** Nächste Einstellung: immer andere Größe/Art als davor, reihum Gesicht, Reaktion, Detail, über die Schulter, eigene Sicht */
 const nextShot = (scene: Scene, prev: Shot, k: number, beat?: string, recent: Shot[] = [prev]): Omit<Shot, "cue"> => {

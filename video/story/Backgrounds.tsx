@@ -1163,6 +1163,21 @@ const DEFS: Record<Scene["setting"], Def> = {
       </g>
     ),
   },
+  // Maskenwagen (Schnitt): 2D-Ersatz, falls 3D aus ist. Spiegel mit Glühbirnen, Tisch, Wandverkleidung
+  makeup_trailer: {
+    sky: ["#4A3530", "#6E5246"],
+    ground: "#5E4A40",
+    mid: () => (
+      <g>
+        <rect x={0} y={420} width={1080} height={760} fill="#8A6A55" {...o} />
+        <rect x={290} y={520} width={500} height={420} rx={14} fill="#2C3A44" stroke="#E8D9B0" strokeWidth={22} />
+        {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i < 6 ? 300 + i * 96 : i < 9 ? 290 : 790} cy={i < 6 ? 520 : 600 + ((i - 6) % 3) * 110} r={16} fill="#FFE9A8" />)}
+        <rect x={180} y={960} width={720} height={60} fill="#5A3E2E" {...o} />
+      </g>
+    ),
+
+    floor: () => <rect x={0} y={1180} width={1080} height={740} fill="#5E4A40" />,
+  },
   desert_location: {
     sky: ["#8CC2EC", "#F6C48A"],
     ground: "#D29E62",

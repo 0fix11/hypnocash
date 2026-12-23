@@ -229,7 +229,7 @@
         }
       ],
       "caption": "MAKEUP CHAIR",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
@@ -323,13 +323,13 @@
         }
       ],
       "caption": "GLUE & FUR",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_half",
           "glasses": false,
           "sick": true,
           "action": "sick"
@@ -416,13 +416,13 @@
         }
       ],
       "caption": "HOUR FOUR",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_half",
           "glasses": false,
           "sick": true,
           "action": "sick"
@@ -509,13 +509,13 @@
         }
       ],
       "caption": "HOUR EIGHT",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "sick"
@@ -600,7 +600,7 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "sick"
@@ -624,7 +624,15 @@
           "action": "idle"
         }
       ],
-      "props": []
+      "props": [
+        {
+          "kind": "paper_bag",
+          "action": "breathe",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Breathe"
+        }
+      ]
     },
     {
       "narration": "That night, in your trailer. I'm out. I'll pay it all back. With interest?!",
@@ -684,13 +692,13 @@
         }
       ],
       "caption": "I QUIT",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "talk"
@@ -769,7 +777,7 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "idle"
@@ -863,16 +871,16 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "shocked"
         },
         {
           "who": "bruno",
-          "role": "producer",
-          "hat": "crown",
-          "outfit": "suit",
+          "role": "trainer",
+          "hat": "none",
+          "outfit": "trainer",
           "glasses": false,
           "sick": false,
           "action": "point"
@@ -909,14 +917,14 @@
         {
           "cue": "teaches",
           "kind": "medium",
-          "on": "pip",
+          "on": "bruno",
           "act": "talk",
           "angle": "eye"
         },
         {
           "cue": "soldiers",
           "kind": "close",
-          "on": "pip",
+          "on": "bruno",
           "act": "point",
           "angle": "low"
         },
@@ -951,16 +959,16 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "shocked"
         },
         {
-          "who": "pip",
+          "who": "bruno",
           "role": "trainer",
-          "hat": "bush_hat",
-          "outfit": "explorer",
+          "hat": "none",
+          "outfit": "trainer",
           "glasses": false,
           "sick": false,
           "action": "point"
@@ -972,7 +980,7 @@
           "label": "timer",
           "action": "count",
           "place": "hand",
-          "holder": "pip",
+          "holder": "bruno",
           "cue": "teaches"
         }
       ]
@@ -1032,16 +1040,16 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "sick"
         },
         {
-          "who": "pip",
+          "who": "bruno",
           "role": "trainer",
-          "hat": "bush_hat",
-          "outfit": "explorer",
+          "hat": "none",
+          "outfit": "trainer",
           "glasses": false,
           "sick": false,
           "action": "idle"
@@ -1122,13 +1130,13 @@
         }
       ],
       "caption": "MONDAY",
-      "setting": "film_set",
+      "setting": "makeup_trailer",
       "cast": [
         {
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "idle"
@@ -1218,7 +1226,7 @@
           "who": "tim",
           "role": "Jim Carrey",
           "hat": "none",
-          "outfit": "default",
+          "outfit": "grinch_full",
           "glasses": false,
           "sick": true,
           "action": "shocked"

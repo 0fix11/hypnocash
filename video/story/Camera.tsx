@@ -36,7 +36,8 @@ export const actorSpot = (cast: CastInScene[], who: CastInScene["who"], gap = fa
 
 /** Brennpunkt und Zoom der Einstellung */
 const target = (shot: Shot, cast: CastInScene[], gap: boolean) => {
-  const z = (shot.kind === "wide" || shot.kind === "establish") && cast.length >= 3 ? 1.2 : SET[shot.kind]; // drei Figuren: weiter weg, keiner angeschnitten
+  const z0 = (shot.kind === "wide" || shot.kind === "establish") && cast.length >= 3 ? 1.2 : SET[shot.kind]; // drei Figuren: weiter weg, keiner angeschnitten
+  const z = shot.who === "pip" && (shot.kind === "medium" || shot.kind === "ots") ? z0 * 1.3 : z0; // Pip ist kleiner gezeichnet: sonst wirkt sein Medium wie eine Totale
   if (shot.kind === "insert" || shot.kind === "pov") return { z, fx: shot.at?.[0] ?? W / 2, fy: shot.at?.[1] ?? H / 2 };
   if (shot.kind === "wide" || shot.kind === "establish" || !shot.who) return { z, fx: W / 2, fy: H / 2 };
   const a = actorSpot(cast, shot.who, gap);

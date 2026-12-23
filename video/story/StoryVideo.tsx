@@ -20,6 +20,7 @@ import { has3D } from "../three/Sets3D";
 import { SoundLayer } from "./SoundLayer";
 import { cueWord, sceneSeconds, type CastInScene, type PropInScene, type Scene, type Story, type VoiceClip } from "../../pipeline/story-schema";
 import { GEN_SET_NAMES } from "../three/gen/names";
+import { MoodCtx } from "../three/MakeupTrailer3D";
 
 export const HOOK_S = 3.5;
 export const OUTRO_S = 3.5;
@@ -700,7 +701,7 @@ const reactPose = (hit: Reaction | undefined, f: number, fps: number) => {
 };
 
 /** 3D-Sets, die rundum gebaut sind (Gegenschuss möglich). Szenerie meldet neue. */
-const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
+const ROUND_SETS = new Set<string>(["desert_location", "nyc_street_winter", "makeup_trailer", "film_set", "office", "living_room_xmas", "snowy_street", "city_night", "jungle", "ocean", ...GEN_SET_NAMES]);
 const autoAngles = (scene: Scene, idx: number, shots: Shot[]): Shot[] => {
   let prev: Shot | undefined;
   return shots.map((sh, k) => {
@@ -818,6 +819,15 @@ export const storyShots = (story: Story, fps = 30, guard = true) => {
   });
 };
 
+/** Stimmung für Sets, die sie nutzen (makeup_trailer): Steigerung = eng und dunkel, nach dem Trainer wärmer */
+const moodOf = (story: Story, idx: number) => {
+  const b = story.scenes[idx].beat ?? "";
+  const tr = story.scenes.findIndex((s) => s.cast.some((c) => /trainer|coach/i.test(c.role ?? "") || c.outfit === "trainer"));
+  const warm = tr >= 0 && idx > tr ? 1 : 0;
+  const tight = (b === "escalation" ? 1 : b === "turn" ? 0.7 : b === "complication" ? 0.5 : 0) * (warm ? 0.4 : 1);
+  return { tight, warm };
+};
+
 const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: number; clip?: VoiceClip }> = ({ scene, story, idx, dur, clip }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -839,6 +849,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
       <VoiceTrack clip={clip} />
       <HeatHaze on={story.mode === "you" && scene.setting.startsWith("desert")}>
       <ExtrasCtx.Provider value={scene.extras}>
+      <MoodCtx.Provider value={moodOf(story, idx)}>
       <div style={{ position: "absolute", inset: 0, translate: `${Math.sin(f * 2.3) * kick}px ${Math.cos(f * 1.9) * kick * 0.7}px`, scale: String(1 + kick / 400) }}>
       <Camera setting={scene.setting} shot={shot} next={next} cast={scene.cast} gap={gap} bg={<><Background setting={scene.setting} /><SceneProps scene={scene} clip={clip} layer="bg" /></>} fg={<WeatherFront setting={scene.setting} />}>
         <SceneProps scene={scene} clip={clip} layer="back" shot={shot} />
@@ -850,6 +861,7 @@ const StoryScene: React.FC<{ scene: Scene; story: Story; idx: number; dur: numbe
         <SceneProps scene={scene} clip={clip} layer="front" shot={shot} />
       </Camera>
       </div>
+      </MoodCtx.Provider>
       </ExtrasCtx.Provider>
       </HeatHaze>
       {shot.kind === "ots" && other && O && (

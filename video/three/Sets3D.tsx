@@ -13,6 +13,7 @@ import { SceneExtras } from "./Extras2D";
 import { BACKS, Backside } from "./Backside3D";
 import { StudioStage } from "./Studio3D";
 import { LivingRoom, SnowyStreet } from "./Xmas3D";
+import { MakeupTrailer } from "./MakeupTrailer3D";
 
 /** true = 3D-Sets statt 2D, wo es sie gibt (StoryVideo setzt das aus story.three) */
 export const Use3D = createContext(false);
@@ -351,6 +352,7 @@ const RAW_SETS: Partial<Record<Scene["setting"], { C: React.FC<{ f: number }>; s
   film_set: { C: FilmSet, swing: 0.1, lean: -1.4 },
   cinema: { C: Cinema, swing: 0.08, lean: -1.4 },
   office: { C: Office, swing: 0.1, lean: -1.4 },
+  makeup_trailer: { C: MakeupTrailer, swing: 0.06, lean: -1.2 },
   ...MORE_SETS, // alle übrigen Orte (Sets3Db.tsx)
 };
 /** Jedes Set zeichnet zusätzlich die Statisten der Szene (scene.extras über ExtrasCtx), ältere Sets dazu eine Rückseite (Backside3D) */
