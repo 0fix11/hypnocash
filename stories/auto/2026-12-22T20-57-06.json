@@ -1,0 +1,1449 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Back to the Future",
+  "year": 1985,
+  "hook": "Steven Spielberg trolled his own boss to save a movie.",
+  "scenes": [
+    {
+      "narration": "Hollywood, 1984. You are Steven Spielberg. Your new time travel movie is done.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "UNIVERSAL · 1984",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "outfit": "default",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "caption": "1984",
+      "setting": "office",
+      "shots": [
+        {
+          "cue": "Hollywood",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "done",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "key": "time"
+    },
+    {
+      "narration": "Great movie. Terrible title.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "UNIVERSAL · 1984",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg, Universal president",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "the movie script",
+          "action": "fly",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "title"
+        }
+      ],
+      "caption": "",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Great movie. Terrible title."
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Great",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Terrible",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "key": "Terrible",
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "title"
+        }
+      ]
+    },
+    {
+      "narration": "Sid Sheinberg runs the studio. Today, his memo arrives.",
+      "beat": "complication",
+      "delivery": "low",
+      "where": "UNIVERSAL · MONDAY",
+      "counter": {
+        "value": "1",
+        "label": "BOSS MEMO",
+        "source": "We Don't Need Roads, Caseen Gaines, 2015"
+      },
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Sid's assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "the boss memo",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "memo"
+        }
+      ],
+      "caption": "1 MEMO",
+      "setting": "office",
+      "shots": [
+        {
+          "cue": "Sid",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "point",
+          "angle": "high"
+        },
+        {
+          "cue": "memo",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "arrives",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "key": "memo",
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "arrives"
+        }
+      ]
+    },
+    {
+      "narration": "Space Man from Pluto!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "UNIVERSAL · MONDAY",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "the boss memo",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Pluto"
+        }
+      ],
+      "caption": "SPACE MAN FROM PLUTO",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Space Man from Pluto!"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Space",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "Pluto",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "key": "Pluto",
+      "sounds": []
+    },
+    {
+      "narration": "Rule in Hollywood: the boss signs your paycheck. Nobody corrects him.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "UNIVERSAL · MONDAY",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "caption": "",
+      "setting": "office",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "point",
+          "angle": "high"
+        },
+        {
+          "cue": "Nobody",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "paycheck",
+      "sounds": []
+    },
+    {
+      "narration": "I've never seen him laugh.",
+      "beat": "plant",
+      "delivery": "whisper",
+      "where": "UNIVERSAL · MONDAY",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Sid's assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "caption": "",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "I've never seen him laugh."
+        }
+      ],
+      "shots": [
+        {
+          "cue": "I've",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "laugh",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "laugh",
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "laugh"
+        }
+      ]
+    },
+    {
+      "narration": "You can't just say no. That would be a war.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "UNIVERSAL · WEDNESDAY",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "caption": "",
+      "setting": "office",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "war",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "key": "war",
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "no"
+        }
+      ]
+    },
+    {
+      "narration": "Pick one, Steven. Fast.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "UNIVERSAL · WEDNESDAY",
+      "counter": {
+        "value": "DAYS",
+        "label": "UNTIL TITLE LOCKS",
+        "source": "Back to the Future: The Ultimate Visual History, Klastorin & Atamaniuk, 2015"
+      },
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Sid's assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "the deadline clock",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Fast"
+        }
+      ],
+      "caption": "DAYS LEFT",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Pick one, Steven. Fast."
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Pick",
+          "kind": "wide",
+          "on": "pip",
+          "act": "point",
+          "angle": "high"
+        },
+        {
+          "cue": "Fast",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "key": "Fast",
+      "sounds": []
+    },
+    {
+      "narration": "Thanks for the joke memo, Sid!",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "UNIVERSAL · WEDNESDAY",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "Spielberg's reply",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "memo"
+        }
+      ],
+      "caption": "",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Thanks for the joke memo, Sid!"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Thanks",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "joke",
+          "kind": "pov",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Sid",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "joke",
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "memo"
+        }
+      ]
+    },
+    {
+      "narration": "You praise his humor. Straight face. Perfect deadpan.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "where": "UNIVERSAL · WEDNESDAY",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "the reply memo",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "praise"
+        }
+      ],
+      "caption": "NICE JOKE, SID",
+      "setting": "office",
+      "shots": [
+        {
+          "cue": "praise",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        },
+        {
+          "cue": "deadpan",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low"
+        }
+      ],
+      "key": "deadpan",
+      "sounds": []
+    },
+    {
+      "narration": "He thinks... I was joking?",
+      "beat": "twist",
+      "delivery": "whisper",
+      "where": "UNIVERSAL · FRIDAY",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Sid Sheinberg",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "the reply memo",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "thinks"
+        }
+      ],
+      "caption": "",
+      "setting": "office",
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "He thinks... I was joking?"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "high"
+        },
+        {
+          "cue": "joking",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "key": "thinks",
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "thinks"
+        }
+      ]
+    },
+    {
+      "narration": "He stays silent. The title stays too. Back to the Future.",
+      "beat": "twist",
+      "delivery": "loud",
+      "where": "UNIVERSAL · FRIDAY",
+      "counter": {
+        "value": "1",
+        "label": "TITLE SAVED",
+        "source": "We Don't Need Roads, Caseen Gaines, 2015"
+      },
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Steven Spielberg",
+          "hat": "beret",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Sid's assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "the movie script",
+          "action": "fly",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "stays"
+        }
+      ],
+      "caption": "TITLE SAVED",
+      "setting": "office",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "shots": [
+        {
+          "cue": "stays",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low"
+        },
+        {
+          "cue": "Future",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "key": "Future",
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "stays"
+        }
+      ]
+    }
+  ],
+  "outro": "One fake joke saved a classic. Would you dare troll your own boss?",
+  "sources": [
+    "We Don't Need Roads: The Making of the Back to the Future Trilogy, Caseen Gaines, Plume, 2015",
+    "Back to the Future: The Ultimate Visual History, Michael Klastorin and Randal Atamaniuk, Harper Design, 2015"
+  ],
+  "youtube": {
+    "title": "Steven Spielberg trolled his boss to save Back to the Future #shorts",
+    "description": "Universal president Sid Sheinberg demanded Back to the Future be renamed Space Man from Pluto. Steven Spielberg answered with a fake compliment, and the embarrassed executive never replied. The title stayed. Would Space Man from Pluto have flopped? Characters are cartoon dramatizations.",
+    "tags": [
+      "Back to the Future",
+      "Steven Spielberg",
+      "Sid Sheinberg",
+      "Space Man from Pluto",
+      "behind the scenes",
+      "movie facts",
+      "movie titles",
+      "Universal Studios",
+      "1985",
+      "Robert Zemeckis"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.474,
+      "words": [
+        {
+          "word": "Steven",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Spielberg",
+          "start": 0.7,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "trolled",
+          "start": 1.2,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 1.62,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 1.72,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "boss",
+          "start": 1.92,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 2.16,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 2.34,
+          "end": 2.52,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.52,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 2.62,
+          "end": 2.84,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.18,
+      "words": [
+        {
+          "word": "Hollywood",
+          "start": 0,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "1984.",
+          "start": 0.4,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.24,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.56,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Steven",
+          "start": 2.82,
+          "end": 3.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Spielberg.",
+          "start": 3.14,
+          "end": 3.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 4.55,
+          "end": 4.67,
+          "who": "narrator"
+        },
+        {
+          "word": "new",
+          "start": 4.67,
+          "end": 4.83,
+          "who": "narrator"
+        },
+        {
+          "word": "time",
+          "start": 4.83,
+          "end": 5.07,
+          "who": "narrator"
+        },
+        {
+          "word": "travel",
+          "start": 5.07,
+          "end": 5.37,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 5.37,
+          "end": 5.69,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 5.69,
+          "end": 6.01,
+          "who": "narrator"
+        },
+        {
+          "word": "done.",
+          "start": 6.01,
+          "end": 6.29,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 2.692,
+      "words": [
+        {
+          "word": "Great",
+          "start": 0,
+          "end": 0.3,
+          "who": "bruno"
+        },
+        {
+          "word": "movie,",
+          "start": 0.3,
+          "end": 0.76,
+          "who": "bruno"
+        },
+        {
+          "word": "terrible",
+          "start": 1.08,
+          "end": 1.5,
+          "who": "bruno"
+        },
+        {
+          "word": "title.",
+          "start": 1.5,
+          "end": 1.9,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.515,
+      "words": [
+        {
+          "word": "Sid",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Scheinberg",
+          "start": 0.7,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "runs",
+          "start": 1.26,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.58,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "studio.",
+          "start": 1.76,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Today,",
+          "start": 3.738,
+          "end": 3.998,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 4.398,
+          "end": 4.558,
+          "who": "narrator"
+        },
+        {
+          "word": "memo",
+          "start": 4.558,
+          "end": 4.878,
+          "who": "narrator"
+        },
+        {
+          "word": "arrives.",
+          "start": 4.878,
+          "end": 5.318,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 2.431,
+      "words": [
+        {
+          "word": "Space",
+          "start": 0,
+          "end": 0.36,
+          "who": "bruno"
+        },
+        {
+          "word": "man",
+          "start": 0.36,
+          "end": 0.78,
+          "who": "bruno"
+        },
+        {
+          "word": "from",
+          "start": 0.78,
+          "end": 1.12,
+          "who": "bruno"
+        },
+        {
+          "word": "Pluto!",
+          "start": 1.12,
+          "end": 1.52,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 6.549,
+      "words": [
+        {
+          "word": "Rule",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.62,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Hollywood,",
+          "start": 0.84,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.7,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "boss",
+          "start": 1.78,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "signs",
+          "start": 2.04,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.36,
+          "end": 2.54,
+          "who": "narrator"
+        },
+        {
+          "word": "paycheck.",
+          "start": 2.54,
+          "end": 2.86,
+          "who": "narrator"
+        },
+        {
+          "word": "Nobody",
+          "start": 4.481,
+          "end": 4.821,
+          "who": "narrator"
+        },
+        {
+          "word": "corrects",
+          "start": 4.821,
+          "end": 5.361,
+          "who": "narrator"
+        },
+        {
+          "word": "him.",
+          "start": 5.361,
+          "end": 5.481,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 2.343,
+      "words": [
+        {
+          "word": "I've",
+          "start": 0,
+          "end": 0.28,
+          "who": "pip"
+        },
+        {
+          "word": "never",
+          "start": 0.28,
+          "end": 0.58,
+          "who": "pip"
+        },
+        {
+          "word": "seen",
+          "start": 0.58,
+          "end": 0.9,
+          "who": "pip"
+        },
+        {
+          "word": "him",
+          "start": 0.9,
+          "end": 1.14,
+          "who": "pip"
+        },
+        {
+          "word": "laugh.",
+          "start": 1.14,
+          "end": 1.44,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.977,
+      "words": [
+        {
+          "word": "can't",
+          "start": 0.48,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "just",
+          "start": 0.76,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "say",
+          "start": 0.9,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 1.1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "that",
+          "start": 2.908,
+          "end": 3.148,
+          "who": "narrator"
+        },
+        {
+          "word": "would",
+          "start": 3.148,
+          "end": 3.308,
+          "who": "narrator"
+        },
+        {
+          "word": "be",
+          "start": 3.308,
+          "end": 3.488,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.488,
+          "end": 3.588,
+          "who": "narrator"
+        },
+        {
+          "word": "war.",
+          "start": 3.588,
+          "end": 3.868,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 2.604,
+      "words": [
+        {
+          "word": "Pick",
+          "start": 0,
+          "end": 0.2,
+          "who": "pip"
+        },
+        {
+          "word": "one,",
+          "start": 0.2,
+          "end": 0.44,
+          "who": "pip"
+        },
+        {
+          "word": "Steven.",
+          "start": 0.64,
+          "end": 0.88,
+          "who": "pip"
+        },
+        {
+          "word": "Fast!",
+          "start": 1.22,
+          "end": 1.46,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 1.718,
+      "words": [
+        {
+          "word": "Thanks",
+          "start": 0,
+          "end": 0.18,
+          "who": "tim"
+        },
+        {
+          "word": "for",
+          "start": 0.18,
+          "end": 0.32,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 0.32,
+          "end": 0.42,
+          "who": "tim"
+        },
+        {
+          "word": "joke,",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "tim"
+        },
+        {
+          "word": "Memo",
+          "start": 0.7,
+          "end": 0.84,
+          "who": "tim"
+        },
+        {
+          "word": "Sid.",
+          "start": 0.84,
+          "end": 1.06,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.106,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "praise",
+          "start": 0.14,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "humor.",
+          "start": 0.7,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "straight",
+          "start": 1.841,
+          "end": 2.181,
+          "who": "narrator"
+        },
+        {
+          "word": "face.",
+          "start": 2.181,
+          "end": 2.701,
+          "who": "narrator"
+        },
+        {
+          "word": "Perfect",
+          "start": 3.121,
+          "end": 3.661,
+          "who": "narrator"
+        },
+        {
+          "word": "deadpan.",
+          "start": 3.661,
+          "end": 4.261,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 2.895,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.18,
+          "who": "bruno"
+        },
+        {
+          "word": "thinks",
+          "start": 0.18,
+          "end": 0.66,
+          "who": "bruno"
+        },
+        {
+          "word": "I",
+          "start": 0.66,
+          "end": 1.24,
+          "who": "bruno"
+        },
+        {
+          "word": "was",
+          "start": 1.24,
+          "end": 1.56,
+          "who": "bruno"
+        },
+        {
+          "word": "joking?",
+          "start": 1.56,
+          "end": 2.06,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 5.896,
+      "words": [
+        {
+          "word": "Lack,",
+          "start": 0,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 0.7,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "stays",
+          "start": 0.8,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "silent.",
+          "start": 1.02,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.249,
+          "end": 2.349,
+          "who": "narrator"
+        },
+        {
+          "word": "title",
+          "start": 2.349,
+          "end": 2.649,
+          "who": "narrator"
+        },
+        {
+          "word": "stays",
+          "start": 2.649,
+          "end": 2.989,
+          "who": "narrator"
+        },
+        {
+          "word": "too.",
+          "start": 2.989,
+          "end": 3.449,
+          "who": "narrator"
+        },
+        {
+          "word": "Back",
+          "start": 4.358,
+          "end": 4.518,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 4.518,
+          "end": 4.718,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 4.718,
+          "end": 4.818,
+          "who": "narrator"
+        },
+        {
+          "word": "future.",
+          "start": 4.818,
+          "end": 5.118,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 5.367,
+      "words": [
+        {
+          "word": "One",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "fig",
+          "start": 0.64,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "joke",
+          "start": 0.98,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "saved",
+          "start": 1.34,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.78,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "classic.",
+          "start": 2,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Would",
+          "start": 3.17,
+          "end": 3.31,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 3.31,
+          "end": 3.47,
+          "who": "narrator"
+        },
+        {
+          "word": "dare",
+          "start": 3.47,
+          "end": 3.73,
+          "who": "narrator"
+        },
+        {
+          "word": "troll",
+          "start": 3.73,
+          "end": 4.01,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 4.01,
+          "end": 4.19,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 4.19,
+          "end": 4.37,
+          "who": "narrator"
+        },
+        {
+          "word": "boss?",
+          "start": 4.37,
+          "end": 4.61,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
