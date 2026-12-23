@@ -964,8 +964,11 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   const { fps } = useVideoConfig();
   // Du-Form-Prototyp ohne Roulette: keine Namens-Enthüllung, das Spannungsbild steht den ganzen Hook (ofix 21.12.)
   const cut = story.mode === "you" ? Infinity : Math.round(0.85 * fps); // Du-Form: der Filmname kam schon im Roulette, kein zweites Enthüllen
-  const ps = story.scenes.find((s) => (s.props ?? []).length) ?? story.scenes[0];
-  const hookProp = (ps.props ?? [])[0];
+  // Requisite zum Hook-Inhalt (Stichwort oder Name kommt im Hook vor, z. B. "million" -> Geldsack), sonst die erste
+  const hk = story.hook.toLowerCase();
+  const said = story.scenes.find((s) => (s.props ?? []).some((p) => [p.cue, p.label, p.kind.replace(/_/g, " ")].some((w) => w && hk.includes(w.toLowerCase()))));
+  const ps = said ?? story.scenes.find((s) => (s.props ?? []).length) ?? story.scenes[0];
+  const hookProp = said ? (ps.props ?? []).find((p) => [p.cue, p.label, p.kind.replace(/_/g, " ")].some((w) => w && hk.includes(w.toLowerCase()))) : (ps.props ?? [])[0];
   const hookScene: Scene = { ...ps, props: hookProp ? [{ ...hookProp, cue: "" }] : [] }; // Spannungsbild: nur die Haupt-Requisite, Handlung sofort
   const holder = hookProp && placeOf(hookProp) === "hand" ? hookProp.holder : undefined; // Requisite in der Hand: Halbnah auf die Figur
   // Du-Form: nach dem Spannungsbild steht "du" (Tim in seiner Rolle) am ersten Ort, kein Moderator im Studio
@@ -975,14 +978,36 @@ const HookScene: React.FC<{ story: Story; clip?: VoiceClip }> = ({ story, clip }
   const tim: CastInScene[] = [role ? { ...role, action: "idle" } : { who: "tim", role: "Movie Meerkat", hat: "none", action: "talk" }];
   const set2 = you ? first.setting : "studio";
   const shake = f < Math.min(cut, Math.round(0.85 * fps)) ? Math.sin(f * 1.7) * 10 : 0;
+  // Du-Form: Hook in Einstellungen je Satz (Schnitt, Koordination 23.12.): 1. Satz = Bild zum Inhalt (Requisite),
+  // 2. Satz = dein Gesicht mit Reaktion, am Ende kurz ein Vorgeschmack auf dein späteres Aussehen (ohne Auflösung)
+  const words = clip?.words ?? [];
+  const n1 = story.hook.split(/(?<=[.!?])\s+/)[0].split(/\s+/).filter(Boolean).length;
+  const s2 = you && hookProp && words.length > n1 ? Math.round(words[n1].start * fps) + LEAD - 2 : Infinity;
+  const end = frames(story, fps)[0]; // echte Hook-Länge
+  const later = you ? [...story.scenes].reverse().find((s) => s.cast.some((c) => c.who === "tim" && (c.outfit ?? "default") !== (role?.outfit ?? "default"))) : undefined;
+  const lateTim = later?.cast.find((c) => c.who === "tim");
+  const teaseAt = lateTim && Number.isFinite(s2) && end - s2 >= 1.1 * fps ? s2 + Math.max(Math.round(0.6 * fps), Math.round((end - s2) / 2)) : Infinity; // Reaktion und Vorgeschmack je mindestens ~0,6 s
+  const tease = later ? story.scenes.find((s) => s.cast.some((c) => c.who === "tim" && c.outfit === lateTim?.outfit)) ?? later : undefined;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <VoiceTrack clip={clip} />
-      {you ? (
+      {you && f < s2 ? (
+        // Du-Form, 1. Satz: Bild zum Inhalt (Geldsack in der Hand: Halbnah auf den Halter, Requisite spielt sofort)
+        <Camera setting={ps.setting} shot={holder ? { kind: "medium", from: 0, who: holder, dutch: -4, snap: true } : { kind: "insert", from: 0, at: hookProp ? anchorOf(ps, hookProp, 0) : undefined, dutch: -4, snap: true }} next={s2} cast={ps.cast} gap={hasGap(ps)} bg={<><Background setting={ps.setting} /><SceneProps scene={hookScene} layer="bg" start0 /></>}>
+          <SceneProps scene={hookScene} layer="back" start0 />
+          {ps.cast.map((c, i) => c.who === holder && <Actor key={c.who} c={{ ...c, action: c.action === "sit" || c.action === "lie" ? "idle" : c.action }} i={i} n={ps.cast.length} clip={clip} gap={hasGap(ps)} hold={[0, Infinity, 0]} still />)}
+          <SceneProps scene={hookScene} layer="front" start0 />
+        </Camera>
+      ) : you && f >= teaseAt && tease && lateTim ? (
+        // Vorgeschmack: kurz, ganz nah, dunkel und schräg – wie du später aussiehst, ohne zu zeigen, wie es ausgeht
+        <Camera setting={tease.setting} shot={{ kind: "extreme", from: teaseAt, who: "tim", pitch: -12, yaw: 14, dutch: 6, snap: true }} next={end + 6} cast={[{ ...lateTim, action: "idle" }]} bg={<Background setting={tease.setting} />}>
+          <Actor c={{ ...lateTim, action: "idle" }} i={0} n={1} clip={clip} still />
+        </Camera>
+      ) : you ? (
         // Du-Form: starker erster Shot am Drehort. "Du" von tief unten, Augen unter der Hutkrempe, Kamera kriecht ran (Spannung)
         <HeatHaze on={set2.startsWith("desert")}>
-          <Camera setting={set2} shot={{ kind: "extreme", from: 0, who: "tim", pitch: -14, yaw: -8, snap: true }} next={4 * fps} cast={tim} bg={<Background setting={set2} />}>
-            <Actor c={tim[0]} i={0} n={1} clip={clip} still />
+          <Camera setting={set2} shot={Number.isFinite(s2) ? { kind: "close", from: s2, who: "tim", pitch: -6, yaw: -8, snap: true } : { kind: "extreme", from: 0, who: "tim", pitch: -14, yaw: -8, snap: true }} next={Number.isFinite(teaseAt) ? teaseAt : 4 * fps} cast={tim} bg={<Background setting={set2} />}>
+            <Actor c={Number.isFinite(s2) ? { ...tim[0], action: "shocked" } : tim[0]} i={0} n={1} clip={clip} still act0={Number.isFinite(s2) ? s2 + 3 : undefined} />
           </Camera>
         </HeatHaze>
       ) : f < cut ? (

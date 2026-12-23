@@ -1128,7 +1128,7 @@
           "angle": "low"
         },
         {
-          "cue": "face",
+          "cue": "Nobody",
           "kind": "close",
           "on": "tim",
           "act": "shocked",
