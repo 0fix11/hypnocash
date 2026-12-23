@@ -1,11 +1,10 @@
 // Nachtlauf: freie Plan-Einträge ab einem Tag, in Plan-Reihenfolge. Ohne Abhängigkeiten, läuft vor npm ci.
 // node pipeline/next-slot.mjs <JJJJ-MM-TT>  →  pro Zeile: "JJJJ-MM-TT TT.MM. <slot> <HH:MM>"
-// Frei = Film noch nicht gebaut: nicht in stories/auto und kein Release dafür (BUILT = Release-Namen „Film: Titel“, eine pro Zeile). Ob ein anderer Lauf ihn gerade baut, prüft video.yml über das Tag claim-<datum>-<zeit>.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+// Frei = Film noch nicht gebaut: kein Release dafür (BUILT = Release-Namen „Film: Titel“, eine pro Zeile). Ob ein anderer Lauf ihn gerade baut, prüft video.yml über das Tag claim-<datum>-<zeit>.
+import { readFileSync } from "node:fs";
 const from = process.argv[2];
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
-const made = new Set(existsSync("stories/auto") ? readdirSync("stories/auto").filter((f) => f.endsWith(".json"))
-  .map((f) => norm(JSON.parse(readFileSync(`stories/auto/${f}`, "utf8")).movie ?? "")) : []);
+const made = new Set(); // stories/auto zählt nicht: dort liegen auch Storys gescheiterter Läufe
 for (const l of (process.env.BUILT ?? "").split(/\r?\n/)) if (l.includes(":")) made.add(norm(l.slice(0, l.indexOf(":"))));
 // Gleicher Film, auch wenn der Plan ihn kürzer nennt ("E.T." ↔ "E.T. the Extra-Terrestrial")
 const built = (f) => [...made].some((m) => m && (m === f || (f.length > 1 && m.startsWith(f)) || (m.length > 1 && f.startsWith(m))));

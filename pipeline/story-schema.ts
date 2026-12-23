@@ -169,7 +169,7 @@ export function validateStory(s: Story): string[] {
   if (s.scenes.length < 5 || s.scenes.length > maxScenes) e.push(`5–${maxScenes} Szenen nötig, sind ${s.scenes.length}`);
   if (s.hook.length > 60) e.push("Hook zu lang");
   s.scenes.forEach((sc, i) => {
-    if (sc.narration.length > 140) e.push(`Szene ${i + 1}: Erzähltext zu lang`);
+    if (sc.narration.length > 200) e.push(`Szene ${i + 1}: Erzähltext zu lang`);
     if (sc.caption.length > 28) e.push(`Szene ${i + 1}: Caption zu lang`);
     if (sc.beat && !BEATS.includes(sc.beat)) e.push(`Szene ${i + 1}: beat "${sc.beat}" unbekannt (${BEATS.join(", ")})`);
     (sc.extras ?? []).forEach((x) => { if (!EXTRA_KINDS.includes(x.kind) || !EXTRA_LOOKS.includes(x.look) || !(x.n >= 1 && x.n <= 4)) e.push(`Szene ${i + 1}: extras {kind ${EXTRA_KINDS.join("|")}, look ${EXTRA_LOOKS.join("|")}, n 1–4}`); });
@@ -228,6 +228,7 @@ export function qualityIssues(s: Story): string[] {
   if (s.mode !== "you") return [];
   const q: string[] = [];
   s.scenes.forEach((sc, i) => { if ((sc.shots ?? []).length < 2) q.push(`Szene ${i + 1}: mindestens 2 shots`); });
+  s.scenes.forEach((sc, i) => { if (sc.narration.length > 140) q.push(`Szene ${i + 1}: Erzähltext zu lang (max 140 Zeichen)`); }); // über 200 blockiert validateStory
   const angles = new Set(s.scenes.flatMap((sc) => (sc.shots ?? []).map((x) => x.angle).filter(Boolean)));
   if (angles.size < 4) q.push(`mindestens 4 verschiedene angles im Video (sind ${angles.size})`);
   const settings = new Set(s.scenes.map((sc) => sc.setting));
