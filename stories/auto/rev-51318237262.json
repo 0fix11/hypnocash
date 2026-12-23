@@ -1,0 +1,1285 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Polar Express",
+  "year": 2004,
+  "hook": "Tom Hanks played six characters. Alone.",
+  "scenes": [
+    {
+      "narration": "Novato, 2003. You step onto a bare stage. Dots cover your suit. Cold air hits your skin.",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "ANIMATION STUDIO · 2003",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "6",
+        "label": "ROLES TO PLAY",
+        "source": "The Polar Express: The Art of the Film (Chronicle Books, 2004)"
+      },
+      "key": "dots",
+      "shots": [
+        {
+          "cue": "step",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "dots",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "step"
+        }
+      ],
+      "caption": "2003",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "Capture rig",
+          "action": "appear",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "dots"
+        }
+      ]
+    },
+    {
+      "narration": "No costumes. No sets. Just cameras recording every muscle. One hundred lenses watch you.",
+      "beat": "setup",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "200+",
+        "label": "CAMERAS",
+        "source": "The Polar Express DVD commentary (Warner Bros, 2004)"
+      },
+      "key": "cameras",
+      "shots": [
+        {
+          "cue": "No",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        },
+        {
+          "cue": "cameras",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "reverse"
+        },
+        {
+          "cue": "muscle",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "cameras"
+        }
+      ],
+      "caption": "100+ CAMERAS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Rule on set: you become the character the moment you breathe.",
+      "beat": "rule",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "key": "breathe",
+      "shots": [
+        {
+          "cue": "Rule",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "breathe",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        }
+      ],
+      "sounds": [],
+      "caption": "RULE",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "That was fast.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "TAKE",
+        "source": "The Polar Express: The Art of the Film (Chronicle Books, 2004)"
+      },
+      "shots": [
+        {
+          "cue": "That",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "eye"
+        },
+        {
+          "cue": "fast",
+          "kind": "reaction",
+          "on": "pip",
+          "angle": "low"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "That was fast."
+        }
+      ],
+      "caption": "CONDUCTOR",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Merry Christmas.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "2",
+        "label": "ROLES DONE",
+        "source": "The Polar Express: The Art of the Film (Chronicle Books, 2004)"
+      },
+      "shots": [
+        {
+          "cue": "Merry",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "Christmas",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "side"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Merry Christmas."
+        }
+      ],
+      "caption": "SANTA",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Hero Boy. Father. Hobo on the roof. Scrooge puppet. Four down.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "5",
+        "label": "ROLES DONE",
+        "source": "The Polar Express: The Art of the Film (Chronicle Books, 2004)"
+      },
+      "key": "Hobo",
+      "shots": [
+        {
+          "cue": "Hero",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "Father",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "side"
+        },
+        {
+          "cue": "Hobo",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "Scrooge",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "high"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Hobo"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Hero Boy. Father. Hobo on the roof. Scrooge puppet. Four down."
+        }
+      ],
+      "caption": "5 CHARACTERS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Conductor in the shoulders. Santa in the belly.",
+      "beat": "turn",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "15 MIN",
+        "label": "BREAK",
+        "source": "The Polar Express DVD commentary (Warner Bros, 2004)"
+      },
+      "shots": [
+        {
+          "cue": "Conductor",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "reverse"
+        },
+        {
+          "cue": "belly",
+          "kind": "reaction",
+          "on": "pip",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Conductor in the shoulders. Santa in the belly."
+        }
+      ],
+      "caption": "THE SECRET",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "All six. One man. History made.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "6",
+        "label": "ROLES COMPLETE",
+        "source": "The Polar Express: The Art of the Film (Chronicle Books, 2004)"
+      },
+      "shots": [
+        {
+          "cue": "All",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low"
+        },
+        {
+          "cue": "made",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "high"
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "All six. One man."
+        },
+        {
+          "who": "pip",
+          "text": "History made."
+        }
+      ],
+      "caption": "6 ROLES",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Tech director",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The film earns $314 million. First all-capture feature. Your dots became magic on screen.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [],
+      "counter": {
+        "value": "$314M",
+        "label": "WORLDWIDE",
+        "source": "Box Office Mojo (The Polar Express, 2004)"
+      },
+      "key": "magic",
+      "shots": [
+        {
+          "cue": "film",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "million",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "magic",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "million"
+        }
+      ],
+      "caption": "$314 MILLION",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "explorer",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Box office",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "million"
+        }
+      ]
+    }
+  ],
+  "outro": "One suit. Six souls. The conductor still checks tickets.",
+  "sources": [
+    "The Polar Express: The Art of the Film by Mark Cotta Vaz (Chronicle Books, 2004)",
+    "The Polar Express DVD commentary with Robert Zemeckis and Tom Hanks (Warner Bros, 2004)",
+    "Box Office Mojo - The Polar Express (2004) worldwide gross"
+  ],
+  "youtube": {
+    "title": "Tom Hanks Played 6 Characters in The Polar Express — Alone #shorts",
+    "description": "The Polar Express (2004) was the first all-performance-capture feature film. Tom Hanks played the Conductor, Santa, Hero Boy, Father, Hobo, and Scrooge — all on a bare stage with 100+ CAMERAS tracking his dots. He discovered each character lived in a different body part. The film grossed $314 million worldwide. Which character was your favorite? Characters are cartoon dramatizations.",
+    "tags": [
+      "The Polar Express",
+      "Tom Hanks",
+      "Robert Zemeckis",
+      "performance capture",
+      "motion capture",
+      "behind the scenes",
+      "movie facts",
+      "animation"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.692,
+      "words": [
+        {
+          "word": "Tom",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Hanks",
+          "start": 0.66,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "played",
+          "start": 0.94,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "six",
+          "start": 1.12,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "characters,",
+          "start": 1.46,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "alone.",
+          "start": 2.56,
+          "end": 2.86,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 10.331,
+      "words": [
+        {
+          "word": "2003.",
+          "start": 0.48,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.94,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "step",
+          "start": 2.4,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "onto",
+          "start": 2.6,
+          "end": 2.96,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.96,
+          "end": 3.16,
+          "who": "narrator"
+        },
+        {
+          "word": "bare",
+          "start": 3.16,
+          "end": 3.32,
+          "who": "narrator"
+        },
+        {
+          "word": "stage.",
+          "start": 3.32,
+          "end": 3.84,
+          "who": "narrator"
+        },
+        {
+          "word": "dots",
+          "start": 5.397,
+          "end": 5.817,
+          "who": "narrator"
+        },
+        {
+          "word": "cover",
+          "start": 5.817,
+          "end": 6.137,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 6.137,
+          "end": 6.317,
+          "who": "narrator"
+        },
+        {
+          "word": "suit.",
+          "start": 6.317,
+          "end": 6.577,
+          "who": "narrator"
+        },
+        {
+          "word": "Cold",
+          "start": 8.084,
+          "end": 8.344,
+          "who": "narrator"
+        },
+        {
+          "word": "air",
+          "start": 8.344,
+          "end": 8.584,
+          "who": "narrator"
+        },
+        {
+          "word": "hits",
+          "start": 8.584,
+          "end": 8.804,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 8.804,
+          "end": 8.964,
+          "who": "narrator"
+        },
+        {
+          "word": "skin.",
+          "start": 8.964,
+          "end": 9.224,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 9.526,
+      "words": [
+        {
+          "word": "No",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "costumes,",
+          "start": 0.58,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 1.66,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "sets.",
+          "start": 1.86,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "just",
+          "start": 3.768,
+          "end": 3.968,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras",
+          "start": 3.968,
+          "end": 4.408,
+          "who": "narrator"
+        },
+        {
+          "word": "recording",
+          "start": 4.408,
+          "end": 4.828,
+          "who": "narrator"
+        },
+        {
+          "word": "every",
+          "start": 4.828,
+          "end": 5.128,
+          "who": "narrator"
+        },
+        {
+          "word": "muscle.",
+          "start": 5.128,
+          "end": 5.408,
+          "who": "narrator"
+        },
+        {
+          "word": "100",
+          "start": 6.946,
+          "end": 7.506,
+          "who": "narrator"
+        },
+        {
+          "word": "lenses",
+          "start": 7.506,
+          "end": 7.886,
+          "who": "narrator"
+        },
+        {
+          "word": "watch",
+          "start": 7.886,
+          "end": 8.206,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 8.206,
+          "end": 8.506,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.203,
+      "words": [
+        {
+          "word": "Rule",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.62,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "set.",
+          "start": 0.9,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.64,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "become",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.04,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "character,",
+          "start": 2.28,
+          "end": 2.7,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3,
+          "end": 3.08,
+          "who": "narrator"
+        },
+        {
+          "word": "moment",
+          "start": 3.08,
+          "end": 3.38,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 3.38,
+          "end": 3.64,
+          "who": "narrator"
+        },
+        {
+          "word": "breathe.",
+          "start": 3.64,
+          "end": 3.92,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 2.43,
+      "words": [
+        {
+          "word": "That",
+          "start": 0,
+          "end": 0.2,
+          "who": "pip"
+        },
+        {
+          "word": "was",
+          "start": 0.2,
+          "end": 0.62,
+          "who": "pip"
+        },
+        {
+          "word": "FAST!",
+          "start": 0.62,
+          "end": 1.62,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 2.75,
+      "words": [
+        {
+          "word": "Merry",
+          "start": 0,
+          "end": 0.84,
+          "who": "bruno"
+        },
+        {
+          "word": "Christmas!",
+          "start": 0.84,
+          "end": 1.54,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 7.574,
+      "words": [
+        {
+          "word": "Hero",
+          "start": 0,
+          "end": 0.5,
+          "who": "pip"
+        },
+        {
+          "word": "Boy.",
+          "start": 0.5,
+          "end": 1.08,
+          "who": "pip"
+        },
+        {
+          "word": "Father.",
+          "start": 1.58,
+          "end": 2.12,
+          "who": "pip"
+        },
+        {
+          "word": "hobo",
+          "start": 3.049,
+          "end": 3.509,
+          "who": "pip"
+        },
+        {
+          "word": "on",
+          "start": 3.509,
+          "end": 3.669,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 3.669,
+          "end": 3.789,
+          "who": "pip"
+        },
+        {
+          "word": "roof.",
+          "start": 3.789,
+          "end": 4.069,
+          "who": "pip"
+        },
+        {
+          "word": "Scrooge",
+          "start": 4.946,
+          "end": 5.446,
+          "who": "pip"
+        },
+        {
+          "word": "puppet,",
+          "start": 5.446,
+          "end": 5.786,
+          "who": "pip"
+        },
+        {
+          "word": "four",
+          "start": 6.126,
+          "end": 6.346,
+          "who": "pip"
+        },
+        {
+          "word": "down.",
+          "start": 6.346,
+          "end": 6.646,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.884,
+      "words": [
+        {
+          "word": "conductor",
+          "start": 0,
+          "end": 0.42,
+          "who": "tim"
+        },
+        {
+          "word": "in",
+          "start": 0.42,
+          "end": 0.82,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 0.82,
+          "end": 0.92,
+          "who": "tim"
+        },
+        {
+          "word": "shoulders.",
+          "start": 0.92,
+          "end": 1.22,
+          "who": "tim"
+        },
+        {
+          "word": "in",
+          "start": 2.246,
+          "end": 2.726,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 2.726,
+          "end": 2.846,
+          "who": "tim"
+        },
+        {
+          "word": "belly?",
+          "start": 2.846,
+          "end": 3.066,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.278,
+      "words": [
+        {
+          "word": "All",
+          "start": 0,
+          "end": 0.36,
+          "who": "bruno"
+        },
+        {
+          "word": "six,",
+          "start": 0.36,
+          "end": 1.46,
+          "who": "bruno"
+        },
+        {
+          "word": "one",
+          "start": 1.72,
+          "end": 1.98,
+          "who": "bruno"
+        },
+        {
+          "word": "man.",
+          "start": 1.98,
+          "end": 2.34,
+          "who": "bruno"
+        },
+        {
+          "word": "History",
+          "start": 3.188,
+          "end": 3.748,
+          "who": "pip"
+        },
+        {
+          "word": "made.",
+          "start": 3.748,
+          "end": 4.188,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 8.36,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 0.1,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "earns",
+          "start": 0.38,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "$314",
+          "start": 0.68,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "million.",
+          "start": 1.8,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "First,",
+          "start": 3.688,
+          "end": 3.948,
+          "who": "narrator"
+        },
+        {
+          "word": "all",
+          "start": 4.088,
+          "end": 4.188,
+          "who": "narrator"
+        },
+        {
+          "word": "capture",
+          "start": 4.188,
+          "end": 4.548,
+          "who": "narrator"
+        },
+        {
+          "word": "feature.",
+          "start": 4.548,
+          "end": 4.948,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 5.839,
+          "end": 5.999,
+          "who": "narrator"
+        },
+        {
+          "word": "dots",
+          "start": 5.999,
+          "end": 6.279,
+          "who": "narrator"
+        },
+        {
+          "word": "became",
+          "start": 6.279,
+          "end": 6.599,
+          "who": "narrator"
+        },
+        {
+          "word": "magic",
+          "start": 6.599,
+          "end": 7.019,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 7.019,
+          "end": 7.239,
+          "who": "narrator"
+        },
+        {
+          "word": "screen.",
+          "start": 7.239,
+          "end": 7.539,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.262,
+      "words": [
+        {
+          "word": "one",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "suit,",
+          "start": 0.64,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "six",
+          "start": 1.58,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "souls.",
+          "start": 2.02,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28,
+          "who": "narrator"
+        },
+        {
+          "word": "conductor",
+          "start": 3.28,
+          "end": 3.58,
+          "who": "narrator"
+        },
+        {
+          "word": "still",
+          "start": 3.58,
+          "end": 3.88,
+          "who": "narrator"
+        },
+        {
+          "word": "checks",
+          "start": 3.88,
+          "end": 4.22,
+          "who": "narrator"
+        },
+        {
+          "word": "tickets.",
+          "start": 4.22,
+          "end": 4.5,
+          "who": "narrator"
+        }
+      ]
+    }
+  ]
+}
