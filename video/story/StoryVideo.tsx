@@ -1119,26 +1119,29 @@ const Outro: React.FC<{ story: Story; clip?: VoiceClip; dur: number }> = ({ stor
   if (story.mode === "you") {
     // Du-Form: kein Studio. Schleife zurück an den Anfang: am letzten Drehort, Tim krank (extreme), dann der Schwertkämpfer von unten
     const ride = [...story.scenes].reverse().find(onThrone); // Schleife: zurück auf den Wagen, er fährt los
-    const last = ride ? { ...ride, props: (ride.props ?? []).filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : story.scenes[story.scenes.length - 1];
-    const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: c.who === "tim" ? "sick" : "idle" }));
+    const echo = story.scenes.find((x) => !!story.outro && x.narration.includes(story.outro)); // Outro wiederholt eine Szene wörtlich: genau dieses Bild
+    const last = ride ? { ...ride, props: (ride.props ?? []).filter((p) => (p.kind as string) === "santa_float").map((p) => ({ ...p, action: "move" as PropInScene["action"] })), extras: ride.extras } : echo ?? story.scenes[story.scenes.length - 1];
+    const wasSick = story.scenes.some((x) => x.cast.some((c) => c.who === "tim" && (c.sick || c.action === "sick"))); // krank nur, wenn er es in der Story war
+    const lc: CastInScene[] = ride ? last.cast.filter((c) => c.who === "tim").map((c) => ({ ...c, action: "sit" })) : last.cast.map((c) => ({ ...c, action: c.who === "tim" && wasSick ? "sick" : echo ? c.action : c.who === "tim" ? "shocked" : "idle" }));
     const foe = lc.find((c) => c.who !== "tim")?.who;
-    const ys: Shot[] = [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
+    const thing = echo && (echo.props ?? [])[0];
+    const ys: Shot[] = thing ? [{ kind: "medium", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "insert", from: wideAt, at: anchorOf(echo, thing, 0) }] : [{ kind: "extreme", from: 0, who: "tim", yaw: 0, pitch: -9 }, ...(foe ? [{ kind: "medium" as const, from: wideAt, who: foe, yaw: -14, pitch: -16 }] : [])];
     const cs = current(ride ? [{ kind: "close", from: 0, who: "tim", yaw: 0, pitch: -6 }, { kind: "wide", from: wideAt, yaw: -12, pitch: 4 }] : ys, f, dur);
     const sword = story.scenes.flatMap((x) => x.props ?? []).find((p) => (p.kind as string) === "sword" && placeOf(p) === "hand");
-    const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: ride ? last.props : sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };
+    const sc: Scene = { ...last, cast: lc, narration: story.outro, key: "sword", props: ride || echo ? last.props : sword ? [{ ...sword, action: "appear", cue: "" }] : [], shots: undefined };
     return (
       <AbsoluteFill style={{ overflow: "hidden" }}>
         <VoiceTrack clip={clip} />
         <HeatHaze on={last.setting.startsWith("desert")}>
           <ThroneCtx.Provider value={!!ride}>
-          <Camera setting={last.setting} shot={cs.shot} next={cs.next} cast={lc} gap={false} bg={<Background setting={last.setting} />}>
-            <SceneProps scene={sc} layer="back" start0 />
-            {lc.map((c, i) => inShot(cs.shot, c.who) && <Actor key={c.who} c={c} i={i} n={lc.length} clip={clip} still hold={sword && c.who === sword.holder ? [0, Infinity, 0] : undefined} />)}
-            <SceneProps scene={sc} layer="front" start0 />
+          <Camera setting={last.setting} shot={cs.shot} next={cs.next} cast={lc} gap={ride || echo ? hasGap(sc) : false} bg={<Background setting={last.setting} />}>
+            <SceneProps scene={sc} clip={clip} layer="back" start0={!echo} />
+            {lc.map((c, i) => inShot(cs.shot, c.who) && <Actor key={c.who} c={c} i={i} n={lc.length} clip={clip} gap={ride || echo ? hasGap(sc) : false} still hold={sword && c.who === sword.holder ? [0, Infinity, 0] : undefined} />)}
+            <SceneProps scene={sc} clip={clip} layer="front" start0={!echo} />
           </Camera>
           </ThroneCtx.Provider>
         </HeatHaze>
-        <StoryHud story={story} idx={story.scenes.length - 1} />
+        <StoryHud story={story} idx={ride || echo ? story.scenes.findIndex((x) => x.setting === last.setting) : story.scenes.length - 1} />
         <PunchCaptions scene={sc} clip={clip} />
       </AbsoluteFill>
     );

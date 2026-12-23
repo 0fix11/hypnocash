@@ -545,16 +545,13 @@
           "holder": "pip",
           "cue": "still"
         }
-      ]
+      ],
+      "where": "WAITING FOR A YES"
     },
     {
       "narration": "March 1947. The film is finished. They can still say no!",
       "beat": "escalation",
       "delivery": "normal",
-      "counter": {
-        "value": "1947",
-        "label": "MARCH"
-      },
       "key": "March",
       "shots": [
         {
@@ -604,7 +601,8 @@
           "place": "ground",
           "cue": "March"
         }
-      ]
+      ],
+      "where": "MARCH 1947"
     },
     {
       "narration": "The bosses of both stores sit down to watch.",
