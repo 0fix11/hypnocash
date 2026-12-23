@@ -22,7 +22,7 @@
       "text": "Jumanji! Run!"
     }
   },
-  "hook": "Your father wrote Star Wars. You open next to it.",
+  "hook": "Your father helped write Star Wars. You open next to it.",
   "scenes": [
     {
       "beat": "setup",
