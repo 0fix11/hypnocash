@@ -2,8 +2,9 @@
 // Die Story wird dabei nicht neu geschrieben: alles außer den Fehlerstellen bleibt Wort für Wort.
 // Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
 import { readFileSync } from "node:fs";
-import { ask } from "./ai.ts";
-import { applyRewrites, critique, stageStory, writeScript } from "./gemini.ts";
+import { ask, PAUSE } from "./ai.ts";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { applyRewrites, critique, fixScript, stageStory, writeScript } from "./gemini.ts";
 import { addRules, audience, lessons } from "./lessons.ts";
 import { checkShape, cleanStory, genPropPrompt, mergeScript, polishStory, qualityIssues, storyJsonSchema, validateStory, type Script, type Story } from "./story-schema.ts";
 
@@ -109,18 +110,32 @@ export function syncLines(sc: Story["scenes"][number], before: string) {
 export async function writeCheckedStory(topic: string): Promise<{ story: Story; log: CheckLog; passed: boolean }> {
   let script = await writeScript(topic);
   // Kritiker fällt aus (Kontingent): ohne ihn weiter, statt den Lauf zu stoppen
-  const noCrit: import("./gemini.ts").Critique = { scores: { tension: 10, clarity: 0, stakes: 0, escalation: 0, ending: 0 }, rewrites: [] };
+  const noCrit: import("./gemini.ts").Critique = { scores: { tension: 10, clarity: 10, stakes: 0, escalation: 0, ending: 0 }, rewrites: [] };
   let crit = await critique(script).catch((e) => (console.log(`   Kritiker nicht erreichbar: ${String(e).slice(0, 80)}`), noCrit));
   console.log(`   Kritiker: ${JSON.stringify(crit.scores)}, ${applyRewrites(script, crit.rewrites)} Zeilen neu`);
-  if ((crit.scores?.tension ?? 10) < 7) {
-    console.log(`   Spannung unter 7: neues Drehbuch mit anderem Winkel${crit.better_angle ? ` (${crit.better_angle})` : ""}`);
+  if ((crit.scores?.tension ?? 10) < 7 || (crit.scores?.clarity ?? 10) < 7) {
+    console.log(`   Spannung oder Klarheit unter 7: neues Drehbuch mit anderem Winkel${crit.better_angle ? ` (${crit.better_angle})` : ""}`);
     script = await writeScript(topic, script.angle + (crit.better_angle ? ` Better idea: ${crit.better_angle}` : ""));
     crit = await critique(script).catch(() => noCrit);
     console.log(`   Kritiker: ${JSON.stringify(crit.scores)}, ${applyRewrites(script, crit.rewrites)} Zeilen neu`);
   }
   const check = await checkFacts(script as unknown as Story);
-  const fx = applyFixes(script as unknown as Story, check.issues), applied = fx.applied, missed = fx.missed;
+  const fx = applyFixes(script as unknown as Story, check.issues), applied = fx.applied;
+  let missed = fx.missed;
   script = fx.story as unknown as Script;
+  // Nicht ersetzbare Fakten-Fehler: Autor schreibt genau diese Stellen um, dann eine zweite Prüfung. Bleibt etwas offen: pausieren statt Video (ofix 23.12.2026)
+  if (missed.length) {
+    console.log(`   ${missed.length} Fakten-Fehler nicht im Text gefunden, Autor schreibt sie um`);
+    script = await fixScript(topic, script, missed.map((i) => `${i.where}: "${i.claim}" is ${i.verdict}. Correct: ${i.fix}`));
+    const again = await checkFacts(script as unknown as Story);
+    const fx2 = applyFixes(script as unknown as Story, again.issues);
+    script = fx2.story as unknown as Script; missed = fx2.missed;
+    check.issues.push(...again.issues);
+    if (missed.length) {
+      mkdirSync("data", { recursive: true }); writeFileSync(PAUSE, `${new Date().toISOString()} factcheck\n`);
+      throw new Error(`Faktenprüfung nicht bestanden, Lauf pausiert:\n${missed.map((i) => `- ${i.where}: "${i.claim}" → ${i.fix}`).join("\n")}`);
+    }
+  }
   console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
   let story = polishStory(mergeScript(await stageStory(script), script));
   let validation = validateStory(story);

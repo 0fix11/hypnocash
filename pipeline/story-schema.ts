@@ -82,7 +82,7 @@ export type Intro = { spin: Line[]; reveal: Line };
 
 /** Schritt A „Drehbuch“ (agents/drehbuch.md): nur Text, kleines Schema. Schritt B „Regie“ macht daraus die volle Story. */
 export type Script = {
-  movie: string; year: number; candidates?: string[]; angle: string; stakes: string; clock: string;
+  movie: string; short?: string; year: number; candidates?: string[]; angle: string; stakes: string; clock: string;
   hook: string; intro?: Intro; scenes: { beat: (typeof BEATS)[number]; lines: Line[]; narration?: string }[];
   outro: string; sources: string[]; youtube?: Story["youtube"];
 };
@@ -92,14 +92,14 @@ export const scriptJsonSchema = {
   properties: {
     candidates: { type: "array", items: { type: "string" } },
     angle: { type: "string" }, stakes: { type: "string" }, clock: { type: "string" },
-    movie: { type: "string" }, year: { type: "integer" }, hook: { type: "string" },
+    movie: { type: "string" }, short: { type: "string" }, year: { type: "integer" }, hook: { type: "string" },
     intro: { type: "object", properties: { spin: { type: "array", items: lineSchema }, reveal: lineSchema }, required: ["spin", "reveal"] },
     scenes: { type: "array", items: { type: "object", properties: { beat: { type: "string", enum: BEATS }, lines: { type: "array", items: lineSchema } }, required: ["beat", "lines"] } },
     outro: { type: "string" },
     sources: { type: "array", items: { type: "string" } },
     youtube: { type: "object", properties: { title: { type: "string" }, description: { type: "string" }, tags: { type: "array", items: { type: "string" } } }, required: ["title", "description", "tags"] },
   },
-  required: ["candidates", "angle", "stakes", "clock", "movie", "year", "hook", "intro", "scenes", "outro", "sources", "youtube"],
+  required: ["candidates", "angle", "stakes", "clock", "movie", "short", "year", "hook", "intro", "scenes", "outro", "sources", "youtube"],
 };
 
 /** Ist das Drehbuch brauchbar? Wirft, dann nimmt der Router das nächste Modell. Füllt narration je Szene. */
@@ -132,7 +132,7 @@ export function fixIntro(s: { movie: string; intro?: Intro }): Intro {
 export function mergeScript(staged: Story, script: Script): Story {
   const out = JSON.parse(JSON.stringify(staged ?? {})) as Story;
   out.mode = "you";
-  out.movie = script.movie; out.year = script.year; out.hook = script.hook; out.outro = script.outro;
+  out.movie = script.movie; out.year = script.year; if (script.short?.trim()) out.short = script.short.trim().toUpperCase().slice(0, 18); out.hook = script.hook; out.outro = script.outro;
   out.sources = script.sources?.length ? script.sources : out.sources ?? [];
   out.youtube = script.youtube?.title ? script.youtube : out.youtube ?? { title: `${script.movie}: the true story`, description: "", tags: [] };
   out.intro = fixIntro(script);
@@ -319,6 +319,7 @@ export function qualityIssues(s: Story): string[] {
   if (s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "bruno" || l.who === "pip").length < 2) q.push("Bruno/Pip brauchen mindestens 2 eigene kurze Zeilen (lines)");
   const timLines = s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "tim").length;
   if (timLines > 2) q.push(`höchstens 2 tim-Zeilen (du sprichst laut), sind ${timLines}; sonst erzählt der narrator in der Du-Form`);
+  if (s.scenes.every((sc) => sc.cast.every((c) => !c.outfit || c.outfit === "default"))) q.push("Kostüme: alle default, Kostüm soll zum Film passen und sich mit der Geschichte ändern");
   const words = [s.hook, ...s.scenes.map((sc) => sc.narration), s.outro].join(" ").split(/\s+/).length;
   if (words < 90 || words > 160) q.push(`100–150 gesprochene Wörter (sind ${words})`);
   return q;
@@ -394,6 +395,8 @@ export function polishStory(s: Story): Story {
   y.title = `${y.title.replace(/#shorts/gi, "").trim().slice(0, 81).trim()} #shorts`;
   if (dis && !y.description.trim().endsWith(dis)) y.description = `${y.description.replace(dis, "").trim()} ${dis}`;
   y.tags = y.tags.slice(0, 10);
+  const fit = fitStaging(s);
+  if (fit.length) console.log(`   Regie im Code: ${fit.join("; ")}`);
   const cycle = ANGLES;
   let k = 0, last = "";
   s.scenes.forEach((sc, i) => {
@@ -416,6 +419,62 @@ export function polishStory(s: Story): Story {
     }
   });
   return s;
+}
+
+// ---- Regie-Prüfung im Code (ohne KI, ofix 23.12.2026: Grinch ist der Maßstab) ----
+const NUM: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const MULT: Record<string, number> = { hundred: 100, thousand: 1e3, million: 1e6, billion: 1e9, k: 1e3, m: 1e6, mil: 1e6, mio: 1e6, b: 1e9, bn: 1e9 };
+/** Alle Zahlen eines Textes, als Ziffern oder Wörter ("twenty million" = 20000000, "ninety-two" = 92, "150" = 150) */
+export function numbersIn(text: string): number[] {
+  const out: number[] = [];
+  const toks = text.toLowerCase().replace(/(\d),(\d{3})/g, "$1$2").match(/\d+(\.\d+)?|[a-z]+|[.!?;:,]/g) ?? []; // Satzzeichen trennen Zahlen
+  let cur: number | null = null, total = 0;
+  const flush = () => { if (cur !== null || total) out.push(total + (cur ?? 0)); cur = null; total = 0; };
+  for (const t of toks) {
+    if (/^\d/.test(t)) { flush(); cur = Number(t); }
+    else if (t in NUM) cur = cur !== null && cur % 100 >= 10 && NUM[t] >= 10 ? cur * 100 + NUM[t] : (cur ?? 0) + NUM[t]; // "nineteen ninety-seven" = 1997
+    else if (t in MULT && (cur !== null || total)) { const v: number = (cur ?? 1) * MULT[t]; if (MULT[t] >= 1e3) { total += v; cur = null; } else cur = v; }
+    else if (t === "and" && cur !== null) continue;
+    else flush();
+  }
+  flush();
+  return out;
+}
+/** Zahl einer Einblendung ("20 MILLION", "HOUR 8", "$65M", "200+"), null = keine Zahl */
+export const counterNumber = (v: string) => numbersIn(v.replace(/\$/g, " "))[0] ?? null;
+
+const POSE: [RegExp, (typeof ACTIONS)[number]][] = [[/\b(sit|sits|sitting|seated|sat)\b/i, "sit"], [/\b(lie|lies|lying|collapse[sd]?)\b/i, "lie"], [/\b(stand up|stands up|jump up|jumps up|get up|gets up)\b/i, "stand_up"], [/\bpunch\w* (your|his|her) (own )?leg\b/i, "punch_leg"]];
+const RAIDERS_ONLY = new Set(["explorer", "swordsman"]);
+
+/** Bild zeigt, was der Satz sagt: Figuren ohne Aufgabe raus, Haltung passend zum Satz, Einblendung nie gegen die gesprochene Zahl, Kurzname. Eindeutiges wird behoben. */
+export function fitStaging(s: Story): string[] {
+  const fixed: string[] = [];
+  const raiders = /raiders|indiana jones|lost ark/i.test(s.movie);
+  if (!s.short?.trim()) { // nur eindeutige Kurzform setzen, sonst rechnet der Schnitt sie aus dem Titel
+    const k = s.movie.split(":")[0].replace(/^dr\.? seuss'?s? /i, "").toUpperCase().trim();
+    if (k.length <= 18) { s.short = k; fixed.push(`short = ${k}`); } else fixed.push("short fehlt (Titel zu lang, Schnitt kürzt)");
+  }
+  s.scenes.forEach((sc, i) => {
+    const at = `Szene ${i + 1}`;
+    // Figur ohne Aufgabe: keine echte Rolle, redet nicht, hält nichts, keine Einstellung auf sie (tim = du bleibt)
+    const GENERIC = /^(|assistant|helper|crew|crew member|bystander|extra|friend|onlooker|observer|background|witness)$/i;
+    const busy = (w: string) => w === "tim" || !GENERIC.test(sc.cast.find((c) => c.who === w)?.role?.trim() ?? "") || sc.lines?.some((l) => l.who === w) || sc.props.some((p) => p.holder === w) || sc.shots?.some((x) => x.on === w);
+    const idle = sc.cast.filter((c) => !busy(c.who));
+    if (idle.length && sc.cast.length > idle.length) { sc.cast = sc.cast.filter((c) => busy(c.who)); fixed.push(`${at}: ohne Aufgabe raus (${idle.map((c) => c.who).join(", ")})`); }
+    // Raiders-Kostüm nur bei Raiders
+    sc.cast.forEach((c) => { if (!raiders && c.outfit && RAIDERS_ONLY.has(c.outfit)) { c.outfit = "default"; fixed.push(`${at}: Raiders-Kostüm bei ${c.who} entfernt`); } });
+    // Haltung passend zum Satz (du = tim, sonst die erste Figur)
+    const doer = sc.cast.find((c) => c.who === "tim") ?? sc.cast[0];
+    for (const [re, pose] of POSE) {
+      if (re.test(sc.narration) && doer && !sc.cast.some((c) => c.action === pose) && !sc.shots?.some((x) => x.act === pose)) { doer.action = pose; fixed.push(`${at}: ${doer.who} ${pose}`); break; }
+    }
+    // Einblendung darf der gesprochenen Zahl nie widersprechen: Zahl muss in der Szene (oder davor) gesagt werden
+    if (sc.counter) {
+      const n = counterNumber(sc.counter.value), said = numbersIn([s.hook, ...s.scenes.slice(0, i + 1).map((x) => x.narration)].join(" "));
+      if (n !== null && !said.includes(n)) { fixed.push(`${at}: Einblendung "${sc.counter.value}" passt zu keiner gesagten Zahl, gestrichen`); delete sc.counter; }
+    }
+  });
+  return fixed;
 }
 
 /** Sekunden pro Szene: Lesetempo ohne Ton ca. 2,1 Wörter/s plus Zeit zum Hinschauen */
