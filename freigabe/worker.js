@@ -82,6 +82,16 @@ export function sameFilm(a, b) {
   return !!x && (x === y || (y.startsWith(`${x} `) && !/^\d/.test(y.slice(x.length + 1))));
 }
 const reviews = (rels) => onlyLatest(rels.filter((r) => r.tag_name.startsWith("review-")).map(meta));
+// Kanäle mit geheimem YouTube-Namen: Titel, Link und Zahlen stehen verschlüsselt im Feld „geheim“ (dort pipeline/geheim.ts, Format wie seal.sh)
+export async function offen(env, o) {
+  if (!o?.geheim) return o;
+  const { geheim, ...rest } = o;
+  try {
+    const b = Uint8Array.from(atob(geheim), (c) => c.charCodeAt(0));
+    const g = JSON.parse(new TextDecoder().decode(await unseal(await vkey(env), b.subarray(0, 16), 0, b.subarray(16))));
+    return { ...rest, ...g, ...(rest.youtube ? { youtube: { ...g.youtube, ...rest.youtube } } : {}) };
+  } catch { return rest; } // falscher Schlüssel: lieber ohne Titel als gar keine Seite
+}
 // Uhrzeit in der Zeitzone des Kanals: „2026-12-24 16:00:00“
 const local = (t, zone) => new Date(t).toLocaleString("sv-SE", { timeZone: zone });
 // Plan-Datum ohne Jahr + Zeit → Zeitpunkt (Jahr: das nächstliegende)
@@ -111,7 +121,8 @@ export function replacePlan(md, lines) {
 // oder die nach einer Pause weitergehen, dazu laufende Überarbeitungen. Fertigzeit = Beginn + mittlere Dauer der letzten gelungenen Läufe.
 export function work(tags, jobs, items, plan, runs, now = Date.now()) {
   const revised = (r) => /^Überarbeiten (\S+)/.exec(r.display_title)?.[1];
-  const took = (l) => l.filter((r) => r.conclusion === "success").map((r) => Date.parse(r.updated_at) - Date.parse(r.run_started_at)).filter((t) => t > 15 * 6e4).slice(0, 10).sort((x, y) => x - y);
+  const took = (l) => { const d = l.filter((r) => r.conclusion === "success").map((r) => Date.parse(r.updated_at) - Date.parse(r.run_started_at)), kurz = Math.min(15 * 6e4, Math.max(...d) / 4); // kurze Läufe haben nichts gebaut
+    return d.filter((t) => t > kurz).slice(0, 10).sort((x, y) => x - y); };
   const usual = (rev) => { const own = took(runs.filter((r) => !!revised(r) === rev)), l = own.length < 3 ? took(runs) : own; return l[Math.floor(l.length / 2)] ?? 90 * 6e4; };
   const eta = (since, rev = false) => new Date(Date.parse(since) + usual(rev)).toISOString();
   const live = runs.filter((r) => r.status !== "completed"), out = new Map();
@@ -157,10 +168,10 @@ async function base(env, a) {
 const videoOf = (items, kv, film) => items.find((i) => !i.replacedBy && kv[i.tag]?.status !== "rejected" && sameFilm(i.movie, film));
 
 async function state(env, a) {
-  const [b, analyst] = await Promise.all([base(env, a), text(env, a.repo, "data/analyst.json").then(JSON.parse).catch(() => null)]);
+  const [b, analyst] = await Promise.all([base(env, a), text(env, a.repo, "data/analyst.json").then(JSON.parse).then((j) => offen(env, j)).catch(() => null)]);
   return {
     accounts: ACCOUNTS.map(({ repo, ...x }) => x), // Repo bleibt auf dem Server
-    items: b.items.map((m) => ({ ...m, rv: b.kv[m.tag] ?? {} })),
+    items: await Promise.all(b.items.map(async (m) => ({ ...(await offen(env, m)), rv: b.kv[m.tag] ?? {} }))),
     work: b.work,
     runs: b.runs.map((r) => ({ name: r.display_title, workflow: r.name, status: r.status, conclusion: r.conclusion, created: r.created_at, url: r.html_url })),
     plan: b.plan.map((p) => ({ ...p, tag: videoOf(b.items, b.kv, p.film)?.tag ?? null })),
