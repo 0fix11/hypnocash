@@ -299,3 +299,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 23.12. 16:00: The Polar Express (2004) → https://youtube.com/shorts/d3k--IIu0u0
 - 23.12. 21:00: A Christmas Story (1983) → https://youtube.com/shorts/IihuktESfMc
 - 24.12. 16:00: How the Grinch Stole Christmas (2000) → https://youtube.com/shorts/5Wp6B_csnqA
+- 24.12. 21:00: The Nightmare Before Christmas (1993) → https://youtube.com/shorts/K6pgeP2vFes
