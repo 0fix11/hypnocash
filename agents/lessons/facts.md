@@ -33,3 +33,4 @@
 - Ensure internal consistency between narration and on-screen counters.
 - Verify theater counts against historical box office records before stating opening screen numbers.
 - Ensure cited sources accurately reflect the data they are used to support.
+- Ensure that the absolute timing of a discovery (e.g., 'worldwide premiere') remains accurate to the story's anecdote.
