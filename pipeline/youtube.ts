@@ -24,7 +24,7 @@ export async function login(): Promise<void> {
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   const port = (server.address() as any).port;
   const auth = client(`http://localhost:${port}`);
-  const url = auth.generateAuthUrl({ access_type: "offline", prompt: "consent", scope: SCOPES });
+  const url = auth.generateAuthUrl({ access_type: "offline", prompt: "select_account consent", scope: SCOPES });
   console.log("Browser öffnet sich. Falls nicht, diese Adresse öffnen:\n" + url);
   exec(`start "" "${url}"`);
   const code = await new Promise<string>((resolve, reject) => {
