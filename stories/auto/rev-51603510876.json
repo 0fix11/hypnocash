@@ -1,0 +1,1658 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Jumanji: Welcome to the Jungle",
+  "short": "JUMANJI",
+  "year": 2017,
+  "music": "adventure",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Drums? A jungle?"
+      },
+      {
+        "who": "pip",
+        "text": "A video game?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Jumanji! Run!"
+    }
+  },
+  "hook": "Your father helped write Star Wars. You open next to it.",
+  "scenes": [
+    {
+      "beat": "setup",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hollywood, December 2017."
+        },
+        {
+          "who": "narrator",
+          "text": "You are director Jake Kasdan."
+        }
+      ],
+      "setting": "city_night",
+      "where": "HOLLYWOOD · DEC 2017",
+      "caption": "HOLLYWOOD 2017",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Hollywood"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Hollywood",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "2017",
+          "t": 1.32,
+          "auto": true
+        },
+        {
+          "cue": "Kasdan",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "t": 4.281
+        }
+      ],
+      "narration": "Hollywood, December 2017. You are director Jake Kasdan."
+    },
+    {
+      "beat": "plant",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your father co-wrote Star Wars movies."
+        },
+        {
+          "who": "bruno",
+          "text": "The Empire Strikes Back!"
+        }
+      ],
+      "setting": "city_night",
+      "caption": "YOUR DAD",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "film fan",
+          "hat": "none",
+          "outfit": "winter",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "STAR WARS",
+          "action": "appear",
+          "place": "hand",
+          "cue": "father",
+          "holder": "bruno"
+        }
+      ],
+      "sounds": [],
+      "shots": [
+        {
+          "cue": "father",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "Wars",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "tim",
+          "t": 1.18
+        },
+        {
+          "cue": "Empire",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "t": 2.494
+        }
+      ],
+      "narration": "Your father co-wrote Star Wars movies. The Empire Strikes Back!"
+    },
+    {
+      "beat": "setup",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your movie: a jungle video game."
+        },
+        {
+          "who": "pip",
+          "text": "A new Jumanji!"
+        }
+      ],
+      "setting": "jungle",
+      "caption": "A NEW JUMANJI",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "studio assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "toy",
+          "label": "GAME",
+          "action": "appear",
+          "place": "hand",
+          "cue": "game",
+          "holder": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Jumanji"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "jungle",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "t": 0
+        },
+        {
+          "cue": "game",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 1.58
+        },
+        {
+          "cue": "Jumanji",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "celebrate",
+          "t": 3.044
+        }
+      ],
+      "narration": "Your movie: a jungle video game. A new Jumanji!",
+      "where": "INSIDE THE GAME"
+    },
+    {
+      "beat": "rule",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Five days after the new Star Wars."
+        }
+      ],
+      "setting": "city_night",
+      "caption": "5 DAYS LATER",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "DEC 20",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "Five"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Wars"
+        }
+      ],
+      "counter": {
+        "value": "5 DAYS",
+        "label": "AFTER STAR WARS",
+        "source": "Wikipedia"
+      },
+      "delivery": "low",
+      "shots": [
+        {
+          "cue": "Five",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "Wars",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.82
+        }
+      ],
+      "narration": "Five days after the new Star Wars.",
+      "where": "HOLLYWOOD"
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Opening weekend. The Last Jedi is number one."
+        }
+      ],
+      "setting": "cinema",
+      "where": "OPENING WEEKEND",
+      "caption": "NUMBER ONE",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Jedi"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Jedi"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Opening",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Jedi",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 1.72
+        },
+        {
+          "cue": "one",
+          "kind": "reaction",
+          "on": "tim",
+          "angle": "reverse",
+          "t": 2.58
+        }
+      ],
+      "narration": "Opening weekend. The Last Jedi is number one."
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your jungle starts in second place."
+        }
+      ],
+      "setting": "cinema",
+      "caption": "SECOND PLACE",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "appear",
+          "place": "ground",
+          "cue": "second"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "place"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "jungle",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "t": 0
+        },
+        {
+          "cue": "second",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0.88
+        }
+      ],
+      "narration": "Your jungle starts in second place."
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Christmas weekend. Still second."
+        }
+      ],
+      "setting": "cinema",
+      "caption": "STILL SECOND",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "studio assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Still"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Christmas"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "locals",
+          "n": 2
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Christmas",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Still",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 1.44
+        }
+      ],
+      "narration": "Christmas weekend. Still second."
+    },
+    {
+      "beat": "turn",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But people keep coming back to the jungle."
+        },
+        {
+          "who": "pip",
+          "text": "Your movie barely drops!"
+        }
+      ],
+      "setting": "jungle",
+      "caption": "THEY COME BACK",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "studio assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "back"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "people",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "the",
+          "t": 1.3,
+          "auto": true
+        },
+        {
+          "cue": "barely",
+          "kind": "close",
+          "angle": "eye",
+          "on": "pip",
+          "t": 2.984
+        },
+        {
+          "cue": "drops",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.444
+        }
+      ],
+      "narration": "But people keep coming back to the jungle. Your movie barely drops!",
+      "where": "BACK TO THE JUNGLE"
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Star Wars loses more than half its crowd."
+        }
+      ],
+      "setting": "cinema",
+      "caption": "STAR WARS DROPS",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "empty_seats",
+          "label": "empty seats",
+          "action": "empty",
+          "place": "ground",
+          "cue": "Star"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "half"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Star",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "half",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "t": 1.38
+        }
+      ],
+      "narration": "Star Wars loses more than half its crowd.",
+      "where": "STAR WARS SCREENS"
+    },
+    {
+      "beat": "payoff",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "January 2018. Third weekend."
+        },
+        {
+          "who": "pip",
+          "text": "Jumanji is number one!"
+        }
+      ],
+      "setting": "cinema",
+      "where": "JANUARY 2018",
+      "caption": "NUMBER ONE",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "studio assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "swap",
+          "place": "ground",
+          "cue": "January"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "one"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "locals",
+          "n": 4
+        }
+      ],
+      "shots": [
+        {
+          "cue": "January",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "Third",
+          "t": 1.78,
+          "auto": true
+        },
+        {
+          "cue": "Jumanji",
+          "kind": "reaction",
+          "on": "pip",
+          "angle": "reverse",
+          "t": 3.085
+        },
+        {
+          "cue": "one",
+          "kind": "close",
+          "on": "tim",
+          "angle": "low",
+          "t": 4.285
+        }
+      ],
+      "narration": "January 2018. Third weekend. Jumanji is number one!"
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Star Wars falls to third."
+        }
+      ],
+      "setting": "cinema",
+      "caption": "STAR WARS 3RD",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "ranking_board",
+          "label": "BOX OFFICE",
+          "action": "slide",
+          "place": "ground",
+          "cue": "Star"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "falls"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Star",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "third",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 1.08
+        }
+      ],
+      "narration": "Star Wars falls to third."
+    },
+    {
+      "beat": "twist",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Four weekends on top. Almost a billion dollars."
+        },
+        {
+          "who": "tim",
+          "text": "Sorry, Dad?"
+        }
+      ],
+      "setting": "cinema",
+      "caption": "4 WEEKENDS ON TOP",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Jake Kasdan",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "$962M",
+          "action": "spill",
+          "place": "hand",
+          "cue": "billion",
+          "holder": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "billion"
+        }
+      ],
+      "counter": {
+        "value": "4 WEEKENDS",
+        "label": "AT NUMBER ONE",
+        "source": "Wikipedia"
+      },
+      "shots": [
+        {
+          "cue": "Four",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "billion",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 2.524
+        },
+        {
+          "cue": "Dad",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "t": 4.889
+        }
+      ],
+      "narration": "Four weekends on top. Almost a billion dollars. Sorry, Dad?"
+    }
+  ],
+  "outro": "Five days after the new Star Wars.",
+  "sources": [
+    "https://fortune.com/2018/01/07/jumanji-tops-weekend-box-office/",
+    "https://www.foxnews.com/entertainment/jumanji-shockingly-topples-star-wars-the-last-jedi-at-the-box-office.amp",
+    "https://www.yardbarker.com/entertainment/articles/amp/20_facts_you_might_not_know_about_jumanji_welcome_to_the_jungle/s1__37724630",
+    "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+    "https://en.wikipedia.org/wiki/List_of_2018_box_office_number-one_films_in_the_United_States"
+  ],
+  "youtube": {
+    "title": "Jumanji opened five days after Star Wars. Then it took number one #shorts",
+    "description": "Director Jake Kasdan's father co-wrote Star Wars movies. In December 2017 his Jumanji opened right after The Last Jedi, started in second place and then took the top spot for four weekends. Characters are cartoon dramatizations.",
+    "tags": [
+      "jumanji",
+      "star wars",
+      "the last jedi",
+      "jake kasdan",
+      "dwayne johnson",
+      "movie facts",
+      "behind the scenes",
+      "box office"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 5.216,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "father",
+          "start": 0.54,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "helped",
+          "start": 0.88,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "write",
+          "start": 1.16,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Star",
+          "start": 1.36,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars.",
+          "start": 1.72,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.816,
+          "end": 3.376,
+          "who": "narrator"
+        },
+        {
+          "word": "open",
+          "start": 3.376,
+          "end": 3.656,
+          "who": "narrator"
+        },
+        {
+          "word": "next",
+          "start": 3.656,
+          "end": 4.176,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 4.176,
+          "end": 4.436,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 4.436,
+          "end": 4.556,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.63,
+      "words": [
+        {
+          "word": "Hollywood,",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "December",
+          "start": 0.42,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "2017.",
+          "start": 1.32,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.881,
+          "end": 3.141,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.141,
+          "end": 3.381,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 3.381,
+          "end": 3.821,
+          "who": "narrator"
+        },
+        {
+          "word": "Jake",
+          "start": 3.821,
+          "end": 4.281,
+          "who": "narrator"
+        },
+        {
+          "word": "Kasdan.",
+          "start": 4.281,
+          "end": 5.021,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.357,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "father",
+          "start": 0.12,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "co-wrote",
+          "start": 0.44,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Star",
+          "start": 0.94,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars",
+          "start": 1.18,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "movies.",
+          "start": 1.38,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.334,
+          "end": 2.494,
+          "who": "bruno"
+        },
+        {
+          "word": "Empire",
+          "start": 2.494,
+          "end": 2.894,
+          "who": "bruno"
+        },
+        {
+          "word": "Strikes",
+          "start": 2.894,
+          "end": 3.414,
+          "who": "bruno"
+        },
+        {
+          "word": "Back!",
+          "start": 3.414,
+          "end": 3.754,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.69,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "movie:",
+          "start": 0.18,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.92,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "jungle",
+          "start": 1,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "video",
+          "start": 1.26,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "game.",
+          "start": 1.58,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 2.524,
+          "end": 2.684,
+          "who": "pip"
+        },
+        {
+          "word": "new",
+          "start": 2.684,
+          "end": 3.044,
+          "who": "pip"
+        },
+        {
+          "word": "Jumanji!",
+          "start": 3.044,
+          "end": 4.044,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 2.906,
+      "words": [
+        {
+          "word": "Five",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 0.66,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "after",
+          "start": 0.92,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.28,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "new",
+          "start": 1.42,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Star",
+          "start": 1.56,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars.",
+          "start": 1.82,
+          "end": 2.1,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.418,
+      "words": [
+        {
+          "word": "Opening",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "weekend.",
+          "start": 0.28,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.36,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Last",
+          "start": 1.5,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Jedi",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.04,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "number",
+          "start": 2.34,
+          "end": 2.58,
+          "who": "narrator"
+        },
+        {
+          "word": "one.",
+          "start": 2.58,
+          "end": 2.86,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 2.011,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "jungle",
+          "start": 0.12,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "starts",
+          "start": 0.4,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.66,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "second",
+          "start": 0.88,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "place.",
+          "start": 1.1,
+          "end": 1.36,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.504,
+      "words": [
+        {
+          "word": "Christmas",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "weekend.",
+          "start": 0.34,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Still",
+          "start": 1.44,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "second.",
+          "start": 1.92,
+          "end": 2.36,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.564,
+      "words": [
+        {
+          "word": "But",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "people",
+          "start": 0.1,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "keep",
+          "start": 0.38,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "coming",
+          "start": 0.6,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 0.88,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.12,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.3,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "jungle.",
+          "start": 1.42,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 2.304,
+          "end": 2.564,
+          "who": "pip"
+        },
+        {
+          "word": "movie",
+          "start": 2.564,
+          "end": 2.984,
+          "who": "pip"
+        },
+        {
+          "word": "barely",
+          "start": 2.984,
+          "end": 3.444,
+          "who": "pip"
+        },
+        {
+          "word": "drops!",
+          "start": 3.444,
+          "end": 3.824,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.969,
+      "words": [
+        {
+          "word": "Star",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars",
+          "start": 0.24,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "loses",
+          "start": 0.52,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "more",
+          "start": 0.9,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "than",
+          "start": 1.22,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "half",
+          "start": 1.38,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "its",
+          "start": 1.62,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "crowd.",
+          "start": 1.86,
+          "end": 2.14,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.094,
+      "words": [
+        {
+          "word": "January",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "2018.",
+          "start": 0.36,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Third",
+          "start": 1.78,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "weekend.",
+          "start": 2.02,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Jumanji",
+          "start": 3.085,
+          "end": 3.545,
+          "who": "pip"
+        },
+        {
+          "word": "is",
+          "start": 3.545,
+          "end": 3.925,
+          "who": "pip"
+        },
+        {
+          "word": "number",
+          "start": 3.925,
+          "end": 4.285,
+          "who": "pip"
+        },
+        {
+          "word": "one!",
+          "start": 4.285,
+          "end": 4.625,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 2.418,
+      "words": [
+        {
+          "word": "Star",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars",
+          "start": 0.24,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "falls",
+          "start": 0.52,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 0.88,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "third.",
+          "start": 1.08,
+          "end": 1.28,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 5.833,
+      "words": [
+        {
+          "word": "Four",
+          "start": 0.06,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "weekends",
+          "start": 0.7,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "top.",
+          "start": 1.24,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Almost",
+          "start": 2.024,
+          "end": 2.324,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.324,
+          "end": 2.524,
+          "who": "narrator"
+        },
+        {
+          "word": "billion",
+          "start": 2.524,
+          "end": 2.964,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 2.964,
+          "end": 3.464,
+          "who": "narrator"
+        },
+        {
+          "word": "Sorry,",
+          "start": 4.149,
+          "end": 4.629,
+          "who": "tim"
+        },
+        {
+          "word": "Dad?",
+          "start": 4.889,
+          "end": 5.109,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 3.054,
+      "words": [
+        {
+          "word": "Five",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 0.7,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "after",
+          "start": 0.98,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.3,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "new",
+          "start": 1.46,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Star",
+          "start": 1.72,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars.",
+          "start": 2.06,
+          "end": 2.32,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.321,
+      "words": [
+        {
+          "word": "Drums?",
+          "start": 0.06,
+          "end": 0.62,
+          "who": "bruno"
+        },
+        {
+          "word": "A",
+          "start": 0.62,
+          "end": 1.1,
+          "who": "bruno"
+        },
+        {
+          "word": "jungle?",
+          "start": 1.1,
+          "end": 1.54,
+          "who": "bruno"
+        },
+        {
+          "word": "A",
+          "start": 1.941,
+          "end": 2.101,
+          "who": "pip"
+        },
+        {
+          "word": "video",
+          "start": 2.101,
+          "end": 2.521,
+          "who": "pip"
+        },
+        {
+          "word": "game?",
+          "start": 2.521,
+          "end": 2.921,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Jumanji!",
+          "start": 0.089,
+          "end": 0.618,
+          "who": "tim"
+        },
+        {
+          "word": "Run!",
+          "start": 0.618,
+          "end": 1.146,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
