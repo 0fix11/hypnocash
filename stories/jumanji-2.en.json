@@ -693,7 +693,7 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "Five weeks on top. Almost a billion dollars."
+          "text": "Four weekends on top. Almost a billion dollars."
         },
         {
           "who": "tim",
@@ -701,7 +701,7 @@
         }
       ],
       "setting": "cinema",
-      "caption": "5 WEEKS ON TOP",
+      "caption": "4 WEEKENDS ON TOP",
       "cast": [
         {
           "who": "tim",
@@ -728,13 +728,13 @@
         }
       ],
       "counter": {
-        "value": "5 WEEKS",
+        "value": "4 WEEKENDS",
         "label": "AT NUMBER ONE",
-        "source": "Yardbarker"
+        "source": "Wikipedia"
       },
       "shots": [
         {
-          "cue": "Five",
+          "cue": "Four",
           "kind": "wide",
           "angle": "eye"
         },
@@ -751,7 +751,7 @@
           "on": "tim"
         }
       ],
-      "narration": "Five weeks on top. Almost a billion dollars. Sorry, Dad?"
+      "narration": "Four weekends on top. Almost a billion dollars. Sorry, Dad?"
     }
   ],
   "outro": "Five days after the new Star Wars.",
@@ -759,11 +759,12 @@
     "https://fortune.com/2018/01/07/jumanji-tops-weekend-box-office/",
     "https://www.foxnews.com/entertainment/jumanji-shockingly-topples-star-wars-the-last-jedi-at-the-box-office.amp",
     "https://www.yardbarker.com/entertainment/articles/amp/20_facts_you_might_not_know_about_jumanji_welcome_to_the_jungle/s1__37724630",
-    "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle"
+    "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+    "https://en.wikipedia.org/wiki/List_of_2018_box_office_number-one_films_in_the_United_States"
   ],
   "youtube": {
     "title": "Jumanji opened five days after Star Wars. Then it took number one #shorts",
-    "description": "Director Jake Kasdan's father co-wrote Star Wars movies. In December 2017 his Jumanji opened right after The Last Jedi, started in second place and then took the top spot for five weeks. Characters are cartoon dramatizations.",
+    "description": "Director Jake Kasdan's father co-wrote Star Wars movies. In December 2017 his Jumanji opened right after The Last Jedi, started in second place and then took the top spot for four weekends. Characters are cartoon dramatizations.",
     "tags": [
       "jumanji",
       "star wars",
