@@ -20,7 +20,7 @@ Phase 0, noch nicht begonnen. Die Strategie steht (KONZEPT §5): erst ein Shorts
 - Bei realistisch wirkenden KI-Inhalten den YouTube-Hinweis „veränderte oder synthetische Inhalte“ setzen. Musik und Bilder nur mit Lizenz.
 - Upload über die YouTube Data API mit OAuth geht ohne Audit (Stand 02.12.2026). Ein API-Key allein reicht nicht. Die OAuth-App muss auf „In production“ stehen, sonst läuft der Login nach 7 Tagen ab.
 - Arbeitsteilung: Gemini API macht die laufende Arbeit, Claude ist Berater und Baumeister (KONZEPT §7).
-- Weitere Kanäle nur nach KONZEPT §5: jeder mit eigenem Stil, nie dasselbe Video auf zwei Kanälen. Keine Reposts fremder Inhalte.
+- Neuen Kanal einrichten: Skill `neuer-kanal` (geführt, eigenes Repo pro Kanal, gemeinsame Freigabe-Seite). Weitere Kanäle nur nach KONZEPT §5: jeder mit eigenem Stil, nie dasselbe Video auf zwei Kanälen. Keine Reposts fremder Inhalte.
 - Keys liegen nur in `.env` (nie ins Git, nie in den Chat). ofix trägt sie selbst ein.
 - Jeder Pipeline-Schritt ist einzeln startbar und speichert Zwischenstände in `runs/<id>/`.
 - Plattform-APIs und Preise ändern sich oft. Vor dem Einbauen in der offiziellen Doku nachsehen.
