@@ -3,6 +3,7 @@
 // Diesen Code hochladen: docs/FREIGABE-SEITE.md, Abschnitt „Ändern“. Secrets: GITHUB_TOKEN, PASSWORD, VIDEO_KEY.
 const ACCOUNTS = [
   { id: "movie-meerkat", name: "The Movie Meerkat", handle: "@TheMovieMeerkat", repo: "0fix11/hypnocash" },
+  { id: "vostrimo", name: "Vostrimo", repo: "0fix11/vostrimo" }, // Codename: Dieses Repo ist öffentlich, der YouTube-Name bleibt draußen
 ];
 const UI_REPO = ACCOUNTS[0].repo;
 const DAY = 864e5;
