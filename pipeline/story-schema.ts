@@ -363,7 +363,8 @@ export function polishStory(s: Story): Story {
   const n = new Map<string, number>();
   s.scenes.forEach((sc) => n.set(sc.setting, (n.get(sc.setting) ?? 0) + 1));
   const top = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
-  s.scenes.forEach((sc) => { if (!top.slice(0, 2).includes(sc.setting) && !sc.props.some((p) => p.place === "water")) sc.setting = top[0] as Scene["setting"]; });
+  // Ein dritter Ort bleibt, wenn die Szene ihn mit eigener Ortsangabe (where) bewusst setzt (Jumanji: Dschungel)
+  s.scenes.forEach((sc) => { if (!top.slice(0, 2).includes(sc.setting) && !(top.length === 3 && sc.where) && !sc.props.some((p) => p.place === "water")) sc.setting = top[0] as Scene["setting"]; });
   if (!s.scenes[0].where) s.scenes[0].where = `${s.movie.toUpperCase().slice(0, 20).trim()} · ${s.year}`;
   // Ungültige Beigaben streichen statt den Lauf scheitern zu lassen (Text und Fakten bleiben unberührt)
   s.scenes.forEach((sc) => {
