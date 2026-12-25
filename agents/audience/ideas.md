@@ -1,5 +1,4 @@
-# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-24)
+# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-25)
 
-- WORKED (Iron Man, Hook): The hook about rejecting Robert Downey Jr. was perfect for grabbing immediate attention (61 % avg pct, 1,231 views). (61 % Wiedergabe, 1.231 Aufrufe)
-- WORKED (Home Alone, Hook): The story about the studio dropping the movie worked extremely well and kept viewers hooked (61 % avg pct). (61 % Wiedergabe)
-- LOST VIEWERS (It's a Wonderful Life, 0:04, Szene 1): Starting with cornflakes as fake snow was too weak for the beginning, causing many to drop off right away (30 % avg pct). (30 % Wiedergabe)
+- WORKED (Iron Man, Hook): The hook about Robert Downey Jr. hit the audience's taste: 61.09% average percentage viewed, channel median is lower. (61,09 % durchschnittliche Filmdauer bei 1.230 Aufrufen)
+- LOST VIEWERS (Elf, ganzes Video): At 94 seconds the video was too long, which caused many viewers to lose interest early. (Nur 20,17 % durchschnittliche Filmdauer bei 94 Sekunden Länge)

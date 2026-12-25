@@ -1,3 +1,3 @@
-# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-24)
+# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-25)
 
-- LOST VIEWERS (A Christmas Story, Gesamtes Video): At 86 seconds, the story was too long, leading to a heavy loss of attention. (86 s Länge)
+- WORKED (Home Alone, Hook): The direct entry with the studio mistake worked perfectly: over 60% stayed until the end. (60,85 % durchschnittliche Filmdauer bei 1.161 Aufrufen)
