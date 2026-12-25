@@ -1,0 +1,1962 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Miracle on 34th Street",
+  "year": 1947,
+  "hook": "No retakes. The parade won't wait for you.",
+  "scenes": [
+    {
+      "narration": "New York, Thanksgiving 1946. You are actor Edmund Gwenn.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "NEW YORK · 1946",
+      "extras": [],
+      "key": "New",
+      "shots": [
+        {
+          "cue": "New",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "1946",
+          "t": 1.5,
+          "auto": true
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.682
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "New York, Thanksgiving 1946."
+        },
+        {
+          "who": "narrator",
+          "text": "You are actor Edmund Gwenn."
+        }
+      ],
+      "caption": "NEW YORK 1946",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your role: Santa Claus. In the real Macy's parade!",
+      "beat": "setup",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "Santa",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "real",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 2.344
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Santa"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your role: Santa Claus."
+        },
+        {
+          "who": "pip",
+          "text": "In the real Macy's parade!"
+        }
+      ],
+      "caption": "REAL PARADE",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Crew Member",
+          "hat": "beanie",
+          "outfit": "winter",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "One problem: Macy's hasn't said yes to this movie.",
+      "beat": "plant",
+      "delivery": "low",
+      "key": "problem",
+      "shots": [
+        {
+          "cue": "One",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "movie",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 2.8
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "One problem: Macy's hasn't said yes to this movie."
+        }
+      ],
+      "caption": "NO YES YET",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "And the parade won't stop for a film crew. Every scene, only once!",
+      "beat": "rule",
+      "delivery": "normal",
+      "key": "stop",
+      "shots": [
+        {
+          "cue": "And",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "crew",
+          "t": 1.46,
+          "auto": true
+        },
+        {
+          "cue": "once",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.178
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "train",
+          "cue": "stop"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "And the parade won't stop for a film crew."
+        },
+        {
+          "who": "bruno",
+          "text": "Every scene, only once!"
+        }
+      ],
+      "caption": "ONLY ONCE",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "It's bitterly cold. You climb onto the Santa float.",
+      "beat": "complication",
+      "delivery": "whisper",
+      "key": "cold",
+      "shots": [
+        {
+          "cue": "It's",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "cold",
+          "t": 1.14,
+          "auto": true
+        },
+        {
+          "cue": "climb",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 2.374
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "ice",
+          "cue": "cold"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It's bitterly cold. You climb onto the Santa float."
+        }
+      ],
+      "caption": "BITTER COLD",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "santa_float",
+          "label": "float",
+          "action": "appear",
+          "place": "ground",
+          "cue": "It's"
+        }
+      ]
+    },
+    {
+      "narration": "Nine cameras wait along the route. Miss a shot, and it's gone forever.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "counter": {
+        "value": "9",
+        "label": "CAMERAS",
+        "source": "Wikipedia"
+      },
+      "key": "Nine",
+      "shots": [
+        {
+          "cue": "Nine",
+          "kind": "wide",
+          "on": "prop1",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "along",
+          "t": 1.02,
+          "auto": true
+        },
+        {
+          "cue": "shot",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 2.585
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Nine cameras wait along the route."
+        },
+        {
+          "who": "narrator",
+          "text": "Miss a shot, and it's gone forever."
+        }
+      ],
+      "caption": "9 CAMERAS",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "santa_float",
+          "label": "float",
+          "action": "move",
+          "place": "ground",
+          "cue": "Nine"
+        },
+        {
+          "kind": "camera_row",
+          "label": "cameras",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Nine"
+        }
+      ]
+    },
+    {
+      "narration": "The crowd cheers. Nobody knows it's an actor. Merry Christmas!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "winter",
+          "n": 4
+        }
+      ],
+      "key": "cheers",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "knows",
+          "t": 1.64,
+          "auto": true
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "actor",
+          "t": 2.46,
+          "auto": true
+        },
+        {
+          "cue": "Merry",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 3.508
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "cheers"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The crowd cheers. Nobody knows it's an actor."
+        },
+        {
+          "who": "tim",
+          "text": "Merry Christmas!"
+        }
+      ],
+      "caption": "MERRY CHRISTMAS",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "santa_float",
+          "label": "float",
+          "action": "move",
+          "place": "ground",
+          "cue": "The"
+        },
+        {
+          "kind": "crowd_front",
+          "label": "crowd",
+          "action": "cheer",
+          "place": "ground",
+          "cue": "The"
+        }
+      ]
+    },
+    {
+      "narration": "The parade ends. Every scene is in the can.",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "ends",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "can",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 2.49
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "can"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The parade ends. Every scene is in the can."
+        }
+      ],
+      "caption": "IN THE CAN",
+      "setting": "nyc_parade",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "santa",
+          "outfit": "santa",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Can",
+          "action": "roll",
+          "place": "ground",
+          "cue": "can"
+        }
+      ]
+    },
+    {
+      "narration": "But Macy's still hasn't said yes. Neither has its rival, Gimbels.",
+      "beat": "complication",
+      "delivery": "low",
+      "key": "yes",
+      "shots": [
+        {
+          "cue": "But",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "yes",
+          "t": 1.7,
+          "auto": true
+        },
+        {
+          "cue": "Gimbels",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 3.844
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But Macy's still hasn't said yes."
+        },
+        {
+          "who": "narrator",
+          "text": "Neither has its rival, Gimbels."
+        }
+      ],
+      "caption": "NO ANSWER YET",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "no deal",
+          "action": "wait",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "still"
+        }
+      ],
+      "where": "WAITING FOR A YES"
+    },
+    {
+      "narration": "March 1947. The film is finished. They can still say no!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "key": "March",
+      "shots": [
+        {
+          "cue": "March",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "angle": "eye",
+          "cue": "The",
+          "t": 2.08,
+          "auto": true
+        },
+        {
+          "kind": "close",
+          "on": "pip",
+          "angle": "side",
+          "cue": "They",
+          "t": 4.204,
+          "auto": true
+        },
+        {
+          "cue": "no",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 5.684
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "March 1947. The film is finished."
+        },
+        {
+          "who": "pip",
+          "text": "They can still say no!"
+        }
+      ],
+      "caption": "MARCH 1947",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "March"
+        }
+      ],
+      "where": "MARCH 1947"
+    },
+    {
+      "narration": "The bosses of both stores sit down to watch.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "key": "bosses",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "sit",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "watch",
+          "kind": "ots",
+          "on": "pip",
+          "act": "sit",
+          "angle": "side",
+          "t": 1.78
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "watch"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The bosses of both stores sit down to watch."
+        }
+      ],
+      "caption": "BOSSES WATCH",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "sit"
+        },
+        {
+          "who": "pip",
+          "role": "Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The lights come on. Both say yes. With enthusiasm!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "key": "yes",
+      "shots": [
+        {
+          "cue": "lights",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "cue": "on",
+          "t": 1.0236666666666667,
+          "auto": true
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "say",
+          "t": 2.214,
+          "auto": true
+        },
+        {
+          "cue": "enthusiasm",
+          "kind": "close",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 4.384
+        },
+        {
+          "kind": "reaction",
+          "on": "pip",
+          "cue": "enthusiasm",
+          "t": 5.505999999999999,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "yes"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The lights come on. Both say yes."
+        },
+        {
+          "who": "bruno",
+          "text": "With enthusiasm!"
+        }
+      ],
+      "caption": "BOTH SAY YES",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "yes",
+          "action": "sign",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "yes"
+        }
+      ]
+    },
+    {
+      "narration": "And you win an Oscar for playing Santa.",
+      "beat": "twist",
+      "delivery": "normal",
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "And",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "Oscar",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0.88
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Oscar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "And you win an Oscar for playing Santa."
+        }
+      ],
+      "caption": "OSCAR WIN",
+      "setting": "cinema",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Edmund Gwenn",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "The float starts moving. No retakes.",
+  "sources": [
+    "https://www.tcm.com/articles/372711/behind-the-camera-miracle-on-34th-street",
+    "https://en.wikipedia.org/wiki/Miracle_on_34th_Street",
+    "https://www.mentalfloss.com/entertainment/movies/10-heartwarming-facts-about-miracle-34th-street"
+  ],
+  "youtube": {
+    "title": "Santa in Miracle on 34th Street rode the REAL Macy's parade #shorts",
+    "description": "In 1946 the crew filmed the real Macy's Thanksgiving parade with no retakes. And the stores in the movie had not even agreed to it yet. Characters are cartoon dramatizations.",
+    "tags": [
+      "miracle on 34th street",
+      "edmund gwenn",
+      "macys parade",
+      "christmas movies",
+      "behind the scenes",
+      "movie facts",
+      "classic movies",
+      "santa claus"
+    ]
+  },
+  "short": "MIRACLE ON 34TH",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Snow? A sleigh?"
+      },
+      {
+        "who": "bruno",
+        "text": "Santa on trial?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Miracle! Oh yes."
+    }
+  },
+  "roulette": true,
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.025,
+      "words": [
+        {
+          "word": "No",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "retakes.",
+          "start": 0.66,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.035,
+          "end": 2.135,
+          "who": "narrator"
+        },
+        {
+          "word": "parade",
+          "start": 2.135,
+          "end": 2.435,
+          "who": "narrator"
+        },
+        {
+          "word": "won't",
+          "start": 2.435,
+          "end": 2.895,
+          "who": "narrator"
+        },
+        {
+          "word": "wait",
+          "start": 2.895,
+          "end": 3.055,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 3.055,
+          "end": 3.295,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 3.295,
+          "end": 3.475,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.803,
+      "words": [
+        {
+          "word": "New",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "York,",
+          "start": 0.18,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Thanksgiving",
+          "start": 0.58,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "1946.",
+          "start": 1.5,
+          "end": 3.02,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.682,
+          "end": 3.842,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.842,
+          "end": 3.982,
+          "who": "narrator"
+        },
+        {
+          "word": "actor",
+          "start": 3.982,
+          "end": 4.362,
+          "who": "narrator"
+        },
+        {
+          "word": "Edmund",
+          "start": 4.362,
+          "end": 4.842,
+          "who": "narrator"
+        },
+        {
+          "word": "Gwenn.",
+          "start": 4.842,
+          "end": 5.262,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.396,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "role:",
+          "start": 0.22,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Santa",
+          "start": 0.62,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Claus.",
+          "start": 1.08,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "In",
+          "start": 2.084,
+          "end": 2.224,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 2.224,
+          "end": 2.344,
+          "who": "pip"
+        },
+        {
+          "word": "real",
+          "start": 2.344,
+          "end": 2.724,
+          "who": "pip"
+        },
+        {
+          "word": "Macy's",
+          "start": 2.724,
+          "end": 3.344,
+          "who": "pip"
+        },
+        {
+          "word": "parade!",
+          "start": 3.344,
+          "end": 3.744,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.821,
+      "words": [
+        {
+          "word": "One",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "problem:",
+          "start": 0.58,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Macy's",
+          "start": 1.48,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "hasn't",
+          "start": 1.8,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 2.06,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "yes",
+          "start": 2.22,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 2.42,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "this",
+          "start": 2.62,
+          "end": 2.8,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 2.8,
+          "end": 3.1,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.287,
+      "words": [
+        {
+          "word": "And",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.12,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "parade",
+          "start": 0.2,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "won't",
+          "start": 0.44,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "stop",
+          "start": 0.74,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.92,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.14,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 1.24,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "crew.",
+          "start": 1.46,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Every",
+          "start": 2.258,
+          "end": 2.518,
+          "who": "bruno"
+        },
+        {
+          "word": "scene,",
+          "start": 2.518,
+          "end": 2.838,
+          "who": "bruno"
+        },
+        {
+          "word": "only",
+          "start": 2.838,
+          "end": 3.178,
+          "who": "bruno"
+        },
+        {
+          "word": "once!",
+          "start": 3.178,
+          "end": 3.638,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.502,
+      "words": [
+        {
+          "word": "It's",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "bitterly",
+          "start": 0.66,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "cold.",
+          "start": 1.14,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.274,
+          "end": 2.374,
+          "who": "narrator"
+        },
+        {
+          "word": "climb",
+          "start": 2.374,
+          "end": 2.654,
+          "who": "narrator"
+        },
+        {
+          "word": "onto",
+          "start": 2.654,
+          "end": 2.914,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.914,
+          "end": 3.054,
+          "who": "narrator"
+        },
+        {
+          "word": "Santa",
+          "start": 3.054,
+          "end": 3.274,
+          "who": "narrator"
+        },
+        {
+          "word": "float.",
+          "start": 3.274,
+          "end": 3.614,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.033,
+      "words": [
+        {
+          "word": "Nine",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras",
+          "start": 0.26,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "wait",
+          "start": 0.8,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "along",
+          "start": 1.02,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "route.",
+          "start": 1.44,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Miss",
+          "start": 2.205,
+          "end": 2.425,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.425,
+          "end": 2.585,
+          "who": "narrator"
+        },
+        {
+          "word": "shot,",
+          "start": 2.585,
+          "end": 2.945,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 2.945,
+          "end": 3.545,
+          "who": "narrator"
+        },
+        {
+          "word": "it's",
+          "start": 3.545,
+          "end": 3.765,
+          "who": "narrator"
+        },
+        {
+          "word": "gone",
+          "start": 3.765,
+          "end": 3.965,
+          "who": "narrator"
+        },
+        {
+          "word": "forever.",
+          "start": 3.965,
+          "end": 4.405,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.544,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "crowd",
+          "start": 0.1,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "cheers.",
+          "start": 0.36,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Nobody",
+          "start": 1.34,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "knows",
+          "start": 1.64,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "it's",
+          "start": 1.98,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 2.36,
+          "end": 2.46,
+          "who": "narrator"
+        },
+        {
+          "word": "actor.",
+          "start": 2.46,
+          "end": 2.8,
+          "who": "narrator"
+        },
+        {
+          "word": "Merry",
+          "start": 3.508,
+          "end": 3.868,
+          "who": "tim"
+        },
+        {
+          "word": "Christmas!",
+          "start": 3.868,
+          "end": 4.328,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.324,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.02,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "parade",
+          "start": 0.26,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "ends.",
+          "start": 0.56,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "Every",
+          "start": 1.55,
+          "end": 1.83,
+          "who": "narrator"
+        },
+        {
+          "word": "scene",
+          "start": 1.83,
+          "end": 2.09,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.09,
+          "end": 2.31,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 2.31,
+          "end": 2.39,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.39,
+          "end": 2.49,
+          "who": "narrator"
+        },
+        {
+          "word": "can.",
+          "start": 2.49,
+          "end": 2.75,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.428,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Macy's",
+          "start": 0.54,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "still",
+          "start": 0.86,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "hasn't",
+          "start": 1.2,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 1.54,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "yes.",
+          "start": 1.7,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "Neither",
+          "start": 2.844,
+          "end": 3.104,
+          "who": "narrator"
+        },
+        {
+          "word": "has",
+          "start": 3.104,
+          "end": 3.344,
+          "who": "narrator"
+        },
+        {
+          "word": "its",
+          "start": 3.344,
+          "end": 3.484,
+          "who": "narrator"
+        },
+        {
+          "word": "rival,",
+          "start": 3.484,
+          "end": 3.844,
+          "who": "narrator"
+        },
+        {
+          "word": "Gimbels.",
+          "start": 3.844,
+          "end": 4.704,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 6.742,
+      "words": [
+        {
+          "word": "March",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "1947.",
+          "start": 0.38,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.08,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 2.5,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.9,
+          "end": 3.16,
+          "who": "narrator"
+        },
+        {
+          "word": "finished.",
+          "start": 3.16,
+          "end": 3.64,
+          "who": "narrator"
+        },
+        {
+          "word": "They",
+          "start": 4.204,
+          "end": 4.424,
+          "who": "pip"
+        },
+        {
+          "word": "can",
+          "start": 4.424,
+          "end": 4.644,
+          "who": "pip"
+        },
+        {
+          "word": "still",
+          "start": 4.644,
+          "end": 4.924,
+          "who": "pip"
+        },
+        {
+          "word": "say",
+          "start": 4.924,
+          "end": 5.364,
+          "who": "pip"
+        },
+        {
+          "word": "no!",
+          "start": 5.684,
+          "end": 6.084,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 2.718,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "bosses",
+          "start": 0.08,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 0.44,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "both",
+          "start": 0.56,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "stores",
+          "start": 0.76,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "sit",
+          "start": 1.2,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "down",
+          "start": 1.44,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.64,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "watch.",
+          "start": 1.78,
+          "end": 2.04,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 6.528,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "lights",
+          "start": 0.1,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "come",
+          "start": 0.36,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "on.",
+          "start": 0.62,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "Both",
+          "start": 1.534,
+          "end": 2.214,
+          "who": "narrator"
+        },
+        {
+          "word": "say",
+          "start": 2.214,
+          "end": 2.614,
+          "who": "narrator"
+        },
+        {
+          "word": "yes.",
+          "start": 2.614,
+          "end": 2.994,
+          "who": "narrator"
+        },
+        {
+          "word": "With",
+          "start": 3.844,
+          "end": 4.384,
+          "who": "bruno"
+        },
+        {
+          "word": "enthusiasm!",
+          "start": 4.384,
+          "end": 5.204,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 2.755,
+      "words": [
+        {
+          "word": "And",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.2,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "win",
+          "start": 0.44,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 0.7,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar",
+          "start": 0.88,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.2,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "playing",
+          "start": 1.44,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Santa.",
+          "start": 1.72,
+          "end": 2.14,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-14.wav",
+      "duration": 3.644,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "float",
+          "start": 0.52,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "starts",
+          "start": 0.8,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "moving.",
+          "start": 1.18,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 2.06,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "retakes.",
+          "start": 2.34,
+          "end": 2.98,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Snow?",
+          "start": 0,
+          "end": 0.411,
+          "who": "pip"
+        },
+        {
+          "word": "A",
+          "start": 0.822,
+          "end": 0.92,
+          "who": "pip"
+        },
+        {
+          "word": "sleigh?",
+          "start": 0.92,
+          "end": 1.546,
+          "who": "pip"
+        },
+        {
+          "word": "Santa",
+          "start": 1.811,
+          "end": 2.261,
+          "who": "bruno"
+        },
+        {
+          "word": "on",
+          "start": 2.261,
+          "end": 2.789,
+          "who": "bruno"
+        },
+        {
+          "word": "trial?",
+          "start": 2.789,
+          "end": 3.318,
+          "who": "bruno"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 2.49,
+      "words": [
+        {
+          "word": "Miracle!",
+          "start": 0,
+          "end": 0.48,
+          "who": "tim"
+        },
+        {
+          "word": "Oh",
+          "start": 0.992,
+          "end": 1.44,
+          "who": "tim"
+        },
+        {
+          "word": "yes.",
+          "start": 1.648,
+          "end": 1.856,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
