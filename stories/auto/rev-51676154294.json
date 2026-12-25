@@ -1,0 +1,1833 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Toy Story",
+  "short": "TOY STORY",
+  "year": 1995,
+  "music": "tense",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Cowboy? Space ranger?"
+      },
+      {
+        "who": "bruno",
+        "text": "Toys that talk?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Toy Story!"
+    }
+  },
+  "hook": "Disney shuts down your movie. Fix it in two weeks.",
+  "scenes": [
+    {
+      "beat": "setup",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Burbank, November 1993."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Pixar writer Andrew Stanton."
+        }
+      ],
+      "setting": "office",
+      "where": "DISNEY · BURBANK · 1993",
+      "caption": "BURBANK 1993",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "SCRIPT",
+          "action": "appear",
+          "place": "hand",
+          "cue": "writer",
+          "holder": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Burbank"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Burbank",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "You",
+          "t": 2.831,
+          "auto": true
+        },
+        {
+          "cue": "Stanton",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "t": 5.171
+        }
+      ],
+      "narration": "Burbank, November 1993. You are Pixar writer Andrew Stanton."
+    },
+    {
+      "beat": "plant",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your movie: talking toys."
+        },
+        {
+          "who": "pip",
+          "text": "Made fully on computers!"
+        }
+      ],
+      "setting": "office",
+      "caption": "TALKING TOYS",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Pixar animator",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "PIXAR",
+          "action": "appear",
+          "place": "ground",
+          "cue": "computers"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "hum",
+          "cue": "computers"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "toys",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "t": 0
+        },
+        {
+          "cue": "Made",
+          "kind": "reaction",
+          "angle": "reverse",
+          "on": "pip",
+          "t": 2.246
+        },
+        {
+          "cue": "computers",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 3.346
+        }
+      ],
+      "narration": "Your movie: talking toys. Made fully on computers!"
+    },
+    {
+      "beat": "setup",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your hero: a cowboy doll named Woody."
+        }
+      ],
+      "setting": "office",
+      "caption": "THE COWBOY",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "cowboy"
+        }
+      ],
+      "sounds": [],
+      "shots": [
+        {
+          "cue": "cowboy",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "Woody",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "t": 2.18
+        }
+      ],
+      "narration": "Your hero: a cowboy doll named Woody."
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Sarcastic. Bossy. Mean."
+        }
+      ],
+      "setting": "office",
+      "caption": "SARCASTIC · BOSSY · MEAN",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "frown",
+          "place": "ground",
+          "cue": "Sarcastic"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "Mean"
+        }
+      ],
+      "delivery": "low",
+      "shots": [
+        {
+          "cue": "Sarcastic",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "Mean",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.38
+        }
+      ],
+      "narration": "Sarcastic. Bossy. Mean."
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He even throws his rival out the window."
+        },
+        {
+          "who": "bruno",
+          "text": "On purpose?!"
+        }
+      ],
+      "setting": "office",
+      "caption": "OUT THE WINDOW",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "story artist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "space_toy",
+          "label": "rival",
+          "action": "toss",
+          "place": "ground",
+          "cue": "He"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "throws"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "purpose",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "eye",
+          "t": 2.416
+        }
+      ],
+      "narration": "He even throws his rival out the window. On purpose?!"
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Disney bosses watch the first half."
+        },
+        {
+          "who": "pip",
+          "text": "It just isn't working."
+        }
+      ],
+      "setting": "office",
+      "caption": "DISNEY WATCHES",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Disney boss Peter Schneider",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "ROUGH CUT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "watch"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "half"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Disney",
+          "kind": "medium",
+          "on": "pip",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "half",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 1.22
+        },
+        {
+          "cue": "working",
+          "kind": "close",
+          "on": "pip",
+          "angle": "side",
+          "t": 2.741
+        }
+      ],
+      "narration": "Disney bosses watch the first half. It just isn't working."
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Even Tom Hanks thinks Woody is a jerk."
+        }
+      ],
+      "setting": "office",
+      "caption": "A JERK",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked",
+          "sick": false
+        }
+      ],
+      "props": [
+        {
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "frown",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Woody"
+        }
+      ],
+      "sounds": [],
+      "shots": [
+        {
+          "cue": "Hanks",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "t": 0
+        },
+        {
+          "cue": "jerk",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.86
+        }
+      ],
+      "narration": "Even Tom Hanks thinks Woody is a jerk."
+    },
+    {
+      "beat": "turn",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Production stops."
+        },
+        {
+          "who": "narrator",
+          "text": "Your movie may never come out."
+        }
+      ],
+      "setting": "office",
+      "caption": "SHUT DOWN",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Disney boss Peter Schneider",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "STOP",
+          "action": "stamp",
+          "place": "hand",
+          "cue": "stops",
+          "holder": "pip"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "lights_out",
+          "cue": "stops"
+        }
+      ],
+      "delivery": "loud",
+      "shots": [
+        {
+          "cue": "stops",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "never",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.507
+        }
+      ],
+      "narration": "Production stops. Your movie may never come out."
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You get two weeks to fix it."
+        }
+      ],
+      "setting": "animation_studio",
+      "where": "PIXAR · TWO WEEKS",
+      "caption": "TWO WEEKS",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "story artist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "2 WEEKS",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "weeks"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "fix"
+        }
+      ],
+      "counter": {
+        "value": "2 WEEKS",
+        "label": "TO FIX IT",
+        "source": "Yahoo, CBR"
+      },
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "shots": [
+        {
+          "cue": "get",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "weeks",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0.48
+        },
+        {
+          "cue": "fix",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "t": 0.86
+        }
+      ],
+      "narration": "You get two weeks to fix it."
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Steve Jobs pays out of his own pocket."
+        }
+      ],
+      "setting": "animation_studio",
+      "caption": "OWN POCKET",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Steve Jobs",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "OWN MONEY",
+          "action": "appear",
+          "place": "hand",
+          "cue": "pays",
+          "holder": "pip"
+        }
+      ],
+      "sounds": [],
+      "shots": [
+        {
+          "cue": "Steve",
+          "kind": "medium",
+          "on": "pip",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "pocket",
+          "kind": "close",
+          "on": "pip",
+          "angle": "eye",
+          "t": 1.42
+        }
+      ],
+      "narration": "Steve Jobs pays out of his own pocket."
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day and night, you rewrite Woody."
+        },
+        {
+          "who": "tim",
+          "text": "What if he's not mean? Just scared?"
+        }
+      ],
+      "setting": "animation_studio",
+      "caption": "REWRITE",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "story artist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "SCRIPT",
+          "action": "tear_off",
+          "place": "hand",
+          "cue": "rewrite",
+          "holder": "tim"
+        },
+        {
+          "kind": "cowboy_doll",
+          "label": "cowboy doll",
+          "action": "smile",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "scared"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "night"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "angle": "reverse",
+          "t": 0
+        },
+        {
+          "cue": "rewrite",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 1.36
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "if",
+          "t": 2.916,
+          "auto": true
+        },
+        {
+          "cue": "scared",
+          "kind": "insert",
+          "angle": "eye",
+          "on": "prop1",
+          "t": 4.554
+        }
+      ],
+      "narration": "Day and night, you rewrite Woody. What if he's not mean? Just scared?"
+    },
+    {
+      "beat": "payoff",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "February 1994. Disney watches again."
+        },
+        {
+          "who": "bruno",
+          "text": "Production restarts!"
+        }
+      ],
+      "setting": "office",
+      "where": "BURBANK · FEBRUARY 1994",
+      "caption": "BACK ON",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "story artist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "GO",
+          "action": "appear",
+          "place": "ground",
+          "cue": "restarts"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "restarts"
+        }
+      ],
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "February",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "1994",
+          "t": 1.3066666666666666,
+          "auto": true
+        },
+        {
+          "cue": "again",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "t": 2.78
+        },
+        {
+          "cue": "restarts",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 4.321
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "cue": "restarts",
+          "t": 5.332,
+          "auto": true
+        }
+      ],
+      "narration": "February 1994. Disney watches again. Production restarts!"
+    },
+    {
+      "beat": "twist",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Toy Story becomes the first movie made fully on computers."
+        },
+        {
+          "who": "narrator",
+          "text": "It wins a special Oscar."
+        }
+      ],
+      "setting": "office",
+      "caption": "FIRST OF ITS KIND",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "writer Andrew Stanton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "SPECIAL OSCAR",
+          "action": "appear",
+          "place": "hand",
+          "cue": "Oscar",
+          "holder": "tim"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Oscar"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Toy",
+          "kind": "wide",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "fully",
+          "t": 1.82,
+          "auto": true
+        },
+        {
+          "cue": "Oscar",
+          "kind": "insert",
+          "angle": "eye",
+          "on": "prop0",
+          "t": 4.302
+        }
+      ],
+      "narration": "Toy Story becomes the first movie made fully on computers. It wins a special Oscar."
+    }
+  ],
+  "outro": "Sarcastic. Bossy. Mean.",
+  "sources": [
+    "https://uk.movies.yahoo.com/toy-story-looking-back-at-the-black-friday-incident-that-nearly-killed-the-film-and-pixar-143908172.html",
+    "https://www.cbr.com/movie-legends-revealed-did-disney-nearly-cancel-toy-story-entirely/",
+    "https://en.wikipedia.org/wiki/Toy_Story"
+  ],
+  "youtube": {
+    "title": "Disney shut down Toy Story because Woody was a jerk #shorts",
+    "description": "In November 1993 Disney stopped Toy Story. Woody was sarcastic and mean, and Pixar got two weeks to fix him. Characters are cartoon dramatizations.",
+    "tags": [
+      "toy story",
+      "pixar",
+      "woody",
+      "disney",
+      "behind the scenes",
+      "movie facts",
+      "animation",
+      "christmas movies"
+    ]
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.258,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "shuts",
+          "start": 0.74,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "down",
+          "start": 1.02,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.26,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 1.44,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Fix",
+          "start": 2.445,
+          "end": 2.605,
+          "who": "narrator"
+        },
+        {
+          "word": "it",
+          "start": 2.605,
+          "end": 2.765,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 2.765,
+          "end": 2.865,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 2.865,
+          "end": 3.145,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks.",
+          "start": 3.145,
+          "end": 3.505,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.335,
+      "words": [
+        {
+          "word": "Burbank,",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "November",
+          "start": 0.9,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "1993.",
+          "start": 1.24,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.831,
+          "end": 3.111,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.111,
+          "end": 3.531,
+          "who": "narrator"
+        },
+        {
+          "word": "Pixar",
+          "start": 3.531,
+          "end": 4.031,
+          "who": "narrator"
+        },
+        {
+          "word": "writer",
+          "start": 4.031,
+          "end": 4.551,
+          "who": "narrator"
+        },
+        {
+          "word": "Andrew",
+          "start": 4.551,
+          "end": 5.171,
+          "who": "narrator"
+        },
+        {
+          "word": "Stanton.",
+          "start": 5.171,
+          "end": 5.771,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.782,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "movie:",
+          "start": 0.18,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "talking",
+          "start": 0.6,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "toys.",
+          "start": 1.18,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "Made",
+          "start": 2.246,
+          "end": 2.546,
+          "who": "pip"
+        },
+        {
+          "word": "fully",
+          "start": 2.546,
+          "end": 3.066,
+          "who": "pip"
+        },
+        {
+          "word": "on",
+          "start": 3.066,
+          "end": 3.346,
+          "who": "pip"
+        },
+        {
+          "word": "computers!",
+          "start": 3.346,
+          "end": 3.906,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.08,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "hero:",
+          "start": 0.22,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.18,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "cowboy",
+          "start": 1.26,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "doll",
+          "start": 1.6,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "named",
+          "start": 1.86,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Woody.",
+          "start": 2.18,
+          "end": 2.5,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.463,
+      "words": [
+        {
+          "word": "Sarcastic.",
+          "start": 0.42,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Bossy.",
+          "start": 1.6,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Mean.",
+          "start": 2.38,
+          "end": 2.64,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.405,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "even",
+          "start": 0.12,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "throws",
+          "start": 0.4,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 0.62,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "rival",
+          "start": 0.8,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "out",
+          "start": 1.02,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "window.",
+          "start": 1.38,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "On",
+          "start": 2.236,
+          "end": 2.416,
+          "who": "bruno"
+        },
+        {
+          "word": "purpose?!",
+          "start": 2.416,
+          "end": 2.816,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.736,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "bosses",
+          "start": 0.26,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "watch",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.84,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "first",
+          "start": 1.04,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "half.",
+          "start": 1.22,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 2.121,
+          "end": 2.201,
+          "who": "pip"
+        },
+        {
+          "word": "just",
+          "start": 2.201,
+          "end": 2.361,
+          "who": "pip"
+        },
+        {
+          "word": "isn't",
+          "start": 2.361,
+          "end": 2.741,
+          "who": "pip"
+        },
+        {
+          "word": "working.",
+          "start": 2.741,
+          "end": 3.061,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.203,
+      "words": [
+        {
+          "word": "Even",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Tom",
+          "start": 0.26,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Hanks",
+          "start": 0.54,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "thinks",
+          "start": 0.92,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Woody",
+          "start": 1.2,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.5,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.78,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "jerk.",
+          "start": 1.86,
+          "end": 2.08,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.804,
+      "words": [
+        {
+          "word": "Production",
+          "start": 0.06,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "stops.",
+          "start": 0.78,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 1.887,
+          "end": 2.047,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 2.047,
+          "end": 2.327,
+          "who": "narrator"
+        },
+        {
+          "word": "may",
+          "start": 2.327,
+          "end": 2.507,
+          "who": "narrator"
+        },
+        {
+          "word": "never",
+          "start": 2.507,
+          "end": 2.787,
+          "who": "narrator"
+        },
+        {
+          "word": "come",
+          "start": 2.787,
+          "end": 3.007,
+          "who": "narrator"
+        },
+        {
+          "word": "out.",
+          "start": 3.007,
+          "end": 3.247,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 1.81,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "get",
+          "start": 0.12,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 0.24,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks",
+          "start": 0.48,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 0.66,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "fix",
+          "start": 0.86,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 1.08,
+          "end": 1.32,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 2.273,
+      "words": [
+        {
+          "word": "Steve",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Jobs",
+          "start": 0.24,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "pays",
+          "start": 0.58,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "out",
+          "start": 0.86,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 1.06,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 1.14,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 1.24,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "pocket.",
+          "start": 1.42,
+          "end": 1.76,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 5.702,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 0.26,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "night,",
+          "start": 0.48,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.28,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "rewrite",
+          "start": 1.36,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Woody.",
+          "start": 1.78,
+          "end": 2.2,
+          "who": "narrator"
+        },
+        {
+          "word": "What",
+          "start": 2.776,
+          "end": 2.916,
+          "who": "tim"
+        },
+        {
+          "word": "if",
+          "start": 2.916,
+          "end": 3.036,
+          "who": "tim"
+        },
+        {
+          "word": "he's",
+          "start": 3.036,
+          "end": 3.196,
+          "who": "tim"
+        },
+        {
+          "word": "not",
+          "start": 3.196,
+          "end": 3.356,
+          "who": "tim"
+        },
+        {
+          "word": "mean?",
+          "start": 3.356,
+          "end": 3.636,
+          "who": "tim"
+        },
+        {
+          "word": "Just",
+          "start": 4.314,
+          "end": 4.554,
+          "who": "tim"
+        },
+        {
+          "word": "scared?",
+          "start": 4.554,
+          "end": 5.054,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-12.wav",
+      "duration": 6.243,
+      "words": [
+        {
+          "word": "February",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "1994.",
+          "start": 0.44,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Disney",
+          "start": 2.18,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "watches",
+          "start": 2.38,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "again.",
+          "start": 2.78,
+          "end": 3.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Production",
+          "start": 3.721,
+          "end": 4.321,
+          "who": "bruno"
+        },
+        {
+          "word": "restarts!",
+          "start": 4.321,
+          "end": 5.121,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-13.wav",
+      "duration": 5.278,
+      "words": [
+        {
+          "word": "Toy",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Story",
+          "start": 0.16,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "becomes",
+          "start": 0.48,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.76,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "first",
+          "start": 1,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 1.22,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "made",
+          "start": 1.6,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "fully",
+          "start": 1.82,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 2.14,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "computers.",
+          "start": 2.44,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 3.582,
+          "end": 3.702,
+          "who": "narrator"
+        },
+        {
+          "word": "wins",
+          "start": 3.702,
+          "end": 3.862,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.862,
+          "end": 4.002,
+          "who": "narrator"
+        },
+        {
+          "word": "special",
+          "start": 4.002,
+          "end": 4.302,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar.",
+          "start": 4.302,
+          "end": 4.682,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-14.wav",
+      "duration": 3.142,
+      "words": [
+        {
+          "word": "Sarcastic.",
+          "start": 0.42,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Bossy.",
+          "start": 1.58,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "Mean.",
+          "start": 2.36,
+          "end": 2.44,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.091,
+      "words": [
+        {
+          "word": "Cowboy?",
+          "start": 0,
+          "end": 0.44,
+          "who": "pip"
+        },
+        {
+          "word": "Space",
+          "start": 0.44,
+          "end": 1.14,
+          "who": "pip"
+        },
+        {
+          "word": "ranger?",
+          "start": 1.14,
+          "end": 1.64,
+          "who": "pip"
+        },
+        {
+          "word": "Toys",
+          "start": 2.021,
+          "end": 2.341,
+          "who": "bruno"
+        },
+        {
+          "word": "that",
+          "start": 2.341,
+          "end": 2.521,
+          "who": "bruno"
+        },
+        {
+          "word": "talk?",
+          "start": 2.521,
+          "end": 2.821,
+          "who": "bruno"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.472,
+      "words": [
+        {
+          "word": "Toy",
+          "start": 0.02,
+          "end": 0.5,
+          "who": "tim"
+        },
+        {
+          "word": "Story!",
+          "start": 0.5,
+          "end": 1,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
