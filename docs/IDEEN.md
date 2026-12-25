@@ -13,18 +13,16 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 24.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 25.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 24.12. | 16:00 | How the Grinch Stole Christmas | Heiligabend |
-| 24.12. | 21:00 | The Nightmare Before Christmas | Heiligabend |
 | 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
 | 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie (Story von Hand fertig) |
 | 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino (Story von Hand fertig) |
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
-| 27.12. | 16:00 | Titanic | Klassiker |
-| 27.12. | 21:00 | Star Wars | Klassiker |
+| 27.12. | 16:00 | Spider-Man | Klassiker |
+| 27.12. | 21:00 | Rocky | Klassiker |
 | 28.12. | 16:00 | Back to the Future | Klassiker |
 | 28.12. | 21:00 | The Matrix | Starke Story 21:00 |
 | 29.12. | 16:00 | The Lion King | Klassiker |
@@ -35,10 +33,10 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 31.12. | 21:00 | The Lord of the Rings: The Fellowship of the Ring | Silvester-Highlight |
 | 01.01. | 16:00 | Forrest Gump | Neujahr |
 | 01.01. | 21:00 | The Dark Knight | Neujahr-Highlight |
-| 02.01. | 16:00 | Pirates of the Caribbean: The Curse of the Black Pearl | Klassiker |
-| 02.01. | 21:00 | Shrek | Starke Story 21:00 |
-| 03.01. | 16:00 | Men in Black | Klassiker |
-| 03.01. | 21:00 | Guardians of the Galaxy | Starke Story 21:00 |
+| 02.01. | 16:00 | Inception | Klassiker |
+| 02.01. | 21:00 | The Truman Show | Starke Story 21:00 |
+| 03.01. | 16:00 | Aladdin | Klassiker |
+| 03.01. | 21:00 | Speed | Starke Story 21:00 |
 
 ## Ideenkarten
 
@@ -270,6 +268,30 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Requisite:** Ein digitaler Kinofilmstreifen, der aus dem Projektor fällt und im Papierkorb gelöscht wird
 - **Thema:** `Spider-Man: Sony deleted the Twin Towers teaser trailer after 9/11 and had to completely rebuild the marketing campaign`
 
+
+### 39. Inception (2010): Das echte Set
+- **Hook-Idee:** "Christopher Nolan built a spinning hallway set!"
+- **Kern:** Für die berühmte Actionszene im sich drehenden Hotelgang in Inception weigerte sich Christopher Nolan, Computeranimationen zu nutzen. Er ließ einen riesigen, rotierenden Metallzylinder in Originalgröße bauen, in dem die Schauspieler echten Fliehkräften ausgesetzt waren.
+- **Requisite:** Der tonnenschwere Metallzylinder sinkt in sich zusammen und blockiert den Gang.
+- **Thema:** `Inception: Christopher Nolan built a massive rotating hallway set instead of using CGI`
+
+### 40. The Truman Show (1998): Der echte Regisseur
+- **Hook-Idee:** "Jim Carrey worked for scale to make it happen!"
+- **Kern:** Jim Carrey wollte unbedingt die dramatische Hauptrolle in The Truman Show spielen. Um das ungewöhnliche Budget des Films zu sichern, verzichtete er auf seine übliche Rekordgage und arbeitete für einen Bruchteil seines Marktwerts, was dem Studio erst grünes Licht gab.
+- **Requisite:** Der riesige Scheck mit der Millionensumme zerbricht in zwei Hälften.
+- **Thema:** `The Truman Show: Jim Carrey slashed his standard salary to make the unusual film happen`
+
+### 41. Aladdin (1992): Robin Williams' Improvisation
+- **Hook-Idee:** "Robin Williams improvised so much they had to redraw!"
+- **Kern:** Robin Williams sprach die Rolle des Dschinni in Aladdin und improvisierte während der Aufnahmesessions über 16 Stunden Material. Die Animatoren mussten den Film komplett um seine spontanen Witze herum neu zeichnen, weil seine Auftritte so brillant waren.
+- **Requisite:** Ein riesiges Skript-Papier bricht unter dem Gewicht der Witze zusammen.
+- **Thema:** `Aladdin: Robin Williams improvised so much dialogue that animators had to redraw scenes`
+
+### 42. Speed (1994): Der echte Sprung
+- **Hook-Idee:** "The gap in the highway was completely real!"
+- **Kern:** Für den spektakulären Bussprung über die unvollendete Autobahnbrücke in Speed gab es kein funktionierendes Teilstück. Die Crew baute eine echte Rampe, auf der ein unbemannter Bus genau so beschleunigt wurde, dass er die Lücke im realen Asphalt überqueren konnte.
+- **Requisite:** Die hölzerne Stützrampe bricht unter dem schweren Bus sofort ein.
+- **Thema:** `Speed: The impossible bus jump over the unfinished highway gap was done for real`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
