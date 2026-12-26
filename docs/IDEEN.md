@@ -322,3 +322,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 24.12. 16:00: How the Grinch Stole Christmas (2000) → https://youtube.com/shorts/5Wp6B_csnqA
 - 24.12. 21:00: The Nightmare Before Christmas (1993) → https://youtube.com/shorts/K6pgeP2vFes
 - 25.12. 16:00: Miracle on 34th Street (1947) → https://youtube.com/shorts/HVz5zRyFTgI
+- 26.12. 16:00: Jumanji: Welcome to the Jungle (2017) → https://youtube.com/shorts/RD4plHZC2Hs
