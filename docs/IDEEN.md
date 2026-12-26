@@ -13,12 +13,10 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 25.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 26.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 25.12. | 16:00 | Miracle on 34th Street | Weihnachtstag |
-| 25.12. | 21:00 | Toy Story | Weihnachtstag, Familie (Story von Hand fertig) |
 | 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino (Story von Hand fertig) |
 | 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Spider-Man | Klassiker |
@@ -292,6 +290,7 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** Für den spektakulären Bussprung über die unvollendete Autobahnbrücke in Speed gab es kein funktionierendes Teilstück. Die Crew baute eine echte Rampe, auf der ein unbemannter Bus genau so beschleunigt wurde, dass er die Lücke im realen Asphalt überqueren konnte.
 - **Requisite:** Die hölzerne Stützrampe bricht unter dem schweren Bus sofort ein.
 - **Thema:** `Speed: The impossible bus jump over the unfinished highway gap was done for real`
+
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
