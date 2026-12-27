@@ -13,12 +13,10 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 26.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 27.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 26.12. | 16:00 | Jumanji: Welcome to the Jungle | Jumanji 3 im Kino (Story von Hand fertig) |
-| 26.12. | 21:00 | Avengers: Endgame | Avengers: Doomsday im Kino |
 | 27.12. | 16:00 | Spider-Man | Klassiker |
 | 27.12. | 21:00 | Rocky | Klassiker |
 | 28.12. | 16:00 | Back to the Future | Klassiker |
@@ -28,13 +26,13 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 30.12. | 16:00 | Finding Nemo | Klassiker |
 | 30.12. | 21:00 | The Terminator | Starke Story 21:00 |
 | 31.12. | 16:00 | Ghostbusters | Silvester |
-| 31.12. | 21:00 | The Lord of the Rings: The Fellowship of the Ring | Silvester-Highlight |
-| 01.01. | 16:00 | Forrest Gump | Neujahr |
-| 01.01. | 21:00 | The Dark Knight | Neujahr-Highlight |
-| 02.01. | 16:00 | Inception | Klassiker |
-| 02.01. | 21:00 | The Truman Show | Starke Story 21:00 |
-| 03.01. | 16:00 | Aladdin | Klassiker |
-| 03.01. | 21:00 | Speed | Starke Story 21:00 |
+| 31.12. | 21:00 | Avengers: Doomsday | Avengers: Doomsday im Kino |
+| 01.01. | 16:00 | Spider-Man: No Way Home | Neujahr |
+| 01.01. | 21:00 | The Avengers | Neujahr-Highlight |
+| 02.01. | 16:00 | Captain America: The First Avenger | Klassiker |
+| 02.01. | 21:00 | Guardians of the Galaxy | Starke Story 21:00 |
+| 03.01. | 16:00 | Black Panther | Klassiker |
+| 03.01. | 21:00 | Thor: Ragnarok | Starke Story 21:00 |
 
 ## Ideenkarten
 
@@ -291,6 +289,42 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Requisite:** Die hölzerne Stützrampe bricht unter dem schweren Bus sofort ein.
 - **Thema:** `Speed: The impossible bus jump over the unfinished highway gap was done for real`
 
+
+### 43. Avengers: Doomsday (2026): Der neue Antagonist
+- **Hook-Idee:** "Robert Downey Jr. returns as a villain!"
+- **Kern:** Marvel bringt Robert Downey Jr. als Dr. Doom zurück, was die Fangemeinde weltweit schockierte. Die Entscheidung basiert auf der strategischen Neuausrichtung des MCU. Der Casting-Prozess wurde streng geheim gehalten.
+- **Requisite:** Eine Maske, die langsam auf ein Gesicht fällt
+- **Thema:** `Avengers: Doomsday: Robert Downey Jr. returns as Dr. Doom, shocking fans and shifting the MCU's direction`
+
+### 44. Spider-Man: No Way Home (2021): Das geheime Casting
+- **Hook-Idee:** "Three Spider-Men in one movie!"
+- **Kern:** Die Produktion hielt die Rückkehr der alten Spider-Men absolut geheim. Die Schauspieler mussten unter strengen Verträgen unterschreiben, nichts zu verraten. Die Dreharbeiten fanden in geschlossenen Sets statt.
+- **Requisite:** Ein Drehbuch, das in einen Schredder fällt
+- **Thema:** `Spider-Man: No Way Home: The secret casting of three Spider-Men kept under strict wraps`
+
+### 45. The Avengers (2012): Die erste Versammlung
+- **Hook-Idee:** "The first time they ever shared a screen!"
+- **Kern:** Marvel musste viele verschiedene Verträge koordinieren, um alle Superhelden in einem Film zu vereinen. Es war ein riesiges Risiko für das Studio. Die Chemie zwischen den Schauspielern wurde durch Improvisation gestärkt.
+- **Requisite:** Ein Tisch, der unter dem Gewicht von Helmen zusammenbricht
+- **Thema:** `The Avengers: Coordinating multiple contracts to bring superheroes together for the first time`
+
+### 46. Captain America: The First Avenger (2011): Der erste Stein
+- **Hook-Idee:** "The movie that started the modern era!"
+- **Kern:** Dieser Film legte den Grundstein für das gesamte Marvel Cinematic Universe. Die Produktion setzte stark auf Retro-Effekte, um die 1940er Jahre authentisch darzustellen. Die Actionsequenzen wurden präzise choreografiert.
+- **Requisite:** Ein Schild, das eine Wand durchschlägt
+- **Thema:** `Captain America: The First Avenger: Establishing the visual and narrative foundation of the MCU`
+
+### 47. Black Panther (2018): Ein kulturelles Phänomen
+- **Hook-Idee:** "The first superhero movie to be nominated for Best Picture!"
+- **Kern:** Der Film setzte neue Maßstäbe für die Darstellung von Kultur und Identität im Kino. Das Design von Wakanda wurde von echten afrikanischen Architekten inspiriert. Der Erfolg führte zu einer globalen Diskussion.
+- **Requisite:** Eine Krone, die auf den Boden fällt und zerspringt
+- **Thema:** `Black Panther: Breaking boundaries with its cultural impact and Oscar nomination`
+
+### 48. Thor: Ragnarok (2017): Der Genre-Wechsel
+- **Hook-Idee:** "From serious drama to cosmic comedy!"
+- **Kern:** Regisseur Taika Waititi änderte den Ton der Thor-Reihe komplett in Richtung Comedy. Dies rettete die Figur und machte sie beim Publikum wieder beliebt. Die Farbenpracht des Films war revolutionär für die Reihe.
+- **Requisite:** Ein Hammer, der durch den Boden bricht
+- **Thema:** `Thor: Ragnarok: Changing the tone to comedy to revitalize a struggling character arc`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
