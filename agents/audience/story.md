@@ -1,3 +1,3 @@
-# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-26)
+# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-27)
 
-- WORKED (Iron Man, 0:00–0:04, Hook): The opening with the direct claim 'Marvel said no' kept viewers hooked in the first moments. (1.35 Retention nach 1 Sekunde.)
+- LOST VIEWERS (Elf, Gesamtes Video): At 94 seconds the video was too long, average retention dropped to 23%. (94 s Länge, 23 % Sehbeteiligung)
