@@ -1,3 +1,3 @@
-# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-27)
+# Zuschauer-Rückmeldung: story (automatisch, pipeline/analyst.ts, 2026-12-28)
 
-- LOST VIEWERS (Elf, Gesamtes Video): At 94 seconds the video was too long, average retention dropped to 23%. (94 s Länge, 23 % Sehbeteiligung)
+- WORKED (Iron Man, 0:00–0:04): The direct opening 'Marvel said no to Robert Downey Jr.' kept viewers in the video: 135% retention after 1 second. (1.35 retention at 0:01)
