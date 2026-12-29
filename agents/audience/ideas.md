@@ -1,5 +1,5 @@
-# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-28)
+# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-29)
 
-- WORKED (Iron Man, Hook oder ganzes Video): The topic about Robert Downey Jr. and Marvel hit the audience's taste: 61% average percentage viewed at 44 seconds, channel median is significantly lower. (61.09 % avgPct bei 44 s Länge, 1.232 Views)
-- WORKED (Home Alone, Hook oder ganzes Video): The story behind a famous Christmas movie with a strong conflict worked perfectly: 60% average percentage viewed at 41 seconds. (60.85 % avgPct bei 41 s Länge, 1.162 Views)
-- LOST VIEWERS (Elf, ganzes Video): At 94 seconds, the video was too long and lost most viewers: only 23% average percentage viewed. (23.26 % avgPct bei 94 s Länge)
+- WORKED (Iron Man, 0:00, Hook): Well-known superheroes and star rejections draw viewers in immediately: 61.09% average percentage viewed, well above channel median. (61,09 % durchschnittliche Zuschauerbindung, 1232 Aufrufe)
+- WORKED (Home Alone, 0:00, Hook): Studio disputes and sudden success captivate the audience: 60.85% average percentage viewed. (60,85 % durchschnittliche Zuschauerbindung, 1162 Aufrufe)
+- LOST VIEWERS (Jumanji, 0:00, Ganzes Video): Too few well-known behind-the-scenes facts and a slow start made viewers leave: only 23.12% viewed. (23,12 % durchschnittliche Zuschauerbindung)

@@ -1,86 +1,107 @@
 {
- "updated": "2026-12-28T15:15:19.124Z",
+ "updated": "2026-12-29T14:19:14.448Z",
  "subs": 2,
  "short": {
-  "good": "Bekannte Blockbuster mit überraschenden Pannen hinter den Kulissen",
-  "bad": "Zu lange Videos überfordern die Aufmerksamkeit der Zuschauer",
-  "next": "Kürzere, knackige Geschichten über Kultfilme mit hohem Tempo"
+  "good": "Bekannte Blockbuster mit echten Pannen und Problemen.",
+  "bad": "Zu lange Geschichten mit wenig bekannten Filmen.",
+  "next": "Kurze, knackige Geschichten über Kultfilme mit hohem Tempo."
  },
- "summary": "Der Kanal wächst langsam mit starken Filmgeschichten, besonders bekannte Klassiker wie Home Alone oder Iron Man überzeugen. Kürzere Videos unter 50 Sekunden halten die Zuschauer deutlich länger bei der Stange als längere Formate.",
+ "summary": "Der Kanal wächst bei bekannten Filmen und starken Machart-Storys wie Iron Man oder Home Alone, während längere Nischenthemen Zuschauer verlieren. Die besten Videos halten die Zuschauer über 60 % bei der Stange.",
  "working": [
-  "Das Video zu Iron Man (ZkG8xAU8xx8) erreichte starke 61 % durchschnittliche Ansehdauer bei 44 Sekunden Länge.",
-  "Home Alone (F_i8q864uE8) hielt mit 41 Sekunden Länge hervorragende 61 % der Zuschauer bis zum Ende.",
-  "Das Video zu Jurassic Park (rSplMamg8io) überzeugte mit 54 % Ansehdauer bei 52 Sekunden Länge."
+  "Iron Man (ZkG8xAU8xx8) erreichte 61,09 % durchschnittliche Zuschauerbindung durch den bekannten Helden und den schnellen Einstieg.",
+  "Home Alone (F_i8q864uE8) lief mit 60,85 % sehr gut, da der Streit zwischen den Studios sofort fesselt.",
+  "Die Hard (ipBh1jY4WKw) überzeugte mit 58,94 % wegen der überraschenden Besetzungsgeschichte."
  ],
  "notWorking": [
-  "Längere Videos wie Elf (fMtZEv8VHDo, 94 s) fallen stark ab und erreichen nur 23 % Ansehdauer.",
-  "Das längere Video zu The Grinch (5Wp6B_csnqA, 90 s) verliert früh viele Zuschauer und landet bei 35 %.",
-  "A Christmas Story (IihuktESfMc, 86 s) verliert ab Sekunde 10 kontinuierlich Zuschauer und erreicht nur 33 %."
+  "Jumanji (RD4plHZC2Hs) verlor früh die Zuschauer mit nur 23,12 % Bindung.",
+  "Elf (fMtZEv8VHDo) fiel auf 23,26 % ab, da die Geschichte zu lang und unbekannt war."
  ],
- "experiment": "Teste ein Video unter 45 Sekunden Länge über einen bekannten Weihnachtsfilm ohne Einleitung direkt mit dem größten Problem.",
+ "experiment": "Teste einen noch schnelleren Einstieg ohne Vorgeplänkel direkt beim ersten großen Problem des Films.",
  "feedback": {
   "ideas": [
    {
     "video": "Iron Man",
-    "at": "Hook oder ganzes Video",
+    "at": "0:00, Hook",
     "tone": "good",
-    "de": "Das Thema um Robert Downey Jr. und Marvel traf genau den Geschmack der Zuschauer: 61 % Ansehdauer nach 44 Sekunden, Kanal-Median liegt deutlich darunter.",
-    "en": "The topic about Robert Downey Jr. and Marvel hit the audience's taste: 61% average percentage viewed at 44 seconds, channel median is significantly lower.",
-    "evidence": "61.09 % avgPct bei 44 s Länge, 1.232 Views"
+    "de": "Bekannte Superhelden und die Ablehnung von Stars ziehen sofort an: 61,09 % durchschnittliche Zuschauerbindung, Kanal-Median liegt deutlich darunter.",
+    "en": "Well-known superheroes and star rejections draw viewers in immediately: 61.09% average percentage viewed, well above channel median.",
+    "evidence": "61,09 % durchschnittliche Zuschauerbindung, 1232 Aufrufe"
    },
    {
     "video": "Home Alone",
-    "at": "Hook oder ganzes Video",
+    "at": "0:00, Hook",
     "tone": "good",
-    "de": "Die Geschichte hinter einem bekannten Weihnachtsfilm mit einem starken Konflikt funktionierte perfekt: 60 % Ansehdauer bei 41 Sekunden.",
-    "en": "The story behind a famous Christmas movie with a strong conflict worked perfectly: 60% average percentage viewed at 41 seconds.",
-    "evidence": "60.85 % avgPct bei 41 s Länge, 1.162 Views"
+    "de": "Der Streit zwischen großen Studios und plötzlicher Erfolg fesselt das Publikum: 60,85 % durchschnittliche Zuschauerbindung.",
+    "en": "Studio disputes and sudden success captivate the audience: 60.85% average percentage viewed.",
+    "evidence": "60,85 % durchschnittliche Zuschauerbindung, 1162 Aufrufe"
    },
    {
-    "video": "Elf",
-    "at": "ganzes Video",
+    "video": "Jumanji",
+    "at": "0:00, Ganzes Video",
     "tone": "bad",
-    "de": "Mit 94 Sekunden war das Video zu lang und verlor die meisten Zuschauer: nur 23 % Ansehdauer.",
-    "en": "At 94 seconds, the video was too long and lost most viewers: only 23% average percentage viewed.",
-    "evidence": "23.26 % avgPct bei 94 s Länge"
+    "de": "Zu wenig bekannte Hintergründe und ein zu langsamer Start ließen die Zuschauer abspringen: nur 23,12 % Bindung.",
+    "en": "Too few well-known behind-the-scenes facts and a slow start made viewers leave: only 23.12% viewed.",
+    "evidence": "23,12 % durchschnittliche Zuschauerbindung"
    }
   ],
   "story": [
    {
-    "video": "Iron Man",
-    "at": "0:00–0:04",
+    "video": "Die Hard",
+    "at": "0:04, Einstieg",
     "tone": "good",
-    "de": "Der direkte Einstieg \"Marvel said no to Robert Downey Jr.\" hielt die Zuschauer im Video: 135 % Retention nach 1 Sekunde.",
-    "en": "The direct opening 'Marvel said no to Robert Downey Jr.' kept viewers in the video: 135% retention after 1 second.",
-    "evidence": "1.35 retention at 0:01"
+    "de": "Die überraschende Verbindung zu Frank Sinatra am Anfang hielt die Zuschauer fest: 58,94 % durchschnittliche Zuschauerbindung.",
+    "en": "The surprising connection to Frank Sinatra right at the start kept viewers hooked: 58.94% average percentage viewed.",
+    "evidence": "58,94 % durchschnittliche Zuschauerbindung"
    }
   ],
   "voice": [],
-  "video": [
-   {
-    "video": "Home Alone",
-    "at": "0:00",
-    "tone": "good",
-    "de": "Der schnelle Einstieg mit dem Detailshot und Zoom funktionierte hervorragend: 137 % Retention nach 1 Sekunde.",
-    "en": "The fast opening with the detail shot and zoom worked brilliantly: 137% retention after 1 second.",
-    "evidence": "1.37 retention at 0:01"
-   }
-  ],
+  "video": [],
   "music": []
  },
  "videos": {
+  "Mhc4h0zHRcc": {
+   "id": "Mhc4h0zHRcc",
+   "title": "The Matrix: They Blew $10M on the Opening to Force a Greenlight #shorts",
+   "thumb": "https://i.ytimg.com/vi/Mhc4h0zHRcc/mqdefault.jpg",
+   "published": "2026-12-28T20:00:35Z",
+   "ageH": 18,
+   "seconds": 83,
+   "movie": "The Matrix",
+   "hook": "They blew ten million on three minutes.",
+   "live": {
+    "views": 17,
+    "likes": 0,
+    "comments": 0
+   },
+   "stats": {},
+   "curve": [],
+   "history": [
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 18,
+     "views": 17,
+     "likes": 0,
+     "comments": 0
+    }
+   ],
+   "review": {
+    "verdict": "early",
+    "why": "Das Video ist noch neu und sammelt gerade erst Aufrufe.",
+    "drop": ""
+   }
+  },
   "eptyUFLYPrA": {
    "id": "eptyUFLYPrA",
    "title": "Steven Spielberg trolled his boss to save Back to the Future #shorts",
    "thumb": "https://i.ytimg.com/vi/eptyUFLYPrA/mqdefault.jpg",
    "published": "2026-12-28T15:00:08Z",
-   "ageH": 0,
+   "ageH": 23,
    "seconds": 62,
    "movie": "Back to the Future",
    "hook": "Steven Spielberg trolled his own boss to save a movie.",
    "live": {
-    "views": 4,
-    "likes": 0,
+    "views": 148,
+    "likes": 1,
     "comments": 0
    },
    "stats": {},
@@ -92,11 +113,18 @@
      "views": 4,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 23,
+     "views": 148,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "early",
-    "why": "Das Video ist erst vor wenigen Stunden erschienen und wird noch ausgewertet.",
+    "why": "Das Video ist vor Kurzem erschienen und wird noch ausgewertet.",
     "drop": ""
    }
   },
@@ -105,17 +133,48 @@
    "title": "Why Tom Holland Had No Script for Avengers: Endgame #shorts",
    "thumb": "https://i.ytimg.com/vi/MlORdAV1XLE/mqdefault.jpg",
    "published": "2026-12-26T20:00:32Z",
-   "ageH": 43,
+   "ageH": 66,
    "seconds": 63,
    "movie": "Avengers: Endgame",
    "hook": "Could you act in a movie without knowing the plot?",
    "live": {
-    "views": 1026,
+    "views": 1025,
     "likes": 21,
     "comments": 0
    },
-   "stats": {},
-   "curve": [],
+   "stats": {
+    "views": 842,
+    "engagedViews": 481,
+    "avgPct": 54.89000000000001,
+    "avgSec": 34,
+    "likes": 17,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.22,
+    1.06,
+    0.83,
+    0.71,
+    0.6,
+    0.55,
+    0.51,
+    0.48,
+    0.46,
+    0.44,
+    0.44,
+    0.43,
+    0.43,
+    0.43,
+    0.42,
+    0.41,
+    0.4,
+    0.39,
+    0.39,
+    0.32
+   ],
+   "rel": 0.68,
    "history": [
     {
      "at": "2026-12-27T12:26:30.051Z",
@@ -130,12 +189,19 @@
      "views": 1026,
      "likes": 21,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 66,
+     "views": 1025,
+     "likes": 21,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "hit",
-    "why": "Gute Aufrufzahlen für einen Tag Laufzeit, erzielt solides Interesse.",
-    "drop": ""
+    "verdict": "ok",
+    "why": "Mit 54,89 % Bindung ein solider Wert für Tom Holland und Marvel.",
+    "drop": "Bei 0:13 sprangen einige Zuschauer ab, als die Spoiler-Erklärung kam."
    }
   },
   "RD4plHZC2Hs": {
@@ -143,7 +209,7 @@
    "title": "Jumanji opened five days after Star Wars. Then it took number one #shorts",
    "thumb": "https://i.ytimg.com/vi/RD4plHZC2Hs/mqdefault.jpg",
    "published": "2026-12-26T15:00:05Z",
-   "ageH": 48,
+   "ageH": 71,
    "seconds": 63,
    "movie": "Jumanji: Welcome to the Jungle",
    "hook": "Your father helped write Star Wars. You open next to it.",
@@ -152,8 +218,38 @@
     "likes": 0,
     "comments": 0
    },
-   "stats": {},
-   "curve": [],
+   "stats": {
+    "views": 42,
+    "engagedViews": 35,
+    "avgPct": 23.12,
+    "avgSec": 14,
+    "likes": 0,
+    "shares": 0,
+    "comments": 0,
+    "subs": 0
+   },
+   "curve": [
+    1.03,
+    0.91,
+    0.46,
+    0.31,
+    0.17,
+    0.17,
+    0.17,
+    0.17,
+    0.17,
+    0.11,
+    0.11,
+    0.11,
+    0.09,
+    0.09,
+    0.09,
+    0.06,
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rel": 0.11,
    "history": [
     {
      "at": "2026-12-27T12:26:30.051Z",
@@ -168,12 +264,19 @@
      "views": 51,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 71,
+     "views": 51,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Solides Interesse, aber noch kein Durchbruch bei den Aufrufen.",
-    "drop": ""
+    "verdict": "weak",
+    "why": "Nur 23,12 % Bindung, da der Start gegen Star Wars zu zäh erzählt wurde.",
+    "drop": "Ab 0:09 ging die Kurve steil nach unten, weil die Einleitung zu lange dauerte."
    }
   },
   "VipUIaFfLTc": {
@@ -181,48 +284,48 @@
    "title": "Disney shut down Toy Story because Woody was a jerk #shorts",
    "thumb": "https://i.ytimg.com/vi/VipUIaFfLTc/mqdefault.jpg",
    "published": "2026-12-25T20:00:02Z",
-   "ageH": 67,
+   "ageH": 90,
    "seconds": 67,
    "movie": "Toy Story",
    "hook": "Disney shuts down your movie. Fix it in two weeks.",
    "live": {
-    "views": 323,
+    "views": 320,
     "likes": 5,
     "comments": 0
    },
    "stats": {
-    "views": 270,
-    "engagedViews": 117,
-    "avgPct": 36.84,
+    "views": 301,
+    "engagedViews": 128,
+    "avgPct": 36.61,
     "avgSec": 24,
-    "likes": 4,
+    "likes": 5,
     "shares": 0,
     "comments": 0,
     "subs": 0
    },
    "curve": [
-    1.12,
+    1.11,
     0.95,
     0.63,
-    0.47,
-    0.39,
-    0.32,
+    0.48,
+    0.38,
     0.31,
+    0.3,
     0.3,
     0.29,
     0.28,
     0.27,
     0.26,
     0.25,
-    0.22,
+    0.23,
     0.21,
     0.2,
     0.2,
-    0.19,
+    0.2,
     0.18,
     0.15
    ],
-   "rel": 0.54,
+   "rel": 0.52,
    "history": [
     {
      "at": "2026-12-26T12:12:01.737Z",
@@ -244,12 +347,19 @@
      "views": 323,
      "likes": 5,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 90,
+     "views": 320,
+     "likes": 5,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Die Länge von 67 Sekunden führte zu einem starken Abfall auf nur 37 % Ansehdauer.",
-    "drop": "Bei 0:08 sprangen viele Zuschauer ab (0,78), da der Einstieg zu langsam war."
+    "why": "Mit 36,61 % blieben zu wenige Zuschauer bis zum Ende dran.",
+    "drop": "Bei 0:08 fiel die Kurve stark ab, als die Figuren vorgestellt wurden."
    }
   },
   "HVz5zRyFTgI": {
@@ -257,7 +367,7 @@
    "title": "Santa in Miracle on 34th Street rode the REAL Macy's parade #shorts",
    "thumb": "https://i.ytimg.com/vi/HVz5zRyFTgI/mqdefault.jpg",
    "published": "2026-12-25T15:00:27Z",
-   "ageH": 72,
+   "ageH": 95,
    "seconds": 75,
    "movie": "Miracle on 34th Street",
    "hook": "No retakes. The parade won't wait for you.",
@@ -267,10 +377,10 @@
     "comments": 0
    },
    "stats": {
-    "views": 86,
-    "engagedViews": 44,
-    "avgPct": 27.76,
-    "avgSec": 20,
+    "views": 105,
+    "engagedViews": 53,
+    "avgPct": 25.09,
+    "avgSec": 18,
     "likes": 5,
     "shares": 0,
     "comments": 0,
@@ -278,27 +388,27 @@
    },
    "curve": [
     1.02,
-    0.89,
-    0.55,
-    0.36,
-    0.23,
-    0.2,
-    0.18,
-    0.18,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.11
+    0.83,
+    0.48,
+    0.33,
+    0.21,
+    0.19,
+    0.17,
+    0.15,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.1
    ],
-   "rel": 0.3,
+   "rel": 0.29,
    "history": [
     {
      "at": "2026-12-26T12:12:01.737Z",
@@ -320,12 +430,19 @@
      "views": 108,
      "likes": 5,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 95,
+     "views": 108,
+     "likes": 5,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Mit 75 Sekunden zu lang für den Schnitt, nur 27 % blieben dran.",
-    "drop": "Bei 0:11 fiel die Ansehdauer stark auf 61 %, da Details zu lange erklärt wurden."
+    "why": "Nur 25,09 % Bindung, das Thema schien die Zuschauer nicht zu packen.",
+    "drop": "Schon nach 3 Sekunden verließen viele den Stream."
    }
   },
   "K6pgeP2vFes": {
@@ -333,7 +450,7 @@
    "title": "A pile driver almost wrecked The Nightmare Before Christmas #shorts",
    "thumb": "https://i.ytimg.com/vi/K6pgeP2vFes/mqdefault.jpg",
    "published": "2026-12-24T20:00:13Z",
-   "ageH": 91,
+   "ageH": 114,
    "seconds": 76,
    "movie": "The Nightmare Before Christmas",
    "hook": "One bump ruins a week of work. Ready?",
@@ -343,7 +460,7 @@
     "comments": 0
    },
    "stats": {
-    "views": 68,
+    "views": 67,
     "engagedViews": 41,
     "avgPct": 40.04,
     "avgSec": 30,
@@ -403,12 +520,19 @@
      "views": 67,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 114,
+     "views": 67,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "ok",
-    "why": "Trotz 76 Sekunden Länge hielten 40 % der Zuschauer durch, dank spannendem Baustellen-Thema.",
-    "drop": "Bei 0:08 sanken die Zuschauer auf 88 %, da die Szene sich zog."
+    "why": "Solide 40,04 % Bindung für den Stop-Motion-Albtraum.",
+    "drop": "Bei 0:18 gaben einige Zuschauer auf, als die Regeln erklärt wurden."
    }
   },
   "5Wp6B_csnqA": {
@@ -416,7 +540,7 @@
    "title": "Jim Carrey almost quit The Grinch and gave back $20 million #shorts",
    "thumb": "https://i.ytimg.com/vi/5Wp6B_csnqA/mqdefault.jpg",
    "published": "2026-12-24T15:00:15Z",
-   "ageH": 96,
+   "ageH": 119,
    "seconds": 90,
    "movie": "How the Grinch Stole Christmas",
    "hook": "Twenty million dollars. Would you give it back?",
@@ -426,9 +550,9 @@
     "comments": 0
    },
    "stats": {
-    "views": 557,
-    "engagedViews": 320,
-    "avgPct": 35.44,
+    "views": 568,
+    "engagedViews": 329,
+    "avgPct": 35.12,
     "avgSec": 31,
     "likes": 8,
     "shares": 0,
@@ -437,15 +561,15 @@
    },
    "curve": [
     1.09,
-    0.76,
-    0.55,
-    0.44,
+    0.75,
+    0.54,
+    0.43,
     0.37,
     0.35,
     0.33,
-    0.32,
+    0.31,
     0.29,
-    0.29,
+    0.28,
     0.27,
     0.26,
     0.25,
@@ -486,12 +610,19 @@
      "views": 568,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 119,
+     "views": 568,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "ok",
-    "why": "Gute Aufrufe, aber die 90 Sekunden Länge ließen die Ansehdauer auf 35 % sinken.",
-    "drop": "Bei 0:11 sank die Kurve auf 64 %, da die Make-up-Details zu langatmig waren."
+    "why": "Mit 35,12 % ein durchschnittlicher Wert für Jim Carreys Grinch-Quälerei.",
+    "drop": "Ab 0:16 verlierten die Zuschauer das Interesse während der Make-up-Phase."
    }
   },
   "IihuktESfMc": {
@@ -499,19 +630,19 @@
    "title": "The frozen pole scene in A Christmas Story had to be filmed twice #shorts",
    "thumb": "https://i.ytimg.com/vi/IihuktESfMc/mqdefault.jpg",
    "published": "2026-12-23T20:00:01Z",
-   "ageH": 115,
+   "ageH": 138,
    "seconds": 86,
    "movie": "A Christmas Story",
    "hook": "Would you put your tongue on a frozen pole?",
    "live": {
-    "views": 99,
+    "views": 104,
     "likes": 1,
     "comments": 0
    },
    "stats": {
-    "views": 89,
-    "engagedViews": 46,
-    "avgPct": 33.18,
+    "views": 96,
+    "engagedViews": 48,
+    "avgPct": 32.64,
     "avgSec": 28,
     "likes": 1,
     "shares": 0,
@@ -521,26 +652,26 @@
    "curve": [
     1.02,
     0.7,
-    0.54,
-    0.46,
+    0.55,
+    0.47,
+    0.32,
+    0.32,
     0.3,
     0.3,
-    0.28,
-    0.28,
     0.26,
     0.26,
     0.26,
-    0.24,
-    0.24,
-    0.24,
-    0.22,
+    0.23,
+    0.23,
+    0.23,
+    0.21,
     0.17,
     0.15,
     0.15,
     0.15,
     0.13
    ],
-   "rel": 0.25,
+   "rel": 0.23,
    "history": [
     {
      "at": "2026-12-24T13:00:14.046Z",
@@ -576,12 +707,19 @@
      "views": 99,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 138,
+     "views": 104,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "86 Sekunden sind zu lang für diese Geschichte; nur 33 % blieben bis zum Ende.",
-    "drop": "Bei 0:07 fielen die Zuschauer auf 78 % ab."
+    "why": "Nur 32,64 % blieben bis zum Ende dran.",
+    "drop": "Bei 0:10 gab es einen deutlichen Abfall bei der Erklärszene."
    }
   },
   "d3k--IIu0u0": {
@@ -589,7 +727,7 @@
    "title": "Tom Hanks Played 6 Characters in The Polar Express — Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/d3k--IIu0u0/mqdefault.jpg",
    "published": "2026-12-23T15:00:30Z",
-   "ageH": 120,
+   "ageH": 143,
    "seconds": 66,
    "movie": "The Polar Express",
    "hook": "Tom Hanks played six characters. Alone.",
@@ -599,9 +737,9 @@
     "comments": 0
    },
    "stats": {
-    "views": 124,
-    "engagedViews": 79,
-    "avgPct": 34.65,
+    "views": 125,
+    "engagedViews": 80,
+    "avgPct": 34.31,
     "avgSec": 22,
     "likes": 1,
     "shares": 0,
@@ -610,11 +748,11 @@
    },
    "curve": [
     1.1,
-    0.94,
-    0.75,
-    0.61,
+    0.93,
+    0.74,
+    0.6,
     0.48,
-    0.37,
+    0.36,
     0.29,
     0.23,
     0.19,
@@ -666,12 +804,19 @@
      "views": 126,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 143,
+     "views": 126,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "ok",
-    "why": "Solide Aufrufe bei 66 Sekunden Länge und 35 % Ansehdauer.",
-    "drop": "Bei 0:07 sanken die Zuschauer auf 94 %."
+    "why": "Solide 34,31 % Bindung für Tom Hanks im Mocap-Anzug.",
+    "drop": "Ab 0:18 sank die Kurve, als die technischen Details folgten."
    }
   },
   "_ju13E2FNjU": {
@@ -679,7 +824,7 @@
    "title": "Would You Have Shot the Swordsman? Indiana Jones #shorts",
    "thumb": "https://i.ytimg.com/vi/_ju13E2FNjU/mqdefault.jpg",
    "published": "2026-12-23T11:28:24Z",
-   "ageH": 124,
+   "ageH": 147,
    "seconds": 66,
    "movie": "Raiders of the Lost Ark",
    "hook": "Would you have shot the swordsman?",
@@ -689,10 +834,10 @@
     "comments": 0
    },
    "stats": {
-    "views": 72,
-    "engagedViews": 45,
-    "avgPct": 27.79,
-    "avgSec": 18,
+    "views": 74,
+    "engagedViews": 46,
+    "avgPct": 29.350000000000005,
+    "avgSec": 19,
     "likes": 1,
     "shares": 0,
     "comments": 0,
@@ -701,26 +846,26 @@
    "curve": [
     0.98,
     0.89,
-    0.62,
-    0.38,
-    0.29,
+    0.63,
+    0.39,
+    0.3,
+    0.26,
     0.24,
     0.22,
-    0.2,
-    0.16,
+    0.17,
+    0.15,
+    0.15,
     0.13,
     0.13,
-    0.11,
-    0.11,
-    0.11,
-    0.11,
     0.13,
-    0.16,
-    0.16,
     0.13,
-    0.11
+    0.15,
+    0.17,
+    0.17,
+    0.15,
+    0.13
    ],
-   "rel": 0.26,
+   "rel": 0.27,
    "history": [
     {
      "at": "2026-12-23T12:55:52.900Z",
@@ -763,12 +908,19 @@
      "views": 76,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 147,
+     "views": 76,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Die Ansehdauer sackte schnell auf unter 30 % ab.",
-    "drop": "Bei 0:07 fiel die Kurve auf 89 % und sank danach kontinuierlich."
+    "why": "Mit 29,35 % verlor das Video schnell an Zugkraft.",
+    "drop": "Bei 0:11 brachen die Zuschauer ein, da die Kranken-Story zu langsam startete."
    }
   },
   "edgWptqSkzw": {
@@ -776,7 +928,7 @@
    "title": "How Reese's Pieces Beat M&M's in E.T. #shorts",
    "thumb": "https://i.ytimg.com/vi/edgWptqSkzw/mqdefault.jpg",
    "published": "2026-12-22T20:00:12Z",
-   "ageH": 139,
+   "ageH": 162,
    "seconds": 88,
    "movie": "E.T. the Extra-Terrestrial",
    "hook": "M&M's said no. This candy said yes.",
@@ -860,12 +1012,19 @@
      "views": 37,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 162,
+     "views": 37,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Mit 88 Sekunden zu lang, nur 27 % durchschnittliche Ansehdauer.",
-    "drop": "Bei 0:07 sprangen viele Zuschauer ab (82 %)."
+    "why": "Nur 27,49 % sahen sich das Video länger an.",
+    "drop": "Ab 0:11 fiel die Kurve ab, weil das Telefonat zu lange dauerte."
    }
   },
   "fMtZEv8VHDo": {
@@ -873,7 +1032,7 @@
    "title": "Elf: Will Ferrell's 12-Second Burp Was Dubbed & NYC Reactions Were Real #shorts",
    "thumb": "https://i.ytimg.com/vi/fMtZEv8VHDo/mqdefault.jpg",
    "published": "2026-12-22T15:00:35Z",
-   "ageH": 144,
+   "ageH": 167,
    "seconds": 94,
    "movie": "Elf",
    "hook": "Will Ferrell's epic burp wasn't his.",
@@ -957,12 +1116,19 @@
      "views": 46,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 167,
+     "views": 46,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Das längste Video des Kanals (94 s) verlor die meisten Zuschauer und landete bei nur 23 % Ansehdauer.",
-    "drop": "Bei 0:08 fiel die Ansehdauer steil auf 76 % ab."
+    "why": "Mit 23,26 % eines der schwächsten Videos.",
+    "drop": "Schon bei 0:08 sprangen die meisten Zuschauer ab."
    }
   },
   "rSplMamg8io": {
@@ -970,7 +1136,7 @@
    "title": "How Jurassic Park Dropped Stop-Motion for CGI #shorts",
    "thumb": "https://i.ytimg.com/vi/rSplMamg8io/mqdefault.jpg",
    "published": "2026-12-21T20:00:28Z",
-   "ageH": 163,
+   "ageH": 186,
    "seconds": 52,
    "movie": "Jurassic Park",
    "hook": "Jurassic Park planned stop-motion. Then CGI happened.",
@@ -980,7 +1146,7 @@
     "comments": 0
    },
    "stats": {
-    "views": 1012,
+    "views": 1013,
     "engagedViews": 663,
     "avgPct": 54.04,
     "avgSec": 28,
@@ -1068,12 +1234,19 @@
      "views": 1013,
      "likes": 7,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 186,
+     "views": 1013,
+     "likes": 7,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Hervorragende Zahlen mit über 1.000 Aufrufen und 54 % Ansehdauer bei 52 Sekunden.",
-    "drop": "Bei 0:08 blieben noch starke 102 % der Zuschauer dran."
+    "why": "Starke 54,04 % Bindung für den Dinosaurier-Wechsel zu CGI.",
+    "drop": "Der Einstieg funktionierte perfekt, kaum Abfall in den ersten Sekunden."
    }
   },
   "fLQ0b3GRcDM": {
@@ -1081,7 +1254,7 @@
    "title": "How a Box Office Flop Became a Christmas Classic #shorts",
    "thumb": "https://i.ytimg.com/vi/fLQ0b3GRcDM/mqdefault.jpg",
    "published": "2026-12-19T20:00:00Z",
-   "ageH": 211,
+   "ageH": 234,
    "seconds": 50,
    "movie": "It's a Wonderful Life",
    "hook": "It's a Wonderful Life lost money.",
@@ -1207,12 +1380,19 @@
      "views": 119,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 234,
+     "views": 119,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Solide Aufrufe, aber mit 50 Sekunden etwas schwächere Ansehdauer (29 %).",
-    "drop": "Bei 0:05 fielen die Zuschauer auf 89 % ab."
+    "verdict": "weak",
+    "why": "Nur 29,68 % blieben dran.",
+    "drop": "Bei 0:05 gab es einen massiven Einbruch beim Einstieg in die Cornflakes-Szene."
    }
   },
   "ZkG8xAU8xx8": {
@@ -1220,7 +1400,7 @@
    "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
    "thumb": "https://i.ytimg.com/vi/ZkG8xAU8xx8/mqdefault.jpg",
    "published": "2026-12-18T17:00:21Z",
-   "ageH": 238,
+   "ageH": 261,
    "seconds": 44,
    "movie": "Iron Man",
    "hook": "Marvel said no to Robert Downey Jr. Several times.",
@@ -1353,12 +1533,19 @@
      "views": 1232,
      "likes": 15,
      "comments": 2
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 261,
+     "views": 1232,
+     "likes": 15,
+     "comments": 2
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Eines der erfolgreichsten Videos mit über 1.200 Aufrufen und 61 % Ansehdauer bei 44 Sekunden.",
-    "drop": "Bei 0:05 blieben noch 111 % der Zuschauer im Loop."
+    "why": "Mit 61,09 % das erfolgreichste Video bisher dank Robert Downey Jr.",
+    "drop": "Kaum Verluste zu Beginn, die Zuschauer blieben von Sekunde 1 an hängen."
    }
   },
   "FWSIHOGaJkw": {
@@ -1366,7 +1553,7 @@
    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
    "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
    "published": "2026-12-17T17:00:36Z",
-   "ageH": 262,
+   "ageH": 285,
    "seconds": 54,
    "movie": "Jodorowsky's Dune",
    "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
@@ -1376,7 +1563,7 @@
     "comments": 0
    },
    "stats": {
-    "views": 102,
+    "views": 103,
     "engagedViews": 48,
     "avgPct": 45.78,
     "avgSec": 24,
@@ -1513,12 +1700,19 @@
      "views": 103,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 285,
+     "views": 103,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "good",
-    "why": "Starke 45 % Ansehdauer bei 54 Sekunden Länge.",
-    "drop": "Bei 0:06 blieben noch 90 % der Zuschauer dabei."
+    "why": "Gute 45,78 % Bindung für Salvador Dalís verrückte Gagenforderung.",
+    "drop": "Stabile Kurve bis zur Mitte, leichter Abfall erst bei den Studioabsagen."
    }
   },
   "ipBh1jY4WKw": {
@@ -1526,7 +1720,7 @@
    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
    "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
    "published": "2026-12-16T20:00:11Z",
-   "ageH": 283,
+   "ageH": 306,
    "seconds": 51,
    "movie": "Die Hard",
    "hook": "Die Hard had to be offered to Frank Sinatra first.",
@@ -1673,12 +1867,19 @@
      "views": 180,
      "likes": 4,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 306,
+     "views": 180,
+     "likes": 4,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Hervorragende 58 % Ansehdauer bei 51 Sekunden Länge.",
-    "drop": "Bei 0:06 blieben noch starke 105 % der Zuschauer dran."
+    "why": "Hervorragende 58,94 % Bindung für die Sinatra-Story.",
+    "drop": "Sehr flache Kurve am Anfang, die Zuschauer blieben bis zum Ende neugierig."
    }
   },
   "NEyaS1mSvZc": {
@@ -1686,7 +1887,7 @@
    "title": "How Toy Story 2 Got Deleted Twice #shorts",
    "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
    "published": "2026-12-12T20:00:34Z",
-   "ageH": 379,
+   "ageH": 402,
    "seconds": 49,
    "movie": "Toy Story",
    "hook": "Disney shuts down your movie. Fix it in two weeks.",
@@ -1833,12 +2034,19 @@
      "views": 1212,
      "likes": 16,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 402,
+     "views": 1212,
+     "likes": 16,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "hit",
-    "why": "Sehr gute Aufrufe und 44 % Ansehdauer bei 49 Sekunden.",
-    "drop": "Bei 0:06 fielen die Zuschauer auf 90 % ab."
+    "verdict": "good",
+    "why": "Starke 44,94 % Bindung für das gelöschte Toy Story 2.",
+    "drop": "Der Einstieg holte alle ab, erst nach 15 Sekunden gab es leichte Verluste."
    }
   },
   "F_i8q864uE8": {
@@ -1846,7 +2054,7 @@
    "title": "Why Warner Bros. Dropped Home Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
    "published": "2026-12-11T20:00:00Z",
-   "ageH": 403,
+   "ageH": 426,
    "seconds": 41,
    "movie": "Home Alone",
    "hook": "Warner Bros. dumped Home Alone. Big mistake.",
@@ -1993,12 +2201,19 @@
      "views": 1162,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 426,
+     "views": 1162,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Top-Werte mit über 1.100 Aufrufen und 60 % Ansehdauer bei 41 Sekunden Länge.",
-    "drop": "Bei 0:06 blieben noch 113 % der Zuschauer am Ball."
+    "why": "Mit 60,85 % ein absoluter Hit über den Studio-Wechsel von Home Alone.",
+    "drop": "Hervorragender Start, die Zuschauer blieben bis zur Hälfte fast vollständig da."
    }
   },
   "2H4nPplo1ic": {
@@ -2006,7 +2221,7 @@
    "title": "Why Jaws Hid Its Broken Shark #shorts",
    "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
    "published": "2026-12-09T20:00:19Z",
-   "ageH": 451,
+   "ageH": 474,
    "seconds": 43,
    "movie": "Jaws",
    "hook": "The scariest monster in Jaws barely worked.",
@@ -2153,12 +2368,19 @@
      "views": 501,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-29T14:19:14.448Z",
+     "ageH": 474,
+     "views": 501,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Gute Aufrufe, aber 35 % Ansehdauer bei 43 Sekunden bleiben etwas hinter den Top-Hits zurück.",
-    "drop": "Bei 0:05 fielen die Zuschauer auf 93 % ab."
+    "verdict": "weak",
+    "why": "Nur 35,80 % blieben dran.",
+    "drop": "Bei 0:06 fiel die Kurve ab, als die technischen Probleme erklärt wurden."
    }
   }
  }
