@@ -1,61 +1,155 @@
 {
- "updated": "2026-12-29T14:19:14.448Z",
+ "updated": "2026-12-30T13:28:31.489Z",
  "subs": 2,
  "short": {
-  "good": "Bekannte Blockbuster mit echten Pannen und Problemen.",
-  "bad": "Zu lange Geschichten mit wenig bekannten Filmen.",
-  "next": "Kurze, knackige Geschichten über Kultfilme mit hohem Tempo."
+  "good": "Bekannte Filme mit Geld- oder Karriererisiko im Hook.",
+  "bad": "Unbekannte Geschichten, langsamer Einstieg, über 70 Sekunden.",
+  "next": "Nächste Shorts: berühmter Film, Hook mit Zahl/Risiko, unter 55 s."
  },
- "summary": "Der Kanal wächst bei bekannten Filmen und starken Machart-Storys wie Iron Man oder Home Alone, während längere Nischenthemen Zuschauer verlieren. Die besten Videos halten die Zuschauer über 60 % bei der Stange.",
+ "summary": "Der Kanal hat 20 Shorts, 2 sind noch frisch. Die besten Videos (Iron Man, Home Alone, Jurassic Park, Stirb langsam, Toy Story 2, Avengers) sind bekannte Franchises mit starken Hooks und klarer Problem-Lösungs-Story in 40–55 s. Schwache Videos behandeln Nischen-Themen, starten zu langsam oder sind zu lang. Wichtigster Hebel: Hook mit konkretem Einsatz (Geld, Job, Ruhm) bei einem Film, den jeder kennt.",
  "working": [
-  "Iron Man (ZkG8xAU8xx8) erreichte 61,09 % durchschnittliche Zuschauerbindung durch den bekannten Helden und den schnellen Einstieg.",
-  "Home Alone (F_i8q864uE8) lief mit 60,85 % sehr gut, da der Streit zwischen den Studios sofort fesselt.",
-  "Die Hard (ipBh1jY4WKw) überzeugte mit 58,94 % wegen der überraschenden Besetzungsgeschichte."
+  "Iron Man: Hook „Marvel sagte nein zu RDJ“ hält 1,35 nach 1 s (Median ~1,1), 61 % avgPct, 1232 Views.",
+  "Home Alone: Hook „Warner warf Home Alone raus“ hält 1,37 nach 1 s, 61 % avgPct, 1162 Views.",
+  "Jurassic Park: Hook „Stop-Motion geplant, dann CGI“ hält 1,29 nach 1 s, 54 % avgPct, 1013 Views.",
+  "Stirb langsam: Hook „Angebot erst an Sinatra“ hält 1,27 nach 1 s, 59 % avgPct, starke Retention bis 0:20.",
+  "Avengers (Tom Holland): 58,5 % avgPct, 36 s avgSec, 0,69 relative Retention – beste Zuschauerbindung."
  ],
  "notWorking": [
-  "Jumanji (RD4plHZC2Hs) verlor früh die Zuschauer mit nur 23,12 % Bindung.",
-  "Elf (fMtZEv8VHDo) fiel auf 23,26 % ab, da die Geschichte zu lang und unbekannt war."
+  "Jumanji: Hook „Vater schrieb Star Wars“ nur 1,02 nach 3 s, dann Absturz auf 0,38 bei 0:11 s, 23 % avgPct, 50 Views.",
+  "Elf: Hook „Ferrells Rülpser war gedubbt“ verliert bei 0:08–0:09 auf 0,48, 23 % avgPct, 46 Views.",
+  "E.T.: Hook „M&M's sagte nein“ fällt auf 0,68 bei 0:09, 27 % avgPct, 37 Views.",
+  "Weihnachtsgeschichte: Hook „Zunge am Pfosten“ fällt auf 0,63 bei 0:10, 32 % avgPct, 100 Views.",
+  "Ist das Leben nicht schön?: Hook „Verlor Geld“ fällt auf 0,61 bei 0:06, 30 % avgPct, 119 Views."
  ],
- "experiment": "Teste einen noch schnelleren Einstieg ohne Vorgeplänkel direkt beim ersten großen Problem des Films.",
+ "experiment": "Nächstes Video: berühmter Film (z. B. Zurück in die Zukunft, Alien, Shining), Hook in 1 Satz mit konkreter Zahl oder Risiko („100.000 $ pro Stunde“, „Drehbuch erst nach Dreh fertig“, „Hauptdarsteller fast gefeuert“), Länge 45–50 s, 5–6 harte Schnitte, ein visueller Payoff-Moment (Prop-Close-up auf Cue-Wort).",
  "feedback": {
   "ideas": [
    {
     "video": "Iron Man",
-    "at": "0:00, Hook",
+    "at": "ganzes Video",
     "tone": "good",
-    "de": "Bekannte Superhelden und die Ablehnung von Stars ziehen sofort an: 61,09 % durchschnittliche Zuschauerbindung, Kanal-Median liegt deutlich darunter.",
-    "en": "Well-known superheroes and star rejections draw viewers in immediately: 61.09% average percentage viewed, well above channel median.",
-    "evidence": "61,09 % durchschnittliche Zuschauerbindung, 1232 Aufrufe"
+    "de": "Thema: Großes Franchise, bekanntes Risiko (RDJ unversicherbar), klarer Underdog-Sieg – 1232 Views, 61 % avgPct.",
+    "en": "Topic: huge franchise, known risk (RDJ uninsurable), clear underdog win – 1232 views, 61% avgPct.",
+    "evidence": "1232 Views, 655 engaged, 61 % avgPct, 15 Likes, 2 Kommentare"
    },
    {
     "video": "Home Alone",
-    "at": "0:00, Hook",
+    "at": "ganzes Video",
     "tone": "good",
-    "de": "Der Streit zwischen großen Studios und plötzlicher Erfolg fesselt das Publikum: 60,85 % durchschnittliche Zuschauerbindung.",
-    "en": "Studio disputes and sudden success captivate the audience: 60.85% average percentage viewed.",
-    "evidence": "60,85 % durchschnittliche Zuschauerbindung, 1162 Aufrufe"
+    "de": "Studio lehnt ab, Plan B rettet Film, riesiger Kassenerfolg – 1162 Views, 61 % avgPct.",
+    "en": "Studio rejects, Plan B saves movie, huge box office – 1162 views, 61% avgPct.",
+    "evidence": "1162 Views, 448 engaged, 61 % avgPct, 8 Likes"
    },
    {
     "video": "Jumanji",
-    "at": "0:00, Ganzes Video",
+    "at": "Hook",
     "tone": "bad",
-    "de": "Zu wenig bekannte Hintergründe und ein zu langsamer Start ließen die Zuschauer abspringen: nur 23,12 % Bindung.",
-    "en": "Too few well-known behind-the-scenes facts and a slow start made viewers leave: only 23.12% viewed.",
-    "evidence": "23,12 % durchschnittliche Zuschauerbindung"
+    "de": "Hook „Vater schrieb Star Wars“ zu abstrakt, kein persönliches Risiko – nur 1,02 nach 3 s, 23 % avgPct.",
+    "en": "Hook \"father wrote Star Wars\" too abstract, no personal stakes – only 1.02 at 3s, 23% avgPct.",
+    "evidence": "50 Views, 23 % avgPct, Retention 0,38 bei 0:11"
+   },
+   {
+    "video": "E.T.",
+    "at": "Szene 1 (0:04–0:15)",
+    "tone": "bad",
+    "de": "11 s Telefonat-Setup ohne visuellen Konflikt – Kurve 1,09 → 0,64, nur 37 Views.",
+    "en": "11s phone call setup without visual conflict – curve 1.09 → 0.64, only 37 views.",
+    "evidence": "37 Views, 27 % avgPct, Drop bei 0:09 auf 0,68"
+   },
+   {
+    "video": "Avengers (Tom Holland)",
+    "at": "ganzes Video",
+    "tone": "good",
+    "de": "Bekannter Star, verrückte Einschränkung (kein Skript), starker Payoff (Premiere) – beste Bindung 0,69 relative.",
+    "en": "Known star, crazy constraint (no script), strong payoff (premiere) – best retention 0.69 relative.",
+    "evidence": "1026 Views, 58,5 % avgPct, 36 s avgSec, 0,69 relative Retention, 21 Likes"
    }
   ],
   "story": [
    {
-    "video": "Die Hard",
-    "at": "0:04, Einstieg",
+    "video": "Iron Man",
+    "at": "Hook (0:00–0:04)",
     "tone": "good",
-    "de": "Die überraschende Verbindung zu Frank Sinatra am Anfang hielt die Zuschauer fest: 58,94 % durchschnittliche Zuschauerbindung.",
-    "en": "The surprising connection to Frank Sinatra right at the start kept viewers hooked: 58.94% average percentage viewed.",
-    "evidence": "58,94 % durchschnittliche Zuschauerbindung"
+    "de": "Hook „Marvel sagte nein zu RDJ. Mehrfach.“ – sofortiger Konflikt, bekannte Person, Zahl „mehrfach“ – 1,35 nach 1 s.",
+    "en": "Hook \"Marvel said no to RDJ. Several times.\" – instant conflict, known person, number \"several\" – 1.35 at 1s.",
+    "evidence": "Retention 1,35 bei 0:01, 1,27 bei 0:02, 1,23 bei 0:03"
+   },
+   {
+    "video": "Jurassic Park",
+    "at": "Hook + Payoff",
+    "tone": "good",
+    "de": "Hook „Stop-Motion geplant, dann CGI“ + visuelles Payoff „Gelbe Tonnen“ bei 0:23 – 54 % avgPct in 52 s.",
+    "en": "Hook \"planned stop-motion, then CGI\" + visual payoff \"yellow barrels\" at 0:23 – 54% avgPct in 52s.",
+    "evidence": "1013 Views, 54 % avgPct, 0,58 relative, 7 Likes"
+   },
+   {
+    "video": "Elf",
+    "at": "Szene 1–3 (0:04–0:36)",
+    "tone": "bad",
+    "de": "Drei Szenen nur Setup (NYC, Hidden Cams, 2 Liter trinken) – Hook-Drop 1,10 → 0,48 bei 0:09, 94 s zu lang.",
+    "en": "Three scenes pure setup (NYC, hidden cams, chug 2L) – hook drop 1.10 → 0.48 at 0:09, 94s too long.",
+    "evidence": "46 Views, 23 % avgPct, Drop 0:08–0:09 auf 0,48"
+   },
+   {
+    "video": "Weihnachtsgeschichte",
+    "at": "Szene 1 (0:04–0:10)",
+    "tone": "bad",
+    "de": "6 s reines Setup (Kanada 1983, Schauspieler Name) – Kurve 1,10 → 0,63, 32 % avgPct.",
+    "en": "6s pure setup (Canada 1983, actor name) – curve 1.10 → 0.63, 32% avgPct.",
+    "evidence": "100 Views, 32 % avgPct, Drop 0:07–0:10 auf 0,63"
+   },
+   {
+    "video": "Stirb langsam",
+    "at": "Szene 4 (0:27–0:33)",
+    "tone": "good",
+    "de": "Konkrete Zahl „5 Millionen“ + Prop Close-up Geldsack – Retention stabil bei 0,59 bis 0:33.",
+    "en": "Concrete number \"5 million\" + prop close-up money bag – retention stable at 0.59 until 0:33.",
+    "evidence": "180 Views, 59 % avgPct, Retention 0,59 bei 0:20–0:33"
    }
   ],
   "voice": [],
-  "video": [],
+  "video": [
+   {
+    "video": "Jurassic Park",
+    "at": "0:23 (Gelbe Tonnen)",
+    "tone": "good",
+    "de": "Close-up gelbe Tonnen exakt auf Wort „Barrels“ – visueller Payoff für „Hai verstecken“, Kurve stabil.",
+    "en": "Close-up yellow barrels exactly on word \"barrels\" – visual payoff for \"hide shark\", curve stable.",
+    "evidence": "Retention 0,68 bei 0:14 → 0,61 bei 0:15, kein Drop beim Payoff"
+   },
+   {
+    "video": "Iron Man",
+    "at": "0:11 (Stempel DENIED)",
+    "tone": "good",
+    "de": "Stempel „DENIED“ auf „unversicherbar“ – harter visueller Beweis für Ablehnung, Hook hält danach.",
+    "en": "Stamp \"DENIED\" on \"uninsurable\" – hard visual proof of rejection, hook holds after.",
+    "evidence": "Retention 1,21 bei 0:04 → 1,11 bei 0:05 → 1,00 bei 0:06"
+   },
+   {
+    "video": "Jumanji",
+    "at": "0:09 (Skript STAR WARS)",
+    "tone": "bad",
+    "de": "Skript-Prop „STAR WARS“ auf „Vater“ – aber Zuschauer schon weg (0,55 bei 0:09), Prop kommt zu spät.",
+    "en": "Script prop \"STAR WARS\" on \"father\" – but viewers already gone (0.55 at 0:09), prop too late.",
+    "evidence": "Retention 0,55 bei 0:09, 0,45 bei 0:10"
+   },
+   {
+    "video": "Avengers (Tom Holland)",
+    "at": "0:17 (Skript TEAR_OFF)",
+    "tone": "good",
+    "de": "Skript wird zerrissen auf „Script“ – starker visueller Moment für „Kein Skript für dich“, Kurve stabilisiert.",
+    "en": "Script torn on \"Script\" – strong visual for \"no script for you\", curve stabilizes.",
+    "evidence": "Retention 0,78 bei 0:11 → 0,75 bei 0:13 → 0,68 bei 0:14"
+   },
+   {
+    "video": "Home Alone",
+    "at": "0:23 (Stempel YES)",
+    "tone": "good",
+    "de": "Stempel „YES“ auf „Fox sagt ja“ – klarer visueller Wendepunkt, Retention bleibt über 0,5.",
+    "en": "Stamp \"YES\" on \"Fox says yes\" – clear visual turning point, retention stays above 0.5.",
+    "evidence": "Retention 0,72 bei 0:11 → 0,67 bei 0:11 → 0,63 bei 0:12"
+   }
+  ],
   "music": []
  },
  "videos": {
@@ -64,12 +158,12 @@
    "title": "The Matrix: They Blew $10M on the Opening to Force a Greenlight #shorts",
    "thumb": "https://i.ytimg.com/vi/Mhc4h0zHRcc/mqdefault.jpg",
    "published": "2026-12-28T20:00:35Z",
-   "ageH": 18,
+   "ageH": 41,
    "seconds": 83,
    "movie": "The Matrix",
    "hook": "They blew ten million on three minutes.",
    "live": {
-    "views": 17,
+    "views": 27,
     "likes": 0,
     "comments": 0
    },
@@ -82,11 +176,18 @@
      "views": 17,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 41,
+     "views": 27,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "early",
-    "why": "Das Video ist noch neu und sammelt gerade erst Aufrufe.",
+    "why": "Erst 41 h online, 27 Views – noch keine Bewertung möglich.",
     "drop": ""
    }
   },
@@ -95,12 +196,12 @@
    "title": "Steven Spielberg trolled his boss to save Back to the Future #shorts",
    "thumb": "https://i.ytimg.com/vi/eptyUFLYPrA/mqdefault.jpg",
    "published": "2026-12-28T15:00:08Z",
-   "ageH": 23,
+   "ageH": 46,
    "seconds": 62,
    "movie": "Back to the Future",
    "hook": "Steven Spielberg trolled his own boss to save a movie.",
    "live": {
-    "views": 148,
+    "views": 170,
     "likes": 1,
     "comments": 0
    },
@@ -120,11 +221,18 @@
      "views": 148,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 46,
+     "views": 170,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "early",
-    "why": "Das Video ist vor Kurzem erschienen und wird noch ausgewertet.",
+    "why": "Erst 46 h online, 170 Views – noch keine Bewertung möglich.",
     "drop": ""
    }
   },
@@ -133,48 +241,48 @@
    "title": "Why Tom Holland Had No Script for Avengers: Endgame #shorts",
    "thumb": "https://i.ytimg.com/vi/MlORdAV1XLE/mqdefault.jpg",
    "published": "2026-12-26T20:00:32Z",
-   "ageH": 66,
+   "ageH": 89,
    "seconds": 63,
    "movie": "Avengers: Endgame",
    "hook": "Could you act in a movie without knowing the plot?",
    "live": {
-    "views": 1025,
+    "views": 1026,
     "likes": 21,
     "comments": 0
    },
    "stats": {
-    "views": 842,
-    "engagedViews": 481,
-    "avgPct": 54.89000000000001,
-    "avgSec": 34,
-    "likes": 17,
+    "views": 1026,
+    "engagedViews": 580,
+    "avgPct": 58.5,
+    "avgSec": 36,
+    "likes": 21,
     "shares": 0,
     "comments": 0,
     "subs": 0
    },
    "curve": [
-    1.22,
-    1.06,
-    0.83,
-    0.71,
-    0.6,
-    0.55,
-    0.51,
+    1.25,
+    1.11,
+    0.86,
+    0.75,
+    0.64,
+    0.59,
+    0.54,
+    0.52,
+    0.5,
     0.48,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
     0.46,
     0.44,
     0.44,
     0.43,
     0.43,
-    0.43,
-    0.42,
-    0.41,
-    0.4,
-    0.39,
-    0.39,
-    0.32
+    0.36
    ],
-   "rel": 0.68,
+   "rel": 0.69,
    "history": [
     {
      "at": "2026-12-27T12:26:30.051Z",
@@ -196,12 +304,19 @@
      "views": 1025,
      "likes": 21,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 89,
+     "views": 1026,
+     "likes": 21,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Mit 54,89 % Bindung ein solider Wert für Tom Holland und Marvel.",
-    "drop": "Bei 0:13 sprangen einige Zuschauer ab, als die Spoiler-Erklärung kam."
+    "verdict": "hit",
+    "why": "Beste Bindung: 58,5 % avgPct, 36 s avgSec, 0,69 relative Retention, 21 Likes bei 1026 Views.",
+    "drop": "Leichter Abfall 0:06–0:11 (Szene 2–3: Pinewood → Spoiler-Leaks), aber Kurve stabilisiert sich bei ~0,47."
    }
   },
   "RD4plHZC2Hs": {
@@ -209,7 +324,7 @@
    "title": "Jumanji opened five days after Star Wars. Then it took number one #shorts",
    "thumb": "https://i.ytimg.com/vi/RD4plHZC2Hs/mqdefault.jpg",
    "published": "2026-12-26T15:00:05Z",
-   "ageH": 71,
+   "ageH": 94,
    "seconds": 63,
    "movie": "Jumanji: Welcome to the Jungle",
    "hook": "Your father helped write Star Wars. You open next to it.",
@@ -219,9 +334,9 @@
     "comments": 0
    },
    "stats": {
-    "views": 42,
-    "engagedViews": 35,
-    "avgPct": 23.12,
+    "views": 50,
+    "engagedViews": 40,
+    "avgPct": 23.49,
     "avgSec": 14,
     "likes": 0,
     "shares": 0,
@@ -229,27 +344,27 @@
     "subs": 0
    },
    "curve": [
-    1.03,
-    0.91,
-    0.46,
-    0.31,
-    0.17,
-    0.17,
-    0.17,
-    0.17,
-    0.17,
-    0.11,
-    0.11,
-    0.11,
-    0.09,
-    0.09,
-    0.09,
-    0.06,
-    0.06,
-    0.06,
-    0.06
+    1.02,
+    0.9,
+    0.45,
+    0.33,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.15,
+    0.15,
+    0.13,
+    0.1,
+    0.1,
+    0.1,
+    0.08,
+    0.05,
+    0.05,
+    0.05
    ],
-   "rel": 0.11,
+   "rel": 0.1,
    "history": [
     {
      "at": "2026-12-27T12:26:30.051Z",
@@ -271,12 +386,19 @@
      "views": 51,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 94,
+     "views": 51,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 23,12 % Bindung, da der Start gegen Star Wars zu zäh erzählt wurde.",
-    "drop": "Ab 0:09 ging die Kurve steil nach unten, weil die Einleitung zu lange dauerte."
+    "why": "Hook zu schwach (1,02 nach 3 s), massiver Drop auf 0,38 bei 0:11, 23 % avgPct, nur 50 Views.",
+    "drop": "0:09–0:11: Übergang von „Vater schrieb Star Wars“ zu „Hollywood 2017“ – Zuschauer springen ab, bevor der Konflikt klar wird."
    }
   },
   "VipUIaFfLTc": {
@@ -284,7 +406,7 @@
    "title": "Disney shut down Toy Story because Woody was a jerk #shorts",
    "thumb": "https://i.ytimg.com/vi/VipUIaFfLTc/mqdefault.jpg",
    "published": "2026-12-25T20:00:02Z",
-   "ageH": 90,
+   "ageH": 113,
    "seconds": 67,
    "movie": "Toy Story",
    "hook": "Disney shuts down your movie. Fix it in two weeks.",
@@ -294,38 +416,38 @@
     "comments": 0
    },
    "stats": {
-    "views": 301,
-    "engagedViews": 128,
-    "avgPct": 36.61,
-    "avgSec": 24,
+    "views": 321,
+    "engagedViews": 138,
+    "avgPct": 39.27,
+    "avgSec": 26,
     "likes": 5,
     "shares": 0,
     "comments": 0,
     "subs": 0
    },
    "curve": [
-    1.11,
-    0.95,
-    0.63,
-    0.48,
-    0.38,
-    0.31,
+    1.12,
+    0.96,
+    0.64,
+    0.5,
+    0.42,
+    0.34,
+    0.33,
+    0.33,
+    0.32,
     0.3,
     0.3,
-    0.29,
     0.28,
-    0.27,
-    0.26,
+    0.28,
     0.25,
+    0.24,
     0.23,
-    0.21,
+    0.22,
+    0.22,
     0.2,
-    0.2,
-    0.2,
-    0.18,
-    0.15
+    0.17
    ],
-   "rel": 0.52,
+   "rel": 0.56,
    "history": [
     {
      "at": "2026-12-26T12:12:01.737Z",
@@ -354,12 +476,19 @@
      "views": 320,
      "likes": 5,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 113,
+     "views": 320,
+     "likes": 5,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "weak",
-    "why": "Mit 36,61 % blieben zu wenige Zuschauer bis zum Ende dran.",
-    "drop": "Bei 0:08 fiel die Kurve stark ab, als die Figuren vorgestellt wurden."
+    "verdict": "ok",
+    "why": "321 Views, 39 % avgPct, 5 Likes – solides Mittelmaß, aber Hook-Drop bei 0:07–0:09 (1,07 → 0,68).",
+    "drop": "0:07–0:09: Szene 1 Ende (Burbank 1993) zu Szene 2 (Talking Toys) – Setup zu lang vor dem Konflikt „Woody ist mies“."
    }
   },
   "HVz5zRyFTgI": {
@@ -367,7 +496,7 @@
    "title": "Santa in Miracle on 34th Street rode the REAL Macy's parade #shorts",
    "thumb": "https://i.ytimg.com/vi/HVz5zRyFTgI/mqdefault.jpg",
    "published": "2026-12-25T15:00:27Z",
-   "ageH": 95,
+   "ageH": 118,
    "seconds": 75,
    "movie": "Miracle on 34th Street",
    "hook": "No retakes. The parade won't wait for you.",
@@ -377,9 +506,9 @@
     "comments": 0
    },
    "stats": {
-    "views": 105,
-    "engagedViews": 53,
-    "avgPct": 25.09,
+    "views": 107,
+    "engagedViews": 56,
+    "avgPct": 24.64,
     "avgSec": 18,
     "likes": 5,
     "shares": 0,
@@ -387,14 +516,14 @@
     "subs": 0
    },
    "curve": [
-    1.02,
-    0.83,
+    1,
+    0.82,
     0.48,
-    0.33,
-    0.21,
-    0.19,
-    0.17,
-    0.15,
+    0.34,
+    0.23,
+    0.2,
+    0.18,
+    0.14,
     0.13,
     0.13,
     0.13,
@@ -406,9 +535,9 @@
     0.13,
     0.13,
     0.13,
-    0.1
+    0.09
    ],
-   "rel": 0.29,
+   "rel": 0.28,
    "history": [
     {
      "at": "2026-12-26T12:12:01.737Z",
@@ -437,12 +566,19 @@
      "views": 108,
      "likes": 5,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 118,
+     "views": 108,
+     "likes": 5,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 25,09 % Bindung, das Thema schien die Zuschauer nicht zu packen.",
-    "drop": "Schon nach 3 Sekunden verließen viele den Stream."
+    "why": "Nur 25 % avgPct, 0,28 relative Retention, stetiger Abfall ab Sekunde 4.",
+    "drop": "Kein einzelner Drop, sondern kontinuierlicher Verlust – Hook „Keine Wiederholung“ schafft zu wenig Spannung für 75 s."
    }
   },
   "K6pgeP2vFes": {
@@ -450,7 +586,7 @@
    "title": "A pile driver almost wrecked The Nightmare Before Christmas #shorts",
    "thumb": "https://i.ytimg.com/vi/K6pgeP2vFes/mqdefault.jpg",
    "published": "2026-12-24T20:00:13Z",
-   "ageH": 114,
+   "ageH": 137,
    "seconds": 76,
    "movie": "The Nightmare Before Christmas",
    "hook": "One bump ruins a week of work. Ready?",
@@ -527,12 +663,19 @@
      "views": 67,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 137,
+     "views": 67,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "ok",
-    "why": "Solide 40,04 % Bindung für den Stop-Motion-Albtraum.",
-    "drop": "Bei 0:18 gaben einige Zuschauer auf, als die Regeln erklärt wurden."
+    "why": "Gute Retention (40 % avgPct, 0,68 relative), aber nur 67 Views – Thema zu nischig.",
+    "drop": "Hook stark (1,20 nach 2 s), dann sanfter Abfall – keine dramatische Schwäche sichtbar."
    }
   },
   "5Wp6B_csnqA": {
@@ -540,7 +683,7 @@
    "title": "Jim Carrey almost quit The Grinch and gave back $20 million #shorts",
    "thumb": "https://i.ytimg.com/vi/5Wp6B_csnqA/mqdefault.jpg",
    "published": "2026-12-24T15:00:15Z",
-   "ageH": 119,
+   "ageH": 142,
    "seconds": 90,
    "movie": "How the Grinch Stole Christmas",
    "hook": "Twenty million dollars. Would you give it back?",
@@ -617,12 +760,19 @@
      "views": 568,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 142,
+     "views": 568,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "ok",
-    "why": "Mit 35,12 % ein durchschnittlicher Wert für Jim Carreys Grinch-Quälerei.",
-    "drop": "Ab 0:16 verlierten die Zuschauer das Interesse während der Make-up-Phase."
+    "why": "568 Views, aber nur 35 % avgPct, 0,36 relative Retention – Hook gut, Story zu lang (90 s).",
+    "drop": "0:04–0:09: Hook (1,13) fällt auf 0,75 – Übergang zu „Tag 1 Schminkstuhl“ verliert Zuschauer vor dem eigentlichen Schmerz."
    }
   },
   "IihuktESfMc": {
@@ -630,20 +780,20 @@
    "title": "The frozen pole scene in A Christmas Story had to be filmed twice #shorts",
    "thumb": "https://i.ytimg.com/vi/IihuktESfMc/mqdefault.jpg",
    "published": "2026-12-23T20:00:01Z",
-   "ageH": 138,
+   "ageH": 161,
    "seconds": 86,
    "movie": "A Christmas Story",
    "hook": "Would you put your tongue on a frozen pole?",
    "live": {
-    "views": 104,
+    "views": 106,
     "likes": 1,
     "comments": 0
    },
    "stats": {
-    "views": 96,
-    "engagedViews": 48,
-    "avgPct": 32.64,
-    "avgSec": 28,
+    "views": 100,
+    "engagedViews": 50,
+    "avgPct": 31.790000000000003,
+    "avgSec": 27,
     "likes": 1,
     "shares": 0,
     "comments": 0,
@@ -651,25 +801,25 @@
    },
    "curve": [
     1.02,
-    0.7,
+    0.69,
     0.55,
-    0.47,
-    0.32,
-    0.32,
-    0.3,
-    0.3,
-    0.26,
-    0.26,
-    0.26,
-    0.23,
-    0.23,
-    0.23,
-    0.21,
-    0.17,
-    0.15,
-    0.15,
-    0.15,
-    0.13
+    0.45,
+    0.31,
+    0.31,
+    0.29,
+    0.29,
+    0.24,
+    0.24,
+    0.24,
+    0.22,
+    0.22,
+    0.22,
+    0.2,
+    0.16,
+    0.14,
+    0.14,
+    0.14,
+    0.12
    ],
    "rel": 0.23,
    "history": [
@@ -714,12 +864,19 @@
      "views": 104,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 161,
+     "views": 106,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 32,64 % blieben bis zum Ende dran.",
-    "drop": "Bei 0:10 gab es einen deutlichen Abfall bei der Erklärszene."
+    "why": "32 % avgPct, 0,23 relative Retention, 100 Views – Hook ok, aber Story zieht sich.",
+    "drop": "0:07–0:10: Szene 1 (Kanada 1983, Scott Schwartz) – 6 s reines Setup ohne Konflikt."
    }
   },
   "d3k--IIu0u0": {
@@ -727,7 +884,7 @@
    "title": "Tom Hanks Played 6 Characters in The Polar Express — Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/d3k--IIu0u0/mqdefault.jpg",
    "published": "2026-12-23T15:00:30Z",
-   "ageH": 143,
+   "ageH": 166,
    "seconds": 66,
    "movie": "The Polar Express",
    "hook": "Tom Hanks played six characters. Alone.",
@@ -737,7 +894,7 @@
     "comments": 0
    },
    "stats": {
-    "views": 125,
+    "views": 126,
     "engagedViews": 80,
     "avgPct": 34.31,
     "avgSec": 22,
@@ -811,12 +968,19 @@
      "views": 126,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 166,
+     "views": 126,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "ok",
-    "why": "Solide 34,31 % Bindung für Tom Hanks im Mocap-Anzug.",
-    "drop": "Ab 0:18 sank die Kurve, als die technischen Details folgten."
+    "verdict": "weak",
+    "why": "34 % avgPct, 0,48 relative, 126 Views – Hook stark, aber 66 s zu lang für reinen Prozess.",
+    "drop": "0:05–0:11: Szene 1 (karge Motion-Capture-Bühne) – visuelle Langeweile vor der Regel „atmen = Charakter“."
    }
   },
   "_ju13E2FNjU": {
@@ -824,7 +988,7 @@
    "title": "Would You Have Shot the Swordsman? Indiana Jones #shorts",
    "thumb": "https://i.ytimg.com/vi/_ju13E2FNjU/mqdefault.jpg",
    "published": "2026-12-23T11:28:24Z",
-   "ageH": 147,
+   "ageH": 170,
    "seconds": 66,
    "movie": "Raiders of the Lost Ark",
    "hook": "Would you have shot the swordsman?",
@@ -915,12 +1079,19 @@
      "views": 76,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 170,
+     "views": 76,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Mit 29,35 % verlor das Video schnell an Zugkraft.",
-    "drop": "Bei 0:11 brachen die Zuschauer ein, da die Kranken-Story zu langsam startete."
+    "why": "29 % avgPct, 0,27 relative, 74 Views – Hook-Frage zu abstrakt, Szene 5 mit 18 s zu lang.",
+    "drop": "0:01–0:04: Sofortiger Abfall von 1,09 auf 0,98 – „Würdest du den Schwertkämpfer erschießen?“ bindet nicht."
    }
   },
   "edgWptqSkzw": {
@@ -928,7 +1099,7 @@
    "title": "How Reese's Pieces Beat M&M's in E.T. #shorts",
    "thumb": "https://i.ytimg.com/vi/edgWptqSkzw/mqdefault.jpg",
    "published": "2026-12-22T20:00:12Z",
-   "ageH": 162,
+   "ageH": 185,
    "seconds": 88,
    "movie": "E.T. the Extra-Terrestrial",
    "hook": "M&M's said no. This candy said yes.",
@@ -1019,12 +1190,19 @@
      "views": 37,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 185,
+     "views": 37,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 27,49 % sahen sich das Video länger an.",
-    "drop": "Ab 0:11 fiel die Kurve ab, weil das Telefonat zu lange dauerte."
+    "why": "27 % avgPct, 0,26 relative, 37 Views – 88 s, 8 Szenen, zu viel Setup.",
+    "drop": "0:04–0:15: Szene 1 (Telefonat Hershey’s) 11 s ohne visuelle Aktion – Kurve fällt 1,09 → 0,64."
    }
   },
   "fMtZEv8VHDo": {
@@ -1032,12 +1210,12 @@
    "title": "Elf: Will Ferrell's 12-Second Burp Was Dubbed & NYC Reactions Were Real #shorts",
    "thumb": "https://i.ytimg.com/vi/fMtZEv8VHDo/mqdefault.jpg",
    "published": "2026-12-22T15:00:35Z",
-   "ageH": 167,
+   "ageH": 190,
    "seconds": 94,
    "movie": "Elf",
    "hook": "Will Ferrell's epic burp wasn't his.",
    "live": {
-    "views": 46,
+    "views": 47,
     "likes": 0,
     "comments": 0
    },
@@ -1123,12 +1301,19 @@
      "views": 46,
      "likes": 0,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 190,
+     "views": 47,
+     "likes": 0,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Mit 23,26 % eines der schwächsten Videos.",
-    "drop": "Schon bei 0:08 sprangen die meisten Zuschauer ab."
+    "why": "23 % avgPct, 0,24 relative, 46 Views – 94 s, 9 Szenen, Hook-Drop bei 0:08.",
+    "drop": "0:08–0:09: 1,05 → 0,48 – Szene 1 (NYC, gelbe Strumpfhose, Flasche) zu statisch, kein Konflikt sichtbar."
    }
   },
   "rSplMamg8io": {
@@ -1136,12 +1321,12 @@
    "title": "How Jurassic Park Dropped Stop-Motion for CGI #shorts",
    "thumb": "https://i.ytimg.com/vi/rSplMamg8io/mqdefault.jpg",
    "published": "2026-12-21T20:00:28Z",
-   "ageH": 186,
+   "ageH": 209,
    "seconds": 52,
    "movie": "Jurassic Park",
    "hook": "Jurassic Park planned stop-motion. Then CGI happened.",
    "live": {
-    "views": 1013,
+    "views": 1015,
     "likes": 7,
     "comments": 0
    },
@@ -1241,12 +1426,19 @@
      "views": 1013,
      "likes": 7,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 209,
+     "views": 1015,
+     "likes": 7,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Starke 54,04 % Bindung für den Dinosaurier-Wechsel zu CGI.",
-    "drop": "Der Einstieg funktionierte perfekt, kaum Abfall in den ersten Sekunden."
+    "why": "54 % avgPct, 0,58 relative, 1013 Views, 7 Likes – starker Hook, klare 5-Szenen-Story in 52 s.",
+    "drop": "Sehr gleichmäßiger, langsamer Abfall – keine scharfe Schwäche, Ende bei 0,29 nach 52 s normal."
    }
   },
   "fLQ0b3GRcDM": {
@@ -1254,7 +1446,7 @@
    "title": "How a Box Office Flop Became a Christmas Classic #shorts",
    "thumb": "https://i.ytimg.com/vi/fLQ0b3GRcDM/mqdefault.jpg",
    "published": "2026-12-19T20:00:00Z",
-   "ageH": 234,
+   "ageH": 257,
    "seconds": 50,
    "movie": "It's a Wonderful Life",
    "hook": "It's a Wonderful Life lost money.",
@@ -1387,12 +1579,19 @@
      "views": 119,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 257,
+     "views": 119,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "weak",
-    "why": "Nur 29,68 % blieben dran.",
-    "drop": "Bei 0:05 gab es einen massiven Einbruch beim Einstieg in die Cornflakes-Szene."
+    "why": "30 % avgPct, 0,27 relative, 119 Views – Hook ok, aber Kornflocken-Schnee zu technisch.",
+    "drop": "0:05–0:07: 1,11 → 0,61 – Szene 1 (Cornflakes) wirkt wie Trivia, nicht wie Story-Hook."
    }
   },
   "ZkG8xAU8xx8": {
@@ -1400,7 +1599,7 @@
    "title": "Why Marvel Didn't Want Robert Downey Jr. as Iron Man #shorts",
    "thumb": "https://i.ytimg.com/vi/ZkG8xAU8xx8/mqdefault.jpg",
    "published": "2026-12-18T17:00:21Z",
-   "ageH": 261,
+   "ageH": 284,
    "seconds": 44,
    "movie": "Iron Man",
    "hook": "Marvel said no to Robert Downey Jr. Several times.",
@@ -1540,12 +1739,19 @@
      "views": 1232,
      "likes": 15,
      "comments": 2
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 284,
+     "views": 1232,
+     "likes": 15,
+     "comments": 2
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Mit 61,09 % das erfolgreichste Video bisher dank Robert Downey Jr.",
-    "drop": "Kaum Verluste zu Beginn, die Zuschauer blieben von Sekunde 1 an hängen."
+    "why": "61 % avgPct, 0,56 relative, 1232 Views, 15 Likes, 2 Kommentare – bester Hook, klare Underdog-Story.",
+    "drop": "Hook hält bis 0:06 (1,11), dann sanfter Abfall – keine echte Schwäche, 44 s ideal."
    }
   },
   "FWSIHOGaJkw": {
@@ -1553,7 +1759,7 @@
    "title": "Salvador Dalí Wanted $100,000 an Hour for Dune #shorts",
    "thumb": "https://i.ytimg.com/vi/FWSIHOGaJkw/mqdefault.jpg",
    "published": "2026-12-17T17:00:36Z",
-   "ageH": 285,
+   "ageH": 308,
    "seconds": 54,
    "movie": "Jodorowsky's Dune",
    "hook": "Salvador Dalí wanted $100,000 an hour to act in Dune.",
@@ -1707,12 +1913,19 @@
      "views": 103,
      "likes": 1,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 308,
+     "views": 103,
+     "likes": 1,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "good",
-    "why": "Gute 45,78 % Bindung für Salvador Dalís verrückte Gagenforderung.",
-    "drop": "Stabile Kurve bis zur Mitte, leichter Abfall erst bei den Studioabsagen."
+    "verdict": "ok",
+    "why": "46 % avgPct, 0,60 relative, aber nur 103 Views – Thema (Jodorowsky's Dune) zu unbekannt.",
+    "drop": "Hook stark (1,25 nach 1 s), dann stabiler Abfall – keine inhaltliche Schwäche, nur Reichweiten-Problem."
    }
   },
   "ipBh1jY4WKw": {
@@ -1720,7 +1933,7 @@
    "title": "Why Die Hard Was Offered to Frank Sinatra First #shorts",
    "thumb": "https://i.ytimg.com/vi/ipBh1jY4WKw/mqdefault.jpg",
    "published": "2026-12-16T20:00:11Z",
-   "ageH": 306,
+   "ageH": 329,
    "seconds": 51,
    "movie": "Die Hard",
    "hook": "Die Hard had to be offered to Frank Sinatra first.",
@@ -1874,12 +2087,19 @@
      "views": 180,
      "likes": 4,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 329,
+     "views": 180,
+     "likes": 4,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "hit",
-    "why": "Hervorragende 58,94 % Bindung für die Sinatra-Story.",
-    "drop": "Sehr flache Kurve am Anfang, die Zuschauer blieben bis zum Ende neugierig."
+    "verdict": "good",
+    "why": "59 % avgPct, 0,54 relative, starker Hook (1,27), aber nur 180 Views – Algorithmus limitiert.",
+    "drop": "0:33–0:40: Leichter Knick 0,59 → 0,41 – Bonus-Szene (Rickman Sturz) kommt nach dem eigentlichen Payoff."
    }
   },
   "NEyaS1mSvZc": {
@@ -1887,7 +2107,7 @@
    "title": "How Toy Story 2 Got Deleted Twice #shorts",
    "thumb": "https://i.ytimg.com/vi/NEyaS1mSvZc/mqdefault.jpg",
    "published": "2026-12-12T20:00:34Z",
-   "ageH": 402,
+   "ageH": 425,
    "seconds": 49,
    "movie": "Toy Story",
    "hook": "Disney shuts down your movie. Fix it in two weeks.",
@@ -2041,12 +2261,19 @@
      "views": 1212,
      "likes": 16,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 425,
+     "views": 1212,
+     "likes": 16,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "good",
-    "why": "Starke 44,94 % Bindung für das gelöschte Toy Story 2.",
-    "drop": "Der Einstieg holte alle ab, erst nach 15 Sekunden gab es leichte Verluste."
+    "verdict": "hit",
+    "why": "45 % avgPct, 0,61 relative, 1212 Views, 16 Likes, 2 Abos – Hook „Disney stoppt Film“ sehr stark.",
+    "drop": "0:05–0:07: 1,07 → 0,73 – Übergang zu „Burbank 1993“ verliert kurz, dann stabil bei ~0,4."
    }
   },
   "F_i8q864uE8": {
@@ -2054,7 +2281,7 @@
    "title": "Why Warner Bros. Dropped Home Alone #shorts",
    "thumb": "https://i.ytimg.com/vi/F_i8q864uE8/mqdefault.jpg",
    "published": "2026-12-11T20:00:00Z",
-   "ageH": 426,
+   "ageH": 449,
    "seconds": 41,
    "movie": "Home Alone",
    "hook": "Warner Bros. dumped Home Alone. Big mistake.",
@@ -2208,12 +2435,19 @@
      "views": 1162,
      "likes": 8,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 449,
+     "views": 1162,
+     "likes": 8,
+     "comments": 0
     }
    ],
    "review": {
     "verdict": "hit",
-    "why": "Mit 60,85 % ein absoluter Hit über den Studio-Wechsel von Home Alone.",
-    "drop": "Hervorragender Start, die Zuschauer blieben bis zur Hälfte fast vollständig da."
+    "why": "61 % avgPct, 0,59 relative, 1162 Views – Hook „Warner warf raus“ hält extrem (1,37 nach 1 s).",
+    "drop": "Sehr gleichmäßiger Abfall – 41 s, 5 Szenen, keine echte Schwachstelle."
    }
   },
   "2H4nPplo1ic": {
@@ -2221,7 +2455,7 @@
    "title": "Why Jaws Hid Its Broken Shark #shorts",
    "thumb": "https://i.ytimg.com/vi/2H4nPplo1ic/mqdefault.jpg",
    "published": "2026-12-09T20:00:19Z",
-   "ageH": 474,
+   "ageH": 497,
    "seconds": 43,
    "movie": "Jaws",
    "hook": "The scariest monster in Jaws barely worked.",
@@ -2375,12 +2609,19 @@
      "views": 501,
      "likes": 2,
      "comments": 0
+    },
+    {
+     "at": "2026-12-30T13:28:31.489Z",
+     "ageH": 497,
+     "views": 501,
+     "likes": 2,
+     "comments": 0
     }
    ],
    "review": {
-    "verdict": "weak",
-    "why": "Nur 35,80 % blieben dran.",
-    "drop": "Bei 0:06 fiel die Kurve ab, als die technischen Probleme erklärt wurden."
+    "verdict": "ok",
+    "why": "36 % avgPct, 0,31 relative, 501 Views – Hook ok, aber Story technisch, Payoff (Gelbe Tonnen) zu spät.",
+    "drop": "0:09–0:15: 1,03 → 0,35 – Szene 1–2 (Hai sinkt, 55→159 Tage) zu trocken, Zuschauer warten auf Lösung."
    }
   }
  }
