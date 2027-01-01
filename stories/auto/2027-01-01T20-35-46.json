@@ -1,0 +1,1422 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Black Panther",
+  "year": 2018,
+  "hook": "Would you jump into freezing water for Marvel?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Atlanta, 2017. You are Ryan Coogler."
+        },
+        {
+          "who": "tim",
+          "text": "No CGI waterfalls."
+        }
+      ],
+      "narration": "Atlanta, 2017. You are Ryan Coogler. No CGI waterfalls.",
+      "caption": "NO CGI",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Coogler"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Atlanta",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.78
+        },
+        {
+          "cue": "waterfalls",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 4.647
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Atlanta"
+        },
+        {
+          "sfx": "camera",
+          "cue": "waterfalls"
+        }
+      ],
+      "delivery": "normal",
+      "where": "ATLANTA · 2017",
+      "key": "waterfalls",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You order real rushing water."
+        },
+        {
+          "who": "bruno",
+          "text": "Pumps on!"
+        }
+      ],
+      "narration": "You order real rushing water. Pumps on!",
+      "caption": "REAL WATER",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "order"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "order",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.14
+        },
+        {
+          "cue": "Pumps",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 2.054
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "water"
+        }
+      ],
+      "delivery": "normal",
+      "key": "water",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You have five days to shoot."
+        },
+        {
+          "who": "pip",
+          "text": "It is freezing!"
+        }
+      ],
+      "narration": "You have five days to shoot. It is freezing!",
+      "caption": "5 DAYS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Schedule",
+          "action": "spin_fast",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "five"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "five",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low",
+          "t": 0.7
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "shoot",
+          "t": 1.52,
+          "auto": true
+        },
+        {
+          "cue": "freezing",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 4.041
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "five"
+        },
+        {
+          "sfx": "ice",
+          "cue": "freezing"
+        }
+      ],
+      "delivery": "low",
+      "counter": {
+        "value": "5",
+        "label": "DAYS",
+        "source": "Wikipedia"
+      },
+      "key": "five",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "escalation",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Chadwick Boseman shivers in thin shorts."
+        },
+        {
+          "who": "narrator",
+          "text": "Stunt fighters shake between takes."
+        }
+      ],
+      "narration": "Chadwick Boseman shivers in thin shorts. Stunt fighters shake between takes.",
+      "caption": "FREEZING SET",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Chadwick",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "shivers",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.12
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "shorts",
+          "t": 2.3915,
+          "auto": true
+        },
+        {
+          "cue": "shake",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.663
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "shake"
+        }
+      ],
+      "delivery": "low",
+      "key": "shivers",
+      "extras": []
+    },
+    {
+      "beat": "turn",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The water heating breaks down."
+        },
+        {
+          "who": "bruno",
+          "text": "We must cancel!"
+        }
+      ],
+      "narration": "The water heating breaks down. We must cancel!",
+      "caption": "HEATING FAILS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "Heating",
+          "action": "explode",
+          "place": "air",
+          "holder": "tim",
+          "cue": "breaks"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "breaks",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.64
+        },
+        {
+          "cue": "cancel",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 2.518
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "hum",
+          "cue": "heating"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "breaks"
+        }
+      ],
+      "delivery": "loud",
+      "key": "breaks",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Stopping costs millions every day."
+        },
+        {
+          "who": "tim",
+          "text": "Keep rolling."
+        }
+      ],
+      "narration": "Stopping costs millions every day. Keep rolling.",
+      "caption": "MILLIONS/DAY",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "millions"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Stopping",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "millions",
+          "kind": "close",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.7
+        },
+        {
+          "cue": "Keep",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 2.551
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "rolling"
+        }
+      ],
+      "delivery": "normal",
+      "counter": {
+        "value": "MILLIONS",
+        "label": "COST",
+        "source": "Variety"
+      },
+      "key": "millions",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Crews rush in industrial water heaters."
+        },
+        {
+          "who": "pip",
+          "text": "Warm water!"
+        }
+      ],
+      "narration": "Crews rush in industrial water heaters. Warm water!",
+      "caption": "WARM WATER",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "beanie",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Warm"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Crews",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "heaters",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye",
+          "t": 2
+        },
+        {
+          "cue": "Warm",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.106
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "water",
+          "t": 4.332,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Warm"
+        },
+        {
+          "sfx": "wind",
+          "cue": "water"
+        }
+      ],
+      "delivery": "loud",
+      "key": "Warm",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The brutal scene becomes iconic."
+        },
+        {
+          "who": "narrator",
+          "text": "Seven Oscar nominations follow."
+        }
+      ],
+      "narration": "The brutal scene becomes iconic. Seven Oscar nominations follow.",
+      "caption": "7 OSCAR NOMS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Ryan Coogler",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "iconic"
+        },
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "spin_fast",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Seven"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "iconic",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 1.08
+        },
+        {
+          "cue": "Seven",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 2.259
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "iconic"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "Seven"
+        }
+      ],
+      "delivery": "normal",
+      "counter": {
+        "value": "7",
+        "label": "OSCAR NOMS",
+        "source": "Wikipedia"
+      },
+      "key": "iconic",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "outro": "Pumps roar. The water turns ice-cold.",
+  "sources": [
+    "https://www.latimes.com/entertainment/movies/la-et-mn-black-panther-production-design-hannah-beachler-20180216-story.html",
+    "https://variety.com/2018/film/awards/black-panther-warrior-falls-ryan-coogler-1203088034/"
+  ],
+  "youtube": {
+    "title": "Why Marvel's Waterfall Almost Froze Black Panther #shorts",
+    "description": "Director Ryan Coogler refused green screen for Warrior Falls in Black Panther. Here is how freezing water nearly stopped production. Characters are cartoon dramatizations.",
+    "tags": [
+      "Black Panther",
+      "Marvel",
+      "Ryan Coogler",
+      "Chadwick Boseman",
+      "Movie Trivia",
+      "Behind the Scenes",
+      "MCU"
+    ]
+  },
+  "angle": "Director Ryan Coogler insists on building Warrior Falls with thousands of gallons of real rushing water, fighting freezing temperatures and cast hypothermia.",
+  "stakes": "The film's most critical ritual combat scene shuts down, delaying production and freezing the actors.",
+  "clock": "Five shoot days to capture the ritual combat.",
+  "short": "BLACK PANTHER",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Vibranium? Claws?"
+      },
+      {
+        "who": "pip",
+        "text": "Wakanda forever!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Black Panther!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.272,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.56,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "jump",
+          "start": 0.68,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "into",
+          "start": 0.98,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "freezing",
+          "start": 1.2,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "water",
+          "start": 1.56,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.98,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Marvel?",
+          "start": 2.18,
+          "end": 2.52,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.839,
+      "words": [
+        {
+          "word": "Atlanta,",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "2017.",
+          "start": 0.38,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.78,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.12,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "Ryan",
+          "start": 2.32,
+          "end": 2.68,
+          "who": "narrator"
+        },
+        {
+          "word": "Coogler.",
+          "start": 2.68,
+          "end": 3.16,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 3.747,
+          "end": 3.987,
+          "who": "tim"
+        },
+        {
+          "word": "CGI",
+          "start": 3.987,
+          "end": 4.647,
+          "who": "tim"
+        },
+        {
+          "word": "waterfalls.",
+          "start": 4.647,
+          "end": 5.267,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 3.453,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "order",
+          "start": 0.14,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "real",
+          "start": 0.38,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "rushing",
+          "start": 0.68,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "water.",
+          "start": 1.04,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Pumps",
+          "start": 2.054,
+          "end": 2.654,
+          "who": "bruno"
+        },
+        {
+          "word": "on!",
+          "start": 2.654,
+          "end": 2.934,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.534,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "have",
+          "start": 0.56,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "five",
+          "start": 0.7,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 1.04,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.28,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "shoot.",
+          "start": 1.52,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 3.161,
+          "end": 3.721,
+          "who": "pip"
+        },
+        {
+          "word": "is",
+          "start": 3.721,
+          "end": 4.041,
+          "who": "pip"
+        },
+        {
+          "word": "freezing!",
+          "start": 4.041,
+          "end": 4.681,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.778,
+      "words": [
+        {
+          "word": "Chadwick",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Boseman",
+          "start": 0.74,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "shivers",
+          "start": 1.12,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.54,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "thin",
+          "start": 1.74,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "shorts.",
+          "start": 1.92,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Stunt",
+          "start": 3.083,
+          "end": 3.303,
+          "who": "narrator"
+        },
+        {
+          "word": "fighters",
+          "start": 3.303,
+          "end": 3.663,
+          "who": "narrator"
+        },
+        {
+          "word": "shake",
+          "start": 3.663,
+          "end": 3.983,
+          "who": "narrator"
+        },
+        {
+          "word": "between",
+          "start": 3.983,
+          "end": 4.263,
+          "who": "narrator"
+        },
+        {
+          "word": "takes.",
+          "start": 4.263,
+          "end": 4.643,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.671,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "water",
+          "start": 0.1,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "heating",
+          "start": 0.34,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "breaks",
+          "start": 0.64,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "down.",
+          "start": 0.96,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 1.958,
+          "end": 2.118,
+          "who": "bruno"
+        },
+        {
+          "word": "must",
+          "start": 2.118,
+          "end": 2.518,
+          "who": "bruno"
+        },
+        {
+          "word": "cancel!",
+          "start": 2.518,
+          "end": 3.078,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.89,
+      "words": [
+        {
+          "word": "Stopping",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "costs",
+          "start": 0.32,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "millions",
+          "start": 0.7,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "every",
+          "start": 1.18,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "day.",
+          "start": 1.7,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Keep",
+          "start": 2.551,
+          "end": 2.831,
+          "who": "tim"
+        },
+        {
+          "word": "rolling.",
+          "start": 2.831,
+          "end": 3.311,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.458,
+      "words": [
+        {
+          "word": "Crews",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "rush",
+          "start": 0.38,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.82,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "industrial",
+          "start": 1.2,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "water",
+          "start": 1.7,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "heaters.",
+          "start": 2,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Warm",
+          "start": 3.106,
+          "end": 3.746,
+          "who": "pip"
+        },
+        {
+          "word": "water!",
+          "start": 3.746,
+          "end": 4.326,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.423,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "brutal",
+          "start": 0.1,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "scene",
+          "start": 0.44,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "becomes",
+          "start": 0.74,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "iconic.",
+          "start": 1.08,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Seven",
+          "start": 2.259,
+          "end": 2.559,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar",
+          "start": 2.559,
+          "end": 2.959,
+          "who": "narrator"
+        },
+        {
+          "word": "nominations",
+          "start": 2.959,
+          "end": 3.419,
+          "who": "narrator"
+        },
+        {
+          "word": "follow.",
+          "start": 3.419,
+          "end": 3.839,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.304,
+      "words": [
+        {
+          "word": "Pumps",
+          "start": 0.44,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "roar.",
+          "start": 1.1,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.281,
+          "end": 2.381,
+          "who": "narrator"
+        },
+        {
+          "word": "water",
+          "start": 2.381,
+          "end": 2.641,
+          "who": "narrator"
+        },
+        {
+          "word": "turns",
+          "start": 2.641,
+          "end": 2.941,
+          "who": "narrator"
+        },
+        {
+          "word": "ice-cold.",
+          "start": 2.941,
+          "end": 3.561,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Vibranium?",
+          "start": 0,
+          "end": 0.871,
+          "who": "bruno"
+        },
+        {
+          "word": "Claws?",
+          "start": 0.871,
+          "end": 1.603,
+          "who": "bruno"
+        },
+        {
+          "word": "Wakanda",
+          "start": 2.086,
+          "end": 2.66,
+          "who": "pip"
+        },
+        {
+          "word": "forever!",
+          "start": 2.66,
+          "end": 3.175,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.267,
+      "words": [
+        {
+          "word": "Black",
+          "start": 0,
+          "end": 0.36,
+          "who": "tim"
+        },
+        {
+          "word": "Panther!",
+          "start": 0.36,
+          "end": 0.86,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
