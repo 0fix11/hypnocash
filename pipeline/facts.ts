@@ -26,8 +26,9 @@ export function trimArticle(text: string): string {
   const parts = text.split(/^(?=== [^=])/m); // Hauptabschnitte "== Titel =="
   const keep = parts.filter((p, i) => i === 0 || !SKIP.test(p.replace(/^== /, "")))
     .map((p) => p.split(/^(?==== [^=])/m).filter((q, i) => i === 0 || !SKIP.test(q.replace(/^=== /, ""))).join(""));
-  // Entstehung zuerst: dort stehen die Geschichten, falls gekürzt werden muss
-  keep.sort((a, b) => Number(/^== (Production|Development)/.test(b)) - Number(/^== (Production|Development)/.test(a)));
+  // Einleitung (Jahr, Einspielergebnis), dann Entstehung: dort stehen die Geschichten, falls gekürzt werden muss
+  const rank = (p: string) => (!p.startsWith("== ") ? 0 : /^== (Production|Development)/.test(p) ? 1 : 2);
+  keep.sort((a, b) => rank(a) - rank(b));
   return keep.join("").replace(/\n{2,}/g, "\n").slice(0, MAX);
 }
 
@@ -38,8 +39,9 @@ export async function filmFacts(topic: string): Promise<{ url: string; text: str
   if (cache.has(film)) return cache.get(film)!;
   let out: { url: string; text: string } | null = null;
   try {
-    const hits = (await api(`action=query&list=search&srlimit=3&srsearch=${encodeURIComponent(`${film} film`)}`)).query.search as { title: string }[];
-    for (const h of hits) {
+    // Steht hinter dem Titel noch ein Satz ("E.T.: how a candy saved the movie"), Teil für Teil ab dem letzten ": " weglassen
+    for (let name = film; name && !out; name = name.includes(": ") ? name.slice(0, name.lastIndexOf(": ")) : "")
+    for (const h of (await api(`action=query&list=search&srlimit=3&srsearch=${encodeURIComponent(`${name} film`)}`)).query.search as { title: string }[]) {
       const p = Object.values((await api(`action=query&prop=extracts&explaintext=1&redirects=1&titles=${encodeURIComponent(h.title)}`)).query.pages)[0] as { title: string; extract?: string };
       if (!/^== (Production|Development|Filming) ==$/m.test(p.extract ?? "")) continue;
       out = { url: `https://en.wikipedia.org/wiki/${encodeURI(p.title.replace(/ /g, "_"))}`, text: trimArticle(p.extract!) };
