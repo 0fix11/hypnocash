@@ -175,5 +175,5 @@ Fix the script until every answer is yes:
 5. Does every escalation scene make it worse or closer, with a step marker (time, take, count)?
 6. Does the payoff show the famous movie moment, and does the outro loop into the hook?
 7. Is every fact, number and name documented and identical everywhere? Are invented lines only dramatizing what really happened?
-8. Mostly 2–6-word sentences, 130–180 words, no capitals outside captions?
+8. Mostly 2–6-word sentences, 100–150 words, no capitals outside captions?
 9. Every scene has a beat; in mode "cast", narration equals the lines joined; every prop cue word is in that scene's narration?

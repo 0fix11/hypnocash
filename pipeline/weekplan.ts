@@ -127,7 +127,9 @@ const picks = out.entries.filter((e) => {
   if (ok) seen.add(norm(e.film)); else console.log(`   verworfen: ${e.slot} ${e.film}`);
   return ok;
 });
-if (!adj && picks.length < slots.length) throw new Error(`Nur ${picks.length} von ${slots.length} Plätzen brauchbar, Plan nicht geschrieben.`);
+// Ein Plan mit Lücken ist besser als keiner: seit 28.12. brach er wegen 2 von 14 Plätzen jeden Tag ab und der Kanal stand still
+if (!adj && picks.length < slots.length / 2) throw new Error(`Nur ${picks.length} von ${slots.length} Plätzen brauchbar, Plan nicht geschrieben.`);
+if (!adj && picks.length < slots.length) console.log(`   ${slots.length - picks.length} Plätze bleiben leer`);
 if (!picks.length) { console.log("Keine Änderung nötig."); process.exit(0); }
 
 // Tabelle neu schreiben: alte Zeilen ab heute + neue/ersetzte
