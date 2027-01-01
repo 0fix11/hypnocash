@@ -1,8 +1,9 @@
 // Faktenprüfer (ofix 18.12.2026): Story schreiben, Zahlen und Fakten einmal prüfen (nicht zu streng), Fehler direkt im Text ersetzen.
 // Die Story wird dabei nicht neu geschrieben: alles außer den Fehlerstellen bleibt Wort für Wort.
-// Ohne Google-Suche (im Gratis-Tarif nicht verfügbar, Stand 09.12.2026): Gemini prüft aus eigenem Wissen, streng.
+// Google-Suche gibt es im Gratis-Tarif nicht (Stand 09.12.2026): geprüft wird gegen den Wikipedia-Artikel zum Film (facts.ts).
 import { readFileSync } from "node:fs";
 import { ask, PAUSE } from "./ai.ts";
+import { filmFacts, realSources } from "./facts.ts";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { applyRewrites, critique, fixScript, stageStory, writeScript } from "./gemini.ts";
 import { addRules, audience, lessons } from "./lessons.ts";
@@ -36,10 +37,12 @@ const checkSchema = {
 
 const prompt = (name: string) => readFileSync(new URL(`../agents/${name}.md`, import.meta.url), "utf8");
 
-export async function checkFacts(story: Story): Promise<Check> {
+export async function checkFacts(story: Story, topic?: string): Promise<Check> {
   const { voice: _v, ...text } = story; // Stimme/Zeiten sind für die Prüfung egal
   // Andere KI als die Story (config/ai.json), damit zwei unabhängige Meinungen prüfen
-  const c = JSON.parse(await ask("factcheck", JSON.stringify(text, null, 1), { system: prompt("faktenpruefer"), temperature: 0.1, json: true, schema: checkSchema })) as Check;
+  const facts = await filmFacts(topic ?? story.movie);
+  const ref = facts ? `\n\nREFERENCE (${facts.url}):\n"""\n${facts.text}\n"""\nCheck every number, date, name and who-did-what in the story against this reference, also numbers inside the story against each other. Flag everything that contradicts it, and every hard number or event it does not support (fix: what the reference says, or a softer wording without the number). Up to 8 issues.` : "";
+  const c = JSON.parse(await ask("factcheck", JSON.stringify(text, null, 1) + ref, { system: prompt("faktenpruefer"), temperature: 0.1, json: true, schema: checkSchema })) as Check;
   c.issues ??= [];
   if (c.issues.length) c.verdict = "fix";
   return c;
@@ -108,6 +111,11 @@ export function syncLines(sc: Story["scenes"][number], before: string) {
 
 /** Drehbuch (A) → Kritiker → Faktenprüfung → Regie (B) → Text aus A zurückkopieren → Form prüfen (ofix 23.12.2026: Spannung zuerst). */
 export async function writeCheckedStory(topic: string): Promise<{ story: Story; log: CheckLog; passed: boolean }> {
+  const facts = await filmFacts(topic);
+  if (!facts) {
+    mkdirSync("data", { recursive: true }); writeFileSync(PAUSE, `${new Date().toISOString()} wikipedia\n`);
+    throw new Error(`Kein Wikipedia-Artikel zu "${topic}" erreichbar, Lauf pausiert (ohne echte Grundlage kein Video)`);
+  }
   let script = await writeScript(topic);
   // Kritiker fällt aus (Kontingent): ohne ihn weiter, statt den Lauf zu stoppen
   const noCrit: import("./gemini.ts").Critique = { scores: { tension: 10, clarity: 10, stakes: 0, escalation: 0, ending: 0 }, rewrites: [] };
@@ -119,7 +127,7 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
     crit = await critique(script).catch(() => noCrit);
     console.log(`   Kritiker: ${JSON.stringify(crit.scores)}, ${applyRewrites(script, crit.rewrites)} Zeilen neu`);
   }
-  const check = await checkFacts(script as unknown as Story);
+  const check = await checkFacts(script as unknown as Story, topic);
   const fx = applyFixes(script as unknown as Story, check.issues), applied = fx.applied;
   let missed = fx.missed;
   script = fx.story as unknown as Script;
@@ -127,7 +135,7 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
   if (missed.length) {
     console.log(`   ${missed.length} Fakten-Fehler nicht im Text gefunden, Autor schreibt sie um`);
     script = await fixScript(topic, script, missed.map((i) => `${i.where}: "${i.claim}" is ${i.verdict}. Correct: ${i.fix}`));
-    const again = await checkFacts(script as unknown as Story);
+    const again = await checkFacts(script as unknown as Story, topic);
     const fx2 = applyFixes(script as unknown as Story, again.issues);
     script = fx2.story as unknown as Script; missed = fx2.missed;
     check.issues.push(...again.issues);
@@ -137,6 +145,7 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
     }
   }
   console.log(`   Faktenprüfung: ${check.issues.length} Punkte, ${applied.length} im Text ersetzt${missed.length ? `, ${missed.length} nicht gefunden` : ""}`);
+  script.sources = await realSources(script.sources ?? [], script.movie, facts.url);
   let story = polishStory(mergeScript(await stageStory(script), script));
   let validation = validateStory(story);
   const quality = qualityIssues(story);
@@ -146,6 +155,11 @@ export async function writeCheckedStory(topic: string): Promise<{ story: Story; 
     story = mergeScript(await reviseStory(topic, story, [...validation, ...quality]), script);
   }
   story = polishStory(story); // Rest im Code auffüllen (Winkel, Shots, Drehort, Ort-Badge)
+  // Quelle unter Zahlen nur zeigen, wenn die Zahl wirklich im Artikel steht (die KI schrieb sonst "Variety" oder "GQ" dazu)
+  for (const { counter } of story.scenes) if (counter) {
+    const num = counter.value.match(/\d[\d.,]*\d/)?.[0];
+    if (num && facts.text.includes(num)) counter.source = "Wikipedia"; else delete counter.source;
+  }
   validation = validateStory(story);
   const left = qualityIssues(story);
   if (left.length) console.log(`   Qualität offen (blockiert nicht): ${left.join("; ")}`);

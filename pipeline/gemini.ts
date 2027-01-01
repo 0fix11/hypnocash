@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { filmFacts } from "./facts.ts";
 import { readFileSync } from "node:fs";
 import { GoogleGenAI } from "@google/genai";
 import { ask } from "./ai.ts";
@@ -34,9 +35,11 @@ export type Critique = { retell?: string; scores: { tension: number; clarity: nu
 export async function writeScript(topic: string, avoid?: string): Promise<Script> {
   const { scriptJsonSchema, checkScript, spokenWords, MAX_WORDS } = await import("./story-schema.ts");
   const system = readFileSync(new URL("../agents/drehbuch.md", import.meta.url), "utf8") + lessons("facts") + audience("story");
+  const facts = await filmFacts(topic);
+  const ground = facts ? `\n\nVerified background from ${facts.url}:\n"""\n${facts.text}\n"""\nPick the most dramatic true moment in this text and build the story on it. Every number, date, name and who-did-what must match the text. If a detail is not in the text, leave it out. First source: ${facts.url}` : "";
   const extra = avoid ? `\n\nA first draft used this angle and was not exciting enough: "${avoid}". Pick a DIFFERENT true moment.` : "";
   const opts = { system, json: true, schema: scriptJsonSchema, think: "low" as const, check: checkScript };
-  const s = JSON.parse(await ask("story", `Movie: ${topic}${extra}`, opts)) as Script;
+  const s = JSON.parse(await ask("story", `Movie: ${topic}${ground}${extra}`, opts)) as Script;
   checkScript(s); // füllt narration
   const n = spokenWords(s);
   if (n <= MAX_WORDS) return s;

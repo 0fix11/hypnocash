@@ -298,7 +298,7 @@ export function validateStory(s: Story): string[] {
   if (s.youtube.title.length > 90 || !s.youtube.title.trim().endsWith("#shorts")) e.push("Titel: max. 90 Zeichen und am Ende #shorts");
   if (DISCLAIMER[lang] && !s.youtube.description.trim().endsWith(DISCLAIMER[lang])) e.push(`Beschreibung muss mit "${DISCLAIMER[lang]}" enden`);
   if (s.youtube.tags.length < 5 || s.youtube.tags.length > 10) e.push("5–10 Tags nötig");
-  if (s.sources.length < 2) e.push("Mindestens 2 Quellen nötig");
+  if (!s.sources.length) e.push("Mindestens 1 echte Quelle nötig"); // erfundene Links streicht facts.ts
   if (JSON.stringify(s).toLowerCase().includes("hypnocash")) e.push("Codename im Text");
   return e;
 }
