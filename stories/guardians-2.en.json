@@ -1,0 +1,773 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Guardians of the Galaxy",
+  "short": "GUARDIANS",
+  "year": 2014,
+  "music": "adventure",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "A raccoon? In space?"
+      },
+      {
+        "who": "bruno",
+        "text": "Talking tree!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Guardians! Yes!"
+    }
+  },
+  "hook": "James Gunn said no to Chris Pratt. Without seeing him.",
+  "outro": "And the director never wanted to see you.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
+    "https://www.slashfilm.com/2023717/james-gunn-tricked-chris-pratt-marvel-guardians-of-the-galaxy-audition/",
+    "https://www.foxnews.com/entertainment/chris-pratt-audition-guardians-of-the-galaxy"
+  ],
+  "youtube": {
+    "title": "James Gunn Said No to Chris Pratt. 10 Seconds Changed It. #shorts",
+    "description": "James Gunn did not want to see Chris Pratt for Star-Lord, and Pratt did not want to audition. Casting director Sarah Finn got him into the room anyway. Ten seconds later, Gunn had found the star of Guardians of the Galaxy. Characters are cartoon dramatizations.",
+    "tags": [
+      "Guardians of the Galaxy",
+      "Chris Pratt",
+      "James Gunn",
+      "Star-Lord",
+      "Marvel",
+      "MCU",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "film_set",
+      "caption": "THE SITCOM GUY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hollywood, 2013. You are Chris Pratt, the sitcom guy."
+        }
+      ],
+      "narration": "Hollywood, 2013. You are Chris Pratt, the sitcom guy.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Hollywood",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Chris",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "sitcom",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "SITCOM",
+          "action": "roll",
+          "place": "ground",
+          "cue": "sitcom"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "sitcom"
+        }
+      ],
+      "delivery": "normal",
+      "where": "HOLLYWOOD · 2013",
+      "key": "Pratt",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "300 ACTORS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marvel needs a space hero. Three hundred actors fail."
+        }
+      ],
+      "narration": "Marvel needs a space hero. Three hundred actors fail.",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Marvel",
+          "kind": "wide",
+          "angle": "high",
+          "on": "bruno",
+          "act": "idle"
+        },
+        {
+          "cue": "hero",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "talk"
+        },
+        {
+          "cue": "hundred",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "fail",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "NO",
+          "action": "stamp",
+          "place": "ground",
+          "cue": "Three"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "fail"
+        }
+      ],
+      "delivery": "normal",
+      "where": "MARVEL STUDIOS",
+      "key": "actors",
+      "counter": {
+        "value": "300",
+        "label": "ACTORS TRIED",
+        "source": "SlashFilm"
+      },
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "NO WAY!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The casting boss suggests you."
+        },
+        {
+          "who": "bruno",
+          "text": "This joker? No way!"
+        }
+      ],
+      "narration": "The casting boss suggests you. This joker? No way!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "casting",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "joker",
+          "kind": "close",
+          "angle": "low",
+          "on": "bruno",
+          "act": "shocked"
+        },
+        {
+          "cue": "No",
+          "kind": "extreme",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "point"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "No"
+        }
+      ],
+      "delivery": "loud",
+      "key": "joker",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "NOT AGAIN",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You don't want to go either."
+        },
+        {
+          "who": "tim",
+          "text": "Marvel always turns me down."
+        }
+      ],
+      "narration": "You don't want to go either. Marvel always turns me down.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "sit"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "either",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "turns",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "either"
+        }
+      ],
+      "delivery": "low",
+      "where": "SITCOM SET",
+      "key": "want"
+    },
+    {
+      "beat": "turn",
+      "setting": "office",
+      "caption": "THE TRICK",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So she sneaks you in. The director has no idea."
+        }
+      ],
+      "narration": "So she sneaks you in. The director has no idea.",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "sneaks",
+          "kind": "wide",
+          "angle": "side",
+          "on": "pip",
+          "act": "point"
+        },
+        {
+          "cue": "in",
+          "kind": "medium",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "director",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "idle"
+        },
+        {
+          "cue": "idea",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "sneaks"
+        }
+      ],
+      "delivery": "whisper",
+      "where": "MARVEL STUDIOS",
+      "key": "sneaks"
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "10 SECONDS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You start reading. One second. Five. Ten."
+        }
+      ],
+      "narration": "You start reading. One second. Five. Ten.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "reading",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "One",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "Five",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle"
+        },
+        {
+          "cue": "Ten",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "10",
+          "action": "count",
+          "place": "ground",
+          "cue": "One"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Five"
+        }
+      ],
+      "delivery": "low",
+      "key": "reading",
+      "counter": {
+        "value": "10",
+        "label": "SECONDS",
+        "source": "Variety"
+      }
+    },
+    {
+      "beat": "payoff",
+      "setting": "office",
+      "caption": "HE'S THE GUY!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The director turns around."
+        },
+        {
+          "who": "bruno",
+          "text": "He's the guy!"
+        }
+      ],
+      "narration": "The director turns around. He's the guy!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "turns",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "shocked"
+        },
+        {
+          "cue": "He's",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "guy",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "guy"
+        }
+      ],
+      "delivery": "loud",
+      "key": "guy",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "-60 POUNDS",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "One problem. Lose sixty pounds. In six months!"
+        }
+      ],
+      "narration": "One problem. Lose sixty pounds. In six months!",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "problem",
+          "kind": "close",
+          "angle": "eye",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "sixty",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "six",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "6 MONTHS",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "sixty"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "sixty"
+        }
+      ],
+      "delivery": "normal",
+      "key": "sixty",
+      "counter": {
+        "value": "60",
+        "label": "POUNDS TO LOSE",
+        "source": "Wikipedia"
+      }
+    },
+    {
+      "beat": "escalation",
+      "setting": "space",
+      "caption": "STAR-LORD",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You train. You diet. You become Star-Lord."
+        }
+      ],
+      "narration": "You train. You diet. You become Star-Lord.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "train",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "diet",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "become",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "train"
+        }
+      ],
+      "delivery": "normal",
+      "where": "SIX MONTHS LATER",
+      "key": "become"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$770 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The movie makes over seven hundred seventy million dollars."
+        }
+      ],
+      "narration": "The movie makes over seven hundred seventy million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "movie",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "hundred",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate"
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "movie"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2014",
+      "key": "million",
+      "counter": {
+        "value": "$770M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ]
+}

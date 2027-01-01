@@ -1,0 +1,743 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Captain America: The First Avenger",
+  "short": "CAPTAIN AMERICA",
+  "year": 2011,
+  "music": "tense",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Shield? Super soldier?"
+      },
+      {
+        "who": "bruno",
+        "text": "Stars and stripes!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Captain America!"
+    }
+  },
+  "hook": "Chris Evans said no to Captain America. Three times.",
+  "outro": "And you said no. Three times.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger",
+    "https://www.foxnews.com/entertainment/captain-america-chris-evans-anxiety",
+    "https://www.denofgeek.com/movies/captain-america-why-casting-steve-rogers-wasnt-so-easy-for-marvel/",
+    "https://www.nbcconnecticut.com/news/national-international/therapy-let-chris-evans-lower-his-shields-to-play-captain-america/1874832/"
+  ],
+  "youtube": {
+    "title": "Chris Evans Said No to Captain America. Three Times. #shorts",
+    "description": "Marvel offered Chris Evans nine movies without an audition, and he turned down Captain America three times. Panic attacks, a call from Robert Downey Jr. and a therapist changed everything. Characters are cartoon dramatizations.",
+    "tags": [
+      "Captain America",
+      "Chris Evans",
+      "Marvel",
+      "MCU",
+      "Robert Downey Jr",
+      "Movie Trivia",
+      "Avengers",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "2010",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 2010. You are Chris Evans."
+        }
+      ],
+      "narration": "Los Angeles, 2010. You are Chris Evans.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Chris",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Los"
+        }
+      ],
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2010",
+      "key": "Evans",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "NO AUDITION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marvel wants you as Captain America. No audition!"
+        },
+        {
+          "who": "pip",
+          "text": "Nine movies!"
+        }
+      ],
+      "narration": "Marvel wants you as Captain America. No audition! Nine movies!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Marvel",
+          "kind": "wide",
+          "angle": "side",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "Captain",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "audition",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "Nine",
+          "kind": "reaction",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "MARVEL DEAL",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Marvel"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Marvel"
+        }
+      ],
+      "delivery": "normal",
+      "key": "Captain",
+      "counter": {
+        "value": "9",
+        "label": "MOVIES OFFERED",
+        "source": "Den of Geek"
+      }
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "PANIC",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But on your last set, you had panic attacks."
+        }
+      ],
+      "narration": "But on your last set, you had panic attacks.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "last",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "panic",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "attacks",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "panic"
+        }
+      ],
+      "delivery": "whisper",
+      "where": "ON SET",
+      "key": "panic",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "ONLY SIX!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you say no."
+        },
+        {
+          "who": "bruno",
+          "text": "Only six movies! More money!"
+        }
+      ],
+      "narration": "So you say no. Only six movies! More money!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "say",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "six",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "money"
+        }
+      ],
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2010",
+      "key": "no",
+      "counter": {
+        "value": "6",
+        "label": "MOVIES NOW",
+        "source": "Fox News"
+      }
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "NO. AND NO.",
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Six movies can take ten years."
+        },
+        {
+          "who": "narrator",
+          "text": "No again. And again."
+        }
+      ],
+      "narration": "Six movies can take ten years. No again. And again.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Six",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "years",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "No",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "point"
+        },
+        {
+          "cue": "again",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "bruno",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "10 YEARS",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "ten"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "again"
+        }
+      ],
+      "delivery": "low",
+      "key": "years",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "IRON MAN CALLS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your phone rings. It's Iron Man. Robert Downey Jr."
+        }
+      ],
+      "narration": "Your phone rings. It's Iron Man. Robert Downey Jr.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "phone",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "rings",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "Robert",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "talk"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "phone"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "Downey"
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "DON'T FEAR IT",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He says: do it. Your family agrees."
+        },
+        {
+          "who": "pip",
+          "text": "Don't decide out of fear!"
+        }
+      ],
+      "narration": "He says: do it. Your family agrees. Don't decide out of fear!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "family",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "family",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip",
+          "act": "idle"
+        },
+        {
+          "cue": "decide",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip",
+          "act": "point"
+        },
+        {
+          "cue": "fear",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "fear"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "fear"
+    },
+    {
+      "beat": "payoff",
+      "setting": "office",
+      "caption": "HE SIGNS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You see a therapist. And then you sign."
+        }
+      ],
+      "narration": "You see a therapist. And then you sign.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "therapist",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "therapist",
+          "kind": "wide",
+          "angle": "high",
+          "on": "pip",
+          "act": "idle"
+        },
+        {
+          "cue": "then",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "sign",
+          "kind": "insert",
+          "angle": "eye",
+          "on": "prop0"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "SIGNED",
+          "action": "sign",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "then"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "sign"
+        }
+      ],
+      "delivery": "low",
+      "where": "LOS ANGELES · 2010",
+      "key": "sign"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$370 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It makes three hundred seventy million dollars."
+        }
+      ],
+      "narration": "It makes three hundred seventy million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "makes",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "seventy",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "makes"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2011",
+      "key": "million",
+      "counter": {
+        "value": "$370M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "setting": "cinema",
+      "caption": "BEST DECISION",
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Best decision I ever made."
+        }
+      ],
+      "narration": "Best decision I ever made.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Best",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "made",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [],
+      "delivery": "normal",
+      "where": "CINEMAS · 2011",
+      "key": "Best",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    }
+  ]
+}
