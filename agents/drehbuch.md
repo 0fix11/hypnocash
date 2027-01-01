@@ -34,7 +34,7 @@ Numbers are only allowed as stakes ("150 of 200 crew members sick"), never as th
 ## 3. Form
 - Second person: the viewer IS the main real person ("You are Jim Carrey."). The narrator speaks in "you".
 - Tim, Bruno and Pip are cartoon actors. Bruno and Pip each speak at least one short line in character (who: "bruno"/"pip"), together at least 3 lines. "tim" = what YOU say out loud, at most 2 lines. Everything else is "narrator".
-- 10–14 scenes, 100–150 spoken words in total (hook + all lines + outro). Each scene: 1–3 lines, max 140 characters together.
+- 8–11 scenes, 80–100 spoken words in total (hook + all lines + outro), never more: the finished video must stay under 60 seconds. One problem, one turn, one payoff; drop every side fact. Examples below may be longer: copy their tension, not their length. Each scene: 1–3 lines, max 140 characters together.
 - Each scene has a beat: setup, plant, rule, complication, escalation, turn, payoff, twist. Needs at least one plant and one payoff (the payoff cashes the plant).
 - Scene 1 says place and year in words ("Universal Studios, 1999.").
 

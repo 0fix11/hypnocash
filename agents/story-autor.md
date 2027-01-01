@@ -55,7 +55,7 @@ One moment per shot, a new shot every 2–3 seconds, one clear moment per senten
 Write it so it flows back into the hook when the Short replays ("And all of that because" → "This sword fight was cut for a very gross reason."). Concrete to this story, never "like and subscribe" or "Which movie next?".
 
 ## Length
-- 10–14 scenes, total spoken words (hook + all scenes + outro) 100–150, that is about 50–65 seconds with the pauses.
+- 8–11 scenes, total spoken words (hook + all scenes + outro) 80–100, that is about 45–55 seconds with the pauses. Never over 60 seconds.
 - Every scene must earn its place: if the viewer would not miss it, cut it.
 
 ## The cast (always use these, never real faces)
@@ -175,5 +175,5 @@ Fix the script until every answer is yes:
 5. Does every escalation scene make it worse or closer, with a step marker (time, take, count)?
 6. Does the payoff show the famous movie moment, and does the outro loop into the hook?
 7. Is every fact, number and name documented and identical everywhere? Are invented lines only dramatizing what really happened?
-8. Mostly 2–6-word sentences, 100–150 words, no capitals outside captions?
+8. Mostly 2–6-word sentences, 80–100 words, no capitals outside captions?
 9. Every scene has a beat; in mode "cast", narration equals the lines joined; every prop cue word is in that scene's narration?

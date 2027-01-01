@@ -32,10 +32,19 @@ export type Critique = { retell?: string; scores: { tension: number; clarity: nu
 
 /** Schritt A „Drehbuch“: nur Text, kleines Schema (das große Schema lehnt Gemini oft mit 400 ab). */
 export async function writeScript(topic: string, avoid?: string): Promise<Script> {
-  const { scriptJsonSchema, checkScript } = await import("./story-schema.ts");
+  const { scriptJsonSchema, checkScript, spokenWords, MAX_WORDS } = await import("./story-schema.ts");
   const system = readFileSync(new URL("../agents/drehbuch.md", import.meta.url), "utf8") + lessons("facts") + audience("story");
   const extra = avoid ? `\n\nA first draft used this angle and was not exciting enough: "${avoid}". Pick a DIFFERENT true moment.` : "";
-  return JSON.parse(await ask("story", `Movie: ${topic}${extra}`, { system, json: true, schema: scriptJsonSchema, think: "low", check: checkScript })) as Script;
+  const opts = { system, json: true, schema: scriptJsonSchema, think: "low" as const, check: checkScript };
+  const s = JSON.parse(await ask("story", `Movie: ${topic}${extra}`, opts)) as Script;
+  checkScript(s); // füllt narration
+  const n = spokenWords(s);
+  if (n <= MAX_WORDS) return s;
+  // Zu lang für 60 s: einmal kürzen lassen; klappt das nicht, bleibt die lange Fassung
+  const t = await ask("story", `Movie: ${topic}\n\nYour script:\n${JSON.stringify(s, null, 1)}\n\nIt has ${n} spoken words, the limit is 100. Cut whole scenes and side facts until it fits (at least 8 scenes stay). Keep the hook, the turn, the payoff and all facts unchanged, invent nothing.`, opts).then((x) => JSON.parse(x) as Script, () => s);
+  checkScript(t);
+  console.log(`   Drehbuch gekürzt: ${n} -> ${spokenWords(t)} Wörter`);
+  return spokenWords(t) < n ? t : s;
 }
 
 /** Fakten-Fehler, die sich nicht direkt ersetzen ließen: der Autor schreibt nur diese Stellen um (eine Anfrage). */

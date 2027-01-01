@@ -152,8 +152,12 @@ export function mergeScript(staged: Story, script: Script): Story {
   return out;
 }
 
-/** Erzählform "you"/"cast" braucht mehr Szenen (Geschichte statt Bericht, ofix 21.12.2026): bis ca. 75 s */
+/** Erzählform "you"/"cast" braucht mehr Szenen (Geschichte statt Bericht, ofix 21.12.2026) */
 export const MAX_SCENES = 14;
+/** Unter 60 s (ofix 01.01.2027): gemessen ca. 0,53 s pro Wort inkl. Roulette. Auftrag sagt 80–100, ab hier wird gekürzt */
+export const MAX_WORDS = 108;
+export const spokenWords = (s: { hook: string; outro: string; scenes: { narration?: string }[] }) =>
+  [s.hook, ...s.scenes.map((sc) => sc.narration), s.outro].join(" ").split(/\s+/).filter(Boolean).length;
 // Längen stehen nur im Prompt und in validateStory: Grenzen im Schema machen es für Gemini zu komplex (Fehler 400)
 const str = (_maxLength: number) => ({ type: "string" });
 export const storyJsonSchema = {
@@ -320,8 +324,8 @@ export function qualityIssues(s: Story): string[] {
   const timLines = s.scenes.flatMap((sc) => sc.lines ?? []).filter((l) => l.who === "tim").length;
   if (timLines > 2) q.push(`höchstens 2 tim-Zeilen (du sprichst laut), sind ${timLines}; sonst erzählt der narrator in der Du-Form`);
   if (s.scenes.every((sc) => sc.cast.every((c) => !c.outfit || c.outfit === "default"))) q.push("Kostüme: alle default, Kostüm soll zum Film passen und sich mit der Geschichte ändern");
-  const words = [s.hook, ...s.scenes.map((sc) => sc.narration), s.outro].join(" ").split(/\s+/).length;
-  if (words < 90 || words > 160) q.push(`100–150 gesprochene Wörter (sind ${words})`);
+  const words = spokenWords(s);
+  if (words < 70 || words > MAX_WORDS) q.push(`80–100 gesprochene Wörter (sind ${words})`);
   return q;
 }
 
