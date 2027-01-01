@@ -34,5 +34,5 @@
 - Verify theater counts against historical box office records before stating opening screen numbers.
 - Ensure cited sources accurately reflect the data they are used to support.
 - Ensure that the absolute timing of a discovery (e.g., 'worldwide premiere') remains accurate to the story's anecdote.
-- Verify contract numbers and audition history against multiple reputable sources before stating them as fact.
-- Avoid absolute claims about a person's mental health journey; use language that reflects ongoing management rather than permanent resolution.
+- Avoid inventing specific numbers (like 'thirty seconds') when sources only describe a brief or short audition.
+- Don't present media skepticism as mocking headlines predicting a flop unless directly sourced.
