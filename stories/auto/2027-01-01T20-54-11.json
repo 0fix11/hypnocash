@@ -1,0 +1,1542 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Thor: Ragnarok",
+  "year": 2017,
+  "hook": "Would you break Marvel's strict rules to save your job?",
+  "scenes": [
+    {
+      "narration": "Gold Coast, Australia, 2016. You are Chris Hemsworth.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "GOLD COAST · 2016",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": null,
+      "key": "Hemsworth",
+      "shots": [
+        {
+          "cue": "Gold",
+          "kind": "establish",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "Australia",
+          "t": 0.92,
+          "auto": true
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 3.004
+        },
+        {
+          "cue": "Chris",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.744
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Gold"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Gold Coast, Australia, 2016."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Chris Hemsworth."
+        }
+      ],
+      "caption": "GOLD COAST",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your Thor franchise is failing. The fans are bored!",
+      "beat": "complication",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "failing",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "failing",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.8
+        },
+        {
+          "cue": "fans",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 3.014
+        },
+        {
+          "cue": "bored",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "high",
+          "t": 4.154
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "bored"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your Thor franchise is failing."
+        },
+        {
+          "who": "pip",
+          "text": "The fans are bored!"
+        }
+      ],
+      "caption": "FRANCHISE FAILING",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your director proposes a risk. Throw out the script.",
+      "beat": "plant",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Throw",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "risk",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 1.42
+        },
+        {
+          "cue": "Throw",
+          "kind": "pov",
+          "on": "tim",
+          "act": "point",
+          "angle": "pov",
+          "t": 2.303
+        },
+        {
+          "cue": "script",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.883
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Throw"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your director proposes a risk."
+        },
+        {
+          "who": "bruno",
+          "text": "Throw out the script."
+        }
+      ],
+      "caption": "THROW SCRIPT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "Throw"
+        }
+      ]
+    },
+    {
+      "narration": "Marvel expects a serious action film. You have a tight schedule on the arena set.",
+      "beat": "rule",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "schedule",
+      "shots": [
+        {
+          "cue": "Marvel",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "film",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.28
+        },
+        {
+          "cue": "tight",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 3.748
+        },
+        {
+          "cue": "schedule",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.968
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "tight"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marvel expects a serious action film."
+        },
+        {
+          "who": "narrator",
+          "text": "You have a tight schedule on the arena set."
+        }
+      ],
+      "caption": "TIGHT SCHEDULE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Schedule",
+          "action": "spin_fast",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "schedule"
+        }
+      ]
+    },
+    {
+      "narration": "The camera rolls. You toss the written lines. He's a friend from work!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "rolls",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "establish",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "rolls",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.38
+        },
+        {
+          "cue": "You",
+          "kind": "pov",
+          "on": "tim",
+          "act": "talk",
+          "angle": "pov",
+          "t": 1.326
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "lines",
+          "t": 2.265,
+          "auto": true
+        },
+        {
+          "cue": "He's",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.204
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "rolls"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The camera rolls. You toss the written lines."
+        },
+        {
+          "who": "tim",
+          "text": "He's a friend from work!"
+        }
+      ],
+      "caption": "CAMERA ROLLS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Camera Operator",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "rolls"
+        }
+      ]
+    },
+    {
+      "narration": "The studio producers panic. That is not in the script!",
+      "beat": "turn",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "panic",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "producers",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.58
+        },
+        {
+          "cue": "panic",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 1.26
+        },
+        {
+          "cue": "script",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 3.89
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "panic"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The studio producers panic."
+        },
+        {
+          "who": "bruno",
+          "text": "That is not in the script!"
+        }
+      ],
+      "caption": "PRODUCERS PANIC",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Studio Producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You keep improvising anyway. And the audience laughs!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "laughs",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "improvising",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.46
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "anyway",
+          "t": 1.14,
+          "auto": true
+        },
+        {
+          "cue": "audience",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 2.733
+        },
+        {
+          "cue": "laughs",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.253
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "laughs",
+          "t": 4.0794999999999995,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "laughs"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You keep improvising anyway."
+        },
+        {
+          "who": "pip",
+          "text": "And the audience laughs!"
+        }
+      ],
+      "caption": "AUDIENCE LAUGHS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Test Audience",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crowd_front",
+          "label": "Audience",
+          "action": "cheer",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "laughs"
+        }
+      ]
+    },
+    {
+      "narration": "Eighty percent of the dialogue was improvised. It makes eight hundred million dollars.",
+      "beat": "twist",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "80%",
+        "label": "IMPROVISED",
+        "source": "Wikipedia"
+      },
+      "key": "dollars",
+      "shots": [
+        {
+          "cue": "Eighty",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "improvised",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 1.28
+        },
+        {
+          "cue": "makes",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 2.533
+        },
+        {
+          "cue": "dollars",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.693
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "dollars"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Eighty percent of the dialogue was improvised."
+        },
+        {
+          "who": "narrator",
+          "text": "It makes eight hundred million dollars."
+        }
+      ],
+      "caption": "$800 MILLION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Box Office",
+          "action": "spill",
+          "place": "ground",
+          "holder": "bruno",
+          "cue": "dollars"
+        }
+      ]
+    }
+  ],
+  "outro": "Break Marvel's strict rules.",
+  "sources": [
+    "https://www.theguardian.com/film/2017/oct/19/taika-waititi-thor-ragnarok-interview",
+    "https://www.hollywoodreporter.com/heat-vision/thor-ragnarok-how-chris-hemsworth-taika-waititi-reinvented-god-thunder-1052675"
+  ],
+  "youtube": {
+    "title": "How Chris Hemsworth Saved Thor By Breaking Marvel's Rules #shorts",
+    "description": "Discover how Chris Hemsworth and Taika Waititi risked everything on the set of Thor: Ragnarok by throwing out the script. Learn how pure improvisation transformed the franchise. Characters are cartoon dramatizations.",
+    "tags": [
+      "thor ragnarok",
+      "chris hemsworth",
+      "taika waititi",
+      "marvel",
+      "behind the scenes",
+      "movie facts",
+      "mcu"
+    ]
+  },
+  "short": "THOR RAGNAROK",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Space hammer?"
+      },
+      {
+        "who": "pip",
+        "text": "Funny god!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Ragnarok!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.252,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "break",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Marvel's",
+          "start": 0.84,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "strict",
+          "start": 1.34,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "rules",
+          "start": 1.46,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.78,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 1.96,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.14,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "job?",
+          "start": 2.3,
+          "end": 2.54,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.551,
+      "words": [
+        {
+          "word": "Gold",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Coast,",
+          "start": 0.26,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Australia,",
+          "start": 0.92,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "2016.",
+          "start": 1.74,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.004,
+          "end": 3.264,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.264,
+          "end": 3.744,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 3.744,
+          "end": 4.324,
+          "who": "narrator"
+        },
+        {
+          "word": "Hemsworth.",
+          "start": 4.324,
+          "end": 5.004,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.754,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "Thor",
+          "start": 0.64,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "franchise",
+          "start": 0.94,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.38,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "failing.",
+          "start": 1.8,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.874,
+          "end": 3.014,
+          "who": "pip"
+        },
+        {
+          "word": "fans",
+          "start": 3.014,
+          "end": 3.754,
+          "who": "pip"
+        },
+        {
+          "word": "are",
+          "start": 3.754,
+          "end": 4.154,
+          "who": "pip"
+        },
+        {
+          "word": "bored!",
+          "start": 4.154,
+          "end": 4.934,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.807,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 0.18,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "proposes",
+          "start": 0.66,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.24,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "risk.",
+          "start": 1.42,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Throw",
+          "start": 2.303,
+          "end": 2.483,
+          "who": "bruno"
+        },
+        {
+          "word": "out",
+          "start": 2.483,
+          "end": 2.743,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 2.743,
+          "end": 2.883,
+          "who": "bruno"
+        },
+        {
+          "word": "script.",
+          "start": 2.883,
+          "end": 3.223,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 6.348,
+      "words": [
+        {
+          "word": "Marvel",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "expects",
+          "start": 0.8,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.22,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "serious",
+          "start": 1.46,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "action",
+          "start": 1.86,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "film.",
+          "start": 2.28,
+          "end": 2.64,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.348,
+          "end": 3.488,
+          "who": "narrator"
+        },
+        {
+          "word": "have",
+          "start": 3.488,
+          "end": 3.608,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.608,
+          "end": 3.748,
+          "who": "narrator"
+        },
+        {
+          "word": "tight",
+          "start": 3.748,
+          "end": 3.968,
+          "who": "narrator"
+        },
+        {
+          "word": "schedule",
+          "start": 3.968,
+          "end": 4.508,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 4.508,
+          "end": 4.808,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 4.808,
+          "end": 4.948,
+          "who": "narrator"
+        },
+        {
+          "word": "arena",
+          "start": 4.948,
+          "end": 5.228,
+          "who": "narrator"
+        },
+        {
+          "word": "set.",
+          "start": 5.228,
+          "end": 5.548,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.256,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "camera",
+          "start": 0.1,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "rolls.",
+          "start": 0.38,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.326,
+          "end": 1.486,
+          "who": "narrator"
+        },
+        {
+          "word": "toss",
+          "start": 1.486,
+          "end": 1.746,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.746,
+          "end": 1.926,
+          "who": "narrator"
+        },
+        {
+          "word": "written",
+          "start": 1.926,
+          "end": 2.106,
+          "who": "narrator"
+        },
+        {
+          "word": "lines.",
+          "start": 2.106,
+          "end": 2.526,
+          "who": "narrator"
+        },
+        {
+          "word": "He's",
+          "start": 3.204,
+          "end": 3.384,
+          "who": "tim"
+        },
+        {
+          "word": "a",
+          "start": 3.384,
+          "end": 3.404,
+          "who": "tim"
+        },
+        {
+          "word": "friend",
+          "start": 3.404,
+          "end": 3.644,
+          "who": "tim"
+        },
+        {
+          "word": "from",
+          "start": 3.644,
+          "end": 3.804,
+          "who": "tim"
+        },
+        {
+          "word": "work!",
+          "start": 3.804,
+          "end": 4.124,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.721,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.12,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "producers",
+          "start": 0.58,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "panic.",
+          "start": 1.26,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "That",
+          "start": 2.75,
+          "end": 2.95,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 2.95,
+          "end": 3.13,
+          "who": "bruno"
+        },
+        {
+          "word": "not",
+          "start": 3.13,
+          "end": 3.53,
+          "who": "bruno"
+        },
+        {
+          "word": "in",
+          "start": 3.53,
+          "end": 3.77,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 3.77,
+          "end": 3.89,
+          "who": "bruno"
+        },
+        {
+          "word": "script!",
+          "start": 3.89,
+          "end": 4.15,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.326,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "keep",
+          "start": 0.22,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "improvising",
+          "start": 0.46,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "anyway.",
+          "start": 1.14,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 2.313,
+          "end": 2.513,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 2.513,
+          "end": 2.733,
+          "who": "pip"
+        },
+        {
+          "word": "audience",
+          "start": 2.733,
+          "end": 3.253,
+          "who": "pip"
+        },
+        {
+          "word": "laughs!",
+          "start": 3.253,
+          "end": 3.953,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.831,
+      "words": [
+        {
+          "word": "Eighty",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "percent",
+          "start": 0.22,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 0.46,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.6,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "dialogue",
+          "start": 0.7,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "was",
+          "start": 1.04,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "improvised.",
+          "start": 1.28,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 2.393,
+          "end": 2.533,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 2.533,
+          "end": 2.713,
+          "who": "narrator"
+        },
+        {
+          "word": "eight",
+          "start": 2.713,
+          "end": 2.92,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 2.92,
+          "end": 3.126,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 3.333,
+          "end": 3.693,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 3.693,
+          "end": 3.693,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.722,
+      "words": [
+        {
+          "word": "Break",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Marvel's",
+          "start": 0.66,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "strict",
+          "start": 1.24,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "rules.",
+          "start": 1.54,
+          "end": 1.96,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 2.8,
+      "words": [
+        {
+          "word": "Space",
+          "start": 0,
+          "end": 0.38,
+          "who": "bruno"
+        },
+        {
+          "word": "hammer?",
+          "start": 0.38,
+          "end": 0.78,
+          "who": "bruno"
+        },
+        {
+          "word": "Funny",
+          "start": 1.157,
+          "end": 1.597,
+          "who": "pip"
+        },
+        {
+          "word": "god!",
+          "start": 1.597,
+          "end": 2.157,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.104,
+      "words": [
+        {
+          "word": "Ragnarok!",
+          "start": 0,
+          "end": 0.8,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
