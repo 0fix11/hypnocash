@@ -1,0 +1,723 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Thor: Ragnarok",
+  "short": "THOR: RAGNAROK",
+  "year": 2017,
+  "music": "adventure",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "A hammer? Lightning?"
+      },
+      {
+        "who": "pip",
+        "text": "And Hulk!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "It's Thor! Yes!"
+    }
+  },
+  "hook": "Thor's funniest line was written by a kid.",
+  "outro": "And his funniest line? From a kid.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+    "https://www.gamesradar.com/hes-a-friend-from-work-thor-ragnaroks-most-popular-line-comes-from-an-unlikely-and-heartwarming-source/",
+    "https://comicbook.com/marvel/news/chris-hemsworth-bored-of-playing-thor/"
+  ],
+  "youtube": {
+    "title": "Thor's Funniest Line Was Written by a Kid #shorts",
+    "description": "Chris Hemsworth was bored of Thor, so director Taika Waititi broke everything: the hair, the hammer, even the script. Then a young Make-A-Wish visitor on set had an idea, and it became the most famous line of Thor: Ragnarok. Characters are cartoon dramatizations.",
+    "tags": [
+      "Thor Ragnarok",
+      "Chris Hemsworth",
+      "Taika Waititi",
+      "Hulk",
+      "Marvel",
+      "MCU",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "BORED OF THOR",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You are Chris Hemsworth. And you are bored of Thor."
+        }
+      ],
+      "narration": "You are Chris Hemsworth. And you are bored of Thor.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Chris",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "bored",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "Thor",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "bored"
+        }
+      ],
+      "delivery": "low",
+      "where": "MARVEL MEETING",
+      "key": "bored"
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "BREAK EVERYTHING",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So is your new director."
+        },
+        {
+          "who": "bruno",
+          "text": "Let's break everything!"
+        }
+      ],
+      "narration": "So is your new director. Let's break everything!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "director",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "idle"
+        },
+        {
+          "cue": "break",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "celebrate"
+        },
+        {
+          "cue": "everything",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "BOOM",
+          "action": "explode",
+          "place": "air",
+          "cue": "break"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "break"
+        }
+      ],
+      "delivery": "loud",
+      "key": "break"
+    },
+    {
+      "beat": "escalation",
+      "setting": "makeup_trailer",
+      "caption": "HAIR GONE",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your long hair? Gone. Your hammer? Destroyed."
+        }
+      ],
+      "narration": "Your long hair? Gone. Your hammer? Destroyed.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "hair stylist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "hair",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "Gone",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "hammer",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "point"
+        },
+        {
+          "cue": "Destroyed",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Gone"
+        },
+        {
+          "sfx": "thud",
+          "cue": "Destroyed"
+        }
+      ],
+      "delivery": "normal",
+      "where": "MAKEUP TRAILER",
+      "key": "Gone"
+    },
+    {
+      "beat": "escalation",
+      "setting": "film_set",
+      "caption": "80% IMPROVISED",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "On set, eighty percent is improvised."
+        },
+        {
+          "who": "bruno",
+          "text": "Say it this way!"
+        }
+      ],
+      "narration": "On set, eighty percent is improvised. Say it this way!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "set",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Say",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "way",
+          "kind": "reaction",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "percent"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "improvised",
+      "counter": {
+        "value": "80%",
+        "label": "IMPROVISED",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "THOR VS. HULK",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Today, Thor meets Hulk in the arena."
+        }
+      ],
+      "narration": "Today, Thor meets Hulk in the arena.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Thor",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "point"
+        },
+        {
+          "cue": "Hulk",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0"
+        },
+        {
+          "cue": "arena",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "ARENA",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Hulk"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "Thor"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "arena"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "Hulk",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "film_set",
+      "caption": "A SPECIAL GUEST",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A boy from Make-A-Wish is visiting the set."
+        }
+      ],
+      "narration": "A boy from Make-A-Wish is visiting the set.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "boy",
+          "kind": "wide",
+          "angle": "high",
+          "on": "pip",
+          "act": "idle"
+        },
+        {
+          "cue": "wish",
+          "kind": "close",
+          "angle": "eye",
+          "on": "pip",
+          "act": "celebrate"
+        },
+        {
+          "cue": "visiting",
+          "kind": "ots",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "wish"
+        }
+      ],
+      "delivery": "low",
+      "where": "AUSTRALIA · 2016",
+      "key": "wish",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "film_set",
+      "caption": "HIS IDEA",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Between takes, he has an idea."
+        },
+        {
+          "who": "pip",
+          "text": "Say he's a friend from work!"
+        }
+      ],
+      "narration": "Between takes, he has an idea. Say he's a friend from work!",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "takes",
+          "kind": "medium",
+          "angle": "side",
+          "on": "pip",
+          "act": "idle"
+        },
+        {
+          "cue": "Say",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip",
+          "act": "point"
+        },
+        {
+          "cue": "work",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "idea"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "friend"
+    },
+    {
+      "beat": "payoff",
+      "setting": "film_set",
+      "caption": "CAMERA ROLLS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The camera rolls. You say it."
+        },
+        {
+          "who": "tim",
+          "text": "He's a friend from work!"
+        }
+      ],
+      "narration": "The camera rolls. You say it. He's a friend from work!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "camera",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0"
+        },
+        {
+          "cue": "say",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "friend",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate"
+        },
+        {
+          "cue": "work",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "TAKE",
+          "action": "roll",
+          "place": "ground",
+          "cue": "camera"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "work"
+        }
+      ],
+      "delivery": "loud",
+      "where": "AUSTRALIA · 2016",
+      "key": "friend",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$855 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Ragnarok makes eight hundred fifty-five million dollars."
+        }
+      ],
+      "narration": "Ragnarok makes eight hundred fifty-five million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Ragnarok",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "hundred",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate"
+        },
+        {
+          "cue": "million",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0"
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "hundred"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Ragnarok"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2017",
+      "key": "million",
+      "counter": {
+        "value": "$855M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ]
+}

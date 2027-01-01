@@ -104,7 +104,7 @@ A prop never just floats in the air. It sits somewhere and does one action exact
   - robot: appear, break, explode, fall | ground
   - popcorn: appear, spill, fall | ground, hand
   - explosion: appear, explode | air, ground
-  - script: appear, tear_off, spill, fall, fly | ground, hand (fly: thrown from the holder to the other character, who catches it)
+  - script: appear, tear_off, spill, fall, fly | ground, hand (fly: thrown from the holder to the other character, who catches it; label "LETTER" makes it a letter)
   - question: appear | air (with holder: floats above that character's head)
   - music: appear | air
   - stamp: appear, stamp, deny, fall | ground, hand (stamp: slams down, a red "YES" stays on the paper = approval; deny: same, but "DENIED" = refused)

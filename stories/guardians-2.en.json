@@ -172,7 +172,7 @@
         {
           "kind": "stamp",
           "label": "NO",
-          "action": "stamp",
+          "action": "deny",
           "place": "ground",
           "cue": "Three"
         }
@@ -739,6 +739,12 @@
           "act": "celebrate"
         },
         {
+          "cue": "million",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0"
+        },
+        {
           "cue": "dollars",
           "kind": "reaction",
           "angle": "eye",
@@ -746,7 +752,15 @@
           "act": "celebrate"
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "seventy"
+        }
+      ],
       "sounds": [
         {
           "sfx": "crowd",

@@ -1,0 +1,764 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Black Panther",
+  "short": "BLACK PANTHER",
+  "year": 2018,
+  "music": "epic",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Vibranium? Claws?"
+      },
+      {
+        "who": "pip",
+        "text": "Wakanda forever!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Black Panther! Yes!"
+    }
+  },
+  "hook": "Denzel Washington secretly paid for Black Panther's school.",
+  "outro": "No Denzel. No Black Panther.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Chadwick_Boseman",
+    "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+    "https://abc7chicago.com/post/denzel-washington-paid-for-chadwick-bosemans-acting-classes/3175023/",
+    "https://www.buzzfeed.com/morgansloss1/chadwick-boseman-denzel-washington-acting-classes"
+  ],
+  "youtube": {
+    "title": "Denzel Washington Secretly Paid for Black Panther's Acting School #shorts",
+    "description": "In 1998, Chadwick Boseman got into a summer acting program in Oxford, but he could not pay for it. His teacher Phylicia Rashad made a call, and a secret donor stepped in: Denzel Washington. Twenty years later, Boseman was Black Panther and finally told him. Characters are cartoon dramatizations.",
+    "tags": [
+      "Black Panther",
+      "Chadwick Boseman",
+      "Denzel Washington",
+      "Marvel",
+      "MCU",
+      "Phylicia Rashad",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "NO MONEY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "1998. You are Chadwick Boseman, a student with no money."
+        }
+      ],
+      "narration": "1998. You are Chadwick Boseman, a student with no money.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Chadwick",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "money",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "idle"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "You"
+        }
+      ],
+      "delivery": "normal",
+      "where": "HOWARD UNIVERSITY · 1998",
+      "key": "Chadwick",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "OXFORD WANTS YOU",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Oxford picks you for its acting summer."
+        },
+        {
+          "who": "pip",
+          "text": "Nine of you got in!"
+        }
+      ],
+      "narration": "Oxford picks you for its acting summer. Nine of you got in!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Oxford",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "picks",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "celebrate"
+        },
+        {
+          "cue": "Nine",
+          "kind": "medium",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "ACCEPTED",
+          "action": "stamp",
+          "place": "ground",
+          "cue": "Oxford"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Oxford"
+        }
+      ],
+      "delivery": "normal",
+      "key": "Oxford",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "CAN'T PAY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But you can't pay for it."
+        },
+        {
+          "who": "tim",
+          "text": "Then I can't go."
+        }
+      ],
+      "narration": "But you can't pay for it. Then I can't go.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "pay",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0"
+        },
+        {
+          "cue": "Then",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "go",
+          "kind": "reaction",
+          "angle": "low",
+          "on": "pip",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "TUITION",
+          "action": "grow",
+          "place": "ground",
+          "cue": "pay"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "pay"
+        }
+      ],
+      "delivery": "low",
+      "key": "pay"
+    },
+    {
+      "beat": "turn",
+      "setting": "office",
+      "caption": "THE CALL",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your teacher grabs the phone."
+        },
+        {
+          "who": "pip",
+          "text": "I need a favor."
+        }
+      ],
+      "narration": "Your teacher grabs the phone. I need a favor.",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "teacher",
+          "kind": "medium",
+          "angle": "low",
+          "on": "pip",
+          "act": "idle"
+        },
+        {
+          "cue": "phone",
+          "kind": "close",
+          "angle": "side",
+          "on": "pip",
+          "act": "talk"
+        },
+        {
+          "cue": "favor",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "phone"
+        }
+      ],
+      "delivery": "low",
+      "key": "phone"
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "WHO PAID?",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Suddenly, everything is paid. But by who?"
+        }
+      ],
+      "narration": "Suddenly, everything is paid. But by who?",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Suddenly",
+          "kind": "wide",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "paid",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0"
+        },
+        {
+          "cue": "who",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "PAID",
+          "action": "spill",
+          "place": "ground",
+          "cue": "paid"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "paid"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "who"
+        }
+      ],
+      "delivery": "whisper",
+      "key": "paid"
+    },
+    {
+      "beat": "escalation",
+      "setting": "home_office",
+      "caption": "A LETTER",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You study in Oxford. You come home. A letter waits."
+        }
+      ],
+      "narration": "You study in Oxford. You come home. A letter waits.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "study",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "home",
+          "kind": "medium",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "letter",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "LETTER",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "letter"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "home"
+        },
+        {
+          "sfx": "riser",
+          "cue": "letter"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "letter"
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "DENZEL!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It says: Denzel Washington paid for you."
+        },
+        {
+          "who": "tim",
+          "text": "Denzel?!"
+        }
+      ],
+      "narration": "It says: Denzel Washington paid for you. Denzel?!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "says",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked"
+        },
+        {
+          "cue": "Denzel",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle"
+        },
+        {
+          "cue": "paid",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate"
+        },
+        {
+          "cue": "Denzel",
+          "kind": "extreme",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Denzel"
+        }
+      ],
+      "delivery": "loud",
+      "where": "AT HOME",
+      "key": "Denzel"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "20 YEARS LATER",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Twenty years later, you are Black Panther."
+        }
+      ],
+      "narration": "Twenty years later, you are Black Panther.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "fan",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Twenty",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "you",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle"
+        },
+        {
+          "cue": "Panther",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Twenty"
+        },
+        {
+          "sfx": "camera",
+          "cue": "you"
+        }
+      ],
+      "delivery": "normal",
+      "where": "PREMIERE · 2018",
+      "key": "Panther",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "YOU OWE ME!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You finally tell Denzel."
+        },
+        {
+          "who": "bruno",
+          "text": "You owe me money!"
+        }
+      ],
+      "narration": "You finally tell Denzel. You owe me money!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "finally",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "talk"
+        },
+        {
+          "cue": "owe",
+          "kind": "close",
+          "angle": "low",
+          "on": "bruno",
+          "act": "point"
+        },
+        {
+          "cue": "money",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate"
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "Denzel"
+        }
+      ],
+      "delivery": "loud",
+      "where": "PREMIERE · 2018",
+      "key": "owe",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$1.3 BILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Black Panther makes one point three billion dollars."
+        }
+      ],
+      "narration": "Black Panther makes one point three billion dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Panther",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate"
+        },
+        {
+          "cue": "three",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0"
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "three"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "billion"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2018",
+      "key": "billion",
+      "counter": {
+        "value": "$1.3B",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ]
+}

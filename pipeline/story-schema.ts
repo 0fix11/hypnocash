@@ -432,7 +432,8 @@ const MULT: Record<string, number> = { hundred: 100, thousand: 1e3, million: 1e6
 /** Alle Zahlen eines Textes, als Ziffern oder Wörter ("twenty million" = 20000000, "ninety-two" = 92, "150" = 150) */
 export function numbersIn(text: string): number[] {
   const out: number[] = [];
-  const toks = text.toLowerCase().replace(/(\d),(\d{3})/g, "$1$2").match(/\d+(\.\d+)?|[a-z]+|[.!?;:,]/g) ?? []; // Satzzeichen trennen Zahlen
+  const toks = text.toLowerCase().replace(/(\d),(\d{3})/g, "$1$2").replace(/\b([a-z]+) point ([a-z]+)\b/g, (m, a, b) => (a in NUM && b in NUM ? `${NUM[a]}.${NUM[b]}` : m)) // "one point three billion" = 1.3 billion
+    .match(/\d+(\.\d+)?|[a-z]+|[.!?;:,]/g) ?? []; // Satzzeichen trennen Zahlen
   let cur: number | null = null, total = 0;
   const flush = () => { if (cur !== null || total) out.push(total + (cur ?? 0)); cur = null; total = 0; };
   for (const t of toks) {
@@ -479,6 +480,8 @@ export function fitStaging(s: Story): string[] {
     for (const [re, pose] of POSE) {
       if (re.test(sc.narration) && doer && !sc.cast.some((c) => c.action === pose) && !sc.shots?.some((x) => x.act === pose)) { doer.action = pose; fixed.push(`${at}: ${doer.who} ${pose}`); break; }
     }
+    // Stempel zeigt sonst immer "YES", auch wenn die Szene eine Absage erzählt (Guardians)
+    for (const p of sc.props) if (p.kind === "stamp" && p.action === "stamp" && /\b(no|denied|rejected|refused|declined|cancell?ed)\b/i.test(p.label ?? "")) { p.action = "deny"; fixed.push(`${at}: Stempel zeigt jetzt DENIED`); }
     // Einblendung darf der gesprochenen Zahl nie widersprechen: Zahl muss in der Szene (oder davor) gesagt werden
     if (sc.counter) {
       const n = counterNumber(sc.counter.value), said = numbersIn([s.hook, ...s.scenes.slice(0, i + 1).map((x) => x.narration)].join(" "));

@@ -14,6 +14,20 @@ const hl = (d: string, w = 9) => <path d={d} stroke="#fff" strokeWidth={w} strok
 const star = (n: number, r1: number, r2: number) =>
   Array.from({ length: n * 2 }, (_, i) => `${i ? "L" : "M"}${Math.cos((i * Math.PI) / n - Math.PI / 2) * (i % 2 ? r2 : r1)} ${Math.sin((i * Math.PI) / n - Math.PI / 2) * (i % 2 ? r2 : r1)}`).join(" ") + " Z";
 
+/** Blatt Papier: Drehbuch oder (label "LETTER") Brief */
+const scriptArt = (title: string) => (
+    <g transform="rotate(-6)">
+      <path d="M-104 -146 H116 V156 H-104 Z" fill="#E8E2D4" {...o} transform="translate(14 8)" />
+      <Part d="M-116 -156 H110 V150 H-116 Z" fill="#FFFFFF" />
+      <text x={-3} y={-96} textAnchor="middle" fontFamily="Arial Black" fontSize={40} fill={OUT}>{title}</text>
+      <path d="M-70 -80 H64" {...thin} />
+      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M${i % 3 === 1 ? -40 : -84} ${-46 + i * 30} H${i % 3 === 2 ? 10 : 80}`} stroke="#9A9A9A" strokeWidth={9} strokeLinecap="round" />)}
+      <circle cx={50} cy={100} r={34} fill="none" stroke="#8B5A2B" strokeWidth={7} opacity={0.45} />
+      <path d="M-96 -170 V-126 Q-96 -112 -84 -112 Q-72 -112 -72 -126 V-160" fill="none" stroke="#8A8F99" strokeWidth={7} strokeLinecap="round" />
+      <path d="M40 30 L90 -20" stroke="#D7263D" strokeWidth={8} strokeLinecap="round" />
+    </g>
+);
+
 const ART: Record<PropInScene["kind"], (t: number) => React.ReactNode> = {
   shark: (t) => {
     const tail = Math.sin(t / 6) * 8;
@@ -248,18 +262,7 @@ const ART: Record<PropInScene["kind"], (t: number) => React.ReactNode> = {
       })}
     </g>
   ),
-  script: () => (
-    <g transform="rotate(-6)">
-      <path d="M-104 -146 H116 V156 H-104 Z" fill="#E8E2D4" {...o} transform="translate(14 8)" />
-      <Part d="M-116 -156 H110 V150 H-116 Z" fill="#FFFFFF" />
-      <text x={-3} y={-96} textAnchor="middle" fontFamily="Arial Black" fontSize={40} fill={OUT}>SCRIPT</text>
-      <path d="M-70 -80 H64" {...thin} />
-      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M${i % 3 === 1 ? -40 : -84} ${-46 + i * 30} H${i % 3 === 2 ? 10 : 80}`} stroke="#9A9A9A" strokeWidth={9} strokeLinecap="round" />)}
-      <circle cx={50} cy={100} r={34} fill="none" stroke="#8B5A2B" strokeWidth={7} opacity={0.45} />
-      <path d="M-96 -170 V-126 Q-96 -112 -84 -112 Q-72 -112 -72 -126 V-160" fill="none" stroke="#8A8F99" strokeWidth={7} strokeLinecap="round" />
-      <path d="M40 30 L90 -20" stroke="#D7263D" strokeWidth={8} strokeLinecap="round" />
-    </g>
-  ),
+  script: () => scriptArt("SCRIPT"),
   question: (t) => (
     <g transform={`rotate(${Math.sin(t / 8) * 8})`}>
       <text x={14} y={124} textAnchor="middle" fontFamily="Arial Black" fontSize={340} fill={OUT} opacity={0.3}>?</text>
@@ -1013,6 +1016,7 @@ const PropActorInner: React.FC<PropActorProps> = ({
   const under: React.ReactNode[] = []; // liegt unter der Requisite (Papier beim Stempel)
   let lift = 0; // Verschiebung nur der Requisite (nicht von under/fxFlat)
   let art: React.ReactNode = null; // ersetzt ART[kind] (Rechnung mit Länge)
+  if (p.kind === "script" && /letter/i.test(p.label)) art = scriptArt("LETTER");
   let swing: { a: number; L: number; lag: number } | null = null;
 
   // Ruhe je Ort (Ambient)
