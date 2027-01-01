@@ -13,26 +13,29 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 27.12.–03.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 01.01.–10.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 27.12. | 16:00 | Spider-Man | Klassiker |
-| 27.12. | 21:00 | Rocky | Klassiker |
-| 28.12. | 16:00 | Back to the Future | Klassiker |
-| 28.12. | 21:00 | The Matrix | Starke Story 21:00 |
-| 29.12. | 16:00 | The Lion King | Klassiker |
-| 29.12. | 21:00 | Avatar | Starke Story 21:00 |
-| 30.12. | 16:00 | Finding Nemo | Klassiker |
-| 30.12. | 21:00 | The Terminator | Starke Story 21:00 |
-| 31.12. | 16:00 | Ghostbusters | Silvester |
-| 31.12. | 21:00 | Avengers: Doomsday | Avengers: Doomsday im Kino |
 | 01.01. | 16:00 | Spider-Man: No Way Home | Neujahr |
 | 01.01. | 21:00 | The Avengers | Neujahr-Highlight |
 | 02.01. | 16:00 | Captain America: The First Avenger | Klassiker |
 | 02.01. | 21:00 | Guardians of the Galaxy | Starke Story 21:00 |
 | 03.01. | 16:00 | Black Panther | Klassiker |
 | 03.01. | 21:00 | Thor: Ragnarok | Starke Story 21:00 |
+| 04.01. | 16:00 | The Godfather | Klassiker |
+| 04.01. | 21:00 | Forrest Gump | Klassiker |
+| 05.01. | 16:00 | Titanic | Klassiker |
+| 05.01. | 21:00 | Dune: Part Three | Dune: Part Three im Kino |
+| 06.01. | 16:00 | The Wizard of Oz | Klassiker |
+| 07.01. | 16:00 | The Sound of Music | Klassiker |
+| 07.01. | 21:00 | Pulp Fiction | Klassiker |
+| 08.01. | 16:00 | The Truman Show | Klassiker |
+| 08.01. | 21:00 | Interstellar | Klassiker |
+| 09.01. | 16:00 | Jumanji | Jumanji 3 im Kino |
+| 09.01. | 21:00 | The Dark Knight | Klassiker |
+| 10.01. | 16:00 | The Incredibles | Klassiker |
+| 10.01. | 21:00 | Star Wars: A New Hope | Klassiker |
 
 ## Ideenkarten
 
@@ -325,6 +328,60 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** Regisseur Taika Waititi änderte den Ton der Thor-Reihe komplett in Richtung Comedy. Dies rettete die Figur und machte sie beim Publikum wieder beliebt. Die Farbenpracht des Films war revolutionär für die Reihe.
 - **Requisite:** Ein Hammer, der durch den Boden bricht
 - **Thema:** `Thor: Ragnarok: Changing the tone to comedy to revitalize a struggling character arc`
+
+### 49. The Godfather (1972): Das Studio wollte Marlon Brando nicht
+- **Hook-Idee:** "The studio banned Marlon Brando!"
+- **Kern:** Paramount Pictures lehnte Marlon Brando anfangs strikt ab, weil er zu viele Probleme am Set verursachte. Der Regisseur Francis Ford Coppola musste kämpfen, um ihn gegen den Willen des Studios zu besetzen.
+- **Requisite:** Ein Drehbuch, das in den Müll fällt
+- **Thema:** `The Godfather: Paramount rejected Brando, but Coppola fought for him and created a cinematic icon`
+
+### 50. Dune: Part Three (2025): Denis Villeneuves Perfektionismus
+- **Hook-Idee:** "Villeneuve's obsession with detail!"
+- **Kern:** Denis Villeneuve bestand darauf, dass jedes Geräusch im Film echt klingen muss. Er ließ Teams Monate damit verbringen, echte Wüstengeräusche aufzunehmen, statt sie digital zu erstellen.
+- **Requisite:** Ein Sandglas, das zerbricht
+- **Thema:** `Dune: Part Three: Villeneuve's obsession with authentic sound design redefined the movie's atmosphere`
+
+### 51. The Wizard of Oz (1939): Die Farbe des gelben Ziegels
+- **Hook-Idee:** "The Yellow Brick Road wasn't yellow!"
+- **Kern:** Die gelbe Ziegelstraße im Film war anfangs gar nicht gelb, sondern grau. Sie wurde erst nachträglich mit Farbe bemalt, damit sie im Technicolor-Verfahren richtig leuchtet.
+- **Requisite:** Ein Farbeimer, der umkippt
+- **Thema:** `The Wizard of Oz: The road was painted yellow to pop in Technicolor`
+
+### 52. The Sound of Music (1965): Julie Andrews' Kampf
+- **Hook-Idee:** "The studio didn't want Julie!"
+- **Kern:** Das Studio wollte ursprünglich eine bekanntere Schauspielerin für die Hauptrolle. Julie Andrews setzte sich jedoch durch, weil ihr Gesang die einzige Wahl für die Rolle war.
+- **Requisite:** Eine Partitur, die zerreißt
+- **Thema:** `The Sound of Music: Julie Andrews beat out established stars due to her unique vocal talent`
+
+### 53. Pulp Fiction (1994): Quentins riskante Wette
+- **Hook-Idee:** "The studio hated the script!"
+- **Kern:** Das Studio hielt das Drehbuch für zu chaotisch und unstrukturiert. Quentin Tarantino bestand jedoch auf der nicht-linearen Erzählweise, die den Film später berühmt machte.
+- **Requisite:** Eine Uhr, die zerbricht
+- **Thema:** `Pulp Fiction: Tarantino fought for a non-linear plot against studio wishes`
+
+### 54. Interstellar (2014): Christopher Nolans echte Wissenschaft
+- **Hook-Idee:** "Interstellar's science was actually real!"
+- **Kern:** Christopher Nolan arbeitete mit dem Physiker Kip Thorne zusammen. Sie entwickelten mathematische Formeln, um das Schwarze Loch im Film so wissenschaftlich korrekt wie möglich darzustellen.
+- **Requisite:** Ein Tablet, das in ein Loch fällt
+- **Thema:** `Interstellar: Nolan used real physics equations to render the most accurate black hole ever`
+
+### 55. Jumanji (1995): Das Brettspiel-Chaos
+- **Hook-Idee:** "The board game was a nightmare!"
+- **Kern:** Die Produktion des Brettspiels für den Film war extrem aufwendig. Es mussten dutzende verschiedene Versionen gebaut werden, da die Requisiten oft während der Aufnahmen beschädigt wurden.
+- **Requisite:** Ein Spielstein, der vom Brett fällt
+- **Thema:** `Jumanji: The physical board game prop was so fragile it had to be rebuilt constantly`
+
+### 56. The Incredibles (2004): Pixars Detailverliebtkeit
+- **Hook-Idee:** "The Incredibles' clothes were a challenge!"
+- **Kern:** Die Designer bei Pixar mussten monatelang daran arbeiten, wie sich der Stoff der Superhelden-Anzüge in der Animation bewegen sollte, damit es realistisch aussieht.
+- **Requisite:** Ein Stofffetzen, der weggeweht wird
+- **Thema:** `The Incredibles: Pixar spent months simulating fabric physics for the superhero suits`
+
+### 57. Star Wars: A New Hope (1977): George Lucas' Zweifel
+- **Hook-Idee:** "Nobody believed in Star Wars!"
+- **Kern:** George Lucas wurde von fast jedem Studio abgelehnt. Die Leute hielten die Idee von einem Weltraum-Western für zu kompliziert und nicht marktfähig.
+- **Requisite:** Ein Modell-Raumschiff, das zerbricht
+- **Thema:** `Star Wars: Lucas was rejected by multiple studios before changing cinema history`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
