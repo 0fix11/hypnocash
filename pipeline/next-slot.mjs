@@ -21,7 +21,9 @@ for (const [date, rs] of Object.entries(byDate)) {
   rs.sort((a, b) => a.time.localeCompare(b.time)).forEach((r, i) => {
     const d = +date.slice(3, 5) - +from.slice(5, 7), y = year0 + (d < -6 ? 1 : d > 6 ? -1 : 0); // Plan über Neujahr
     const iso = `${y}-${date.slice(3, 5)}-${date.slice(0, 2)}`;
-    if (iso >= from && !built(norm(r.film))) out.push(`${iso} ${date} ${i + 1} ${r.time || cfg.zeiten[i] || "21:00"}`);
+    const time = r.time || cfg.zeiten[i] || "21:00";
+    // Bau + Freigabe brauchen gut 3 h: Sendezeiten, die vorbei oder zu nah sind, auslassen (TZ setzt video.yml)
+    if (iso >= from && new Date(`${iso}T${time}:00`) - Date.now() > 3 * 3600e3 && !built(norm(r.film))) out.push(`${iso} ${date} ${i + 1} ${time}`);
   });
 }
 console.log(out.sort().join("\n"));
