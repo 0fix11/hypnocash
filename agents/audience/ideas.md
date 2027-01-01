@@ -1,5 +1,7 @@
-# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2026-12-31)
+# Zuschauer-Rückmeldung: ideas (automatisch, pipeline/analyst.ts, 2027-01-01)
 
-- WORKED (Iron Man, ganzes Video): Famous movie plus famous actor plus a rejection/behind-the-scenes conflict is the strongest recipe: Iron Man, Avengers: Endgame, Home Alone and Toy Story 2 all crossed 1000 views, everything else stayed under 400. (1232, 1028, 1162 und 1212 Aufrufe für die vier Star-Videos; Median aller 20 Videos liegt bei etwa 110 Aufrufen.)
-- LOST VIEWERS (The Matrix, ganzes Video): A story about a camera-test budget without an iconic movie moment (Bullet Time, the Trinity jump) reaches almost nobody. (Nur 16 Aufrufe, 35 % angesehen – schwächstes Video des Kanals.)
-- WORKED (Jodorowsky's Dune, ganzes Video): Even a niche film works when an absurd celebrity anecdote is at the center (Dalí demanding $100,000 an hour). (46 % angesehen – viertbester Wert, obwohl der Film kaum jemand kennt.)
+- WORKED (Iron Man, ganzes Video): Famous movie + famous star + rejection scandal (Iron Man / Robert Downey Jr.) is the strongest topic mix: 61% avg viewed, 1232 views, 15 likes, 2 comments. (61 % angesehen, 1232 Aufrufe, 15 Likes, 2 Kommentare – Kanal-Median liegt bei etwa 35 % und 100 Aufrufen)
+- LOST VIEWERS (Jumanji: Welcome to the Jungle, ganzes Video): Jake Kasdan as the protagonist is too unknown to carry the hook; viewers stayed only 14 seconds on average. (23,5 % angesehen, Median 14 Sekunden, nur 51 Aufrufe – Absturz von 0,82 auf 0,20 zwischen 0:09 und 0:15)
+- LOST VIEWERS (E.T. the Extra-Terrestrial, ganzes Video): The story's hero was a candy brand manager, not the film – the E.T. topic attracts, but the pivot to a corporate story loses people. Only 37 views. (27,5 % angesehen, nur 37 Aufrufe, Kurve fällt von 0,95 (0:05) auf 0,23 (0:25))
+- LOST VIEWERS (Miracle on 34th Street, ganzes Video): A 1947 film with an unknown lead actor did not reach this audience: 108 views, 24.6% viewed. (24,6 % angesehen, 108 Aufrufe, Absturz von 0,82 auf 0,25 zwischen 0:08 und 0:17)
+- WORKED (Avengers: Endgame, ganzes Video): A globally famous actor in a bizarre on-set situation (Tom Holland without a script) draws strongly: 1024 views, 58.5% avg viewed. (58,5 % angesehen, 1024 Aufrufe, 21 Likes, 130 % beim Start (Leute schauten den Anfang mehrfach))
