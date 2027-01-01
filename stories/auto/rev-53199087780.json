@@ -1,0 +1,1559 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Captain America: The First Avenger",
+  "short": "CAPTAIN AMERICA",
+  "year": 2011,
+  "music": "tense",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Shield? Super soldier?"
+      },
+      {
+        "who": "bruno",
+        "text": "Stars and stripes!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Captain America!"
+    }
+  },
+  "hook": "Chris Evans said no to Captain America. Three times.",
+  "outro": "And you said no. Three times.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger",
+    "https://www.foxnews.com/entertainment/captain-america-chris-evans-anxiety",
+    "https://www.denofgeek.com/movies/captain-america-why-casting-steve-rogers-wasnt-so-easy-for-marvel/",
+    "https://www.nbcconnecticut.com/news/national-international/therapy-let-chris-evans-lower-his-shields-to-play-captain-america/1874832/"
+  ],
+  "youtube": {
+    "title": "Chris Evans Said No to Captain America. Three Times. #shorts",
+    "description": "Marvel offered Chris Evans nine movies without an audition, and he turned down Captain America three times. Panic attacks, a call from Robert Downey Jr. and a therapist changed everything. Characters are cartoon dramatizations.",
+    "tags": [
+      "Captain America",
+      "Chris Evans",
+      "Marvel",
+      "MCU",
+      "Robert Downey Jr",
+      "Movie Trivia",
+      "Avengers",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "2010",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 2010. You are Chris Evans."
+        }
+      ],
+      "narration": "Los Angeles, 2010. You are Chris Evans.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "2010",
+          "t": 1.14,
+          "auto": true
+        },
+        {
+          "cue": "Chris",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 3.065
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Los"
+        }
+      ],
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2010",
+      "key": "Evans",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "NO AUDITION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marvel wants you as Captain America. No audition!"
+        },
+        {
+          "who": "pip",
+          "text": "Nine movies!"
+        }
+      ],
+      "narration": "Marvel wants you as Captain America. No audition! Nine movies!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Marvel",
+          "kind": "wide",
+          "angle": "side",
+          "on": "bruno",
+          "act": "point",
+          "t": 0
+        },
+        {
+          "cue": "Captain",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 1.28
+        },
+        {
+          "cue": "audition",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.136
+        },
+        {
+          "cue": "Nine",
+          "kind": "reaction",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "celebrate",
+          "t": 4.064
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "MARVEL DEAL",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Marvel"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Marvel"
+        }
+      ],
+      "delivery": "normal",
+      "key": "Captain",
+      "counter": {
+        "value": "9",
+        "label": "MOVIES OFFERED",
+        "source": "Den of Geek"
+      }
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "PANIC",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But on your last set, you had panic attacks."
+        }
+      ],
+      "narration": "But on your last set, you had panic attacks.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "last",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "panic",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.04
+        },
+        {
+          "cue": "attacks",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "shocked",
+          "t": 2.3
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "panic"
+        }
+      ],
+      "delivery": "whisper",
+      "where": "ON SET",
+      "key": "panic",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "ONLY SIX!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you say no."
+        },
+        {
+          "who": "bruno",
+          "text": "Only six movies! More money!"
+        }
+      ],
+      "narration": "So you say no. Only six movies! More money!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "say",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "six",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 1.686
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "More",
+          "t": 3.303,
+          "auto": true
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "money"
+        }
+      ],
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2010",
+      "key": "no",
+      "counter": {
+        "value": "6",
+        "label": "MOVIES NOW",
+        "source": "Fox News"
+      }
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "NO. AND NO.",
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Six movies can take ten years."
+        },
+        {
+          "who": "narrator",
+          "text": "No again. And again."
+        }
+      ],
+      "narration": "Six movies can take ten years. No again. And again.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Six",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "cue": "years",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 1.38
+        },
+        {
+          "cue": "No",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "point",
+          "t": 2.377
+        },
+        {
+          "cue": "again",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "bruno",
+          "act": "shocked",
+          "t": 2.577
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "again",
+          "t": 3.857,
+          "auto": true
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "10 YEARS",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "ten"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "again"
+        }
+      ],
+      "delivery": "low",
+      "key": "years",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "IRON MAN CALLS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your phone rings. It's Iron Man. Robert Downey Jr."
+        }
+      ],
+      "narration": "Your phone rings. It's Iron Man. Robert Downey Jr.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "phone",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "rings",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 0.48
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "It's",
+          "t": 1.478,
+          "auto": true
+        },
+        {
+          "cue": "Robert",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "talk",
+          "t": 2.976
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "phone"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "Downey"
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "DON'T FEAR IT",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He says: do it. Your family agrees."
+        },
+        {
+          "who": "pip",
+          "text": "Don't decide out of fear!"
+        }
+      ],
+      "narration": "He says: do it. Your family agrees. Don't decide out of fear!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "family",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "point",
+          "t": 0
+        },
+        {
+          "cue": "family",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip",
+          "act": "idle",
+          "t": 2.105
+        },
+        {
+          "cue": "decide",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip",
+          "act": "point",
+          "t": 4.758
+        },
+        {
+          "cue": "fear",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 5.758
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "fear"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "fear"
+    },
+    {
+      "beat": "payoff",
+      "setting": "office",
+      "caption": "HE SIGNS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You see a therapist. And then you sign."
+        }
+      ],
+      "narration": "You see a therapist. And then you sign.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "therapist",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "therapist",
+          "kind": "wide",
+          "angle": "high",
+          "on": "pip",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "cue": "therapist",
+          "t": 0.82,
+          "auto": true
+        },
+        {
+          "cue": "then",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 2.184
+        },
+        {
+          "cue": "sign",
+          "kind": "insert",
+          "angle": "eye",
+          "on": "prop0",
+          "t": 2.504
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "SIGNED",
+          "action": "sign",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "then"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "sign"
+        }
+      ],
+      "delivery": "low",
+      "where": "LOS ANGELES · 2010",
+      "key": "sign"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$370 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It makes three hundred seventy million dollars."
+        }
+      ],
+      "narration": "It makes three hundred seventy million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Marvel boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "makes",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "seventy",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 0.844
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "dollars",
+          "t": 1.86,
+          "auto": true
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "makes"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2011",
+      "key": "million",
+      "counter": {
+        "value": "$370M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "setting": "cinema",
+      "caption": "BEST DECISION",
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Best decision I ever made."
+        }
+      ],
+      "narration": "Best decision I ever made.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Evans",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Robert Downey Jr.",
+          "hat": "fedora",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Best",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "cue": "made",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 1.22
+        }
+      ],
+      "props": [],
+      "sounds": [],
+      "delivery": "normal",
+      "where": "CINEMAS · 2011",
+      "key": "Best",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    }
+  ],
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 5.136,
+      "words": [
+        {
+          "word": "Chris",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Evans",
+          "start": 0.7,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 0.96,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 1.28,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.64,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Captain",
+          "start": 1.94,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "America.",
+          "start": 2.22,
+          "end": 2.64,
+          "who": "narrator"
+        },
+        {
+          "word": "Three",
+          "start": 3.16,
+          "end": 3.62,
+          "who": "narrator"
+        },
+        {
+          "word": "times.",
+          "start": 3.62,
+          "end": 4.2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.93,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.18,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "2010.",
+          "start": 1.14,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.345,
+          "end": 2.605,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.605,
+          "end": 3.065,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 3.065,
+          "end": 3.725,
+          "who": "narrator"
+        },
+        {
+          "word": "Evans.",
+          "start": 3.725,
+          "end": 4.245,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.183,
+      "words": [
+        {
+          "word": "Marvel",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "wants",
+          "start": 0.38,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.74,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "as",
+          "start": 1.04,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Captain",
+          "start": 1.28,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "America.",
+          "start": 1.6,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 2.696,
+          "end": 3.136,
+          "who": "narrator"
+        },
+        {
+          "word": "audition!",
+          "start": 3.136,
+          "end": 3.456,
+          "who": "narrator"
+        },
+        {
+          "word": "Nine",
+          "start": 4.064,
+          "end": 4.584,
+          "who": "pip"
+        },
+        {
+          "word": "movies!",
+          "start": 4.584,
+          "end": 5.684,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.631,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.52,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.66,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "last",
+          "start": 0.8,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "set,",
+          "start": 1.06,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.74,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "had",
+          "start": 1.9,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "panic",
+          "start": 2.04,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "attacks.",
+          "start": 2.3,
+          "end": 2.64,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.523,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.02,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.34,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "say",
+          "start": 0.48,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 0.6,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Only",
+          "start": 1.406,
+          "end": 1.686,
+          "who": "bruno"
+        },
+        {
+          "word": "six",
+          "start": 1.686,
+          "end": 2.166,
+          "who": "bruno"
+        },
+        {
+          "word": "movies!",
+          "start": 2.166,
+          "end": 2.666,
+          "who": "bruno"
+        },
+        {
+          "word": "More",
+          "start": 3.303,
+          "end": 3.543,
+          "who": "bruno"
+        },
+        {
+          "word": "money!",
+          "start": 3.543,
+          "end": 3.963,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.333,
+      "words": [
+        {
+          "word": "Six",
+          "start": 0,
+          "end": 0.3,
+          "who": "tim"
+        },
+        {
+          "word": "movies",
+          "start": 0.3,
+          "end": 0.68,
+          "who": "tim"
+        },
+        {
+          "word": "can",
+          "start": 0.68,
+          "end": 0.88,
+          "who": "tim"
+        },
+        {
+          "word": "take",
+          "start": 0.88,
+          "end": 1.06,
+          "who": "tim"
+        },
+        {
+          "word": "ten",
+          "start": 1.06,
+          "end": 1.38,
+          "who": "tim"
+        },
+        {
+          "word": "years.",
+          "start": 1.38,
+          "end": 1.74,
+          "who": "tim"
+        },
+        {
+          "word": "No",
+          "start": 2.377,
+          "end": 2.577,
+          "who": "narrator"
+        },
+        {
+          "word": "again.",
+          "start": 2.577,
+          "end": 2.877,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 3.317,
+          "end": 3.857,
+          "who": "narrator"
+        },
+        {
+          "word": "again.",
+          "start": 3.857,
+          "end": 4.157,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.093,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.06,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "phone",
+          "start": 0.2,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "rings.",
+          "start": 0.48,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "It's",
+          "start": 1.478,
+          "end": 1.818,
+          "who": "narrator"
+        },
+        {
+          "word": "Iron",
+          "start": 1.818,
+          "end": 2.098,
+          "who": "narrator"
+        },
+        {
+          "word": "Man.",
+          "start": 2.098,
+          "end": 2.358,
+          "who": "narrator"
+        },
+        {
+          "word": "Robert",
+          "start": 2.976,
+          "end": 3.256,
+          "who": "narrator"
+        },
+        {
+          "word": "Downey",
+          "start": 3.256,
+          "end": 3.716,
+          "who": "narrator"
+        },
+        {
+          "word": "Jr.",
+          "start": 3.716,
+          "end": 3.976,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 6.745,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "says:",
+          "start": 0.12,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "do",
+          "start": 0.78,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 1.02,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 1.805,
+          "end": 2.105,
+          "who": "narrator"
+        },
+        {
+          "word": "family",
+          "start": 2.105,
+          "end": 2.625,
+          "who": "narrator"
+        },
+        {
+          "word": "agrees.",
+          "start": 2.625,
+          "end": 3.205,
+          "who": "narrator"
+        },
+        {
+          "word": "Don't",
+          "start": 4.078,
+          "end": 4.758,
+          "who": "pip"
+        },
+        {
+          "word": "decide",
+          "start": 4.758,
+          "end": 5.158,
+          "who": "pip"
+        },
+        {
+          "word": "out",
+          "start": 5.158,
+          "end": 5.558,
+          "who": "pip"
+        },
+        {
+          "word": "of",
+          "start": 5.558,
+          "end": 5.758,
+          "who": "pip"
+        },
+        {
+          "word": "fear!",
+          "start": 5.758,
+          "end": 6.078,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.625,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "see",
+          "start": 0.54,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.72,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "therapist.",
+          "start": 0.82,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 2.044,
+          "end": 2.184,
+          "who": "narrator"
+        },
+        {
+          "word": "then",
+          "start": 2.184,
+          "end": 2.324,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.324,
+          "end": 2.504,
+          "who": "narrator"
+        },
+        {
+          "word": "sign.",
+          "start": 2.504,
+          "end": 2.844,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.49,
+      "words": [
+        {
+          "word": "It",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 0.12,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "three",
+          "start": 0.28,
+          "end": 0.468,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 0.468,
+          "end": 0.656,
+          "who": "narrator"
+        },
+        {
+          "word": "seventy",
+          "start": 0.844,
+          "end": 1.032,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 1.22,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 1.86,
+          "end": 1.86,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 2.076,
+      "words": [
+        {
+          "word": "Best",
+          "start": 0,
+          "end": 0.22,
+          "who": "tim"
+        },
+        {
+          "word": "decision",
+          "start": 0.22,
+          "end": 0.68,
+          "who": "tim"
+        },
+        {
+          "word": "I",
+          "start": 0.68,
+          "end": 0.88,
+          "who": "tim"
+        },
+        {
+          "word": "ever",
+          "start": 0.88,
+          "end": 1.22,
+          "who": "tim"
+        },
+        {
+          "word": "made.",
+          "start": 1.22,
+          "end": 1.56,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 2.971,
+      "words": [
+        {
+          "word": "And",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 0.84,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Three",
+          "start": 1.14,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "times.",
+          "start": 1.82,
+          "end": 2.24,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Shield?",
+          "start": 0,
+          "end": 0.425,
+          "who": "pip"
+        },
+        {
+          "word": "Super",
+          "start": 0.85,
+          "end": 1.19,
+          "who": "pip"
+        },
+        {
+          "word": "soldier?",
+          "start": 1.19,
+          "end": 1.632,
+          "who": "pip"
+        },
+        {
+          "word": "Stars",
+          "start": 2.226,
+          "end": 2.837,
+          "who": "bruno"
+        },
+        {
+          "word": "and",
+          "start": 2.837,
+          "end": 3.041,
+          "who": "bruno"
+        },
+        {
+          "word": "stripes!",
+          "start": 3.041,
+          "end": 3.398,
+          "who": "bruno"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Captain",
+          "start": 0.054,
+          "end": 0.671,
+          "who": "tim"
+        },
+        {
+          "word": "America!",
+          "start": 0.671,
+          "end": 1.069,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
