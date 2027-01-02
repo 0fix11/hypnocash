@@ -1,0 +1,1443 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Dune: Part Three",
+  "year": 2026,
+  "hook": "One sentence. Could it kill a giant movie?",
+  "scenes": [
+    {
+      "narration": "Los Angeles, 2026. You are costume designer Jacqueline West.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2026",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "Angeles",
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "2026",
+          "t": 1.08,
+          "auto": true
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.193
+        },
+        {
+          "cue": "costume",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 3.673
+        },
+        {
+          "cue": "Jacqueline",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 4.713
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 2026."
+        },
+        {
+          "who": "narrator",
+          "text": "You are costume designer Jacqueline West."
+        }
+      ],
+      "caption": "LOS ANGELES",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jacqueline West",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "DESIGNS",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "costume"
+        }
+      ]
+    },
+    {
+      "narration": "You describe Paul Atreides' robes. Inspired by the Dalai Lama.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "robes",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "describe",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.1
+        },
+        {
+          "cue": "Inspired",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.161
+        },
+        {
+          "cue": "Dalai",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "side",
+          "t": 3.061
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You describe Paul Atreides' robes."
+        },
+        {
+          "who": "tim",
+          "text": "Inspired by the Dalai Lama."
+        }
+      ],
+      "caption": "ROBES",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jacqueline West",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "SKETCHES",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "robes"
+        }
+      ]
+    },
+    {
+      "narration": "To China's government, that name is banned. Wait. China?",
+      "beat": "plant",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "banned",
+      "shots": [
+        {
+          "cue": "To",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "China's",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0.54
+        },
+        {
+          "cue": "banned",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.6
+        },
+        {
+          "cue": "Wait",
+          "kind": "ots",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 3.684
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "banned"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "To China's government, that name is banned."
+        },
+        {
+          "who": "bruno",
+          "text": "Wait. China?"
+        }
+      ],
+      "caption": "BANNED",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Jacqueline West",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "DENIED",
+          "action": "deny",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "banned"
+        }
+      ]
+    },
+    {
+      "narration": "The advance screenings start tomorrow. Suddenly, Beijing cancels all advance screenings.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": null,
+      "key": "cancels",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "advance",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.16
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "side",
+          "cue": "tomorrow",
+          "t": 1.34,
+          "auto": true
+        },
+        {
+          "cue": "Beijing",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side",
+          "t": 3.106
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "Suddenly"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The advance screenings start tomorrow."
+        },
+        {
+          "who": "narrator",
+          "text": "Suddenly, Beijing cancels all advance screenings."
+        }
+      ],
+      "caption": "CANCELLED",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "The whole launch? Gone? The world's biggest market shuts its doors.",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "market",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Gone",
+          "kind": "close",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "low",
+          "t": 1.06
+        },
+        {
+          "cue": "world's",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "high",
+          "t": 2.207
+        },
+        {
+          "cue": "market",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.847
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "its",
+          "t": 3.547,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "market"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "The whole launch? Gone?"
+        },
+        {
+          "who": "narrator",
+          "text": "The world's biggest market shuts its doors."
+        }
+      ],
+      "caption": "MARKET LOST",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "CHINA BOX OFFICE",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "market"
+        }
+      ]
+    },
+    {
+      "narration": "The studio must act fast.",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "fast",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "studio",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.56
+        },
+        {
+          "cue": "act",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.18
+        },
+        {
+          "cue": "fast",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "point",
+          "angle": "side",
+          "t": 1.52
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "act"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The studio must act fast."
+        }
+      ],
+      "caption": "ACT FAST",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "APOLOGY PLAN",
+          "action": "sign",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "act"
+        }
+      ]
+    },
+    {
+      "narration": "The producers issue a public apology.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "apology",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "producers",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0.08
+        },
+        {
+          "cue": "public",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1
+        },
+        {
+          "cue": "apology",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low",
+          "t": 1.3
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "apology",
+          "t": 2.02,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "public"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The producers issue a public apology."
+        }
+      ],
+      "caption": "APOLOGY",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Jacqueline West",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "BROADCAST",
+          "action": "switch_on",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "public"
+        }
+      ]
+    },
+    {
+      "narration": "The movie survives, but one word nearly killed it.",
+      "beat": "twist",
+      "delivery": "whisper",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "WORD"
+      },
+      "key": "word",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "movie",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0.52
+        },
+        {
+          "cue": "one",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.02
+        },
+        {
+          "cue": "killed",
+          "kind": "insert",
+          "on": "prop1",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.86
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "killed"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The movie survives, but one word nearly killed it."
+        }
+      ],
+      "caption": "ONE WORD",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Jacqueline West",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "studio exec",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "DALAI LAMA",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "word"
+        },
+        {
+          "kind": "script",
+          "label": "INTERVIEW",
+          "action": "fall",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "killed"
+        }
+      ]
+    }
+  ],
+  "outro": "One sentence. Echoing forever.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dune:_Part_Three",
+    "https://variety.com/"
+  ],
+  "youtube": {
+    "title": "One Interview Sentence Almost Killed Dune: Part Three #shorts",
+    "description": "A costume designer compared Paul Atreides to the Dalai Lama. Days later, China cancelled Dune: Part Three's screenings and premiere. This is what happened, day by day. Based on the true events reported by Variety, The Hollywood Reporter and Reuters. Characters are cartoon dramatizations.",
+    "tags": [
+      "Dune Part Three",
+      "Denis Villeneuve",
+      "Jacqueline West",
+      "Dune China",
+      "Hollywood controversy",
+      "behind the scenes",
+      "Dune 2026",
+      "Timothée Chalamet",
+      "movie news"
+    ]
+  },
+  "short": "DUNE: PART THREE",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Sand? Worms?"
+      },
+      {
+        "who": "pip",
+        "text": "Third time guessing!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Dune. Obviously."
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 5.914,
+      "words": [
+        {
+          "word": "One",
+          "start": 1.92,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "sentence.",
+          "start": 2.24,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Could",
+          "start": 3.345,
+          "end": 3.485,
+          "who": "narrator"
+        },
+        {
+          "word": "it",
+          "start": 3.485,
+          "end": 3.625,
+          "who": "narrator"
+        },
+        {
+          "word": "kill",
+          "start": 3.625,
+          "end": 4.005,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.005,
+          "end": 4.445,
+          "who": "narrator"
+        },
+        {
+          "word": "giant",
+          "start": 4.445,
+          "end": 4.805,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 4.805,
+          "end": 5.205,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 6.372,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.18,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "2026.",
+          "start": 1.08,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.193,
+          "end": 3.433,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.433,
+          "end": 3.673,
+          "who": "narrator"
+        },
+        {
+          "word": "costume",
+          "start": 3.673,
+          "end": 4.113,
+          "who": "narrator"
+        },
+        {
+          "word": "designer",
+          "start": 4.113,
+          "end": 4.713,
+          "who": "narrator"
+        },
+        {
+          "word": "Jacqueline",
+          "start": 4.713,
+          "end": 5.453,
+          "who": "narrator"
+        },
+        {
+          "word": "West.",
+          "start": 5.453,
+          "end": 5.733,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.301,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "describe",
+          "start": 0.1,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Paul",
+          "start": 0.36,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Atreides'",
+          "start": 0.72,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "robes.",
+          "start": 1.22,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Inspired",
+          "start": 2.161,
+          "end": 2.721,
+          "who": "tim"
+        },
+        {
+          "word": "by",
+          "start": 2.721,
+          "end": 2.941,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 2.941,
+          "end": 3.061,
+          "who": "tim"
+        },
+        {
+          "word": "Dalai",
+          "start": 3.061,
+          "end": 3.401,
+          "who": "tim"
+        },
+        {
+          "word": "Lama.",
+          "start": 3.401,
+          "end": 3.741,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.247,
+      "words": [
+        {
+          "word": "To",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "China's",
+          "start": 0.54,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "government,",
+          "start": 1,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "that",
+          "start": 1.94,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "name",
+          "start": 2.08,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.38,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "banned.",
+          "start": 2.6,
+          "end": 2.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Wait.",
+          "start": 3.684,
+          "end": 3.884,
+          "who": "bruno"
+        },
+        {
+          "word": "China?",
+          "start": 4.224,
+          "end": 4.504,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.759,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "advance",
+          "start": 0.16,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "screenings",
+          "start": 0.48,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "start",
+          "start": 1.06,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "tomorrow.",
+          "start": 1.34,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Suddenly,",
+          "start": 2.386,
+          "end": 2.766,
+          "who": "narrator"
+        },
+        {
+          "word": "Beijing",
+          "start": 3.106,
+          "end": 3.386,
+          "who": "narrator"
+        },
+        {
+          "word": "cancels",
+          "start": 3.386,
+          "end": 3.966,
+          "who": "narrator"
+        },
+        {
+          "word": "all",
+          "start": 3.966,
+          "end": 4.226,
+          "who": "narrator"
+        },
+        {
+          "word": "advance",
+          "start": 4.226,
+          "end": 4.626,
+          "who": "narrator"
+        },
+        {
+          "word": "screenings.",
+          "start": 4.626,
+          "end": 5.246,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.116,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.16,
+          "who": "pip"
+        },
+        {
+          "word": "whole",
+          "start": 0.16,
+          "end": 0.28,
+          "who": "pip"
+        },
+        {
+          "word": "launch?",
+          "start": 0.28,
+          "end": 0.82,
+          "who": "pip"
+        },
+        {
+          "word": "Gone?",
+          "start": 1.06,
+          "end": 1.4,
+          "who": "pip"
+        },
+        {
+          "word": "The",
+          "start": 2.107,
+          "end": 2.207,
+          "who": "narrator"
+        },
+        {
+          "word": "world's",
+          "start": 2.207,
+          "end": 2.627,
+          "who": "narrator"
+        },
+        {
+          "word": "biggest",
+          "start": 2.627,
+          "end": 2.847,
+          "who": "narrator"
+        },
+        {
+          "word": "market",
+          "start": 2.847,
+          "end": 3.227,
+          "who": "narrator"
+        },
+        {
+          "word": "shuts",
+          "start": 3.227,
+          "end": 3.547,
+          "who": "narrator"
+        },
+        {
+          "word": "its",
+          "start": 3.547,
+          "end": 3.687,
+          "who": "narrator"
+        },
+        {
+          "word": "doors.",
+          "start": 3.687,
+          "end": 3.967,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 2.707,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.56,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "must",
+          "start": 0.96,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "act",
+          "start": 1.18,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "fast.",
+          "start": 1.52,
+          "end": 1.84,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 2.94,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "producers",
+          "start": 0.08,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "issue",
+          "start": 0.42,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.82,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "public",
+          "start": 1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "apology.",
+          "start": 1.3,
+          "end": 1.82,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.189,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 0.52,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "survives,",
+          "start": 0.72,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "but",
+          "start": 1.84,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 2.02,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "word",
+          "start": 2.3,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "nearly",
+          "start": 2.62,
+          "end": 2.86,
+          "who": "narrator"
+        },
+        {
+          "word": "killed",
+          "start": 2.86,
+          "end": 3.24,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 3.24,
+          "end": 3.44,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.273,
+      "words": [
+        {
+          "word": "One",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "sentence.",
+          "start": 0.58,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "Echoing",
+          "start": 1.54,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "forever.",
+          "start": 2.12,
+          "end": 2.44,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.651,
+      "words": [
+        {
+          "word": "Sand?",
+          "start": 0,
+          "end": 0.48,
+          "who": "bruno"
+        },
+        {
+          "word": "Worms?",
+          "start": 0.74,
+          "end": 1.22,
+          "who": "bruno"
+        },
+        {
+          "word": "Third",
+          "start": 1.825,
+          "end": 2.325,
+          "who": "pip"
+        },
+        {
+          "word": "time",
+          "start": 2.325,
+          "end": 2.705,
+          "who": "pip"
+        },
+        {
+          "word": "guessing!",
+          "start": 2.705,
+          "end": 3.165,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Dune.",
+          "start": 0.018,
+          "end": 0.421,
+          "who": "tim"
+        },
+        {
+          "word": "Obviously.",
+          "start": 0.666,
+          "end": 1.227,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
