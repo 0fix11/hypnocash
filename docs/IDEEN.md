@@ -414,3 +414,4 @@ Elf (Will Ferrell drehte in echten New Yorker Straßen), A Christmas Story (Flop
 - 25.12. 16:00: Miracle on 34th Street (1947) → https://youtube.com/shorts/HVz5zRyFTgI
 - 26.12. 16:00: Jumanji: Welcome to the Jungle (2017) → https://youtube.com/shorts/RD4plHZC2Hs
 - 28.12. 16:00: Back to the Future (1985) → https://youtube.com/shorts/eptyUFLYPrA
+- 02.01. 16:00: Captain America: The First Avenger (2011) → https://youtube.com/shorts/GqgH7pwWqM4
