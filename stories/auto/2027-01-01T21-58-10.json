@@ -1,0 +1,1660 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Godfather",
+  "year": 1971,
+  "hook": "Would you fire your crew before they fire you?",
+  "scenes": [
+    {
+      "narration": "New York City, 1971. You are director Francis Ford Coppola.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "NEW YORK CITY · 1971",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "Coppola",
+      "shots": [
+        {
+          "cue": "New",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "City",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.38
+        },
+        {
+          "kind": "wide",
+          "angle": "reverse",
+          "cue": "You",
+          "t": 2.805,
+          "auto": true
+        },
+        {
+          "cue": "Coppola",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 4.645
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "City"
+        },
+        {
+          "sfx": "camera",
+          "cue": "Coppola"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "New York City, 1971."
+        },
+        {
+          "who": "narrator",
+          "text": "You are director Francis Ford Coppola."
+        }
+      ],
+      "caption": "NEW YORK 1971",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Paramount hates your choices. Forty thousand dollars burned every day!",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "40000",
+        "label": "DOLLARS PER DAY"
+      },
+      "key": "burned",
+      "shots": [
+        {
+          "cue": "Paramount",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "choices",
+          "t": 1.22,
+          "auto": true
+        },
+        {
+          "cue": "burned",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 3.246
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "burned"
+        },
+        {
+          "sfx": "knock",
+          "cue": "Paramount"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Paramount hates your choices."
+        },
+        {
+          "who": "bruno",
+          "text": "Forty thousand dollars burned every day!"
+        }
+      ],
+      "caption": "$40,000 DAILY",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "burned"
+        }
+      ]
+    },
+    {
+      "narration": "Executives line up a replacement director. Elia Kazan is being considered!",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "Kazan",
+      "shots": [
+        {
+          "cue": "Executives",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "replacement",
+          "t": 1.22,
+          "auto": true
+        },
+        {
+          "cue": "Kazan",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.074
+        },
+        {
+          "cue": "considered",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "low",
+          "t": 3.934
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "Executives"
+        },
+        {
+          "sfx": "phone",
+          "cue": "considered"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Executives line up a replacement director."
+        },
+        {
+          "who": "pip",
+          "text": "Elia Kazan is being considered!"
+        }
+      ],
+      "caption": "REPLACEMENT?",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Replacement Deal",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "replacement"
+        }
+      ]
+    },
+    {
+      "narration": "On set, your own editor reportedly plots your downfall. He tells them you lack footage!",
+      "beat": "plant",
+      "delivery": "whisper",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "downfall",
+      "shots": [
+        {
+          "cue": "editor",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "plots",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.74
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "He",
+          "t": 4.609,
+          "auto": true
+        },
+        {
+          "cue": "footage",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side",
+          "t": 6.009
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "chains",
+          "cue": "plots"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "downfall"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "On set, your own editor reportedly plots your downfall."
+        },
+        {
+          "who": "bruno",
+          "text": "He tells them you lack footage!"
+        }
+      ],
+      "caption": "EDITOR PLOTS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Editor",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Footage Report",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "editor"
+        }
+      ]
+    },
+    {
+      "narration": "Every day could be your last. They are waiting for my mistake.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "shots": [
+        {
+          "cue": "day",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "last",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.4
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "last",
+          "t": 2.3465000000000003,
+          "auto": true
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "for",
+          "t": 3.293,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "last"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Every day could be your last."
+        },
+        {
+          "who": "tim",
+          "text": "They are waiting for my mistake."
+        }
+      ],
+      "caption": "LAST DAY?",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Time Pressure",
+          "action": "spin_fast",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "day"
+        }
+      ]
+    },
+    {
+      "narration": "So you shoot the restaurant double murder. The raw film impresses executives.",
+      "beat": "turn",
+      "delivery": "normal",
+      "where": "RESTAURANT SET · NIGHT",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "shoot",
+      "shots": [
+        {
+          "cue": "shoot",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "restaurant",
+          "t": 1.36,
+          "auto": true
+        },
+        {
+          "cue": "film",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.378
+        },
+        {
+          "cue": "executives",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high",
+          "t": 4.598
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "shoot"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "executives"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you shoot the restaurant double murder."
+        },
+        {
+          "who": "narrator",
+          "text": "The raw film impresses executives."
+        }
+      ],
+      "caption": "RESTAURANT SCENE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "shoot"
+        }
+      ]
+    },
+    {
+      "narration": "With the studio thrilled, you strike first. Pack your bags. You're fired.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "fired",
+      "shots": [
+        {
+          "cue": "Studio",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "strike",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "high",
+          "t": 1.64
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "Pack",
+          "t": 3.187,
+          "auto": true
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "bags",
+          "t": 4.107499999999999,
+          "auto": true
+        },
+        {
+          "cue": "fired",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 5.028
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "fired"
+        },
+        {
+          "sfx": "knock",
+          "cue": "strike"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "With the studio thrilled, you strike first."
+        },
+        {
+          "who": "tim",
+          "text": "Pack your bags. You're fired."
+        }
+      ],
+      "caption": "YOU'RE FIRED",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "Termination",
+          "action": "deny",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "fired"
+        }
+      ]
+    },
+    {
+      "narration": "You purge the traitors like a true mob boss. Marlon Brando vows to quit if you leave!",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "FILM SET · DAY",
+      "extras": [
+        {
+          "kind": "run",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Brando",
+      "shots": [
+        {
+          "cue": "purge",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "true",
+          "t": 1.42,
+          "auto": true
+        },
+        {
+          "cue": "Brando",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "high",
+          "t": 3.417
+        },
+        {
+          "cue": "quit",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 4.797
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "gunshot",
+          "cue": "purge"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "Brando"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You purge the traitors like a true mob boss."
+        },
+        {
+          "who": "pip",
+          "text": "Marlon Brando vows to quit if you leave!"
+        }
+      ],
+      "caption": "BRANDO QUITS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Francis Ford Coppola",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Traitor",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Marlon Brando",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "pistol",
+          "label": "Mob Power",
+          "action": "fires",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "purge"
+        }
+      ]
+    }
+  ],
+  "outro": "Mutiny crushed, you take full command.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Godfather",
+    "https://en.wikipedia.org/wiki/The_Godfather_(film_series)"
+  ],
+  "youtube": {
+    "title": "Why Francis Ford Coppola Fired His Own Crew on The Godfather #shorts",
+    "description": "During the filming of The Godfather in 1971, Francis Ford Coppola faced daily threats of being replaced by Paramount. Discover how he used the classic restaurant scene to strike back at conspirators on set. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Godfather",
+      "Francis Ford Coppola",
+      "Marlon Brando",
+      "Cinema History",
+      "Behind The Scenes",
+      "Hollywood",
+      "Paramount"
+    ]
+  },
+  "short": "THE GODFATHER",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Mobsters? Cannoli?"
+      },
+      {
+        "who": "pip",
+        "text": "An offer you can't refuse!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "The Godfather!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.053,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.56,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 0.7,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.02,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "crew",
+          "start": 1.2,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "before",
+          "start": 1.48,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "they",
+          "start": 1.78,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 1.98,
+          "end": 2.2,
+          "who": "narrator"
+        },
+        {
+          "word": "you?",
+          "start": 2.2,
+          "end": 2.4,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.714,
+      "words": [
+        {
+          "word": "New",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "York",
+          "start": 0.16,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "City,",
+          "start": 0.38,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "1971.",
+          "start": 1.2,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.805,
+          "end": 3.045,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.045,
+          "end": 3.325,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 3.325,
+          "end": 3.725,
+          "who": "narrator"
+        },
+        {
+          "word": "Francis",
+          "start": 3.725,
+          "end": 4.225,
+          "who": "narrator"
+        },
+        {
+          "word": "Ford",
+          "start": 4.225,
+          "end": 4.645,
+          "who": "narrator"
+        },
+        {
+          "word": "Coppola.",
+          "start": 4.645,
+          "end": 5.205,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.016,
+      "words": [
+        {
+          "word": "Paramount",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "hates",
+          "start": 0.8,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.04,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "choices.",
+          "start": 1.22,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Forty",
+          "start": 2.426,
+          "end": 2.556,
+          "who": "bruno"
+        },
+        {
+          "word": "thousand",
+          "start": 2.556,
+          "end": 2.556,
+          "who": "bruno"
+        },
+        {
+          "word": "dollars",
+          "start": 2.556,
+          "end": 2.686,
+          "who": "bruno"
+        },
+        {
+          "word": "burned",
+          "start": 3.246,
+          "end": 3.686,
+          "who": "bruno"
+        },
+        {
+          "word": "every",
+          "start": 3.686,
+          "end": 4.146,
+          "who": "bruno"
+        },
+        {
+          "word": "day!",
+          "start": 4.146,
+          "end": 4.466,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.064,
+      "words": [
+        {
+          "word": "Executives",
+          "start": 0,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "line",
+          "start": 0.7,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "up",
+          "start": 0.92,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.12,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "replacement",
+          "start": 1.22,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "director.",
+          "start": 1.66,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Elia",
+          "start": 2.674,
+          "end": 3.074,
+          "who": "pip"
+        },
+        {
+          "word": "Kazan",
+          "start": 3.074,
+          "end": 3.554,
+          "who": "pip"
+        },
+        {
+          "word": "is",
+          "start": 3.554,
+          "end": 3.694,
+          "who": "pip"
+        },
+        {
+          "word": "being",
+          "start": 3.694,
+          "end": 3.934,
+          "who": "pip"
+        },
+        {
+          "word": "considered!",
+          "start": 3.934,
+          "end": 4.434,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 7.061,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.44,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "set,",
+          "start": 0.62,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.5,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 1.6,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "editor",
+          "start": 1.9,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "reportedly",
+          "start": 2.22,
+          "end": 2.74,
+          "who": "narrator"
+        },
+        {
+          "word": "plots",
+          "start": 2.74,
+          "end": 3.12,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 3.12,
+          "end": 3.34,
+          "who": "narrator"
+        },
+        {
+          "word": "downfall.",
+          "start": 3.34,
+          "end": 3.8,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 4.609,
+          "end": 4.709,
+          "who": "bruno"
+        },
+        {
+          "word": "tells",
+          "start": 4.709,
+          "end": 5.049,
+          "who": "bruno"
+        },
+        {
+          "word": "them",
+          "start": 5.049,
+          "end": 5.349,
+          "who": "bruno"
+        },
+        {
+          "word": "you",
+          "start": 5.609,
+          "end": 5.729,
+          "who": "bruno"
+        },
+        {
+          "word": "lack",
+          "start": 5.729,
+          "end": 6.009,
+          "who": "bruno"
+        },
+        {
+          "word": "footage!",
+          "start": 6.009,
+          "end": 6.409,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.531,
+      "words": [
+        {
+          "word": "Every",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "day",
+          "start": 0.68,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "could",
+          "start": 0.92,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "be",
+          "start": 1.12,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.26,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "last.",
+          "start": 1.4,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "They",
+          "start": 2.533,
+          "end": 2.773,
+          "who": "tim"
+        },
+        {
+          "word": "are",
+          "start": 2.773,
+          "end": 2.973,
+          "who": "tim"
+        },
+        {
+          "word": "waiting",
+          "start": 2.973,
+          "end": 3.293,
+          "who": "tim"
+        },
+        {
+          "word": "for",
+          "start": 3.293,
+          "end": 3.553,
+          "who": "tim"
+        },
+        {
+          "word": "my",
+          "start": 3.553,
+          "end": 3.833,
+          "who": "tim"
+        },
+        {
+          "word": "mistake.",
+          "start": 3.833,
+          "end": 4.353,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.785,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.76,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "shoot",
+          "start": 0.96,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "restaurant",
+          "start": 1.36,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "double",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "murder.",
+          "start": 2.04,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.978,
+          "end": 3.098,
+          "who": "narrator"
+        },
+        {
+          "word": "raw",
+          "start": 3.098,
+          "end": 3.378,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 3.378,
+          "end": 3.878,
+          "who": "narrator"
+        },
+        {
+          "word": "impresses",
+          "start": 3.878,
+          "end": 4.598,
+          "who": "narrator"
+        },
+        {
+          "word": "executives.",
+          "start": 4.598,
+          "end": 5.058,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 6.438,
+      "words": [
+        {
+          "word": "With",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.12,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.26,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "thrilled,",
+          "start": 0.62,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.42,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "strike",
+          "start": 1.64,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "first.",
+          "start": 2.04,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Pack",
+          "start": 3.187,
+          "end": 3.727,
+          "who": "tim"
+        },
+        {
+          "word": "your",
+          "start": 3.727,
+          "end": 3.907,
+          "who": "tim"
+        },
+        {
+          "word": "bags.",
+          "start": 3.907,
+          "end": 4.267,
+          "who": "tim"
+        },
+        {
+          "word": "You're",
+          "start": 4.808,
+          "end": 5.028,
+          "who": "tim"
+        },
+        {
+          "word": "fired.",
+          "start": 5.028,
+          "end": 5.328,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 6.772,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "purge",
+          "start": 0.18,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.6,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "traitors",
+          "start": 0.72,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "like",
+          "start": 1.06,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.3,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "true",
+          "start": 1.42,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "mob",
+          "start": 1.68,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "boss.",
+          "start": 1.96,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Marlon",
+          "start": 3.037,
+          "end": 3.417,
+          "who": "pip"
+        },
+        {
+          "word": "Brando",
+          "start": 3.417,
+          "end": 4.177,
+          "who": "pip"
+        },
+        {
+          "word": "vows",
+          "start": 4.177,
+          "end": 4.577,
+          "who": "pip"
+        },
+        {
+          "word": "to",
+          "start": 4.577,
+          "end": 4.797,
+          "who": "pip"
+        },
+        {
+          "word": "quit",
+          "start": 4.797,
+          "end": 5.177,
+          "who": "pip"
+        },
+        {
+          "word": "if",
+          "start": 5.177,
+          "end": 5.657,
+          "who": "pip"
+        },
+        {
+          "word": "you",
+          "start": 5.657,
+          "end": 5.897,
+          "who": "pip"
+        },
+        {
+          "word": "leave!",
+          "start": 5.897,
+          "end": 6.237,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.571,
+      "words": [
+        {
+          "word": "Mutiny",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "crushed,",
+          "start": 0.8,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.64,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "take",
+          "start": 1.84,
+          "end": 2.1,
+          "who": "narrator"
+        },
+        {
+          "word": "full",
+          "start": 2.1,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "command.",
+          "start": 2.38,
+          "end": 2.8,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Mobsters?",
+          "start": 0,
+          "end": 0.699,
+          "who": "bruno"
+        },
+        {
+          "word": "Cannoli?",
+          "start": 0.699,
+          "end": 1.381,
+          "who": "bruno"
+        },
+        {
+          "word": "An",
+          "start": 1.78,
+          "end": 1.905,
+          "who": "pip"
+        },
+        {
+          "word": "offer",
+          "start": 1.905,
+          "end": 2.156,
+          "who": "pip"
+        },
+        {
+          "word": "you",
+          "start": 2.156,
+          "end": 2.389,
+          "who": "pip"
+        },
+        {
+          "word": "can't",
+          "start": 2.389,
+          "end": 2.784,
+          "who": "pip"
+        },
+        {
+          "word": "refuse!",
+          "start": 2.784,
+          "end": 3.125,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.673,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.048,
+          "end": 0.624,
+          "who": "tim"
+        },
+        {
+          "word": "Godfather!",
+          "start": 0.624,
+          "end": 1.36,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
