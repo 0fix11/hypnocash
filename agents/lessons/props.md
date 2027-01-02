@@ -6,4 +6,4 @@
 - Render action-moment effects (flashes, bursts, smoke, impact stars) oversized and exaggerated well beyond realistic scale so each beat is instantly readable at a glance.
 - Animate the inner fill path or clipping mask height of liquid containers during draining/filling actions so fluid levels visibly move.
 - Exaggerate the scale and outline thickness of action-moment effects (clouds, sparks, text) to match the boldness of the main prop.
-- Increase the base volume and scale of small items to ensure they maintain high visibility and visual weight against larger characters.
+- Ensure action sequences strictly follow the narrative brief by adding specific environment effects (like dust or debris) and changing prop states (like laces tightening) rather than simple transforms.

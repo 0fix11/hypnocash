@@ -1,0 +1,1331 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Forrest Gump",
+  "year": 1994,
+  "hook": "Would you pay your own money to save your movie?",
+  "scenes": [
+    {
+      "narration": "South Carolina, 1993. You are Tom Hanks.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "SOUTH CAROLINA · 1993",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Tom",
+      "shots": [
+        {
+          "cue": "South",
+          "kind": "establish",
+          "angle": "wide",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.434
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "South Carolina, 1993. You are Tom Hanks."
+        }
+      ],
+      "caption": "1993",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Midway through filming, Paramount delivers brutal news. The budget is completely gone!",
+      "beat": "complication",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "gone",
+      "shots": [
+        {
+          "cue": "Midway",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "delivers",
+          "t": 1.8,
+          "auto": true
+        },
+        {
+          "cue": "budget",
+          "kind": "close",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low",
+          "t": 4.016
+        },
+        {
+          "cue": "gone",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 5.076
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Paramount"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Midway through filming, Paramount delivers brutal news."
+        },
+        {
+          "who": "bruno",
+          "text": "The budget is completely gone!"
+        }
+      ],
+      "caption": "BUDGET GONE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "ground",
+          "cue": "gone"
+        }
+      ]
+    },
+    {
+      "narration": "The studio threatens to pull the plug. Cut the running scene or stop shooting!",
+      "beat": "escalation",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "plug",
+      "shots": [
+        {
+          "cue": "studio",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "plug",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "low",
+          "t": 1.76
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "the",
+          "t": 3.097,
+          "auto": true
+        },
+        {
+          "cue": "stop",
+          "kind": "ots",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 5.037
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The studio threatens to pull the plug."
+        },
+        {
+          "who": "pip",
+          "text": "Cut the running scene or stop shooting!"
+        }
+      ],
+      "caption": "PULL THE PLUG",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Director Robert Zemeckis refuses to back down. We will pay for it ourselves.",
+      "beat": "plant",
+      "delivery": "normal",
+      "key": "ourselves",
+      "shots": [
+        {
+          "cue": "Director",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "refuses",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 1.22
+        },
+        {
+          "cue": "ourselves",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 3.771
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Director Robert Zemeckis refuses to back down."
+        },
+        {
+          "who": "tim",
+          "text": "We will pay for it ourselves."
+        }
+      ],
+      "caption": "PAY OURSELVES",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "So you and Zemeckis open your own wallets.",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "wallets",
+      "shots": [
+        {
+          "cue": "So",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "open",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.58
+        },
+        {
+          "cue": "wallets",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 2.42
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "wallets"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you and Zemeckis open your own wallets."
+        }
+      ],
+      "caption": "OPEN WALLETS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Wallet",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "wallets"
+        }
+      ]
+    },
+    {
+      "narration": "Shooting resumes on highways and bridges across America. Keep running!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "HIGHWAYS · USA",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "key": "running",
+      "shots": [
+        {
+          "cue": "Shooting",
+          "kind": "establish",
+          "angle": "wide",
+          "t": 0
+        },
+        {
+          "cue": "resumes",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0.3
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "bridges",
+          "t": 1.92,
+          "auto": true
+        },
+        {
+          "cue": "running",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 3.979
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "highways"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Shooting resumes on highways and bridges across America."
+        },
+        {
+          "who": "bruno",
+          "text": "Keep running!"
+        }
+      ],
+      "caption": "KEEP RUNNING",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "resumes"
+        }
+      ]
+    },
+    {
+      "narration": "The sequence is saved. The film hits theaters.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "locals",
+          "n": 4
+        }
+      ],
+      "key": "theaters",
+      "shots": [
+        {
+          "cue": "sequence",
+          "kind": "wide",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "saved",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0.66
+        },
+        {
+          "cue": "theaters",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "side",
+          "t": 2.304
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "theaters"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The sequence is saved. The film hits theaters."
+        }
+      ],
+      "caption": "HITS THEATERS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "Movie",
+          "action": "switch_on",
+          "place": "ground",
+          "cue": "theaters"
+        }
+      ]
+    },
+    {
+      "narration": "Instead of a salary, you take profit shares. You make forty million dollars.",
+      "beat": "twist",
+      "delivery": "normal",
+      "counter": {
+        "value": "40 MILLION",
+        "label": "PROFIT SHARES",
+        "source": "Wikipedia"
+      },
+      "key": "forty",
+      "shots": [
+        {
+          "cue": "Instead",
+          "kind": "medium",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "profit",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 1.7
+        },
+        {
+          "cue": "forty",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 3.393
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "forty"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Instead of a salary, you take profit shares. You make forty million dollars."
+        }
+      ],
+      "caption": "40 MILLION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Tom Hanks",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Profit",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "forty"
+        }
+      ]
+    }
+  ],
+  "outro": "The studio threatens to cancel the movie.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Forrest_Gump"
+  ],
+  "youtube": {
+    "title": "Why Tom Hanks Paid For Forrest Gump Himself #shorts",
+    "description": "When Paramount ran out of money on Forrest Gump, the studio demanded cuts. Discover how Tom Hanks and Robert Zemeckis risked their own cash to keep cameras rolling. Characters are cartoon dramatizations.",
+    "tags": [
+      "Forrest Gump",
+      "Tom Hanks",
+      "Robert Zemeckis",
+      "Movie Trivia",
+      "Behind The Scenes",
+      "Cinema Facts",
+      "Hollywood"
+    ]
+  },
+  "short": "FORREST GUMP",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Running shoes? Chocolate?"
+      },
+      {
+        "who": "pip",
+        "text": "Run, Forrest!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Forrest Gump!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.911,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.52,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "pay",
+          "start": 0.64,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.8,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 0.96,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "money",
+          "start": 1.18,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.44,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 1.6,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.82,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 1.96,
+          "end": 2.24,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.016,
+      "words": [
+        {
+          "word": "South",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Carolina,",
+          "start": 0.2,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "1993.",
+          "start": 1.1,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.434,
+          "end": 2.654,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.654,
+          "end": 2.834,
+          "who": "narrator"
+        },
+        {
+          "word": "Tom",
+          "start": 2.834,
+          "end": 3.074,
+          "who": "narrator"
+        },
+        {
+          "word": "Hanks.",
+          "start": 3.074,
+          "end": 3.514,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.32,
+      "words": [
+        {
+          "word": "Midway",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "through",
+          "start": 0.36,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "filming,",
+          "start": 0.6,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "Paramount",
+          "start": 1.4,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "delivers",
+          "start": 1.8,
+          "end": 2.2,
+          "who": "narrator"
+        },
+        {
+          "word": "brutal",
+          "start": 2.2,
+          "end": 2.7,
+          "who": "narrator"
+        },
+        {
+          "word": "news.",
+          "start": 2.7,
+          "end": 3.04,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 3.696,
+          "end": 4.016,
+          "who": "bruno"
+        },
+        {
+          "word": "budget",
+          "start": 4.016,
+          "end": 4.356,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 4.356,
+          "end": 4.576,
+          "who": "bruno"
+        },
+        {
+          "word": "completely",
+          "start": 4.576,
+          "end": 5.076,
+          "who": "bruno"
+        },
+        {
+          "word": "gone!",
+          "start": 5.076,
+          "end": 5.696,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.42,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.52,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "threatens",
+          "start": 0.9,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.24,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "pull",
+          "start": 1.5,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.64,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "plug.",
+          "start": 1.76,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Cut",
+          "start": 2.717,
+          "end": 3.097,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 3.097,
+          "end": 3.557,
+          "who": "pip"
+        },
+        {
+          "word": "running",
+          "start": 3.557,
+          "end": 3.957,
+          "who": "pip"
+        },
+        {
+          "word": "scene",
+          "start": 3.957,
+          "end": 4.437,
+          "who": "pip"
+        },
+        {
+          "word": "or",
+          "start": 4.437,
+          "end": 5.037,
+          "who": "pip"
+        },
+        {
+          "word": "stop",
+          "start": 5.037,
+          "end": 5.377,
+          "who": "pip"
+        },
+        {
+          "word": "shooting!",
+          "start": 5.377,
+          "end": 5.837,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.534,
+      "words": [
+        {
+          "word": "Director",
+          "start": 0,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "Robert",
+          "start": 0.4,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Zemeckis",
+          "start": 0.7,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "refuses",
+          "start": 1.22,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.56,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 1.82,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "down.",
+          "start": 1.98,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "We",
+          "start": 2.911,
+          "end": 3.051,
+          "who": "tim"
+        },
+        {
+          "word": "will",
+          "start": 3.051,
+          "end": 3.151,
+          "who": "tim"
+        },
+        {
+          "word": "pay",
+          "start": 3.151,
+          "end": 3.391,
+          "who": "tim"
+        },
+        {
+          "word": "for",
+          "start": 3.391,
+          "end": 3.631,
+          "who": "tim"
+        },
+        {
+          "word": "it",
+          "start": 3.631,
+          "end": 3.771,
+          "who": "tim"
+        },
+        {
+          "word": "ourselves.",
+          "start": 3.771,
+          "end": 4.171,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.484,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.16,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 0.56,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "Zemeckis",
+          "start": 1,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "open",
+          "start": 1.58,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.92,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "own",
+          "start": 2.14,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "wallets.",
+          "start": 2.42,
+          "end": 2.98,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.97,
+      "words": [
+        {
+          "word": "Shooting",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "resumes",
+          "start": 0.3,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.78,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "highways",
+          "start": 1.04,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 1.5,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "bridges",
+          "start": 1.92,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "across",
+          "start": 2.24,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "America.",
+          "start": 2.6,
+          "end": 3.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Keep",
+          "start": 3.799,
+          "end": 3.979,
+          "who": "bruno"
+        },
+        {
+          "word": "running!",
+          "start": 3.979,
+          "end": 4.399,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.801,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "sequence",
+          "start": 0.1,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "saved.",
+          "start": 0.66,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.764,
+          "end": 1.844,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 1.844,
+          "end": 2.084,
+          "who": "narrator"
+        },
+        {
+          "word": "hits",
+          "start": 2.084,
+          "end": 2.304,
+          "who": "narrator"
+        },
+        {
+          "word": "theaters.",
+          "start": 2.304,
+          "end": 2.644,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.155,
+      "words": [
+        {
+          "word": "Instead",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 0.3,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.48,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "salary,",
+          "start": 0.54,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.44,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "take",
+          "start": 1.52,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "profit",
+          "start": 1.7,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "shares.",
+          "start": 2.08,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.113,
+          "end": 3.253,
+          "who": "narrator"
+        },
+        {
+          "word": "make",
+          "start": 3.253,
+          "end": 3.393,
+          "who": "narrator"
+        },
+        {
+          "word": "forty",
+          "start": 3.393,
+          "end": 3.593,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 3.793,
+          "end": 4.113,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 4.113,
+          "end": 4.113,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.024,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.52,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "threatens",
+          "start": 0.94,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.3,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "cancel",
+          "start": 1.52,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.86,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "movie.",
+          "start": 2.04,
+          "end": 2.34,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Running",
+          "start": 0,
+          "end": 0.259,
+          "who": "bruno"
+        },
+        {
+          "word": "shoes?",
+          "start": 0.259,
+          "end": 0.736,
+          "who": "bruno"
+        },
+        {
+          "word": "Chocolate?",
+          "start": 1.312,
+          "end": 1.79,
+          "who": "bruno"
+        },
+        {
+          "word": "Run,",
+          "start": 2.41,
+          "end": 2.728,
+          "who": "pip"
+        },
+        {
+          "word": "Forrest!",
+          "start": 2.728,
+          "end": 3.265,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Forrest",
+          "start": 0.059,
+          "end": 0.863,
+          "who": "tim"
+        },
+        {
+          "word": "Gump!",
+          "start": 0.863,
+          "end": 1.294,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
