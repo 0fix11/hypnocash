@@ -1,0 +1,1309 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Lord of the Rings: The Fellowship of the Ring",
+  "year": 1998,
+  "hook": "Cut your dream in half, or lose it?",
+  "scenes": [
+    {
+      "narration": "Miramax Films, 1998. You are Peter Jackson.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "MIRAMAX · 1998",
+      "counter": {
+        "value": "1998",
+        "label": "YEAR",
+        "source": "Wikipedia"
+      },
+      "key": "Jackson",
+      "shots": [
+        {
+          "cue": "Miramax",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.772
+        },
+        {
+          "cue": "Jackson",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.712
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Films"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Miramax Films, 1998."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Peter Jackson."
+        }
+      ],
+      "caption": "MIRAMAX 1998",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Films"
+        }
+      ]
+    },
+    {
+      "narration": "You planned two epic films. Cut it to one two-hour movie!",
+      "beat": "complication",
+      "delivery": "normal",
+      "counter": {
+        "value": "2",
+        "label": "FILMS PLANNED"
+      },
+      "key": "two",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Cut",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 2.409
+        },
+        {
+          "cue": "movie",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.929
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "Cut"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You planned two epic films."
+        },
+        {
+          "who": "bruno",
+          "text": "Cut it to one two-hour movie!"
+        }
+      ],
+      "caption": "CUT TO ONE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "appear",
+          "place": "ground",
+          "cue": "films"
+        }
+      ]
+    },
+    {
+      "narration": "Lose the Balrog. Kill a Hobbit. That destroys the whole story.",
+      "beat": "escalation",
+      "delivery": "low",
+      "key": "destroys",
+      "shots": [
+        {
+          "cue": "Lose",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Balrog",
+          "t": 0.86,
+          "auto": true
+        },
+        {
+          "cue": "Hobbit",
+          "kind": "medium",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "side",
+          "t": 3.014
+        },
+        {
+          "cue": "destroys",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 4.349
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "chains",
+          "cue": "Balrog"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Lose the Balrog. Kill a Hobbit."
+        },
+        {
+          "who": "tim",
+          "text": "That destroys the whole story."
+        }
+      ],
+      "caption": "KILL A HOBBIT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Storyboards",
+          "action": "slam",
+          "place": "ground",
+          "cue": "Balrog"
+        }
+      ]
+    },
+    {
+      "narration": "Four weeks to find a buyer, or you're fired!",
+      "beat": "plant",
+      "delivery": "loud",
+      "counter": {
+        "value": "4",
+        "label": "WEEKS LEFT"
+      },
+      "key": "four",
+      "shots": [
+        {
+          "cue": "Four",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "buyer",
+          "kind": "wide",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 0.96
+        },
+        {
+          "cue": "fired",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 2.18
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Four weeks to find a buyer, or you're fired!"
+        }
+      ],
+      "caption": "4 WEEKS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Studio Boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "Deadline",
+          "action": "count",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "weeks"
+        }
+      ]
+    },
+    {
+      "narration": "Twenty-eight days on the clock.",
+      "beat": "rule",
+      "delivery": "low",
+      "counter": {
+        "value": "28",
+        "label": "DAYS LEFT"
+      },
+      "key": "clock",
+      "shots": [
+        {
+          "cue": "Twenty",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "clock",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.48
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "days"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Twenty-eight days on the clock."
+        }
+      ],
+      "caption": "28 DAYS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Clock",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "clock"
+        }
+      ]
+    },
+    {
+      "narration": "Sony says no. Fox says no.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "key": "Sony",
+      "shots": [
+        {
+          "cue": "Sony",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "Fox",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 1.486
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "no"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Sony says no. Fox says no."
+        }
+      ],
+      "caption": "REJECTIONS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Last chance: New Line Cinema.",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "chance",
+      "shots": [
+        {
+          "cue": "Last",
+          "kind": "wide",
+          "on": "tim",
+          "act": "stand_up",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "Line",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.28
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "New"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Last chance: New Line Cinema."
+        }
+      ],
+      "caption": "NEW LINE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "stand_up"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Deal",
+          "action": "sign",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "chance"
+        }
+      ]
+    },
+    {
+      "narration": "Why make two? There are three books!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "counter": {
+        "value": "3",
+        "label": "BOOKS"
+      },
+      "key": "three",
+      "shots": [
+        {
+          "cue": "Why",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "cue": "two",
+          "t": 1,
+          "auto": true
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "two",
+          "t": 3.1775,
+          "auto": true
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "two",
+          "t": 4.26625,
+          "auto": true
+        },
+        {
+          "cue": "three",
+          "kind": "close",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 5.355
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "low",
+          "cue": "books",
+          "t": 6.822500000000001,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "books"
+        }
+      ],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Why make two? There are three books!"
+        }
+      ],
+      "caption": "THREE BOOKS!",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You asked for two. You get three.",
+      "beat": "twist",
+      "delivery": "normal",
+      "counter": {
+        "value": "3",
+        "label": "FILMS"
+      },
+      "key": "three",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "three",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 2.135
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "three"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You asked for two. You get three."
+        }
+      ],
+      "caption": "TRILOGY!",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscars",
+          "action": "appear",
+          "place": "ground",
+          "cue": "three"
+        }
+      ]
+    }
+  ],
+  "outro": "Four weeks to go. Would you butcher your dream?",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Production_of_The_Lord_of_the_Rings_film_series"
+  ],
+  "youtube": {
+    "title": "How Peter Jackson Saved The Lord of the Rings from Harvey Weinstein #shorts",
+    "description": "Miramax demanded Peter Jackson condense Tolkien's epic into a single two-hour film. With only four weeks to save the project, Jackson pulled off one of the greatest gambles in Hollywood history. Characters are cartoon dramatizations.",
+    "tags": [
+      "Lord of the Rings",
+      "Peter Jackson",
+      "Behind the Scenes",
+      "Movie Trivia",
+      "Hollywood History",
+      "New Line Cinema",
+      "Miramax"
+    ]
+  },
+  "short": "LORD OF THE RINGS",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Hobbits? Magic ring?"
+      },
+      {
+        "who": "pip",
+        "text": "Middle-earth!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Oh, this one!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.615,
+      "words": [
+        {
+          "word": "Cut",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.58,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "dream",
+          "start": 0.74,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.06,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "half,",
+          "start": 1.2,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "or",
+          "start": 2.04,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "lose",
+          "start": 2.16,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "it?",
+          "start": 2.4,
+          "end": 2.64,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.806,
+      "words": [
+        {
+          "word": "Miramax",
+          "start": 0,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Films,",
+          "start": 0.58,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "1998.",
+          "start": 0.98,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.772,
+          "end": 3.052,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.052,
+          "end": 3.412,
+          "who": "narrator"
+        },
+        {
+          "word": "Peter",
+          "start": 3.412,
+          "end": 3.712,
+          "who": "narrator"
+        },
+        {
+          "word": "Jackson.",
+          "start": 3.712,
+          "end": 4.152,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.87,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "planned",
+          "start": 0.14,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 0.54,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "epic",
+          "start": 0.94,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "films.",
+          "start": 1.3,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "Cut",
+          "start": 2.409,
+          "end": 2.589,
+          "who": "bruno"
+        },
+        {
+          "word": "it",
+          "start": 2.589,
+          "end": 2.729,
+          "who": "bruno"
+        },
+        {
+          "word": "to",
+          "start": 2.729,
+          "end": 2.929,
+          "who": "bruno"
+        },
+        {
+          "word": "one",
+          "start": 2.929,
+          "end": 3.229,
+          "who": "bruno"
+        },
+        {
+          "word": "two-hour",
+          "start": 3.229,
+          "end": 3.929,
+          "who": "bruno"
+        },
+        {
+          "word": "movie!",
+          "start": 3.929,
+          "end": 4.349,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 6.38,
+      "words": [
+        {
+          "word": "Lose",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.68,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "Balrog.",
+          "start": 0.86,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "Kill",
+          "start": 2.294,
+          "end": 2.854,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.854,
+          "end": 3.014,
+          "who": "narrator"
+        },
+        {
+          "word": "Hobbit.",
+          "start": 3.014,
+          "end": 3.434,
+          "who": "narrator"
+        },
+        {
+          "word": "That",
+          "start": 4.049,
+          "end": 4.349,
+          "who": "tim"
+        },
+        {
+          "word": "destroys",
+          "start": 4.349,
+          "end": 4.889,
+          "who": "tim"
+        },
+        {
+          "word": "the",
+          "start": 4.889,
+          "end": 5.149,
+          "who": "tim"
+        },
+        {
+          "word": "whole",
+          "start": 5.149,
+          "end": 5.349,
+          "who": "tim"
+        },
+        {
+          "word": "story.",
+          "start": 5.349,
+          "end": 5.829,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.171,
+      "words": [
+        {
+          "word": "Four",
+          "start": 0,
+          "end": 0.18,
+          "who": "bruno"
+        },
+        {
+          "word": "weeks",
+          "start": 0.18,
+          "end": 0.5,
+          "who": "bruno"
+        },
+        {
+          "word": "to",
+          "start": 0.5,
+          "end": 0.64,
+          "who": "bruno"
+        },
+        {
+          "word": "find",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "bruno"
+        },
+        {
+          "word": "a",
+          "start": 0.84,
+          "end": 0.96,
+          "who": "bruno"
+        },
+        {
+          "word": "buyer,",
+          "start": 0.96,
+          "end": 1.26,
+          "who": "bruno"
+        },
+        {
+          "word": "or",
+          "start": 1.26,
+          "end": 1.68,
+          "who": "bruno"
+        },
+        {
+          "word": "you're",
+          "start": 1.68,
+          "end": 2.18,
+          "who": "bruno"
+        },
+        {
+          "word": "fired!",
+          "start": 2.18,
+          "end": 2.46,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 2.487,
+      "words": [
+        {
+          "word": "Twenty-eight",
+          "start": 0.42,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 0.84,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1.18,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.36,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "clock.",
+          "start": 1.48,
+          "end": 1.72,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.15,
+      "words": [
+        {
+          "word": "Sony",
+          "start": 0.02,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "says",
+          "start": 0.32,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 0.54,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Fox",
+          "start": 1.486,
+          "end": 1.866,
+          "who": "narrator"
+        },
+        {
+          "word": "says",
+          "start": 1.866,
+          "end": 2.406,
+          "who": "narrator"
+        },
+        {
+          "word": "no.",
+          "start": 2.406,
+          "end": 2.946,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 2.41,
+      "words": [
+        {
+          "word": "Last",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "chance:",
+          "start": 0.22,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "New",
+          "start": 1.12,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Line",
+          "start": 1.28,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "Cinema.",
+          "start": 1.52,
+          "end": 1.82,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 8.19,
+      "words": [
+        {
+          "word": "Why",
+          "start": 0,
+          "end": 0.38,
+          "who": "pip"
+        },
+        {
+          "word": "make",
+          "start": 0.38,
+          "end": 1,
+          "who": "pip"
+        },
+        {
+          "word": "two?",
+          "start": 1,
+          "end": 1.6,
+          "who": "pip"
+        },
+        {
+          "word": "There",
+          "start": 4.795,
+          "end": 5.015,
+          "who": "pip"
+        },
+        {
+          "word": "are",
+          "start": 5.015,
+          "end": 5.355,
+          "who": "pip"
+        },
+        {
+          "word": "three",
+          "start": 5.355,
+          "end": 6.135,
+          "who": "pip"
+        },
+        {
+          "word": "books!",
+          "start": 6.135,
+          "end": 6.835,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.099,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.02,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "asked",
+          "start": 0.22,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.54,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "two.",
+          "start": 0.74,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.635,
+          "end": 1.875,
+          "who": "narrator"
+        },
+        {
+          "word": "get",
+          "start": 1.875,
+          "end": 2.135,
+          "who": "narrator"
+        },
+        {
+          "word": "three.",
+          "start": 2.135,
+          "end": 2.535,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 4.11,
+      "words": [
+        {
+          "word": "Four",
+          "start": 0.48,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks",
+          "start": 1.14,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.36,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "go.",
+          "start": 1.52,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "Would",
+          "start": 2.316,
+          "end": 2.456,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.456,
+          "end": 2.577,
+          "who": "narrator"
+        },
+        {
+          "word": "butcher",
+          "start": 2.577,
+          "end": 2.816,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.816,
+          "end": 2.976,
+          "who": "narrator"
+        },
+        {
+          "word": "dream?",
+          "start": 2.976,
+          "end": 3.336,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.635,
+      "words": [
+        {
+          "word": "Hobbits?",
+          "start": 0.06,
+          "end": 0.9,
+          "who": "bruno"
+        },
+        {
+          "word": "Magic",
+          "start": 0.9,
+          "end": 1.62,
+          "who": "bruno"
+        },
+        {
+          "word": "ring?",
+          "start": 1.62,
+          "end": 1.98,
+          "who": "bruno"
+        },
+        {
+          "word": "Middle-earth!",
+          "start": 2.413,
+          "end": 3.233,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.848,
+      "words": [
+        {
+          "word": "Oh,",
+          "start": 0,
+          "end": 1.152,
+          "who": "tim"
+        },
+        {
+          "word": "this",
+          "start": 1.152,
+          "end": 1.36,
+          "who": "tim"
+        },
+        {
+          "word": "one!",
+          "start": 1.36,
+          "end": 1.536,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
