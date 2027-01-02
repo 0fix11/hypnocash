@@ -1,0 +1,1459 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Thor: Ragnarok",
+  "short": "THOR: RAGNAROK",
+  "year": 2017,
+  "music": "adventure",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "A hammer? Lightning?"
+      },
+      {
+        "who": "pip",
+        "text": "And Hulk!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "It's Thor! Yes!"
+    }
+  },
+  "hook": "Thor's funniest line was written by a kid.",
+  "outro": "And his funniest line? From a kid.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+    "https://www.gamesradar.com/hes-a-friend-from-work-thor-ragnaroks-most-popular-line-comes-from-an-unlikely-and-heartwarming-source/",
+    "https://comicbook.com/marvel/news/chris-hemsworth-bored-of-playing-thor/"
+  ],
+  "youtube": {
+    "title": "Thor's Funniest Line Was Written by a Kid #shorts",
+    "description": "Chris Hemsworth was bored of Thor, so director Taika Waititi broke everything: the hair, the hammer, even the script. Then a young Make-A-Wish visitor on set had an idea, and it became the most famous line of Thor: Ragnarok. Characters are cartoon dramatizations.",
+    "tags": [
+      "Thor Ragnarok",
+      "Chris Hemsworth",
+      "Taika Waititi",
+      "Hulk",
+      "Marvel",
+      "MCU",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "BORED OF THOR",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You are Chris Hemsworth. And you are bored of Thor."
+        }
+      ],
+      "narration": "You are Chris Hemsworth. And you are bored of Thor.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Chris",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "Hemsworth",
+          "t": 1.2,
+          "auto": true
+        },
+        {
+          "cue": "bored",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 3.42
+        },
+        {
+          "cue": "Thor",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle",
+          "t": 4.08
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "bored"
+        }
+      ],
+      "delivery": "low",
+      "where": "MARVEL MEETING",
+      "key": "bored"
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "BREAK EVERYTHING",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So is your new director."
+        },
+        {
+          "who": "bruno",
+          "text": "Let's break everything!"
+        }
+      ],
+      "narration": "So is your new director. Let's break everything!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "director",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "break",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 1.903
+        },
+        {
+          "cue": "everything",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.143
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "BOOM",
+          "action": "explode",
+          "place": "air",
+          "cue": "break"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "break"
+        }
+      ],
+      "delivery": "loud",
+      "key": "break"
+    },
+    {
+      "beat": "escalation",
+      "setting": "makeup_trailer",
+      "caption": "HAIR GONE",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your long hair? Gone. Your hammer? Destroyed."
+        }
+      ],
+      "narration": "Your long hair? Gone. Your hammer? Destroyed.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "hair stylist",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "hair",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "Gone",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.738
+        },
+        {
+          "cue": "hammer",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "point",
+          "t": 2.878
+        },
+        {
+          "cue": "Destroyed",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.838
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Gone"
+        },
+        {
+          "sfx": "thud",
+          "cue": "Destroyed"
+        }
+      ],
+      "delivery": "normal",
+      "where": "MAKEUP TRAILER",
+      "key": "Gone"
+    },
+    {
+      "beat": "escalation",
+      "setting": "film_set",
+      "caption": "80% IMPROVISED",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "On set, eighty percent is improvised."
+        },
+        {
+          "who": "bruno",
+          "text": "Say it this way!"
+        }
+      ],
+      "narration": "On set, eighty percent is improvised. Say it this way!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "talk"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "set",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "percent",
+          "t": 1.24,
+          "auto": true
+        },
+        {
+          "cue": "Say",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "point",
+          "t": 3.085
+        },
+        {
+          "cue": "way",
+          "kind": "reaction",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.645
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "percent"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "improvised",
+      "counter": {
+        "value": "80%",
+        "label": "IMPROVISED",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "THOR VS. HULK",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Today, Thor meets Hulk in the arena."
+        }
+      ],
+      "narration": "Today, Thor meets Hulk in the arena.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Thor",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "point",
+          "t": 0
+        },
+        {
+          "cue": "Hulk",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0",
+          "t": 1.3
+        },
+        {
+          "cue": "arena",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.98
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "ARENA",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Hulk"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "Thor"
+        },
+        {
+          "sfx": "crowd",
+          "cue": "arena"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "Hulk",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "film_set",
+      "caption": "A SPECIAL GUEST",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A boy from Make-A-Wish is visiting the set."
+        }
+      ],
+      "narration": "A boy from Make-A-Wish is visiting the set.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "boy",
+          "kind": "wide",
+          "angle": "high",
+          "on": "pip",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "visiting",
+          "kind": "ots",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle",
+          "t": 1.64
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "wish"
+        }
+      ],
+      "delivery": "low",
+      "where": "AUSTRALIA · 2016",
+      "key": "wish",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "setting": "film_set",
+      "caption": "HIS IDEA",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Between takes, he has an idea."
+        },
+        {
+          "who": "pip",
+          "text": "Say he's a friend from work!"
+        }
+      ],
+      "narration": "Between takes, he has an idea. Say he's a friend from work!",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "takes",
+          "kind": "medium",
+          "angle": "side",
+          "on": "pip",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "Say",
+          "kind": "close",
+          "angle": "low",
+          "on": "pip",
+          "act": "point",
+          "t": 2.406
+        },
+        {
+          "cue": "work",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.746
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "idea"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AUSTRALIA · 2016",
+      "key": "friend"
+    },
+    {
+      "beat": "payoff",
+      "setting": "film_set",
+      "caption": "CAMERA ROLLS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The camera rolls. You say it."
+        },
+        {
+          "who": "tim",
+          "text": "He's a friend from work!"
+        }
+      ],
+      "narration": "The camera rolls. You say it. He's a friend from work!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "camera",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "say",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 1.42
+        },
+        {
+          "cue": "friend",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 2.691
+        },
+        {
+          "cue": "work",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "celebrate",
+          "t": 3.091
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "TAKE",
+          "action": "roll",
+          "place": "ground",
+          "cue": "camera"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "work"
+        }
+      ],
+      "delivery": "loud",
+      "where": "AUSTRALIA · 2016",
+      "key": "friend",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$855 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Ragnarok makes eight hundred fifty-five million dollars."
+        }
+      ],
+      "narration": "Ragnarok makes eight hundred fifty-five million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Hemsworth",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director Taika Waititi",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "young visitor",
+          "hat": "beanie",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Ragnarok",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "hundred",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 1.57
+        },
+        {
+          "cue": "million",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0",
+          "t": 3.22
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "celebrate",
+          "t": 3.76
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "hundred"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Ragnarok"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2017",
+      "key": "million",
+      "counter": {
+        "value": "$855M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.135,
+      "words": [
+        {
+          "word": "Thor's",
+          "start": 0.42,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "funniest",
+          "start": 0.8,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "line",
+          "start": 1.12,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "was",
+          "start": 1.48,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "written",
+          "start": 1.76,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "by",
+          "start": 2.02,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.18,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "kid.",
+          "start": 2.32,
+          "end": 2.48,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.122,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 0.66,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 0.92,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "Hemsworth.",
+          "start": 1.2,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 2.58,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.9,
+          "end": 3.2,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.2,
+          "end": 3.42,
+          "who": "narrator"
+        },
+        {
+          "word": "bored",
+          "start": 3.42,
+          "end": 3.78,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 3.78,
+          "end": 4.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Thor.",
+          "start": 4.08,
+          "end": 4.36,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 3.236,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 0.24,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.4,
+          "end": 0.5,
+          "who": "narrator"
+        },
+        {
+          "word": "new",
+          "start": 0.5,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "director.",
+          "start": 0.62,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Let's",
+          "start": 1.623,
+          "end": 1.903,
+          "who": "bruno"
+        },
+        {
+          "word": "break",
+          "start": 1.903,
+          "end": 2.143,
+          "who": "bruno"
+        },
+        {
+          "word": "everything!",
+          "start": 2.143,
+          "end": 2.543,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.923,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "long",
+          "start": 0.28,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "hair?",
+          "start": 0.74,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Gone.",
+          "start": 1.738,
+          "end": 2.018,
+          "who": "narrator"
+        },
+        {
+          "word": "Your",
+          "start": 2.518,
+          "end": 2.878,
+          "who": "narrator"
+        },
+        {
+          "word": "hammer?",
+          "start": 2.878,
+          "end": 3.178,
+          "who": "narrator"
+        },
+        {
+          "word": "Destroyed.",
+          "start": 3.838,
+          "end": 4.418,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.351,
+      "words": [
+        {
+          "word": "On",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "set,",
+          "start": 0.18,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "eighty",
+          "start": 1.04,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "percent",
+          "start": 1.24,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.58,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "improvised.",
+          "start": 1.96,
+          "end": 2.58,
+          "who": "narrator"
+        },
+        {
+          "word": "Say",
+          "start": 3.085,
+          "end": 3.325,
+          "who": "bruno"
+        },
+        {
+          "word": "it",
+          "start": 3.325,
+          "end": 3.485,
+          "who": "bruno"
+        },
+        {
+          "word": "this",
+          "start": 3.485,
+          "end": 3.645,
+          "who": "bruno"
+        },
+        {
+          "word": "way!",
+          "start": 3.645,
+          "end": 3.865,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.387,
+      "words": [
+        {
+          "word": "Today,",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Thor",
+          "start": 0.28,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "meets",
+          "start": 1.1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "Hulk",
+          "start": 1.3,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.6,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.88,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "arena.",
+          "start": 1.98,
+          "end": 2.24,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.492,
+      "words": [
+        {
+          "word": "A",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "boy",
+          "start": 0.52,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "from",
+          "start": 0.76,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Make-A-Wish",
+          "start": 0.98,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.52,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "visiting",
+          "start": 1.64,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.98,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "set.",
+          "start": 2.18,
+          "end": 2.44,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.765,
+      "words": [
+        {
+          "word": "Between",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "takes,",
+          "start": 0.24,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "he",
+          "start": 1.08,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "has",
+          "start": 1.18,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 1.4,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "idea.",
+          "start": 1.5,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Say",
+          "start": 2.406,
+          "end": 2.696,
+          "who": "pip"
+        },
+        {
+          "word": "he's",
+          "start": 2.696,
+          "end": 2.986,
+          "who": "pip"
+        },
+        {
+          "word": "a",
+          "start": 2.986,
+          "end": 3.086,
+          "who": "pip"
+        },
+        {
+          "word": "friend",
+          "start": 3.086,
+          "end": 3.486,
+          "who": "pip"
+        },
+        {
+          "word": "from",
+          "start": 3.486,
+          "end": 3.746,
+          "who": "pip"
+        },
+        {
+          "word": "work!",
+          "start": 3.746,
+          "end": 4.106,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.024,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "camera",
+          "start": 0.08,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "rolls.",
+          "start": 0.3,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.18,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "say",
+          "start": 1.42,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 1.74,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "He's",
+          "start": 2.491,
+          "end": 2.671,
+          "who": "tim"
+        },
+        {
+          "word": "a",
+          "start": 2.671,
+          "end": 2.691,
+          "who": "tim"
+        },
+        {
+          "word": "friend",
+          "start": 2.691,
+          "end": 2.931,
+          "who": "tim"
+        },
+        {
+          "word": "from",
+          "start": 2.931,
+          "end": 3.091,
+          "who": "tim"
+        },
+        {
+          "word": "work!",
+          "start": 3.091,
+          "end": 3.411,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.317,
+      "words": [
+        {
+          "word": "Ragnarok",
+          "start": 0,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 0.64,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "eight",
+          "start": 1.24,
+          "end": 1.57,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 1.57,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "fifty-five",
+          "start": 2.23,
+          "end": 2.89,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 3.22,
+          "end": 3.76,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 3.76,
+          "end": 3.76,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.438,
+      "words": [
+        {
+          "word": "And",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "his",
+          "start": 0.66,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "funniest",
+          "start": 0.86,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "line?",
+          "start": 1.28,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "From",
+          "start": 1.68,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.32,
+          "end": 2.46,
+          "who": "narrator"
+        },
+        {
+          "word": "kid.",
+          "start": 2.46,
+          "end": 2.72,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "A",
+          "start": 0,
+          "end": 0.17,
+          "who": "bruno"
+        },
+        {
+          "word": "hammer?",
+          "start": 0.17,
+          "end": 0.528,
+          "who": "bruno"
+        },
+        {
+          "word": "Lightning?",
+          "start": 1.037,
+          "end": 1.395,
+          "who": "bruno"
+        },
+        {
+          "word": "And",
+          "start": 2.43,
+          "end": 3.052,
+          "who": "pip"
+        },
+        {
+          "word": "Hulk!",
+          "start": 3.052,
+          "end": 3.41,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.883,
+      "words": [
+        {
+          "word": "It's",
+          "start": 0.048,
+          "end": 0.576,
+          "who": "tim"
+        },
+        {
+          "word": "Thor!",
+          "start": 0.576,
+          "end": 0.88,
+          "who": "tim"
+        },
+        {
+          "word": "Yes!",
+          "start": 1.328,
+          "end": 1.456,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
