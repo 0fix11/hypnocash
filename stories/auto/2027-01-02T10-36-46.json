@@ -1,0 +1,439 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Star Wars",
+  "year": 1976,
+  "hook": "Fifteen days behind. Would you let your crew pull the plug?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "ELSTREE STUDIOS · 1976",
+      "key": "Studios",
+      "caption": "ELSTREE 1976",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Studios"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Elstree",
+          "kind": "establish",
+          "angle": "wide"
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Studios"
+        }
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Elstree Studios, 1976."
+        },
+        {
+          "who": "narrator",
+          "text": "You are George Lucas."
+        }
+      ],
+      "narration": "Elstree Studios, 1976. You are George Lucas."
+    },
+    {
+      "beat": "rule",
+      "delivery": "normal",
+      "caption": "THREE CAMERAS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "",
+          "hat": "none",
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "British",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low"
+        },
+        {
+          "cue": "fivethirty",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "British union rules are absolute."
+        },
+        {
+          "who": "bruno",
+          "text": "Filming ends at five-thirty!"
+        }
+      ],
+      "narration": "British union rules are absolute. Filming ends at five-thirty!"
+    },
+    {
+      "beat": "complication",
+      "delivery": "normal",
+      "caption": "UNION RULES",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Union Boss",
+          "hat": "police",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "",
+          "hat": "none",
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "side"
+        },
+        {
+          "cue": "down",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You ask for fifteen extra minutes."
+        },
+        {
+          "who": "pip",
+          "text": "We vote no. Tools down."
+        }
+      ],
+      "narration": "You ask for fifteen extra minutes. We vote no. Tools down."
+    },
+    {
+      "beat": "escalation",
+      "delivery": "normal",
+      "key": "fifteen",
+      "caption": "NO EXTRA TIME",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Crew Rep",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye"
+        },
+        {
+          "cue": "down",
+          "kind": "reaction",
+          "on": "pip",
+          "angle": "low"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "down"
+        }
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Production falls fifteen days behind."
+        },
+        {
+          "who": "narrator",
+          "text": "Fox threatens to shut you down."
+        }
+      ],
+      "narration": "Production falls fifteen days behind. Fox threatens to shut you down."
+    },
+    {
+      "beat": "escalation",
+      "delivery": "low",
+      "counter": {
+        "value": "15",
+        "label": "DAYS BEHIND",
+        "source": "Wikipedia"
+      },
+      "caption": "15 DAYS BEHIND",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "high"
+        },
+        {
+          "cue": "hypertension",
+          "kind": "close",
+          "on": "tim",
+          "angle": "side"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your chest tightens. The diagnosis: severe hypertension."
+        }
+      ],
+      "narration": "Your chest tightens. The diagnosis: severe hypertension."
+    },
+    {
+      "beat": "turn",
+      "delivery": "low",
+      "caption": "STRESS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        },
+        {
+          "cue": "now",
+          "kind": "close",
+          "on": "tim",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Split the crew. Three units, now."
+        }
+      ],
+      "narration": "Split the crew. Three units, now."
+    },
+    {
+      "beat": "payoff",
+      "delivery": "normal",
+      "caption": "SPLIT CREW",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Three",
+          "kind": "wide",
+          "angle": "low"
+        },
+        {
+          "cue": "shooting",
+          "kind": "close",
+          "on": "tim",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Three cameras roll at the same time."
+        },
+        {
+          "who": "narrator",
+          "text": "You beat the deadline and finish shooting."
+        }
+      ],
+      "narration": "Three cameras roll at the same time. You beat the deadline and finish shooting."
+    },
+    {
+      "beat": "twist",
+      "delivery": "normal",
+      "caption": "THREE CAMERAS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Their",
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low"
+        },
+        {
+          "cue": "Oscars",
+          "kind": "close",
+          "on": "tim",
+          "angle": "high"
+        }
+      ],
+      "sounds": [],
+      "extras": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Their childish space movie wins six Oscars."
+        }
+      ],
+      "narration": "Their childish space movie wins six Oscars."
+    }
+  ],
+  "outro": "Five-thirty strikes. Tools down.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+  ],
+  "youtube": {
+    "title": "Why Star Wars was Almost Canceled During Filming #shorts",
+    "description": "At Elstree Studios in 1976, George Lucas was fifteen days behind schedule and faced strict union cutoffs. Discover how he saved Star Wars from being shut down by Twentieth Century Fox. Characters are cartoon dramatizations.",
+    "tags": [
+      "Star Wars",
+      "George Lucas",
+      "Elstree Studios",
+      "Movie Trivia",
+      "Behind The Scenes",
+      "Cinema History",
+      "Shorts"
+    ]
+  },
+  "short": "STAR WARS",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Space swords?"
+      },
+      {
+        "who": "bruno",
+        "text": "Total disaster!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Star Wars!"
+    }
+  }
+}
