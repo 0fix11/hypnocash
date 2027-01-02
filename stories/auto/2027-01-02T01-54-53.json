@@ -1,0 +1,1582 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Wizard of Oz",
+  "year": 1939,
+  "hook": "Would you go back into the fire?",
+  "scenes": [
+    {
+      "narration": "MGM Studios, October 1938. You are Margaret Hamilton, the Wicked Witch.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "MGM STUDIOS · OCTOBER 1938",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": null,
+      "key": "Witch",
+      "shots": [
+        {
+          "cue": "MGM",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Studios",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.42
+        },
+        {
+          "cue": "October",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.36
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "are",
+          "t": 3.471,
+          "auto": true
+        },
+        {
+          "cue": "Witch",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 6.031
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Studios"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "MGM Studios, October 1938."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Margaret Hamilton, the Wicked Witch."
+        }
+      ],
+      "caption": "MGM STUDIOS 1938",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your makeup is green. And copper-based. Is that safe?",
+      "beat": "plant",
+      "delivery": "low",
+      "where": null,
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "copper-based",
+      "shots": [
+        {
+          "cue": "makeup",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "green",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.14
+        },
+        {
+          "cue": "copper-based",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.472
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "copper"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your makeup is green. And copper-based."
+        },
+        {
+          "who": "pip",
+          "text": "Is that safe?"
+        }
+      ],
+      "caption": "COPPER MAKEUP",
+      "setting": "makeup_trailer",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "makeup artist",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "glue_brush",
+          "label": "Paint Brush",
+          "action": "dab",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "green"
+        }
+      ]
+    },
+    {
+      "narration": "Your exit: vanish in a burst of fire.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": null,
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": null,
+      "key": "fire",
+      "shots": [
+        {
+          "cue": "exit",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "vanish",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "reverse",
+          "t": 1.32
+        },
+        {
+          "cue": "burst",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.98
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "vanish"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your exit: vanish in a burst of fire."
+        }
+      ],
+      "caption": "FIERY EXIT",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "Fire Burst",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "burst"
+        }
+      ]
+    },
+    {
+      "narration": "Take one goes smoothly. So the director calls for take two.",
+      "beat": "rule",
+      "delivery": "normal",
+      "where": null,
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "2",
+        "label": "TAKE"
+      },
+      "key": "two",
+      "shots": [
+        {
+          "cue": "Take",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "smoothly",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0.64
+        },
+        {
+          "cue": "two",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "point",
+          "angle": "side",
+          "t": 3.488
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Take"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Take one goes smoothly."
+        },
+        {
+          "who": "narrator",
+          "text": "So the director calls for take two."
+        }
+      ],
+      "caption": "TAKE TWO",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "Take Counter",
+          "action": "count",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Take"
+        }
+      ]
+    },
+    {
+      "narration": "Before you drop, the fire bursts early. Her face is burning!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": null,
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": null,
+      "key": "burning",
+      "shots": [
+        {
+          "cue": "Before",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "bursts",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.28
+        },
+        {
+          "cue": "burning",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "high",
+          "t": 3.57
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "gunshot",
+          "cue": "bursts"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Before you drop, the fire bursts early."
+        },
+        {
+          "who": "bruno",
+          "text": "Her face is burning!"
+        }
+      ],
+      "caption": "EARLY EXPLOSION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "explosion",
+          "label": "Fire Burst",
+          "action": "explode",
+          "place": "air",
+          "holder": "tim",
+          "cue": "bursts"
+        }
+      ]
+    },
+    {
+      "narration": "The copper paint catches fire. Severe burns on your hands and face.",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": null,
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "burns",
+      "shots": [
+        {
+          "cue": "copper",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "sick",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "fire",
+          "t": 1.02,
+          "auto": true
+        },
+        {
+          "cue": "burns",
+          "kind": "close",
+          "on": "tim",
+          "act": "sick",
+          "angle": "eye",
+          "t": 2.404
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "catches"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The copper paint catches fire."
+        },
+        {
+          "who": "narrator",
+          "text": "Severe burns on your hands and face."
+        }
+      ],
+      "caption": "SEVERE BURNS",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": true,
+          "action": "sick"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Three months in recovery. The movie needs its witch!",
+      "beat": "turn",
+      "delivery": "low",
+      "where": null,
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "3",
+        "label": "MONTHS"
+      },
+      "key": "recovery",
+      "shots": [
+        {
+          "cue": "Three",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "months",
+          "kind": "medium",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.58
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "The",
+          "t": 2.443,
+          "auto": true
+        },
+        {
+          "cue": "witch",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "side",
+          "t": 3.963
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "movie"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Three months in recovery."
+        },
+        {
+          "who": "pip",
+          "text": "The movie needs its witch!"
+        }
+      ],
+      "caption": "3 MONTHS RECOVERY",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Recovery Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "months"
+        }
+      ]
+    },
+    {
+      "narration": "So you step back on set. Slightly toasted.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "where": null,
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": null,
+      "key": "toasted",
+      "shots": [
+        {
+          "cue": "So",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "step",
+          "kind": "medium",
+          "on": "tim",
+          "act": "stand_up",
+          "angle": "low",
+          "t": 0.44
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "set",
+          "t": 1.18,
+          "auto": true
+        },
+        {
+          "cue": "toasted",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "high",
+          "t": 2.583
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "step"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you step back on set."
+        },
+        {
+          "who": "tim",
+          "text": "Slightly toasted."
+        }
+      ],
+      "caption": "BACK ON SET",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Reportedly, a double handled the flames from then on.",
+      "beat": "twist",
+      "delivery": "whisper",
+      "where": null,
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "double",
+      "shots": [
+        {
+          "cue": "Reportedly",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "double",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "reverse",
+          "t": 1.38
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "flames"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Reportedly, a double handled the flames from then on."
+        }
+      ],
+      "caption": "STUNT DOUBLE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Margaret Hamilton",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "crew",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "The trapdoor creaks. Fire is waiting.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+  ],
+  "youtube": {
+    "title": "The Wicked Witch Really Caught Fire on Set #shorts",
+    "description": "Margaret Hamilton's fiery Munchkinland exit went wrong on take two, leaving her with third-degree burns. The true story behind The Wizard of Oz. Characters are cartoon dramatizations.",
+    "tags": [
+      "Wizard of Oz",
+      "Margaret Hamilton",
+      "Wicked Witch",
+      "behind the scenes",
+      "movie history",
+      "Hollywood",
+      "1939",
+      "true story",
+      "Old Hollywood",
+      "film facts"
+    ]
+  },
+  "short": "THE WIZARD OF OZ",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Green lady?"
+      },
+      {
+        "who": "pip",
+        "text": "No place like home?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Oh, this one!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.389,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.52,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "go",
+          "start": 0.64,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 0.8,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "into",
+          "start": 1.08,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.3,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "fire?",
+          "start": 1.44,
+          "end": 1.72,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 7.214,
+      "words": [
+        {
+          "word": "MGM",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Studios,",
+          "start": 0.42,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "October",
+          "start": 1.36,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "1938.",
+          "start": 1.78,
+          "end": 2.66,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.231,
+          "end": 3.471,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.471,
+          "end": 3.831,
+          "who": "narrator"
+        },
+        {
+          "word": "Margaret",
+          "start": 3.831,
+          "end": 4.291,
+          "who": "narrator"
+        },
+        {
+          "word": "Hamilton,",
+          "start": 4.291,
+          "end": 4.771,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 5.551,
+          "end": 5.651,
+          "who": "narrator"
+        },
+        {
+          "word": "Wicked",
+          "start": 5.651,
+          "end": 6.031,
+          "who": "narrator"
+        },
+        {
+          "word": "Witch.",
+          "start": 6.031,
+          "end": 6.551,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.325,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "makeup",
+          "start": 0.52,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 0.84,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "green.",
+          "start": 1.14,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "And",
+          "start": 2.272,
+          "end": 2.472,
+          "who": "narrator"
+        },
+        {
+          "word": "copper-based.",
+          "start": 2.472,
+          "end": 3.092,
+          "who": "narrator"
+        },
+        {
+          "word": "Is",
+          "start": 3.872,
+          "end": 4.012,
+          "who": "pip"
+        },
+        {
+          "word": "that",
+          "start": 4.012,
+          "end": 4.132,
+          "who": "pip"
+        },
+        {
+          "word": "safe?",
+          "start": 4.132,
+          "end": 4.552,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.423,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "exit:",
+          "start": 0.24,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "vanish",
+          "start": 1.32,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 1.74,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.9,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "burst",
+          "start": 1.98,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 2.28,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "fire.",
+          "start": 2.44,
+          "end": 2.84,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.377,
+      "words": [
+        {
+          "word": "Take",
+          "start": 0.02,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 0.16,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "goes",
+          "start": 0.4,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "smoothly.",
+          "start": 0.64,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "So",
+          "start": 1.728,
+          "end": 1.868,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.868,
+          "end": 1.988,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 1.988,
+          "end": 2.348,
+          "who": "narrator"
+        },
+        {
+          "word": "calls",
+          "start": 2.348,
+          "end": 2.648,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 2.648,
+          "end": 3.008,
+          "who": "narrator"
+        },
+        {
+          "word": "take",
+          "start": 3.008,
+          "end": 3.488,
+          "who": "narrator"
+        },
+        {
+          "word": "two.",
+          "start": 3.488,
+          "end": 3.828,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.569,
+      "words": [
+        {
+          "word": "Before",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.24,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "drop,",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.7,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 1.04,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "bursts",
+          "start": 1.28,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "early.",
+          "start": 1.72,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Her",
+          "start": 2.75,
+          "end": 2.85,
+          "who": "bruno"
+        },
+        {
+          "word": "face",
+          "start": 2.85,
+          "end": 3.19,
+          "who": "bruno"
+        },
+        {
+          "word": "is",
+          "start": 3.19,
+          "end": 3.57,
+          "who": "bruno"
+        },
+        {
+          "word": "burning!",
+          "start": 3.57,
+          "end": 3.99,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.224,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "copper",
+          "start": 0.1,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "paint",
+          "start": 0.34,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "catches",
+          "start": 0.66,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "fire.",
+          "start": 1.02,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Severe",
+          "start": 2.064,
+          "end": 2.404,
+          "who": "narrator"
+        },
+        {
+          "word": "burns",
+          "start": 2.404,
+          "end": 2.884,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 2.884,
+          "end": 3.024,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 3.024,
+          "end": 3.124,
+          "who": "narrator"
+        },
+        {
+          "word": "hands",
+          "start": 3.124,
+          "end": 3.484,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 3.484,
+          "end": 3.724,
+          "who": "narrator"
+        },
+        {
+          "word": "face.",
+          "start": 3.724,
+          "end": 4.044,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.122,
+      "words": [
+        {
+          "word": "Three",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "months",
+          "start": 0.58,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.84,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "recovery.",
+          "start": 1.06,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.443,
+          "end": 2.583,
+          "who": "pip"
+        },
+        {
+          "word": "movie",
+          "start": 2.583,
+          "end": 3.043,
+          "who": "pip"
+        },
+        {
+          "word": "needs",
+          "start": 3.043,
+          "end": 3.563,
+          "who": "pip"
+        },
+        {
+          "word": "its",
+          "start": 3.563,
+          "end": 3.963,
+          "who": "pip"
+        },
+        {
+          "word": "witch!",
+          "start": 3.963,
+          "end": 4.563,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.069,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.18,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "step",
+          "start": 0.44,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "back",
+          "start": 0.68,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 0.94,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "set.",
+          "start": 1.18,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Slightly",
+          "start": 2.103,
+          "end": 2.583,
+          "who": "tim"
+        },
+        {
+          "word": "toasted.",
+          "start": 2.583,
+          "end": 2.963,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.987,
+      "words": [
+        {
+          "word": "Reportedly,",
+          "start": 0.42,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.32,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "double",
+          "start": 1.38,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "handled",
+          "start": 1.62,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.06,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "flames",
+          "start": 2.16,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "from",
+          "start": 2.44,
+          "end": 2.7,
+          "who": "narrator"
+        },
+        {
+          "word": "then",
+          "start": 2.7,
+          "end": 2.9,
+          "who": "narrator"
+        },
+        {
+          "word": "on.",
+          "start": 2.9,
+          "end": 3.22,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.432,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "trapdoor",
+          "start": 0.52,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "creaks.",
+          "start": 0.88,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Fire",
+          "start": 1.82,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.12,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "waiting.",
+          "start": 2.44,
+          "end": 2.7,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.069,
+      "words": [
+        {
+          "word": "Green",
+          "start": 0,
+          "end": 0.36,
+          "who": "bruno"
+        },
+        {
+          "word": "lady?",
+          "start": 0.36,
+          "end": 0.72,
+          "who": "bruno"
+        },
+        {
+          "word": "No",
+          "start": 1.112,
+          "end": 1.392,
+          "who": "pip"
+        },
+        {
+          "word": "place",
+          "start": 1.392,
+          "end": 1.912,
+          "who": "pip"
+        },
+        {
+          "word": "like",
+          "start": 1.912,
+          "end": 2.252,
+          "who": "pip"
+        },
+        {
+          "word": "home?",
+          "start": 2.252,
+          "end": 2.712,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.848,
+      "words": [
+        {
+          "word": "Oh,",
+          "start": 0,
+          "end": 1.152,
+          "who": "tim"
+        },
+        {
+          "word": "this",
+          "start": 1.152,
+          "end": 1.36,
+          "who": "tim"
+        },
+        {
+          "word": "one!",
+          "start": 1.36,
+          "end": 1.536,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}

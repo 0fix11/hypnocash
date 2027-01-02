@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Verify exact titles and author names of any referenced book, film, or other work against an authoritative source before use—titles cannot be paraphrased or approximated.
-- Never infer a source's subject or scope from the topic at hand—confirm what the work actually covers before citing it.
 - Verify the release or publication year of any referenced work against an authoritative source, not just its title and author.
 - Cite a work's original version and date—never attribute details from later reissues or companion materials to it.
 - Always verify the exact count of multiple roles played by a single actor in a film.
@@ -32,11 +30,13 @@
 - Verify theater counts against historical box office records before stating opening screen numbers.
 - Ensure cited sources accurately reflect the data they are used to support.
 - Ensure that the absolute timing of a discovery (e.g., 'worldwide premiere') remains accurate to the story's anecdote.
-- Avoid inventing specific numbers (like 'thirty seconds') when sources only describe a brief or short audition.
-- Don't present media skepticism as mocking headlines predicting a flop unless directly sourced.
-- When citing improvisation percentages, specify whether it refers to dialogue, scenes, or the entire film to avoid overstatement.
-- Confirm exact shooting-day allocations for specific sets with reliable production sources before presenting them as hard constraints.
-- Verify on-set danger claims against visual effects breakdowns to avoid stating composited stunts were performed live.
-- Cross-check specific stunt methods with reliable production sources before describing them as practical effects.
-- Verify the exact sequence of event cancellations against primary sources before writing narration.
-- Distinguish between exclusive IMAX windows and wide-release dates when describing box-office competition.
+- Verify contract numbers and audition history against multiple reputable sources before stating them as fact.
+- Avoid absolute claims about a person's mental health journey; use language that reflects ongoing management rather than permanent resolution.
+- Cross-check schedule numbers across all fields (clock, scenes, candidates) for internal consistency.
+- Verify technical failure details (stage vs. water heating) with primary sources to avoid conflating systems.
+- Verify that behind-the-scenes actions are attributed to the correct person (e.g., who applied makeup).
+- Avoid presenting unconfirmed suspicions as facts; use hedging like 'reportedly' when the source is a participant's belief.
+- Avoid absolute superlatives like 'every' unless verified by multiple reliable sources.
+- Check specific box-office records claimed against industry data before stating them.
+- Cross-check accident dates with daily production reports, not just the start month.
+- Only state stunt double usage if directly documented in contemporary accounts.
