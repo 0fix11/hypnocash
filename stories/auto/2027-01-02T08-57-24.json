@@ -1,0 +1,1168 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Star Wars: Episode IV - A New Hope",
+  "year": 1976,
+  "hook": "Half your budget is gone. You only have four shots.",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "Van Nuys, 1976. You are George Lucas.",
+      "caption": "VAN NUYS 1976",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Lucas"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Van",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "1976",
+          "t": 1.2,
+          "auto": true
+        },
+        {
+          "cue": "George",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.626
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Lucas"
+        }
+      ],
+      "delivery": "normal",
+      "where": "VAN NUYS · 1976",
+      "key": "Lucas",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Van Nuys, 1976. You are George Lucas."
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "narration": "Fox demands an epic space battle. Hundreds of shots!",
+      "caption": "HUNDREDS OF SHOTS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "epic"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Fox",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Hundreds",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 2.414
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Fox"
+        }
+      ],
+      "delivery": "normal",
+      "key": "shots",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Fox demands an epic space battle."
+        },
+        {
+          "who": "pip",
+          "text": "Hundreds of shots!"
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "narration": "A year passes. The budget grows.",
+      "caption": "BUDGET GROWS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "grows"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "year",
+          "kind": "medium",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "grows",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 1.906
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "grows"
+        }
+      ],
+      "delivery": "normal",
+      "key": "budget",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "A year passes. The budget grows."
+        }
+      ]
+    },
+    {
+      "beat": "escalation",
+      "narration": "Your team finishes four shots. Unusable garbage!",
+      "caption": "4 SHOTS FINISHED",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Fox Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Bad Footage",
+          "action": "break",
+          "place": "ground",
+          "cue": "shots"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "four",
+          "t": 0.92,
+          "auto": true
+        },
+        {
+          "cue": "Unusable",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "high",
+          "t": 2.568
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "garbage"
+        }
+      ],
+      "delivery": "loud",
+      "counter": {
+        "value": "4",
+        "label": "SHOTS DONE"
+      },
+      "key": "four",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your team finishes four shots."
+        },
+        {
+          "who": "bruno",
+          "text": "Unusable garbage!"
+        }
+      ]
+    },
+    {
+      "beat": "rule",
+      "narration": "Six months left. Fox demands a finish.",
+      "caption": "6 MONTHS LEFT",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Deadline",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "left"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Six",
+          "kind": "medium",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "demands",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "eye",
+          "t": 2.209
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "left"
+        }
+      ],
+      "delivery": "normal",
+      "counter": {
+        "value": "6",
+        "label": "MONTHS"
+      },
+      "key": "months",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Six months left. Fox demands a finish."
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "narration": "You cut old war footage together. Fly like this!",
+      "caption": "WAR FOOTAGE",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Editor",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "War Film",
+          "action": "fly",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "footage"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Fly",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 2.09
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "footage"
+        }
+      ],
+      "delivery": "normal",
+      "key": "war",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You cut old war footage together."
+        },
+        {
+          "who": "tim",
+          "text": "Fly like this!"
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "narration": "The crew invents moving robot cameras.",
+      "caption": "ROBOT CAMERAS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Technician",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "robot",
+          "label": "Diorama Camera",
+          "action": "appear",
+          "place": "ground",
+          "cue": "cameras"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "cameras",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "low",
+          "t": 1.36
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "chains",
+          "cue": "cameras"
+        }
+      ],
+      "delivery": "loud",
+      "key": "robot",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The crew invents moving robot cameras."
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "narration": "Star Wars makes history with six Oscars.",
+      "caption": "6 OSCARS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "George Lucas",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "Oscars"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Star",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Oscars",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 2.46
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Oscars"
+        }
+      ],
+      "delivery": "loud",
+      "counter": {
+        "value": "6",
+        "label": "OSCARS WON"
+      },
+      "key": "Oscars",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Star Wars makes history with six Oscars."
+        }
+      ]
+    }
+  ],
+  "outro": "Half your budget is gone. Four shots remain.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+  ],
+  "youtube": {
+    "title": "The Star Wars Disaster That Almost Killed ILM #shorts",
+    "description": "When George Lucas founded Industrial Light & Magic to make Star Wars, the team burned through half their budget on four unusable shots. Here is how they pulled off hundreds of shots in six months. Characters are cartoon dramatizations.",
+    "tags": [
+      "starwars",
+      "georgelucas",
+      "ilm",
+      "behindthescenes",
+      "filmmaking",
+      "movies",
+      "vfx"
+    ]
+  },
+  "short": "STAR WARS",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Space lasers?"
+      },
+      {
+        "who": "pip",
+        "text": "Galaxy far away!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Star Wars!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.304,
+      "words": [
+        {
+          "word": "Half",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.62,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 0.8,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.12,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "gone.",
+          "start": 1.36,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.415,
+          "end": 2.555,
+          "who": "narrator"
+        },
+        {
+          "word": "only",
+          "start": 2.555,
+          "end": 2.755,
+          "who": "narrator"
+        },
+        {
+          "word": "have",
+          "start": 2.755,
+          "end": 2.915,
+          "who": "narrator"
+        },
+        {
+          "word": "four",
+          "start": 2.915,
+          "end": 3.175,
+          "who": "narrator"
+        },
+        {
+          "word": "shots.",
+          "start": 3.175,
+          "end": 3.535,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.104,
+      "words": [
+        {
+          "word": "Van",
+          "start": 0.06,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Nuys,",
+          "start": 0.62,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "1976.",
+          "start": 1.2,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.266,
+          "end": 3.406,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.406,
+          "end": 3.626,
+          "who": "narrator"
+        },
+        {
+          "word": "George",
+          "start": 3.626,
+          "end": 4.046,
+          "who": "narrator"
+        },
+        {
+          "word": "Lucas.",
+          "start": 4.046,
+          "end": 4.406,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.28,
+      "words": [
+        {
+          "word": "Fox",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "demands",
+          "start": 0.28,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 0.56,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "epic",
+          "start": 0.84,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "space",
+          "start": 1.12,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "battle.",
+          "start": 1.5,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Hundreds",
+          "start": 2.414,
+          "end": 2.994,
+          "who": "pip"
+        },
+        {
+          "word": "of",
+          "start": 2.994,
+          "end": 3.254,
+          "who": "pip"
+        },
+        {
+          "word": "shots!",
+          "start": 3.254,
+          "end": 3.634,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 2.971,
+      "words": [
+        {
+          "word": "A",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "year",
+          "start": 0.24,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "passes.",
+          "start": 0.44,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.526,
+          "end": 1.606,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 1.606,
+          "end": 1.906,
+          "who": "narrator"
+        },
+        {
+          "word": "grows.",
+          "start": 1.906,
+          "end": 2.246,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.387,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "team",
+          "start": 0.22,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "finishes",
+          "start": 0.52,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "four",
+          "start": 0.92,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "shots.",
+          "start": 1.36,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Unusable",
+          "start": 2.568,
+          "end": 3.328,
+          "who": "bruno"
+        },
+        {
+          "word": "garbage!",
+          "start": 3.328,
+          "end": 3.788,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.104,
+      "words": [
+        {
+          "word": "Six",
+          "start": 0.02,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "months",
+          "start": 0.44,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "left.",
+          "start": 0.68,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "Fox",
+          "start": 1.669,
+          "end": 2.209,
+          "who": "narrator"
+        },
+        {
+          "word": "demands",
+          "start": 2.209,
+          "end": 2.489,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.489,
+          "end": 2.689,
+          "who": "narrator"
+        },
+        {
+          "word": "finish.",
+          "start": 2.689,
+          "end": 3.029,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.426,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "cut",
+          "start": 0.14,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "old",
+          "start": 0.34,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "war",
+          "start": 0.54,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "footage",
+          "start": 0.76,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "together.",
+          "start": 1.02,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Fly",
+          "start": 2.09,
+          "end": 2.09,
+          "who": "tim"
+        },
+        {
+          "word": "like",
+          "start": 2.09,
+          "end": 2.29,
+          "who": "tim"
+        },
+        {
+          "word": "this!",
+          "start": 2.29,
+          "end": 2.71,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 2.929,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "crew",
+          "start": 0.1,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "invents",
+          "start": 0.32,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "moving",
+          "start": 0.72,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "robot",
+          "start": 1.02,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras.",
+          "start": 1.36,
+          "end": 1.8,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.642,
+      "words": [
+        {
+          "word": "Star",
+          "start": 0,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Wars",
+          "start": 0.38,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 0.68,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "history",
+          "start": 0.94,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "with",
+          "start": 1.4,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "six",
+          "start": 1.8,
+          "end": 2.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscars.",
+          "start": 2.46,
+          "end": 3.06,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.875,
+      "words": [
+        {
+          "word": "Half",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.62,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 0.8,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.08,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "gone.",
+          "start": 1.32,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Four",
+          "start": 2.04,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "shots",
+          "start": 2.32,
+          "end": 2.74,
+          "who": "narrator"
+        },
+        {
+          "word": "remain.",
+          "start": 2.74,
+          "end": 3.06,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.46,
+      "words": [
+        {
+          "word": "Space",
+          "start": 0,
+          "end": 0.38,
+          "who": "bruno"
+        },
+        {
+          "word": "lasers?",
+          "start": 0.38,
+          "end": 0.84,
+          "who": "bruno"
+        },
+        {
+          "word": "Galaxy",
+          "start": 1.266,
+          "end": 2.026,
+          "who": "pip"
+        },
+        {
+          "word": "far",
+          "start": 2.026,
+          "end": 2.526,
+          "who": "pip"
+        },
+        {
+          "word": "away!",
+          "start": 2.526,
+          "end": 2.906,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.914,
+      "words": [
+        {
+          "word": "Star",
+          "start": 0.352,
+          "end": 1.024,
+          "who": "tim"
+        },
+        {
+          "word": "Wars!",
+          "start": 1.024,
+          "end": 1.376,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}

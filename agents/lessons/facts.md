@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Verify the specific physical and mental techniques used by actors to cope with discomfort during filming.
-- Verify the exact author and title when citing film companion books.
 - Always provide a real, specific published book, article, or documentary with author and year as a source instead of generic archival descriptions.
 - Ensure all historical release strategies and behind-the-scenes production facts are cross-referenced with established film history literature.
 - Verify box office totals for a single movie versus the total franchise earnings.
@@ -40,3 +38,5 @@
 - Distinguish between when an actor is hired and when their first shooting day occurs.
 - Verify all specific timeframes and durations with primary production sources.
 - Ensure reference materials directly address the movie and events depicted.
+- Ensure budget claims reflect whether the money was spent or the total cost increased.
+- Distinguish between a studio threatening to cancel a project and demanding it be completed quickly.
