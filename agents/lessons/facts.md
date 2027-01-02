@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Verify the release or publication year of any referenced work against an authoritative source, not just its title and author.
-- Cite a work's original version and date—never attribute details from later reissues or companion materials to it.
 - Always verify the exact count of multiple roles played by a single actor in a film.
 - Ensure all references to character counts match consistently across the hook, captions, and title.
 - Verify if a movie was actually a 'flop' or just a modest success before labeling it as a failure.
@@ -40,3 +38,5 @@
 - Check specific box-office records claimed against industry data before stating them.
 - Cross-check accident dates with daily production reports, not just the start month.
 - Only state stunt double usage if directly documented in contemporary accounts.
+- Attribute dramatic quotes to their specific source (e.g., a participant's recollection) rather than presenting them as direct statements from a company.
+- Verify whether a quoted phrase is a direct citation or a later characterization before using it as a factual soundbite.

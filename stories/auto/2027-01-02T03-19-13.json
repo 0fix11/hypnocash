@@ -1,0 +1,623 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Pulp Fiction",
+  "year": 1994,
+  "hook": "Reportedly 'the worst thing ever written.' Why one studio was so wrong.",
+  "scenes": [
+    {
+      "narration": "Hollywood, 1993. You are Quentin Tarantino. Your script is done.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "HOLLYWOOD · 1993",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1993",
+        "label": "YEAR",
+        "source": "Wikipedia"
+      },
+      "key": "script",
+      "shots": [
+        {
+          "cue": "Hollywood,",
+          "kind": "establish",
+          "angle": "eye"
+        },
+        {
+          "cue": "Quentin",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "script",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Hollywood"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hollywood, 1993. You are Quentin Tarantino. Your script is done."
+        }
+      ],
+      "caption": "HOLLYWOOD 1993",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Quentin Tarantino",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "script"
+        }
+      ]
+    },
+    {
+      "narration": "But TriStar reads it. Someone's dead, then alive?",
+      "beat": "complication",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "dead",
+      "shots": [
+        {
+          "cue": "TriStar",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "Someone's",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "TriStar"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But TriStar reads it."
+        },
+        {
+          "who": "bruno",
+          "text": "Someone's dead, then alive?"
+        }
+      ],
+      "caption": "TRISTAR",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "They're said to call it the worst thing ever written. Too demented! They dump it.",
+      "beat": "escalation",
+      "delivery": "low",
+      "key": "worst",
+      "shots": [
+        {
+          "cue": "worst",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side"
+        },
+        {
+          "cue": "demented!",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk",
+          "angle": "reverse"
+        },
+        {
+          "cue": "dump",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "dump"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "They're said to call it the worst thing ever written."
+        },
+        {
+          "who": "pip",
+          "text": "Too demented!"
+        },
+        {
+          "who": "narrator",
+          "text": "They dump it."
+        }
+      ],
+      "caption": "DEMENTED",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "Reader",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Studio Boss",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "Memo",
+          "action": "drop",
+          "place": "ground",
+          "cue": "dump"
+        }
+      ]
+    },
+    {
+      "narration": "No studio wants it. Your movie is dead.",
+      "beat": "escalation",
+      "delivery": "low",
+      "key": "dead",
+      "shots": [
+        {
+          "cue": "No",
+          "kind": "wide",
+          "angle": "high"
+        },
+        {
+          "cue": "dead.",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "dead."
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "No studio wants it. Your movie is dead."
+        }
+      ],
+      "caption": "DEAD",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "fall",
+          "place": "ground",
+          "cue": "dead"
+        }
+      ]
+    },
+    {
+      "narration": "But Danny DeVito brings it to Harvey Weinstein. He loves it.",
+      "beat": "plant",
+      "delivery": "normal",
+      "key": "Weinstein",
+      "shots": [
+        {
+          "cue": "Danny",
+          "kind": "establish",
+          "angle": "eye"
+        },
+        {
+          "cue": "Weinstein.",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "brings"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But Danny DeVito brings it to Harvey Weinstein. He loves it."
+        }
+      ],
+      "caption": "WEINSTEIN",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Weinstein",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Messenger",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "ground",
+          "cue": "brings"
+        }
+      ]
+    },
+    {
+      "narration": "Weinstein thinks he's in a bidding war. He isn't. The only bidder?",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "bidding",
+      "shots": [
+        {
+          "cue": "Weinstein",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low"
+        },
+        {
+          "cue": "isn't.",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye"
+        },
+        {
+          "cue": "bidder?",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "bidder?"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Weinstein thinks he's in a bidding war. He isn't."
+        },
+        {
+          "who": "bruno",
+          "text": "The only bidder?"
+        }
+      ],
+      "caption": "ONLY BIDDER",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Weinstein",
+          "hat": "tophat",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "tim",
+          "role": "Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "Question",
+          "action": "appear",
+          "place": "air",
+          "cue": "bidder"
+        }
+      ]
+    },
+    {
+      "narration": "So Miramax pays everything. Eight and a half million dollars. You shoot it out of order.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "million",
+      "shots": [
+        {
+          "cue": "Miramax",
+          "kind": "wide",
+          "angle": "eye"
+        },
+        {
+          "cue": "million",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low"
+        },
+        {
+          "cue": "shoot",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "shoot"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So Miramax pays everything. Eight and a half million dollars. You shoot it out of order."
+        }
+      ],
+      "caption": "8.5 MILLION",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Money",
+          "action": "spill",
+          "place": "ground",
+          "cue": "million"
+        }
+      ]
+    },
+    {
+      "narration": "Cannes, 1994. It wins the Palme d'Or. Worst thing ever written!",
+      "beat": "twist",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "counter": {
+        "value": "1994",
+        "label": "CANNES",
+        "source": "Wikipedia"
+      },
+      "key": "Palme",
+      "shots": [
+        {
+          "cue": "Cannes,",
+          "kind": "establish",
+          "angle": "high"
+        },
+        {
+          "cue": "Palme",
+          "kind": "close",
+          "on": "prop0",
+          "act": "celebrate",
+          "angle": "eye"
+        },
+        {
+          "cue": "written!",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Palme"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Cannes, 1994. It wins the Palme d'Or."
+        },
+        {
+          "who": "pip",
+          "text": "Worst thing ever written!"
+        }
+      ],
+      "caption": "PALME D'OR",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Quentin",
+          "hat": "beret",
+          "outfit": "artist",
+          "glasses": true,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "Critic",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Palme",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Palme"
+        }
+      ]
+    }
+  ],
+  "outro": "Another studio to convince.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  ],
+  "youtube": {
+    "title": "They Reportedly Called His Script 'The Worst Thing Ever Written' #shorts",
+    "description": "In 1993, TriStar dumped Pulp Fiction as 'too demented'. Only one bidder saved it — and a year later it won the Palme d'Or at Cannes. The true story of Hollywood's most embarrassing rejection. Characters are cartoon dramatizations.",
+    "tags": [
+      "Pulp Fiction",
+      "Quentin Tarantino",
+      "behind the scenes",
+      "movie history",
+      "Harvey Weinstein",
+      "Cannes",
+      "Palme d'Or",
+      "TriStar",
+      "film trivia",
+      "true story"
+    ]
+  },
+  "short": "PULP FICTION",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Hitmen? A dance?"
+      },
+      {
+        "who": "pip",
+        "text": "Royale with cheese?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Pulp Fiction. Duh."
+    }
+  }
+}
