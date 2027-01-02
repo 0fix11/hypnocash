@@ -7,3 +7,4 @@
 - Animate the inner fill path or clipping mask height of liquid containers during draining/filling actions so fluid levels visibly move.
 - Exaggerate the scale and outline thickness of action-moment effects (clouds, sparks, text) to match the boldness of the main prop.
 - Ensure action sequences strictly follow the narrative brief by adding specific environment effects (like dust or debris) and changing prop states (like laces tightening) rather than simple transforms.
+- Make action-moment effects (like text, sparks, or impact stars) significantly larger and bolder than the prop itself to ensure the beat is instantly readable at phone resolution.

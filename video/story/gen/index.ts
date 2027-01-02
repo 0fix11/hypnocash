@@ -8,6 +8,7 @@ import cotton_balls from "./cotton_balls";
 import cowboy_doll from "./cowboy_doll";
 import crowd_front from "./crowd_front";
 import empty_seats from "./empty_seats";
+import fabric_swatch from "./fabric_swatch";
 import flagpole from "./flagpole";
 import gift_box from "./gift_box";
 import glue_brush from "./glue_brush";
@@ -26,4 +27,4 @@ import stop_motion_puppet from "./stop_motion_puppet";
 import sword from "./sword";
 import whip from "./whip";
 
-export const GEN: Record<string, GenProp> = { camera_row, comic_book, contact_lens, contract, cotton_balls, cowboy_doll, crowd_front, empty_seats, flagpole, gift_box, glue_brush, head_tray, lunch_box, memo_pad, microphone, paper_bag, pistol, ranking_board, santa_float, soda_bottle, soda_can, space_toy, stop_motion_puppet, sword, whip };
+export const GEN: Record<string, GenProp> = { camera_row, comic_book, contact_lens, contract, cotton_balls, cowboy_doll, crowd_front, empty_seats, fabric_swatch, flagpole, gift_box, glue_brush, head_tray, lunch_box, memo_pad, microphone, paper_bag, pistol, ranking_board, santa_float, soda_bottle, soda_can, space_toy, stop_motion_puppet, sword, whip };

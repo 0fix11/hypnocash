@@ -1,0 +1,1240 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Incredibles",
+  "year": 2004,
+  "hook": "Can long hair shut down an entire Pixar movie?",
+  "scenes": [
+    {
+      "narration": "Pixar Animation Studios, 2000. You are Brad Bird.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "ANIMATION_STUDIO · 2000",
+      "counter": {
+        "value": "2000",
+        "label": "YEAR",
+        "source": "Wikipedia"
+      },
+      "key": "Pixar",
+      "shots": [
+        {
+          "cue": "Pixar",
+          "kind": "establish",
+          "angle": "wide",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Studios",
+          "t": 0.84,
+          "auto": true
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.899
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Studios"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Pixar Animation Studios, 2000."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Brad Bird."
+        }
+      ],
+      "caption": "PIXAR 2000",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You demand Pixar's first human cast. Humans are impossible!",
+      "beat": "setup",
+      "delivery": "normal",
+      "key": "first",
+      "shots": [
+        {
+          "cue": "demand",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "cast",
+          "t": 1.88,
+          "auto": true
+        },
+        {
+          "cue": "impossible",
+          "kind": "close",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 3.801
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "demand"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You demand Pixar's first human cast."
+        },
+        {
+          "who": "pip",
+          "text": "Humans are impossible!"
+        }
+      ],
+      "caption": "HUMAN CAST",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Animator",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Especially Violet. Her hair must hide her face.",
+      "beat": "plant",
+      "delivery": "low",
+      "key": "Violet",
+      "shots": [
+        {
+          "cue": "Violet",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "Violet",
+          "t": 0.94,
+          "auto": true
+        },
+        {
+          "cue": "hide",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "side",
+          "t": 2.954
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "hide"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Especially Violet."
+        },
+        {
+          "who": "tim",
+          "text": "Her hair must hide her face."
+        }
+      ],
+      "caption": "VIOLET'S HAIR",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Storyboard",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Violet"
+        }
+      ]
+    },
+    {
+      "narration": "Past films used short pigtails. You refuse shortcuts.",
+      "beat": "rule",
+      "delivery": "normal",
+      "key": "refuse",
+      "shots": [
+        {
+          "cue": "Past",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "refuse",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye",
+          "t": 2.678
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "short"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Past films used short pigtails."
+        },
+        {
+          "who": "narrator",
+          "text": "You refuse shortcuts."
+        }
+      ],
+      "caption": "NO SHORTCUTS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Six months pass. The simulation breaks!",
+      "beat": "complication",
+      "delivery": "low",
+      "counter": {
+        "value": "6",
+        "label": "MONTHS"
+      },
+      "key": "months",
+      "shots": [
+        {
+          "cue": "breaks",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "simulation",
+          "kind": "reaction",
+          "on": "bruno",
+          "angle": "eye",
+          "t": 2.407
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "breaks"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Six months pass."
+        },
+        {
+          "who": "bruno",
+          "text": "The simulation breaks!"
+        }
+      ],
+      "caption": "6 MONTHS",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Wind and water crash the computers.",
+      "beat": "escalation",
+      "delivery": "loud",
+      "key": "crash",
+      "shots": [
+        {
+          "cue": "Wind",
+          "kind": "wide",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "crash",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "close",
+          "t": 0.92
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Wind"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Wind and water crash the computers."
+        }
+      ],
+      "caption": "SYSTEM CRASH",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "PC",
+          "action": "delete",
+          "place": "ground",
+          "cue": "crash"
+        }
+      ]
+    },
+    {
+      "narration": "Disney loses faith. Make it live-action!",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "faith",
+      "shots": [
+        {
+          "cue": "Disney",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "high",
+          "cue": "Make",
+          "t": 2.054,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "faith"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Disney loses faith."
+        },
+        {
+          "who": "pip",
+          "text": "Make it live-action!"
+        }
+      ],
+      "caption": "LIVE ACTION?",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Executive",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Contract",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "faith"
+        }
+      ]
+    },
+    {
+      "narration": "Pixar's boss buys you time. On the final deadline, the code works.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "key": "deadline",
+      "shots": [
+        {
+          "cue": "boss",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "cue": "you",
+          "t": 1.3,
+          "auto": true
+        },
+        {
+          "cue": "deadline",
+          "kind": "close",
+          "on": "prop0",
+          "angle": "side",
+          "t": 2.826
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "low",
+          "cue": "works",
+          "t": 3.986,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "deadline"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Pixar's boss buys you time."
+        },
+        {
+          "who": "narrator",
+          "text": "On the final deadline, the code works."
+        }
+      ],
+      "caption": "DEADLINE",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "label": "PC",
+          "action": "appear",
+          "place": "ground",
+          "cue": "code"
+        }
+      ]
+    },
+    {
+      "narration": "Violet's hair stays. It wins Best Animated Feature.",
+      "beat": "twist",
+      "delivery": "normal",
+      "key": "wins",
+      "shots": [
+        {
+          "cue": "Violet's",
+          "kind": "close",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "wins",
+          "kind": "wide",
+          "angle": "high",
+          "t": 2.222
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Best",
+          "t": 3.442,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "wins"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Violet's hair stays."
+        },
+        {
+          "who": "narrator",
+          "text": "It wins Best Animated Feature."
+        }
+      ],
+      "caption": "BEST ANIMATED FEATURE",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "cue": "wins"
+        }
+      ]
+    }
+  ],
+  "outro": "Computers crash. The deadline looms.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Incredibles"
+  ],
+  "youtube": {
+    "title": "Why Violet's Hair Almost Ruined The Incredibles #shorts",
+    "description": "Pixar almost lost The Incredibles to live-action when animating realistic human hair proved nearly impossible. Here is the true story of Brad Bird's stubborn technical gamble. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Incredibles",
+      "Pixar",
+      "Brad Bird",
+      "Animation",
+      "Disney",
+      "Behind the Scenes",
+      "CGI History"
+    ]
+  },
+  "short": "THE INCREDIBLES",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Red suits?"
+      },
+      {
+        "who": "pip",
+        "text": "No capes!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "The Incredibles!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.846,
+      "words": [
+        {
+          "word": "Can",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "long",
+          "start": 0.56,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "hair",
+          "start": 0.9,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "shut",
+          "start": 1.22,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "down",
+          "start": 1.52,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 1.82,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "entire",
+          "start": 2,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Pixar",
+          "start": 2.42,
+          "end": 2.84,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 2.84,
+          "end": 3.2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.124,
+      "words": [
+        {
+          "word": "Pixar",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Animation",
+          "start": 0.34,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Studios,",
+          "start": 0.84,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "2000.",
+          "start": 1.84,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.899,
+          "end": 3.179,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.179,
+          "end": 3.599,
+          "who": "narrator"
+        },
+        {
+          "word": "Brad",
+          "start": 3.599,
+          "end": 3.999,
+          "who": "narrator"
+        },
+        {
+          "word": "Bird.",
+          "start": 3.999,
+          "end": 4.459,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.345,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "demand",
+          "start": 0.28,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "Pixar's",
+          "start": 0.64,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "first",
+          "start": 1.32,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "human",
+          "start": 1.54,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "cast.",
+          "start": 1.88,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Humans",
+          "start": 2.941,
+          "end": 3.461,
+          "who": "pip"
+        },
+        {
+          "word": "are",
+          "start": 3.461,
+          "end": 3.801,
+          "who": "pip"
+        },
+        {
+          "word": "impossible!",
+          "start": 3.801,
+          "end": 4.581,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.184,
+      "words": [
+        {
+          "word": "Especially",
+          "start": 0.42,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Violet.",
+          "start": 0.94,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Her",
+          "start": 2.394,
+          "end": 2.514,
+          "who": "tim"
+        },
+        {
+          "word": "hair",
+          "start": 2.514,
+          "end": 2.754,
+          "who": "tim"
+        },
+        {
+          "word": "must",
+          "start": 2.754,
+          "end": 2.954,
+          "who": "tim"
+        },
+        {
+          "word": "hide",
+          "start": 2.954,
+          "end": 3.214,
+          "who": "tim"
+        },
+        {
+          "word": "her",
+          "start": 3.214,
+          "end": 3.354,
+          "who": "tim"
+        },
+        {
+          "word": "face.",
+          "start": 3.354,
+          "end": 3.614,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.155,
+      "words": [
+        {
+          "word": "Past",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "films",
+          "start": 0.3,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "used",
+          "start": 0.7,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "short",
+          "start": 1.04,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "pigtails.",
+          "start": 1.38,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.478,
+          "end": 2.598,
+          "who": "narrator"
+        },
+        {
+          "word": "refuse",
+          "start": 2.678,
+          "end": 2.998,
+          "who": "narrator"
+        },
+        {
+          "word": "shortcuts.",
+          "start": 2.998,
+          "end": 3.398,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.08,
+      "words": [
+        {
+          "word": "Six",
+          "start": 0.44,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "months",
+          "start": 0.8,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "pass.",
+          "start": 1.04,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.327,
+          "end": 2.407,
+          "who": "bruno"
+        },
+        {
+          "word": "simulation",
+          "start": 2.407,
+          "end": 2.987,
+          "who": "bruno"
+        },
+        {
+          "word": "breaks!",
+          "start": 2.987,
+          "end": 3.347,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.098,
+      "words": [
+        {
+          "word": "Wind",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 0.32,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "water",
+          "start": 0.56,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "crash",
+          "start": 0.92,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.32,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "computers.",
+          "start": 1.54,
+          "end": 1.94,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 4.713,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "loses",
+          "start": 0.48,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "faith.",
+          "start": 0.98,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Make",
+          "start": 2.054,
+          "end": 2.294,
+          "who": "pip"
+        },
+        {
+          "word": "it",
+          "start": 2.294,
+          "end": 2.534,
+          "who": "pip"
+        },
+        {
+          "word": "live-action!",
+          "start": 2.534,
+          "end": 3.934,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.576,
+      "words": [
+        {
+          "word": "Pixar's",
+          "start": 0,
+          "end": 0.5,
+          "who": "narrator"
+        },
+        {
+          "word": "boss",
+          "start": 0.5,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "buys",
+          "start": 0.74,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.3,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "time.",
+          "start": 1.46,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "On",
+          "start": 2.346,
+          "end": 2.466,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.466,
+          "end": 2.546,
+          "who": "narrator"
+        },
+        {
+          "word": "final",
+          "start": 2.546,
+          "end": 2.826,
+          "who": "narrator"
+        },
+        {
+          "word": "deadline,",
+          "start": 2.826,
+          "end": 3.246,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.586,
+          "end": 3.666,
+          "who": "narrator"
+        },
+        {
+          "word": "code",
+          "start": 3.666,
+          "end": 3.986,
+          "who": "narrator"
+        },
+        {
+          "word": "works.",
+          "start": 3.986,
+          "end": 4.326,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 5.214,
+      "words": [
+        {
+          "word": "Violet's",
+          "start": 0.06,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "hair",
+          "start": 0.88,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "stays.",
+          "start": 1.02,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "It",
+          "start": 2.062,
+          "end": 2.222,
+          "who": "narrator"
+        },
+        {
+          "word": "wins",
+          "start": 2.222,
+          "end": 2.662,
+          "who": "narrator"
+        },
+        {
+          "word": "Best",
+          "start": 3.442,
+          "end": 3.722,
+          "who": "narrator"
+        },
+        {
+          "word": "Animated",
+          "start": 3.722,
+          "end": 4.182,
+          "who": "narrator"
+        },
+        {
+          "word": "Feature.",
+          "start": 4.182,
+          "end": 4.642,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.662,
+      "words": [
+        {
+          "word": "Computers",
+          "start": 0.42,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "crash.",
+          "start": 0.96,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.8,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "deadline",
+          "start": 1.9,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "looms.",
+          "start": 2.28,
+          "end": 3,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 2.547,
+      "words": [
+        {
+          "word": "Red",
+          "start": 0,
+          "end": 0.28,
+          "who": "bruno"
+        },
+        {
+          "word": "suits?",
+          "start": 0.54,
+          "end": 0.92,
+          "who": "bruno"
+        },
+        {
+          "word": "No",
+          "start": 1.348,
+          "end": 1.648,
+          "who": "pip"
+        },
+        {
+          "word": "capes!",
+          "start": 1.648,
+          "end": 2.148,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 2.334,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 1.376,
+          "who": "tim"
+        },
+        {
+          "word": "Incredibles!",
+          "start": 1.376,
+          "end": 2.048,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
