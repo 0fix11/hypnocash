@@ -38,5 +38,5 @@
 - Distinguish between formal bans and informal opposition when depicting conflicts with local authorities.
 - Verify specific physical actions in anecdotes against primary sources before dramatizing them.
 - Avoid career-saving hyperbole in titles; stick to the specific event's impact.
-- Check principal photography start dates against reliable sources before anchoring a story's timeline.
-- Distinguish between when an actor is hired and when their first shooting day occurs.
+- Verify specific motives attributed to individuals against primary sources before including them.
+- Avoid superlatives like 'most accurate' unless directly supported by cited sources.

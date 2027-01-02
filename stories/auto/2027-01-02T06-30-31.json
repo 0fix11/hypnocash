@@ -1,0 +1,1684 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Interstellar",
+  "year": 2014,
+  "hook": "Would you fight Christopher Nolan for two weeks straight?",
+  "scenes": [
+    {
+      "narration": "Los Angeles, 2013. You are theoretical physicist Kip Thorne.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "LOS ANGELES · 2013",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "Los",
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.374
+        },
+        {
+          "cue": "theoretical",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.894
+        },
+        {
+          "cue": "Kip",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side",
+          "t": 4.174
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 2013. You are theoretical physicist Kip Thorne."
+        }
+      ],
+      "caption": "LOS ANGELES 2013",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You set two non-negotiable guidelines for Interstellar.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "guidelines",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "reverse",
+          "t": 0
+        },
+        {
+          "cue": "set",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.58
+        },
+        {
+          "cue": "guidelines",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.36
+        },
+        {
+          "cue": "Interstellar.",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.12
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You set two non-negotiable guidelines for Interstellar."
+        }
+      ],
+      "caption": "TWO RULES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Guidelines",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "guidelines"
+        }
+      ]
+    },
+    {
+      "narration": "Nothing in the movie can violate established physical laws.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "physical",
+      "shots": [
+        {
+          "cue": "Nothing",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "movie",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "high",
+          "t": 0.78
+        },
+        {
+          "cue": "violate",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.32
+        },
+        {
+          "cue": "physical.",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.38
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "violate"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Nothing in the movie can violate established physical laws."
+        }
+      ],
+      "caption": "PHYSICAL LAWS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Then director Christopher Nolan writes the script.",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "writes",
+      "shots": [
+        {
+          "cue": "Then",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "reverse",
+          "t": 0
+        },
+        {
+          "cue": "director",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.66
+        },
+        {
+          "cue": "writes",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "high",
+          "t": 1.82
+        },
+        {
+          "cue": "script.",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.4
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Then director Christopher Nolan writes the script."
+        }
+      ],
+      "caption": "NOLAN WRITES",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "writes"
+        }
+      ]
+    },
+    {
+      "narration": "He wants a character traveling faster than light!",
+      "beat": "escalation",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "faster",
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "wants",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.12
+        },
+        {
+          "cue": "character",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.46
+        },
+        {
+          "cue": "faster.",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.14
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "faster"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "He wants a character traveling faster than light!"
+        }
+      ],
+      "caption": "FASTER THAN LIGHT",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "That breaks Einstein's equations. You refuse.",
+      "beat": "turn",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "refuse",
+      "shots": [
+        {
+          "cue": "That",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "breaks",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.68
+        },
+        {
+          "cue": "equations.",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "high",
+          "t": 1.7
+        },
+        {
+          "cue": "refuse.",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 3.274
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "breaks"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "That breaks Einstein's equations. You refuse."
+        }
+      ],
+      "caption": "EINSTEIN WINS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "tear_off",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "refuse"
+        }
+      ]
+    },
+    {
+      "narration": "Day one of arguments. Nolan won't yield.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "DAY 1",
+        "label": "ARGUMENTS"
+      },
+      "key": "Day",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "one",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.279
+        },
+        {
+          "cue": "arguments.",
+          "kind": "close",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.719
+        },
+        {
+          "cue": "yield.",
+          "kind": "extreme",
+          "on": "pip",
+          "act": "talk",
+          "angle": "high",
+          "t": 2.631
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "pip",
+          "text": "Day one of arguments. Nolan won't yield."
+        }
+      ],
+      "caption": "DAY 1",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Day 1",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "pip",
+          "cue": "Day"
+        }
+      ]
+    },
+    {
+      "narration": "Day fourteen. You keep pushing the math.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "lying",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "DAY 14",
+        "label": "ARGUMENTS",
+        "source": "Wikipedia"
+      },
+      "key": "fourteen",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "fourteen.",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.2
+        },
+        {
+          "cue": "keep",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.54
+        },
+        {
+          "cue": "math.",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.22
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "fourteen"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day fourteen. You keep pushing the math."
+        }
+      ],
+      "caption": "DAY 14",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Day 14",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "fourteen"
+        }
+      ]
+    },
+    {
+      "narration": "Nolan finally gives up. Einstein wins.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "gives",
+      "shots": [
+        {
+          "cue": "Nolan",
+          "kind": "wide",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "finally",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0.3
+        },
+        {
+          "cue": "gives",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.7
+        },
+        {
+          "cue": "wins.",
+          "kind": "extreme",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.155
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "wins"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Nolan finally gives up. Einstein wins."
+        }
+      ],
+      "caption": "EINSTEIN WINS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Agreement",
+          "action": "sign",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "gives"
+        }
+      ]
+    },
+    {
+      "narration": "Your equations created a scientifically groundbreaking black hole visualization!",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": null,
+      "key": "visualization",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "wide",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "equations",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.24
+        },
+        {
+          "cue": "created",
+          "kind": "close",
+          "on": "pip",
+          "act": "idle",
+          "angle": "high",
+          "t": 0.78
+        },
+        {
+          "cue": "visualization!",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.56
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "visualization"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Your equations created a scientifically groundbreaking black hole visualization!"
+        }
+      ],
+      "caption": "BLACK HOLE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Kip Thorne",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Christopher Nolan",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "Physics wins. Fourteen days to rewrite.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Interstellar_(film)"
+  ],
+  "youtube": {
+    "title": "The 2-Week Fight That Saved Interstellar's Physics #shorts",
+    "description": "Theoretical physicist Kip Thorne spent two weeks arguing with director Christopher Nolan to keep Interstellar scientifically accurate. Discover how holding the line on general relativity led to cinema's most realistic black hole. Characters are cartoon dramatizations.",
+    "tags": [
+      "Interstellar",
+      "Christopher Nolan",
+      "Kip Thorne",
+      "Movie Facts",
+      "Behind The Scenes",
+      "Physics",
+      "SciFi"
+    ]
+  },
+  "short": "INTERSTELLAR",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Black holes? Space?"
+      },
+      {
+        "who": "pip",
+        "text": "Faster than light!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Interstellar!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.119,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "fight",
+          "start": 0.66,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Christopher",
+          "start": 0.92,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Nolan",
+          "start": 1.26,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.56,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 1.76,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks",
+          "start": 1.96,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "straight?",
+          "start": 2.16,
+          "end": 2.44,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.357,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.18,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "2013.",
+          "start": 1.1,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.374,
+          "end": 2.614,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.614,
+          "end": 2.894,
+          "who": "narrator"
+        },
+        {
+          "word": "theoretical",
+          "start": 2.894,
+          "end": 3.534,
+          "who": "narrator"
+        },
+        {
+          "word": "physicist",
+          "start": 3.534,
+          "end": 4.174,
+          "who": "narrator"
+        },
+        {
+          "word": "Kip",
+          "start": 4.174,
+          "end": 4.454,
+          "who": "narrator"
+        },
+        {
+          "word": "Thorne.",
+          "start": 4.454,
+          "end": 4.814,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.405,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "set",
+          "start": 0.58,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 0.82,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "non-negotiable",
+          "start": 1.22,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "guidelines",
+          "start": 2.36,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 2.82,
+          "end": 3.12,
+          "who": "narrator"
+        },
+        {
+          "word": "Interstellar.",
+          "start": 3.12,
+          "end": 3.72,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.939,
+      "words": [
+        {
+          "word": "Nothing",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.36,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.68,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 0.78,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "can",
+          "start": 1.08,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "violate",
+          "start": 1.32,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "established",
+          "start": 1.78,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "physical",
+          "start": 2.38,
+          "end": 2.92,
+          "who": "narrator"
+        },
+        {
+          "word": "laws.",
+          "start": 2.92,
+          "end": 3.26,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.352,
+      "words": [
+        {
+          "word": "Then",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 0.66,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "Christopher",
+          "start": 1.06,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Nolan",
+          "start": 1.44,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "writes",
+          "start": 1.82,
+          "end": 2.14,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.14,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "script.",
+          "start": 2.4,
+          "end": 2.7,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.206,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.12,
+          "who": "bruno"
+        },
+        {
+          "word": "wants",
+          "start": 0.12,
+          "end": 0.32,
+          "who": "bruno"
+        },
+        {
+          "word": "a",
+          "start": 0.32,
+          "end": 0.46,
+          "who": "bruno"
+        },
+        {
+          "word": "character",
+          "start": 0.46,
+          "end": 0.74,
+          "who": "bruno"
+        },
+        {
+          "word": "traveling",
+          "start": 0.74,
+          "end": 1.14,
+          "who": "bruno"
+        },
+        {
+          "word": "faster",
+          "start": 1.14,
+          "end": 1.64,
+          "who": "bruno"
+        },
+        {
+          "word": "than",
+          "start": 1.64,
+          "end": 1.84,
+          "who": "bruno"
+        },
+        {
+          "word": "light!",
+          "start": 1.84,
+          "end": 2.12,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.672,
+      "words": [
+        {
+          "word": "That",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "breaks",
+          "start": 0.68,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Einstein's",
+          "start": 1.08,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "equations.",
+          "start": 1.7,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.954,
+          "end": 3.274,
+          "who": "narrator"
+        },
+        {
+          "word": "refuse.",
+          "start": 3.274,
+          "end": 3.654,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.667,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.099,
+          "end": 0.279,
+          "who": "pip"
+        },
+        {
+          "word": "one",
+          "start": 0.279,
+          "end": 0.559,
+          "who": "pip"
+        },
+        {
+          "word": "of",
+          "start": 0.559,
+          "end": 0.719,
+          "who": "pip"
+        },
+        {
+          "word": "arguments.",
+          "start": 0.719,
+          "end": 1.139,
+          "who": "pip"
+        },
+        {
+          "word": "Nolan",
+          "start": 1.751,
+          "end": 2.191,
+          "who": "pip"
+        },
+        {
+          "word": "won't",
+          "start": 2.191,
+          "end": 2.631,
+          "who": "pip"
+        },
+        {
+          "word": "yield.",
+          "start": 2.631,
+          "end": 2.951,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.109,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "fourteen.",
+          "start": 0.2,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.24,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "keep",
+          "start": 1.54,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "pushing",
+          "start": 1.7,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.06,
+          "end": 2.22,
+          "who": "narrator"
+        },
+        {
+          "word": "math.",
+          "start": 2.22,
+          "end": 2.46,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.445,
+      "words": [
+        {
+          "word": "Nolan",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "finally",
+          "start": 0.3,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "gives",
+          "start": 0.7,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "up.",
+          "start": 1,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Einstein",
+          "start": 1.775,
+          "end": 2.155,
+          "who": "narrator"
+        },
+        {
+          "word": "wins.",
+          "start": 2.155,
+          "end": 2.495,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 4.998,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.24,
+          "who": "tim"
+        },
+        {
+          "word": "equations",
+          "start": 0.24,
+          "end": 0.78,
+          "who": "tim"
+        },
+        {
+          "word": "created",
+          "start": 0.78,
+          "end": 1.24,
+          "who": "tim"
+        },
+        {
+          "word": "a",
+          "start": 1.24,
+          "end": 1.48,
+          "who": "tim"
+        },
+        {
+          "word": "scientifically",
+          "start": 1.48,
+          "end": 2.16,
+          "who": "tim"
+        },
+        {
+          "word": "groundbreaking",
+          "start": 2.16,
+          "end": 2.88,
+          "who": "tim"
+        },
+        {
+          "word": "black",
+          "start": 2.88,
+          "end": 3.32,
+          "who": "tim"
+        },
+        {
+          "word": "hole",
+          "start": 3.32,
+          "end": 3.56,
+          "who": "tim"
+        },
+        {
+          "word": "visualization!",
+          "start": 3.56,
+          "end": 4.14,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 4.544,
+      "words": [
+        {
+          "word": "Physics",
+          "start": 0.48,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "wins.",
+          "start": 1.18,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Fourteen",
+          "start": 2.4,
+          "end": 2.76,
+          "who": "narrator"
+        },
+        {
+          "word": "days",
+          "start": 2.76,
+          "end": 3.12,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 3.12,
+          "end": 3.38,
+          "who": "narrator"
+        },
+        {
+          "word": "rewrite.",
+          "start": 3.38,
+          "end": 3.72,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Black",
+          "start": 0,
+          "end": 0.236,
+          "who": "bruno"
+        },
+        {
+          "word": "holes?",
+          "start": 0.236,
+          "end": 0.689,
+          "who": "bruno"
+        },
+        {
+          "word": "Space?",
+          "start": 0.905,
+          "end": 1.417,
+          "who": "bruno"
+        },
+        {
+          "word": "Faster",
+          "start": 2.022,
+          "end": 2.592,
+          "who": "pip"
+        },
+        {
+          "word": "than",
+          "start": 2.592,
+          "end": 2.868,
+          "who": "pip"
+        },
+        {
+          "word": "light!",
+          "start": 2.868,
+          "end": 3.38,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.222,
+      "words": [
+        {
+          "word": "Interstellar!",
+          "start": 0.02,
+          "end": 0.94,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
