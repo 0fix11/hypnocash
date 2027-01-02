@@ -1,0 +1,1435 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Pulp Fiction",
+  "year": 1993,
+  "hook": "You almost lost your dream role. Until a burger saved it.",
+  "scenes": [
+    {
+      "narration": "Los Angeles, 1993. You are Samuel L. Jackson.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "LOS ANGELES · 1993",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1993",
+        "label": "YEAR",
+        "source": "Wikipedia"
+      },
+      "key": "Jackson",
+      "shots": [
+        {
+          "cue": "Los",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Angeles",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.16
+        },
+        {
+          "cue": "Samuel",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.712
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Los"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Los Angeles, 1993. You are Samuel L. Jackson."
+        }
+      ],
+      "caption": "1993",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You audition for hitman Jules. Nailed it!",
+      "beat": "setup",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "Jules",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "audition",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.14
+        },
+        {
+          "cue": "Nailed",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 2.139
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "audition"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You audition for hitman Jules."
+        },
+        {
+          "who": "pip",
+          "text": "Nailed it!"
+        }
+      ],
+      "caption": "AUDITION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "casting assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "SIDES",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "audition"
+        }
+      ]
+    },
+    {
+      "narration": "But another actor blows producers away.",
+      "beat": "complication",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "blows",
+      "shots": [
+        {
+          "cue": "But",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "actor",
+          "kind": "close",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.84
+        },
+        {
+          "cue": "producers",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 1.58
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "producers"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But another actor blows producers away."
+        }
+      ],
+      "caption": "ANOTHER ACTOR",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your agent calls. You must fly back and re-audition!",
+      "beat": "escalation",
+      "delivery": "normal",
+      "extras": [],
+      "key": "re-audition",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "agent",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 0.2
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "calls",
+          "t": 0.68,
+          "auto": true
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "calls",
+          "t": 1.5380000000000003,
+          "auto": true
+        },
+        {
+          "cue": "fly",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low",
+          "t": 2.396
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "calls"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your agent calls."
+        },
+        {
+          "who": "bruno",
+          "text": "You must fly back and re-audition!"
+        }
+      ],
+      "caption": "AGENT CALLS",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "agent",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You return furious, holding a fast-food hamburger.",
+      "beat": "turn",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "hamburger",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "return",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.56
+        },
+        {
+          "cue": "hamburger",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 2.56
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "return"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "furious"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You return furious, holding a fast-food hamburger."
+        }
+      ],
+      "caption": "BURGER",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "paper_bag",
+          "label": "BURGER",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "hamburger"
+        }
+      ]
+    },
+    {
+      "narration": "An assistant mistakes you for Laurence Fishburne. Wrong guy!",
+      "beat": "plant",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "point",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "Fishburne",
+      "shots": [
+        {
+          "cue": "An",
+          "kind": "ots",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "assistant",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 0.16
+        },
+        {
+          "kind": "reaction",
+          "on": "pip",
+          "cue": "for",
+          "t": 1.3,
+          "auto": true
+        },
+        {
+          "cue": "Wrong",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 3.104
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "assistant"
+        },
+        {
+          "sfx": "swoosh",
+          "cue": "Wrong"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "An assistant mistakes you for Laurence Fishburne."
+        },
+        {
+          "who": "tim",
+          "text": "Wrong guy!"
+        }
+      ],
+      "caption": "WRONG GUY",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your blood boils. You march inside.",
+      "beat": "rule",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "inside",
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "boils",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 0.64
+        },
+        {
+          "cue": "inside",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.337
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "boils"
+        },
+        {
+          "sfx": "door",
+          "cue": "inside"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your blood boils. You march inside."
+        }
+      ],
+      "caption": "BOILING",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You scream your lines while waving the burger.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "burger",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "scream",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.22
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "lines",
+          "t": 0.8,
+          "auto": true
+        },
+        {
+          "cue": "burger",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.9
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "scream"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You scream your lines while waving the burger."
+        }
+      ],
+      "caption": "SCREAMING",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "paper_bag",
+          "label": "BURGER",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "burger"
+        }
+      ]
+    },
+    {
+      "narration": "That terrifying rage gets you the part.",
+      "beat": "twist",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "part",
+      "shots": [
+        {
+          "cue": "That",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "rage",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 0.74
+        },
+        {
+          "cue": "part",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "high",
+          "t": 1.78
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "part"
+        },
+        {
+          "sfx": "bells",
+          "cue": "part"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "That terrifying rage gets you the part."
+        }
+      ],
+      "caption": "GOT THE PART",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Samuel L. Jackson",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "outro": "You get the part. The burger stays.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pulp_Fiction",
+    "https://www.vanityfair.com/hollywood/2013/03/making-of-pulp-fiction-oral-history"
+  ],
+  "youtube": {
+    "title": "How a Fast-Food Burger Helped Samuel L. Jackson Land the Role #shorts",
+    "description": "Discover the true story of how Samuel L. Jackson almost lost his legendary role as Jules Winnfield in Pulp Fiction, until a mistake and a hamburger changed movie history. Characters are cartoon dramatizations.",
+    "tags": [
+      "Pulp Fiction",
+      "Samuel L Jackson",
+      "Quentin Tarantino",
+      "Behind The Scenes",
+      "Movie Facts",
+      "Jules Winnfield"
+    ]
+  },
+  "short": "PULP FICTION",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Suit and tie?"
+      },
+      {
+        "who": "pip",
+        "text": "Big Kahuna!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Pulp Fiction!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.734,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "almost",
+          "start": 0.52,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "lost",
+          "start": 0.8,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.1,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "dream",
+          "start": 1.32,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "role.",
+          "start": 1.6,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Until",
+          "start": 2.769,
+          "end": 3.049,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.049,
+          "end": 3.189,
+          "who": "narrator"
+        },
+        {
+          "word": "burger",
+          "start": 3.189,
+          "end": 3.509,
+          "who": "narrator"
+        },
+        {
+          "word": "saved",
+          "start": 3.509,
+          "end": 3.849,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 3.849,
+          "end": 4.069,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.613,
+      "words": [
+        {
+          "word": "Los",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Angeles,",
+          "start": 0.16,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "1993.",
+          "start": 1.04,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.412,
+          "end": 2.552,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.552,
+          "end": 2.712,
+          "who": "narrator"
+        },
+        {
+          "word": "Samuel",
+          "start": 2.712,
+          "end": 3.172,
+          "who": "narrator"
+        },
+        {
+          "word": "L.",
+          "start": 3.172,
+          "end": 3.612,
+          "who": "narrator"
+        },
+        {
+          "word": "Jackson.",
+          "start": 3.752,
+          "end": 4.052,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 3.309,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "audition",
+          "start": 0.14,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.52,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "hitman",
+          "start": 0.74,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "Jules.",
+          "start": 1.08,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Nailed",
+          "start": 2.139,
+          "end": 2.579,
+          "who": "pip"
+        },
+        {
+          "word": "it!",
+          "start": 2.579,
+          "end": 2.879,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 3.271,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "another",
+          "start": 0.6,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "actor",
+          "start": 0.84,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "blows",
+          "start": 1.28,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "producers",
+          "start": 1.58,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "away.",
+          "start": 2.16,
+          "end": 2.5,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.243,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "agent",
+          "start": 0.2,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "calls.",
+          "start": 0.68,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.816,
+          "end": 2.076,
+          "who": "bruno"
+        },
+        {
+          "word": "must",
+          "start": 2.076,
+          "end": 2.396,
+          "who": "bruno"
+        },
+        {
+          "word": "fly",
+          "start": 2.396,
+          "end": 2.776,
+          "who": "bruno"
+        },
+        {
+          "word": "back",
+          "start": 2.776,
+          "end": 3.136,
+          "who": "bruno"
+        },
+        {
+          "word": "and",
+          "start": 3.136,
+          "end": 3.476,
+          "who": "bruno"
+        },
+        {
+          "word": "re-audition!",
+          "start": 3.476,
+          "end": 4.196,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.833,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "return",
+          "start": 0.56,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "furious,",
+          "start": 0.86,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "holding",
+          "start": 1.7,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.9,
+          "end": 2.06,
+          "who": "narrator"
+        },
+        {
+          "word": "fast-food",
+          "start": 2.06,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "hamburger.",
+          "start": 2.56,
+          "end": 2.98,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.489,
+      "words": [
+        {
+          "word": "An",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "assistant",
+          "start": 0.16,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "mistakes",
+          "start": 0.58,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.3,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "Laurence",
+          "start": 1.48,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Fishburne.",
+          "start": 1.96,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Wrong",
+          "start": 3.104,
+          "end": 3.584,
+          "who": "tim"
+        },
+        {
+          "word": "guy!",
+          "start": 3.584,
+          "end": 3.904,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.492,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "blood",
+          "start": 0.2,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "boils.",
+          "start": 0.64,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.797,
+          "end": 2.017,
+          "who": "narrator"
+        },
+        {
+          "word": "march",
+          "start": 2.017,
+          "end": 2.337,
+          "who": "narrator"
+        },
+        {
+          "word": "inside.",
+          "start": 2.337,
+          "end": 2.797,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.428,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.02,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "scream",
+          "start": 0.22,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.56,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "lines",
+          "start": 0.8,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "while",
+          "start": 1.1,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "waving",
+          "start": 1.32,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.7,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "burger.",
+          "start": 1.9,
+          "end": 2.24,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.701,
+      "words": [
+        {
+          "word": "That",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "terrifying",
+          "start": 0.18,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "rage",
+          "start": 0.74,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "gets",
+          "start": 1.22,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.46,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "part.",
+          "start": 1.78,
+          "end": 2.02,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 2.981,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "get",
+          "start": 0.54,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.66,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "part.",
+          "start": 0.78,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.56,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "burger",
+          "start": 1.64,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "stays.",
+          "start": 1.86,
+          "end": 2.2,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.269,
+      "words": [
+        {
+          "word": "Suit",
+          "start": 0,
+          "end": 0.26,
+          "who": "bruno"
+        },
+        {
+          "word": "and",
+          "start": 0.26,
+          "end": 0.42,
+          "who": "bruno"
+        },
+        {
+          "word": "tie?",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "bruno"
+        },
+        {
+          "word": "Big",
+          "start": 1.127,
+          "end": 1.847,
+          "who": "pip"
+        },
+        {
+          "word": "Kahuna!",
+          "start": 1.847,
+          "end": 2.567,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.726,
+      "words": [
+        {
+          "word": "Pulp",
+          "start": 0.352,
+          "end": 0.832,
+          "who": "tim"
+        },
+        {
+          "word": "Fiction!",
+          "start": 0.832,
+          "end": 1.328,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}

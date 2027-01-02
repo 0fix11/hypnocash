@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Verify the release or publication year of any referenced work against an authoritative source, not just its title and author.
-- Cite a work's original version and date—never attribute details from later reissues or companion materials to it.
 - Always verify the exact count of multiple roles played by a single actor in a film.
 - Ensure all references to character counts match consistently across the hook, captions, and title.
 - Verify if a movie was actually a 'flop' or just a modest success before labeling it as a failure.
@@ -40,3 +38,5 @@
 - Distinguish between exclusive IMAX windows and wide-release dates when describing box-office competition.
 - Confirm permit and schedule details with primary sources before adding deadline pressure.
 - Distinguish between formal bans and informal opposition when depicting conflicts with local authorities.
+- Verify specific physical actions in anecdotes against primary sources before dramatizing them.
+- Avoid career-saving hyperbole in titles; stick to the specific event's impact.
