@@ -1,0 +1,1419 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Dark Knight",
+  "year": 2006,
+  "hook": "They doubted you. So you vanished.",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "Warner Brothers, 2006. You are Heath Ledger.",
+      "caption": "WARNER BROS · 2006",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Warner",
+          "kind": "establish",
+          "angle": "wide",
+          "t": 0
+        },
+        {
+          "cue": "Brothers,",
+          "kind": "medium",
+          "on": "tim",
+          "act": "sit",
+          "angle": "eye",
+          "t": 0.3
+        },
+        {
+          "kind": "wide",
+          "angle": "reverse",
+          "cue": "2006",
+          "t": 0.72,
+          "auto": true
+        },
+        {
+          "cue": "Heath",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 3.648
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Warner"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Warner Brothers, 2006. You are Heath Ledger."
+        }
+      ],
+      "delivery": "normal",
+      "where": "WARNER BROTHERS · 2006",
+      "key": "Heath"
+    },
+    {
+      "beat": "complication",
+      "narration": "The studio casts you as the Joker. The pretty boy?!",
+      "caption": "THE JOKER",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "studio",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "as",
+          "t": 1.1,
+          "auto": true
+        },
+        {
+          "cue": "pretty",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 2.649
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "casts"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The studio casts you as the Joker."
+        },
+        {
+          "who": "pip",
+          "text": "The pretty boy?!"
+        }
+      ],
+      "delivery": "normal",
+      "key": "Joker",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "escalation",
+      "narration": "Fans demand your removal. He's no Jack Nicholson!",
+      "caption": "FANS FURIOUS",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Angry Fan",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Fans",
+          "kind": "wide",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "removal",
+          "t": 1.12,
+          "auto": true
+        },
+        {
+          "cue": "Jack",
+          "kind": "close",
+          "on": "bruno",
+          "act": "point",
+          "angle": "side",
+          "t": 2.546
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "demand"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Fans demand your removal."
+        },
+        {
+          "who": "bruno",
+          "text": "He's no Jack Nicholson!"
+        }
+      ],
+      "delivery": "loud",
+      "key": "removal",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "locals",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "turn",
+      "narration": "Deep down, you agree. So you vanish into a London hotel.",
+      "caption": "YOU VANISH",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Deep",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "agree",
+          "t": 1.62,
+          "auto": true
+        },
+        {
+          "cue": "London",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.83
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "vanish"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Deep down, you agree. So you vanish into a London hotel."
+        }
+      ],
+      "delivery": "low",
+      "key": "London"
+    },
+    {
+      "beat": "rule",
+      "narration": "Several weeks. Alone. Just a diary.",
+      "caption": "ONE MONTH ALONE",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "DIARY",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "diary"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Several",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "angle": "eye",
+          "cue": "Alone",
+          "t": 2.08,
+          "auto": true
+        },
+        {
+          "cue": "diary",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 3.642
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Alone"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Several weeks. Alone. Just a diary."
+        }
+      ],
+      "delivery": "whisper",
+      "key": "diary"
+    },
+    {
+      "beat": "escalation",
+      "narration": "You sleep very little each night. Find the laugh.",
+      "caption": "INSOMNIA",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Inner Voice",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "CLOCK",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "night"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "sleep",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "night",
+          "t": 1.66,
+          "auto": true
+        },
+        {
+          "cue": "laugh",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 3.429
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "night"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You sleep very little each night."
+        },
+        {
+          "who": "bruno",
+          "text": "Find the laugh."
+        }
+      ],
+      "delivery": "low",
+      "key": "laugh"
+    },
+    {
+      "beat": "plant",
+      "narration": "Weeks later. The diary is full.",
+      "caption": "DIARY FULL",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Weeks",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "full",
+          "kind": "close",
+          "on": "tim",
+          "angle": "low",
+          "t": 1.8
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "full"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Weeks later. The diary is full."
+        }
+      ],
+      "delivery": "normal",
+      "key": "full"
+    },
+    {
+      "beat": "payoff",
+      "narration": "Filming begins. You whisper. The fans chant your name.",
+      "caption": "FILMING BEGINS",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger as Joker",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "CAMERA",
+          "action": "roll",
+          "place": "ground",
+          "cue": "begins"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Filming",
+          "kind": "establish",
+          "angle": "wide",
+          "t": 0
+        },
+        {
+          "cue": "whisper",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 1.74
+        },
+        {
+          "kind": "reaction",
+          "on": "tim",
+          "cue": "The",
+          "t": 2.995,
+          "auto": true
+        },
+        {
+          "cue": "name",
+          "kind": "reaction",
+          "angle": "eye",
+          "t": 3.815
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "begins"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Filming begins. You whisper. The fans chant your name."
+        }
+      ],
+      "delivery": "loud",
+      "key": "whisper",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "narration": "But you never see it. You die before the premiere.",
+      "caption": "TRAGIC LOSS",
+      "setting": "home_office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Heath Ledger",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "lie"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "never",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "die",
+          "kind": "close",
+          "on": "tim",
+          "act": "lie",
+          "angle": "side",
+          "t": 2.28
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But you never see it. You die before the premiere."
+        }
+      ],
+      "delivery": "low",
+      "key": "die",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "locals",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "narration": "Still, the Academy Award goes to you. Posthumously. He proved them wrong.",
+      "caption": "OSCAR WINNER",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Award Presenter",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "OSCAR",
+          "action": "appear",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "Award"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Academy",
+          "kind": "medium",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "angle": "eye",
+          "cue": "Posthumously",
+          "t": 2.1,
+          "auto": true
+        },
+        {
+          "cue": "wrong",
+          "kind": "close",
+          "on": "prop0",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 4.581
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Award"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Still, the Academy Award goes to you. Posthumously."
+        },
+        {
+          "who": "pip",
+          "text": "He proved them wrong."
+        }
+      ],
+      "delivery": "normal",
+      "key": "Award"
+    }
+  ],
+  "outro": "The diary closes.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice",
+    "https://en.wikipedia.org/wiki/The_Dark_Knight",
+    "https://en.wikipedia.org/wiki/Heath_Ledger"
+  ],
+  "youtube": {
+    "title": "Fans Doubted Heath Ledger. So He Vanished for Weeks #shorts",
+    "description": "The internet questioned Heath Ledger as the Joker. His answer: a locked hotel room in London, a diary, and one month to become someone else. This is the true story behind The Dark Knight. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Dark Knight",
+      "Heath Ledger",
+      "Joker",
+      "Christopher Nolan",
+      "Batman",
+      "movie trivia",
+      "behind the scenes",
+      "true story",
+      "Oscar",
+      "shorts"
+    ]
+  },
+  "short": "THE DARK KNIGHT",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Gotham again?"
+      },
+      {
+        "who": "pip",
+        "text": "Please say Batman."
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "The Dark Knight."
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.96,
+      "words": [
+        {
+          "word": "They",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "doubted",
+          "start": 0.64,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.14,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "So",
+          "start": 1.7,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.48,
+          "end": 2.66,
+          "who": "narrator"
+        },
+        {
+          "word": "vanished.",
+          "start": 2.66,
+          "end": 3.14,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.03,
+      "words": [
+        {
+          "word": "Warner",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "Brothers,",
+          "start": 0.3,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "2006.",
+          "start": 0.72,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.788,
+          "end": 3.168,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.168,
+          "end": 3.648,
+          "who": "narrator"
+        },
+        {
+          "word": "Heath",
+          "start": 3.648,
+          "end": 4.008,
+          "who": "narrator"
+        },
+        {
+          "word": "Ledger.",
+          "start": 4.008,
+          "end": 4.528,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.826,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.12,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "casts",
+          "start": 0.54,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.98,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "as",
+          "start": 1.1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.3,
+          "end": 1.48,
+          "who": "narrator"
+        },
+        {
+          "word": "Joker.",
+          "start": 1.48,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.469,
+          "end": 2.649,
+          "who": "pip"
+        },
+        {
+          "word": "pretty",
+          "start": 2.649,
+          "end": 3.349,
+          "who": "pip"
+        },
+        {
+          "word": "boy?!",
+          "start": 3.349,
+          "end": 3.949,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.396,
+      "words": [
+        {
+          "word": "Fans",
+          "start": 0.02,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "demand",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.76,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "removal.",
+          "start": 1.12,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "He's",
+          "start": 2.146,
+          "end": 2.366,
+          "who": "bruno"
+        },
+        {
+          "word": "no",
+          "start": 2.366,
+          "end": 2.546,
+          "who": "bruno"
+        },
+        {
+          "word": "Jack",
+          "start": 2.546,
+          "end": 2.826,
+          "who": "bruno"
+        },
+        {
+          "word": "Nicholson!",
+          "start": 2.826,
+          "end": 3.446,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.274,
+      "words": [
+        {
+          "word": "Deep",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "down,",
+          "start": 0.66,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.38,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "agree.",
+          "start": 1.62,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "So",
+          "start": 2.73,
+          "end": 2.87,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 2.87,
+          "end": 2.99,
+          "who": "narrator"
+        },
+        {
+          "word": "vanish",
+          "start": 2.99,
+          "end": 3.31,
+          "who": "narrator"
+        },
+        {
+          "word": "into",
+          "start": 3.31,
+          "end": 3.67,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.67,
+          "end": 3.83,
+          "who": "narrator"
+        },
+        {
+          "word": "London",
+          "start": 3.83,
+          "end": 4.09,
+          "who": "narrator"
+        },
+        {
+          "word": "hotel.",
+          "start": 4.09,
+          "end": 4.47,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.826,
+      "words": [
+        {
+          "word": "Several",
+          "start": 0.48,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "weeks.",
+          "start": 1.12,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Alone.",
+          "start": 2.08,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Just",
+          "start": 3.362,
+          "end": 3.522,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.522,
+          "end": 3.642,
+          "who": "narrator"
+        },
+        {
+          "word": "diary.",
+          "start": 3.642,
+          "end": 4.002,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 4.427,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "sleep",
+          "start": 0.56,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "very",
+          "start": 0.76,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "little",
+          "start": 1.04,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "each",
+          "start": 1.36,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "night.",
+          "start": 1.66,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Find",
+          "start": 2.569,
+          "end": 3.069,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 3.069,
+          "end": 3.429,
+          "who": "bruno"
+        },
+        {
+          "word": "laugh.",
+          "start": 3.429,
+          "end": 3.769,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 2.85,
+      "words": [
+        {
+          "word": "Weeks",
+          "start": 0,
+          "end": 0.3,
+          "who": "narrator"
+        },
+        {
+          "word": "later.",
+          "start": 0.3,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.02,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "diary",
+          "start": 1.14,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.5,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "full.",
+          "start": 1.8,
+          "end": 2.04,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.204,
+      "words": [
+        {
+          "word": "Filming",
+          "start": 0,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "begins.",
+          "start": 0.36,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.34,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "whisper.",
+          "start": 1.74,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.995,
+          "end": 3.075,
+          "who": "narrator"
+        },
+        {
+          "word": "fans",
+          "start": 3.075,
+          "end": 3.355,
+          "who": "narrator"
+        },
+        {
+          "word": "chant",
+          "start": 3.355,
+          "end": 3.635,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 3.635,
+          "end": 3.815,
+          "who": "narrator"
+        },
+        {
+          "word": "name.",
+          "start": 3.815,
+          "end": 4.055,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.503,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.62,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "never",
+          "start": 0.78,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "see",
+          "start": 1,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 1.28,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.14,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "die",
+          "start": 2.28,
+          "end": 2.54,
+          "who": "narrator"
+        },
+        {
+          "word": "before",
+          "start": 2.54,
+          "end": 2.88,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.88,
+          "end": 3.06,
+          "who": "narrator"
+        },
+        {
+          "word": "premiere.",
+          "start": 3.06,
+          "end": 3.36,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.551,
+      "words": [
+        {
+          "word": "Still,",
+          "start": 0,
+          "end": 0.24,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.64,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Academy",
+          "start": 0.74,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Award",
+          "start": 1.1,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "goes",
+          "start": 1.4,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.62,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.82,
+          "end": 2.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Posthumously.",
+          "start": 2.1,
+          "end": 3.4,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 3.961,
+          "end": 4.101,
+          "who": "pip"
+        },
+        {
+          "word": "proved",
+          "start": 4.101,
+          "end": 4.381,
+          "who": "pip"
+        },
+        {
+          "word": "them",
+          "start": 4.381,
+          "end": 4.581,
+          "who": "pip"
+        },
+        {
+          "word": "wrong.",
+          "start": 4.581,
+          "end": 5.121,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 1.994,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.5,
+          "who": "narrator"
+        },
+        {
+          "word": "diary",
+          "start": 0.5,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "closes.",
+          "start": 0.82,
+          "end": 1.26,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 2.874,
+      "words": [
+        {
+          "word": "Gotham",
+          "start": 0,
+          "end": 0.46,
+          "who": "bruno"
+        },
+        {
+          "word": "again?",
+          "start": 0.46,
+          "end": 0.7,
+          "who": "bruno"
+        },
+        {
+          "word": "Please",
+          "start": 1.093,
+          "end": 1.333,
+          "who": "pip"
+        },
+        {
+          "word": "say",
+          "start": 1.333,
+          "end": 1.753,
+          "who": "pip"
+        },
+        {
+          "word": "Batman.",
+          "start": 1.753,
+          "end": 2.253,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.467,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.18,
+          "who": "tim"
+        },
+        {
+          "word": "Dark",
+          "start": 0.18,
+          "end": 0.54,
+          "who": "tim"
+        },
+        {
+          "word": "Knight.",
+          "start": 0.54,
+          "end": 0.98,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}

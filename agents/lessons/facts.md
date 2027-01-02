@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Verify if a movie was actually a 'flop' or just a modest success before labeling it as a failure.
-- Ensure theatricalatrical release performance is accurately represented compared to its long-term legacy.
 - Verify the specific physical and mental techniques used by actors to cope with discomfort during filming.
 - Verify the exact author and title when citing film companion books.
 - Always provide a real, specific published book, article, or documentary with author and year as a source instead of generic archival descriptions.
@@ -38,5 +36,7 @@
 - Distinguish between formal bans and informal opposition when depicting conflicts with local authorities.
 - Verify specific physical actions in anecdotes against primary sources before dramatizing them.
 - Avoid career-saving hyperbole in titles; stick to the specific event's impact.
-- Verify specific motives attributed to individuals against primary sources before including them.
-- Avoid superlatives like 'most accurate' unless directly supported by cited sources.
+- Check principal photography start dates against reliable sources before anchoring a story's timeline.
+- Distinguish between when an actor is hired and when their first shooting day occurs.
+- Verify all specific timeframes and durations with primary production sources.
+- Ensure reference materials directly address the movie and events depicted.
