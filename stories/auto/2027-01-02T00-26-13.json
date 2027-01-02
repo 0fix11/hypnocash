@@ -1,0 +1,1481 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Titanic",
+  "year": 1997,
+  "hook": "Would you work for free to save your movie?",
+  "scenes": [
+    {
+      "narration": "Rosarito, Mexico, 1997. You are James Cameron.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "ROSARITO · 1997",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "Cameron",
+      "shots": [
+        {
+          "cue": "Rosarito",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Mexico",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.9
+        },
+        {
+          "cue": "1997",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 1.84
+        },
+        {
+          "cue": "Cameron",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 4.438
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Rosarito"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rosarito, Mexico, 1997."
+        },
+        {
+          "who": "narrator",
+          "text": "You are James Cameron."
+        }
+      ],
+      "caption": "ROSARITO 1997",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "CAMERA",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Mexico"
+        }
+      ]
+    },
+    {
+      "narration": "Your budget hits two hundred million dollars. The most expensive ever!",
+      "beat": "plant",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "dollars",
+      "shots": [
+        {
+          "cue": "budget",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "hundred",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "low",
+          "t": 0.927
+        },
+        {
+          "cue": "expensive",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.154
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "hits"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your budget hits two hundred million dollars."
+        },
+        {
+          "who": "pip",
+          "text": "The most expensive ever!"
+        }
+      ],
+      "caption": "$200 MILLION",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "$200M",
+          "action": "spill",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "dollars"
+        }
+      ]
+    },
+    {
+      "narration": "Day one hundred and sixty. Studio bosses arrive.",
+      "beat": "rule",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "160",
+        "label": "DAY",
+        "source": "Wikipedia"
+      },
+      "key": "sixty",
+      "shots": [
+        {
+          "cue": "Day",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "hundred",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.785
+        },
+        {
+          "cue": "arrive",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "side",
+          "t": 3.14
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "arrive"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one hundred and sixty. Studio bosses arrive."
+        }
+      ],
+      "caption": "DAY 160",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "DAY 160",
+          "action": "tear_off",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "sixty"
+        }
+      ]
+    },
+    {
+      "narration": "Cut one whole hour! The studio is in a total panic.",
+      "beat": "complication",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "1 HOUR",
+        "label": "CUT"
+      },
+      "key": "hour",
+      "shots": [
+        {
+          "cue": "Cut",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "hour",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.64
+        },
+        {
+          "cue": "panic",
+          "kind": "reaction",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 2.844
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Cut"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bruno",
+          "text": "Cut one whole hour!"
+        },
+        {
+          "who": "narrator",
+          "text": "The studio is in a total panic."
+        }
+      ],
+      "caption": "CUT 1 HOUR",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "1 HOUR",
+          "action": "spin_fast",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "hour"
+        }
+      ]
+    },
+    {
+      "narration": "You want it shorter? Fire me! Firing you means losing everything.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Fire",
+      "shots": [
+        {
+          "cue": "shorter",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "shorter",
+          "t": 0.84,
+          "auto": true
+        },
+        {
+          "cue": "Fire",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.54
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "Firing",
+          "t": 3.635,
+          "auto": true
+        },
+        {
+          "cue": "losing",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "side",
+          "t": 4.895
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Fire"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "You want it shorter? Fire me!"
+        },
+        {
+          "who": "narrator",
+          "text": "Firing you means losing everything."
+        }
+      ],
+      "caption": "FIRE ME",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "question",
+          "label": "FIRE?",
+          "action": "appear",
+          "place": "air",
+          "holder": "tim",
+          "cue": "Fire"
+        }
+      ]
+    },
+    {
+      "narration": "So you offer a wild trade.",
+      "beat": "turn",
+      "delivery": "whisper",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "trade",
+      "shots": [
+        {
+          "cue": "So",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "wild",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.86
+        },
+        {
+          "cue": "trade",
+          "kind": "close",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.16
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "wild"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you offer a wild trade."
+        }
+      ],
+      "caption": "WILD TRADE",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "$8M",
+          "action": "spill",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "trade"
+        }
+      ]
+    },
+    {
+      "narration": "You give up your eight million dollar salary. Deal. You get zero.",
+      "beat": "payoff",
+      "delivery": "loud",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "8 MILLION",
+        "label": "SALARY"
+      },
+      "key": "Deal",
+      "shots": [
+        {
+          "cue": "salary",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "million",
+          "t": 1.28,
+          "auto": true
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "salary",
+          "t": 2.2245,
+          "auto": true
+        },
+        {
+          "cue": "Deal",
+          "kind": "extreme",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 3.169
+        },
+        {
+          "cue": "zero",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 4.289
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Deal"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You give up your eight million dollar salary."
+        },
+        {
+          "who": "bruno",
+          "text": "Deal. You get zero."
+        }
+      ],
+      "caption": "$8 MILLION",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "DEAL",
+          "action": "sign",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "Deal"
+        }
+      ]
+    },
+    {
+      "narration": "Your three-hour film wins eleven Oscars and breaks box-office records.",
+      "beat": "twist",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "11",
+        "label": "OSCARS"
+      },
+      "key": "Oscars",
+      "shots": [
+        {
+          "cue": "three-hour",
+          "kind": "wide",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Oscars",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.62
+        },
+        {
+          "cue": "records",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 3.36
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Oscars"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your three-hour film wins eleven Oscars and breaks box-office records."
+        }
+      ],
+      "caption": "11 OSCARS",
+      "setting": "desert_location",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "James Cameron",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "studio boss",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "11 OSCARS",
+          "action": "appear",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "Oscars"
+        }
+      ]
+    }
+  ],
+  "outro": "Would you work for free to save your movie?",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+  ],
+  "youtube": {
+    "title": "Why James Cameron Worked on Titanic for $0 #shorts",
+    "description": "When Titanic's budget surged to a historic $200 million, the studio demanded major cuts. Discover how director James Cameron gambled his entire paycheck to protect his 3-hour epic. Characters are cartoon dramatizations.",
+    "tags": [
+      "Titanic",
+      "James Cameron",
+      "Hollywood",
+      "Behind the Scenes",
+      "Movie Trivia",
+      "Leonardo DiCaprio",
+      "Oscars",
+      "Film History"
+    ]
+  },
+  "short": "TITANIC",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "Huge ship sinking?"
+      },
+      {
+        "who": "bruno",
+        "text": "Iceberg ahead!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Titanic. Hold on."
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 2.808,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "work",
+          "start": 0.66,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.88,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "free",
+          "start": 1.08,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.32,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 1.44,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.68,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 1.86,
+          "end": 2.14,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.476,
+      "words": [
+        {
+          "word": "Rosarito,",
+          "start": 0,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Mexico,",
+          "start": 0.9,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "1997.",
+          "start": 1.84,
+          "end": 2.4,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.518,
+          "end": 3.798,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.798,
+          "end": 4.098,
+          "who": "narrator"
+        },
+        {
+          "word": "James",
+          "start": 4.098,
+          "end": 4.438,
+          "who": "narrator"
+        },
+        {
+          "word": "Cameron.",
+          "start": 4.438,
+          "end": 4.858,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.843,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 0.12,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "hits",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 0.7,
+          "end": 0.927,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 0.927,
+          "end": 1.153,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 1.38,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 1.76,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.814,
+          "end": 2.934,
+          "who": "pip"
+        },
+        {
+          "word": "most",
+          "start": 2.934,
+          "end": 3.154,
+          "who": "pip"
+        },
+        {
+          "word": "expensive",
+          "start": 3.154,
+          "end": 3.854,
+          "who": "pip"
+        },
+        {
+          "word": "ever!",
+          "start": 3.854,
+          "end": 4.294,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.188,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 0.6,
+          "end": 0.785,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 0.785,
+          "end": 0.97,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 0.97,
+          "end": 1.155,
+          "who": "narrator"
+        },
+        {
+          "word": "sixty.",
+          "start": 1.155,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Studio",
+          "start": 2.32,
+          "end": 2.66,
+          "who": "narrator"
+        },
+        {
+          "word": "bosses",
+          "start": 2.66,
+          "end": 3.14,
+          "who": "narrator"
+        },
+        {
+          "word": "arrive.",
+          "start": 3.14,
+          "end": 3.6,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.081,
+      "words": [
+        {
+          "word": "Cut",
+          "start": 0,
+          "end": 0.16,
+          "who": "bruno"
+        },
+        {
+          "word": "one",
+          "start": 0.16,
+          "end": 0.46,
+          "who": "bruno"
+        },
+        {
+          "word": "whole",
+          "start": 0.46,
+          "end": 0.64,
+          "who": "bruno"
+        },
+        {
+          "word": "hour!",
+          "start": 0.64,
+          "end": 1.02,
+          "who": "bruno"
+        },
+        {
+          "word": "The",
+          "start": 1.564,
+          "end": 1.684,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 1.684,
+          "end": 2.124,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.124,
+          "end": 2.324,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 2.324,
+          "end": 2.444,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.444,
+          "end": 2.544,
+          "who": "narrator"
+        },
+        {
+          "word": "total",
+          "start": 2.544,
+          "end": 2.844,
+          "who": "narrator"
+        },
+        {
+          "word": "panic.",
+          "start": 2.844,
+          "end": 3.384,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 7.349,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.06,
+          "end": 0.58,
+          "who": "tim"
+        },
+        {
+          "word": "want",
+          "start": 0.58,
+          "end": 0.72,
+          "who": "tim"
+        },
+        {
+          "word": "it",
+          "start": 0.72,
+          "end": 0.84,
+          "who": "tim"
+        },
+        {
+          "word": "shorter?",
+          "start": 0.84,
+          "end": 1.2,
+          "who": "tim"
+        },
+        {
+          "word": "Fire",
+          "start": 2.54,
+          "end": 2.84,
+          "who": "tim"
+        },
+        {
+          "word": "me!",
+          "start": 2.84,
+          "end": 3.1,
+          "who": "tim"
+        },
+        {
+          "word": "Firing",
+          "start": 3.635,
+          "end": 3.995,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 3.995,
+          "end": 4.375,
+          "who": "narrator"
+        },
+        {
+          "word": "means",
+          "start": 4.375,
+          "end": 4.895,
+          "who": "narrator"
+        },
+        {
+          "word": "losing",
+          "start": 4.895,
+          "end": 5.375,
+          "who": "narrator"
+        },
+        {
+          "word": "everything.",
+          "start": 5.375,
+          "end": 6.115,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.406,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.72,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "offer",
+          "start": 1.12,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.54,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "wild",
+          "start": 1.86,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "trade.",
+          "start": 2.16,
+          "end": 2.56,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 5.79,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "give",
+          "start": 0.26,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "up",
+          "start": 0.48,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "eight",
+          "start": 0.84,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 1.28,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "dollar",
+          "start": 1.66,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "salary.",
+          "start": 1.66,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Deal.",
+          "start": 3.169,
+          "end": 3.589,
+          "who": "bruno"
+        },
+        {
+          "word": "You",
+          "start": 3.969,
+          "end": 4.089,
+          "who": "bruno"
+        },
+        {
+          "word": "get",
+          "start": 4.089,
+          "end": 4.289,
+          "who": "bruno"
+        },
+        {
+          "word": "zero.",
+          "start": 4.289,
+          "end": 4.689,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.364,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "three-hour",
+          "start": 0.16,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 0.7,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "wins",
+          "start": 0.98,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "eleven",
+          "start": 1.32,
+          "end": 1.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscars",
+          "start": 1.62,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 2.24,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "breaks",
+          "start": 2.56,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "box-office",
+          "start": 2.78,
+          "end": 3.36,
+          "who": "narrator"
+        },
+        {
+          "word": "records.",
+          "start": 3.36,
+          "end": 3.7,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.708,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "work",
+          "start": 0.64,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.82,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "free",
+          "start": 1.02,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.28,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 1.4,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.58,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 1.74,
+          "end": 2.02,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.364,
+      "words": [
+        {
+          "word": "Huge",
+          "start": 0.06,
+          "end": 0.74,
+          "who": "pip"
+        },
+        {
+          "word": "ship",
+          "start": 0.74,
+          "end": 1.22,
+          "who": "pip"
+        },
+        {
+          "word": "sinking?",
+          "start": 1.22,
+          "end": 1.64,
+          "who": "pip"
+        },
+        {
+          "word": "Iceberg",
+          "start": 2.111,
+          "end": 2.571,
+          "who": "bruno"
+        },
+        {
+          "word": "ahead!",
+          "start": 2.571,
+          "end": 2.951,
+          "who": "bruno"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.872,
+      "words": [
+        {
+          "word": "Titanic.",
+          "start": 0.048,
+          "end": 0.624,
+          "who": "tim"
+        },
+        {
+          "word": "Hold",
+          "start": 1.088,
+          "end": 1.232,
+          "who": "tim"
+        },
+        {
+          "word": "on.",
+          "start": 1.232,
+          "end": 1.52,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
