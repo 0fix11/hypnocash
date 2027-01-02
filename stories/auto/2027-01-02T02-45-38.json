@@ -1,0 +1,1508 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Sound of Music",
+  "year": 1964,
+  "hook": "Would you threaten a whole city to finish your movie?",
+  "scenes": [
+    {
+      "narration": "Salzburg, 1964. You are director Robert Wise.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "SALZBURG · 1964",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "locals",
+          "n": 2
+        }
+      ],
+      "key": "Salzburg",
+      "shots": [
+        {
+          "cue": "Salzburg",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 2.04
+        },
+        {
+          "cue": "director",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.88
+        },
+        {
+          "cue": "Robert",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "side",
+          "t": 3.3
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "Salzburg"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Salzburg, 1964. You are director Robert Wise."
+        }
+      ],
+      "caption": "SALZBURG 1964",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You are filming in Salzburg. Every single delay costs thousands.",
+      "beat": "plant",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "counter": {
+        "value": "THOUSANDS",
+        "label": "COST PER DELAY"
+      },
+      "key": "costs",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "filming",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.26
+        },
+        {
+          "cue": "Every",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "side",
+          "t": 1.948
+        },
+        {
+          "cue": "costs",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.168
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "filming"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You are filming in Salzburg."
+        },
+        {
+          "who": "pip",
+          "text": "Every single delay costs thousands."
+        }
+      ],
+      "caption": "THOUSANDS",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Budget",
+          "action": "spill",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "costs"
+        }
+      ]
+    },
+    {
+      "narration": "You set up the city plaza for the Nazi scene. Take those flags down!",
+      "beat": "complication",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "locals",
+          "n": 3
+        }
+      ],
+      "key": "flags",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "set",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.14
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "for",
+          "t": 1.36,
+          "auto": true
+        },
+        {
+          "cue": "Take",
+          "kind": "ots",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 2.923
+        },
+        {
+          "cue": "flags",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.323
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "flags"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You set up the city plaza for the Nazi scene."
+        },
+        {
+          "who": "bruno",
+          "text": "Take those flags down!"
+        }
+      ],
+      "caption": "FLAGS DOWN",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "City Official",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "City officials block you. No swastika banners.",
+      "beat": "escalation",
+      "delivery": "low",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "locals",
+          "n": 2
+        }
+      ],
+      "key": "block",
+      "shots": [
+        {
+          "cue": "City",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "officials",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.7
+        },
+        {
+          "cue": "block",
+          "kind": "medium",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 1.22
+        },
+        {
+          "cue": "No",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 2.538
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "block"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "City officials block you. No swastika banners."
+        }
+      ],
+      "caption": "NO BANNERS",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Without historical banners, your scene dies.",
+      "beat": "rule",
+      "delivery": "low",
+      "where": "",
+      "extras": [],
+      "key": "dies",
+      "shots": [
+        {
+          "cue": "Without",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "historical",
+          "kind": "medium",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.72
+        },
+        {
+          "cue": "scene",
+          "kind": "close",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "side",
+          "t": 2.42
+        },
+        {
+          "cue": "dies",
+          "kind": "extreme",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.82
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "dies"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Without historical banners, your scene dies."
+        }
+      ],
+      "caption": "SCENE DIES",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Fine. I will use real newsreels.",
+      "beat": "turn",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "newsreels",
+      "shots": [
+        {
+          "cue": "Fine",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "will",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0.78
+        },
+        {
+          "cue": "newsreels",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.78
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "hum",
+          "cue": "newsreels"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Fine. I will use real newsreels."
+        }
+      ],
+      "caption": "NEWSREELS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tv",
+          "label": "Newsreel",
+          "action": "switch_on",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "newsreels"
+        }
+      ]
+    },
+    {
+      "narration": "You threaten to use old newsreel footage of the banners.",
+      "beat": "escalation",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 1
+        }
+      ],
+      "key": "footage",
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "threaten",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "low",
+          "t": 0.16
+        },
+        {
+          "cue": "footage",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "side",
+          "t": 1.78
+        },
+        {
+          "cue": "banners",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "high",
+          "t": 2.3
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "threaten"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You threaten to use old newsreel footage of the banners."
+        }
+      ],
+      "caption": "FOOTAGE",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "footage"
+        }
+      ]
+    },
+    {
+      "narration": "Terrified of their past, leaders surrender. Put the flags back up!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "where": "",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "locals",
+          "n": 2
+        }
+      ],
+      "key": "surrender",
+      "shots": [
+        {
+          "cue": "Terrified",
+          "kind": "wide",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "their",
+          "t": 0.68,
+          "auto": true
+        },
+        {
+          "cue": "leaders",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "low",
+          "t": 1.64
+        },
+        {
+          "cue": "surrender",
+          "kind": "close",
+          "on": "bruno",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 1.92
+        },
+        {
+          "cue": "flags",
+          "kind": "insert",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "high",
+          "t": 3.418
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "leaders"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Terrified of their past, leaders surrender."
+        },
+        {
+          "who": "bruno",
+          "text": "Put the flags back up!"
+        }
+      ],
+      "caption": "FLAGS UP",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "City Official",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flagpole",
+          "label": "Flagpole",
+          "action": "appear",
+          "place": "ground",
+          "holder": "bruno",
+          "cue": "flags"
+        }
+      ]
+    },
+    {
+      "narration": "The cameras roll. You make history.",
+      "beat": "twist",
+      "delivery": "normal",
+      "where": "",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "cameras",
+      "shots": [
+        {
+          "cue": "The",
+          "kind": "establish",
+          "on": "",
+          "act": "idle",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "cameras",
+          "kind": "wide",
+          "on": "prop0",
+          "act": "idle",
+          "angle": "low",
+          "t": 0.1
+        },
+        {
+          "cue": "roll",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "side",
+          "t": 0.54
+        },
+        {
+          "cue": "history",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.815
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "cameras"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The cameras roll. You make history."
+        }
+      ],
+      "caption": "CAMERAS ROLL",
+      "setting": "city_night",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Robert Wise",
+          "hat": "beret",
+          "outfit": "default",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "holder": "tim",
+          "cue": "cameras"
+        }
+      ]
+    }
+  ],
+  "outro": "The banners hang. Would you threaten a whole city?",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)"
+  ],
+  "youtube": {
+    "title": "The Standoff Behind The Sound of Music #shorts",
+    "description": "When Salzburg officials tried to ban swastika banners on set, director Robert Wise issued an ultimatum they couldn't refuse. Here is the true story behind filming The Sound of Music. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Sound of Music",
+      "Robert Wise",
+      "Julie Andrews",
+      "Movie History",
+      "Behind the Scenes",
+      "Hollywood Trivia"
+    ]
+  },
+  "short": "SOUND OF MUSIC",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Singing nuns?"
+      },
+      {
+        "who": "pip",
+        "text": "The hills are alive!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Sound of Music!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.293,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "threaten",
+          "start": 0.64,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.94,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "whole",
+          "start": 1.12,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "city",
+          "start": 1.26,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.64,
+          "end": 1.8,
+          "who": "narrator"
+        },
+        {
+          "word": "finish",
+          "start": 1.8,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.04,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "movie?",
+          "start": 2.26,
+          "end": 2.6,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.669,
+      "words": [
+        {
+          "word": "Salzburg,",
+          "start": 0,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "1964.",
+          "start": 0.82,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.04,
+          "end": 2.58,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.58,
+          "end": 2.88,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 2.88,
+          "end": 3.3,
+          "who": "narrator"
+        },
+        {
+          "word": "Robert",
+          "start": 3.3,
+          "end": 3.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Wise.",
+          "start": 3.7,
+          "end": 4.06,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 5.789,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 0.14,
+          "end": 0.26,
+          "who": "narrator"
+        },
+        {
+          "word": "filming",
+          "start": 0.26,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.58,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Salzburg.",
+          "start": 0.78,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "Every",
+          "start": 1.948,
+          "end": 2.288,
+          "who": "pip"
+        },
+        {
+          "word": "single",
+          "start": 2.288,
+          "end": 2.688,
+          "who": "pip"
+        },
+        {
+          "word": "delay",
+          "start": 2.688,
+          "end": 3.168,
+          "who": "pip"
+        },
+        {
+          "word": "costs",
+          "start": 3.168,
+          "end": 4.028,
+          "who": "pip"
+        },
+        {
+          "word": "thousands.",
+          "start": 4.028,
+          "end": 5.008,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.576,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "set",
+          "start": 0.14,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "up",
+          "start": 0.38,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.54,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "city",
+          "start": 0.7,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "plaza",
+          "start": 0.92,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.36,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.6,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Nazi",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "scene.",
+          "start": 2.04,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Take",
+          "start": 2.923,
+          "end": 3.083,
+          "who": "bruno"
+        },
+        {
+          "word": "those",
+          "start": 3.083,
+          "end": 3.323,
+          "who": "bruno"
+        },
+        {
+          "word": "flags",
+          "start": 3.323,
+          "end": 3.643,
+          "who": "bruno"
+        },
+        {
+          "word": "down!",
+          "start": 3.643,
+          "end": 4.103,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.559,
+      "words": [
+        {
+          "word": "City",
+          "start": 0.42,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "officials",
+          "start": 0.7,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "block",
+          "start": 1.22,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.52,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 2.538,
+          "end": 2.798,
+          "who": "narrator"
+        },
+        {
+          "word": "swastika",
+          "start": 2.798,
+          "end": 3.418,
+          "who": "narrator"
+        },
+        {
+          "word": "banners.",
+          "start": 3.418,
+          "end": 3.778,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.61,
+      "words": [
+        {
+          "word": "Without",
+          "start": 0.42,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "historical",
+          "start": 0.72,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "banners,",
+          "start": 1.3,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.32,
+          "end": 2.42,
+          "who": "narrator"
+        },
+        {
+          "word": "scene",
+          "start": 2.42,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "dies.",
+          "start": 2.82,
+          "end": 3.32,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.328,
+      "words": [
+        {
+          "word": "Fine.",
+          "start": 0,
+          "end": 0.34,
+          "who": "tim"
+        },
+        {
+          "word": "I",
+          "start": 0.68,
+          "end": 0.78,
+          "who": "tim"
+        },
+        {
+          "word": "will",
+          "start": 0.78,
+          "end": 0.94,
+          "who": "tim"
+        },
+        {
+          "word": "use",
+          "start": 0.94,
+          "end": 1.34,
+          "who": "tim"
+        },
+        {
+          "word": "real",
+          "start": 1.34,
+          "end": 1.78,
+          "who": "tim"
+        },
+        {
+          "word": "newsreels.",
+          "start": 1.78,
+          "end": 2.8,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.298,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "threaten",
+          "start": 0.16,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 0.46,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "use",
+          "start": 0.7,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "old",
+          "start": 0.9,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "newsreel",
+          "start": 1.2,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "footage",
+          "start": 1.78,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 2.04,
+          "end": 2.2,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.2,
+          "end": 2.3,
+          "who": "narrator"
+        },
+        {
+          "word": "banners.",
+          "start": 2.3,
+          "end": 2.66,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.068,
+      "words": [
+        {
+          "word": "Terrified",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "their",
+          "start": 0.68,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "past,",
+          "start": 0.8,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "leaders",
+          "start": 1.64,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "surrender.",
+          "start": 1.92,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Put",
+          "start": 3.218,
+          "end": 3.318,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 3.318,
+          "end": 3.418,
+          "who": "bruno"
+        },
+        {
+          "word": "flags",
+          "start": 3.418,
+          "end": 3.638,
+          "who": "bruno"
+        },
+        {
+          "word": "back",
+          "start": 3.638,
+          "end": 3.878,
+          "who": "bruno"
+        },
+        {
+          "word": "up!",
+          "start": 3.878,
+          "end": 4.078,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.988,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras",
+          "start": 0.1,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "roll.",
+          "start": 0.54,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.335,
+          "end": 1.555,
+          "who": "narrator"
+        },
+        {
+          "word": "make",
+          "start": 1.555,
+          "end": 1.815,
+          "who": "narrator"
+        },
+        {
+          "word": "history.",
+          "start": 1.815,
+          "end": 2.335,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.752,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "banners",
+          "start": 0.52,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "hang.",
+          "start": 0.82,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Would",
+          "start": 1.866,
+          "end": 1.986,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.986,
+          "end": 2.106,
+          "who": "narrator"
+        },
+        {
+          "word": "threaten",
+          "start": 2.106,
+          "end": 2.386,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.386,
+          "end": 2.586,
+          "who": "narrator"
+        },
+        {
+          "word": "whole",
+          "start": 2.586,
+          "end": 2.726,
+          "who": "narrator"
+        },
+        {
+          "word": "city?",
+          "start": 2.726,
+          "end": 3.066,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.153,
+      "words": [
+        {
+          "word": "Singing",
+          "start": 0.02,
+          "end": 0.34,
+          "who": "bruno"
+        },
+        {
+          "word": "nuns?",
+          "start": 0.34,
+          "end": 0.94,
+          "who": "bruno"
+        },
+        {
+          "word": "The",
+          "start": 1.225,
+          "end": 1.385,
+          "who": "pip"
+        },
+        {
+          "word": "hills",
+          "start": 1.385,
+          "end": 1.825,
+          "who": "pip"
+        },
+        {
+          "word": "are",
+          "start": 1.825,
+          "end": 2.085,
+          "who": "pip"
+        },
+        {
+          "word": "alive!",
+          "start": 2.085,
+          "end": 2.585,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Sound",
+          "start": 0.059,
+          "end": 0.753,
+          "who": "tim"
+        },
+        {
+          "word": "of",
+          "start": 0.753,
+          "end": 0.911,
+          "who": "tim"
+        },
+        {
+          "word": "Music!",
+          "start": 0.911,
+          "end": 1.208,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
