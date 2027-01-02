@@ -1,0 +1,1317 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "The Truman Show",
+  "year": 1998,
+  "hook": "Would you fire Dennis Hopper after just two days?",
+  "scenes": [
+    {
+      "narration": "Paramount Studios, 1996. You are Peter Weir.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "PARAMOUNT STUDIOS · 1996",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Weir",
+      "shots": [
+        {
+          "cue": "Paramount",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "1996",
+          "t": 1.58,
+          "auto": true
+        },
+        {
+          "kind": "wide",
+          "angle": "reverse",
+          "cue": "You",
+          "t": 3.487,
+          "auto": true
+        },
+        {
+          "cue": "Weir",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 4.627
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "traffic",
+          "cue": "Studios"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Paramount Studios, 1996."
+        },
+        {
+          "who": "narrator",
+          "text": "You are Peter Weir."
+        }
+      ],
+      "caption": "PARAMOUNT 1996",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Peter Weir",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "talk"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "You hire Dennis Hopper as Christof, the show's creator. He controls the dome!",
+      "beat": "plant",
+      "delivery": "normal",
+      "extras": [],
+      "key": "creator",
+      "shots": [
+        {
+          "cue": "hire",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "ots",
+          "on": "pip",
+          "cue": "the",
+          "t": 2.56,
+          "auto": true
+        },
+        {
+          "cue": "dome",
+          "kind": "close",
+          "on": "pip",
+          "act": "talk",
+          "angle": "high",
+          "t": 5.418
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You hire Dennis Hopper as Christof, the show's creator."
+        },
+        {
+          "who": "pip",
+          "text": "He controls the dome!"
+        }
+      ],
+      "caption": "DENNIS HOPPER",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "Script",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "hire"
+        }
+      ]
+    },
+    {
+      "narration": "Day one. Filming begins.",
+      "beat": "complication",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "counter": {
+        "value": "1",
+        "label": "DAY OF SHOOTING"
+      },
+      "key": "one",
+      "shots": [
+        {
+          "cue": "one",
+          "kind": "wide",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "begins",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 1.44
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "Filming"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day one. Filming begins."
+        }
+      ],
+      "caption": "DAY ONE",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "begins"
+        }
+      ]
+    },
+    {
+      "narration": "Day two. His performance is not working.",
+      "beat": "escalation",
+      "delivery": "low",
+      "extras": [],
+      "counter": {
+        "value": "2",
+        "label": "DAYS SHOT"
+      },
+      "key": "two",
+      "shots": [
+        {
+          "cue": "two",
+          "kind": "medium",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "His",
+          "t": 1.38,
+          "auto": true
+        },
+        {
+          "cue": "working",
+          "kind": "close",
+          "angle": "reverse",
+          "t": 2.92
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "two"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Day two. His performance is not working."
+        }
+      ],
+      "caption": "DAY TWO",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "shocked",
+          "sick": false
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Your deal says: either of you can fire him.",
+      "beat": "rule",
+      "delivery": "normal",
+      "extras": [],
+      "key": "deal",
+      "shots": [
+        {
+          "cue": "deal",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "fire",
+          "kind": "close",
+          "on": "tim",
+          "act": "point",
+          "angle": "side",
+          "t": 2.24
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your deal says: either of you can fire him."
+        }
+      ],
+      "caption": "THE CONTRACT",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Studio Boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Contract",
+          "action": "appear",
+          "place": "hand",
+          "holder": "bruno",
+          "cue": "deal"
+        }
+      ]
+    },
+    {
+      "narration": "So you fire Dennis Hopper on the spot. Out after two days?!",
+      "beat": "turn",
+      "delivery": "loud",
+      "extras": [],
+      "counter": {
+        "value": "2",
+        "label": "DAYS FIRED"
+      },
+      "key": "spot",
+      "shots": [
+        {
+          "cue": "fire",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "spot",
+          "t": 2.02,
+          "auto": true
+        },
+        {
+          "cue": "days",
+          "kind": "reaction",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "high",
+          "t": 4.424
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "spot"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you fire Dennis Hopper on the spot."
+        },
+        {
+          "who": "pip",
+          "text": "Out after two days?!"
+        }
+      ],
+      "caption": "FIRED!",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "Assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "Now cameras roll without a villain. Who do we call?!",
+      "beat": "complication",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "run",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "villain",
+      "shots": [
+        {
+          "cue": "cameras",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "call",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "side",
+          "t": 2.454
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Now cameras roll without a villain."
+        },
+        {
+          "who": "bruno",
+          "text": "Who do we call?!"
+        }
+      ],
+      "caption": "NO VILLAIN",
+      "setting": "film_set",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Producer",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "break",
+          "place": "ground",
+          "cue": "roll"
+        }
+      ]
+    },
+    {
+      "narration": "You rush to Malibu and sign Ed Harris.",
+      "beat": "payoff",
+      "delivery": "normal",
+      "extras": [],
+      "key": "Harris",
+      "shots": [
+        {
+          "cue": "Malibu",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Malibu",
+          "t": 0.7866666666666667,
+          "auto": true
+        },
+        {
+          "cue": "Harris",
+          "kind": "close",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "low",
+          "t": 1.74
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Harris"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You rush to Malibu and sign Ed Harris."
+        }
+      ],
+      "caption": "ED HARRIS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "contract",
+          "label": "Contract",
+          "action": "sign",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "sign"
+        }
+      ]
+    },
+    {
+      "narration": "Harris saves the film and gets an Oscar nomination.",
+      "beat": "twist",
+      "delivery": "normal",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "Oscar",
+      "shots": [
+        {
+          "cue": "film",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Oscar",
+          "kind": "close",
+          "angle": "eye",
+          "t": 1.9
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Harris saves the film and gets an Oscar nomination."
+        }
+      ],
+      "caption": "OSCAR NOM",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Director",
+          "hat": "beret",
+          "outfit": "artist",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Oscar",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Oscar"
+        }
+      ]
+    }
+  ],
+  "outro": "Forty-eight hours to make a movie icon.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Truman_Show"
+  ],
+  "youtube": {
+    "title": "Why Dennis Hopper Was Fired From The Truman Show #shorts",
+    "description": "Director Peter Weir fired legend Dennis Hopper just two days into filming The Truman Show. Here is how Ed Harris stepped in to save the movie. Characters are cartoon dramatizations.",
+    "tags": [
+      "The Truman Show",
+      "Jim Carrey",
+      "Ed Harris",
+      "Dennis Hopper",
+      "Peter Weir",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "short": "TRUMAN SHOW",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Giant dome?"
+      },
+      {
+        "who": "pip",
+        "text": "Hidden cameras!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Truman Show!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.54,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.52,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 0.66,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Dennis",
+          "start": 0.98,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Hopper",
+          "start": 1.26,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "after",
+          "start": 1.68,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "just",
+          "start": 2.04,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "two",
+          "start": 2.26,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "days?",
+          "start": 2.56,
+          "end": 2.78,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.609,
+      "words": [
+        {
+          "word": "Paramount",
+          "start": 0,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "Studios,",
+          "start": 0.52,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "1996.",
+          "start": 1.58,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.487,
+          "end": 3.847,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.847,
+          "end": 4.247,
+          "who": "narrator"
+        },
+        {
+          "word": "Peter",
+          "start": 4.247,
+          "end": 4.627,
+          "who": "narrator"
+        },
+        {
+          "word": "Weir.",
+          "start": 4.627,
+          "end": 5.127,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.599,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "hire",
+          "start": 0.18,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "Dennis",
+          "start": 0.48,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Hopper",
+          "start": 0.74,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "as",
+          "start": 1.2,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Christof,",
+          "start": 1.46,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.56,
+          "end": 2.72,
+          "who": "narrator"
+        },
+        {
+          "word": "show's",
+          "start": 2.72,
+          "end": 3.06,
+          "who": "narrator"
+        },
+        {
+          "word": "creator.",
+          "start": 3.06,
+          "end": 3.46,
+          "who": "narrator"
+        },
+        {
+          "word": "He",
+          "start": 4.118,
+          "end": 4.338,
+          "who": "pip"
+        },
+        {
+          "word": "controls",
+          "start": 4.338,
+          "end": 5.118,
+          "who": "pip"
+        },
+        {
+          "word": "the",
+          "start": 5.118,
+          "end": 5.418,
+          "who": "pip"
+        },
+        {
+          "word": "dome!",
+          "start": 5.418,
+          "end": 5.858,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 2.439,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0,
+          "end": 0.2,
+          "who": "narrator"
+        },
+        {
+          "word": "one.",
+          "start": 0.2,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Filming",
+          "start": 0.8,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "begins.",
+          "start": 1.44,
+          "end": 1.74,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 4.153,
+      "words": [
+        {
+          "word": "Day",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "two.",
+          "start": 0.64,
+          "end": 1.02,
+          "who": "narrator"
+        },
+        {
+          "word": "His",
+          "start": 1.38,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "performance",
+          "start": 1.86,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.36,
+          "end": 2.7,
+          "who": "narrator"
+        },
+        {
+          "word": "not",
+          "start": 2.7,
+          "end": 2.92,
+          "who": "narrator"
+        },
+        {
+          "word": "working.",
+          "start": 2.92,
+          "end": 3.34,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 3.79,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.18,
+          "who": "narrator"
+        },
+        {
+          "word": "deal",
+          "start": 0.18,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "says:",
+          "start": 0.38,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "either",
+          "start": 0.84,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 1.56,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.84,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "can",
+          "start": 2,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 2.24,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "him.",
+          "start": 2.5,
+          "end": 2.76,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 6.162,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.22,
+          "end": 0.48,
+          "who": "narrator"
+        },
+        {
+          "word": "fire",
+          "start": 0.48,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Dennis",
+          "start": 0.92,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "Hopper",
+          "start": 1.24,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 1.66,
+          "end": 1.86,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.86,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "spot.",
+          "start": 2.02,
+          "end": 2.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Out",
+          "start": 3.244,
+          "end": 3.544,
+          "who": "pip"
+        },
+        {
+          "word": "after",
+          "start": 3.544,
+          "end": 3.884,
+          "who": "pip"
+        },
+        {
+          "word": "two",
+          "start": 3.884,
+          "end": 4.424,
+          "who": "pip"
+        },
+        {
+          "word": "days?!",
+          "start": 4.424,
+          "end": 5.224,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.327,
+      "words": [
+        {
+          "word": "Now",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras",
+          "start": 0.16,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "roll",
+          "start": 0.56,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "without",
+          "start": 0.86,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.14,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "villain.",
+          "start": 1.28,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Who",
+          "start": 2.094,
+          "end": 2.254,
+          "who": "bruno"
+        },
+        {
+          "word": "do",
+          "start": 2.254,
+          "end": 2.314,
+          "who": "bruno"
+        },
+        {
+          "word": "we",
+          "start": 2.314,
+          "end": 2.454,
+          "who": "bruno"
+        },
+        {
+          "word": "call?!",
+          "start": 2.454,
+          "end": 2.714,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 3.261,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "rush",
+          "start": 0.1,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 0.32,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "Malibu",
+          "start": 0.52,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 0.98,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "sign",
+          "start": 1.16,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "Ed",
+          "start": 1.46,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Harris.",
+          "start": 1.74,
+          "end": 2.1,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.469,
+      "words": [
+        {
+          "word": "Harris",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "saves",
+          "start": 0.28,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.66,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "film",
+          "start": 0.86,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 1.26,
+          "end": 1.54,
+          "who": "narrator"
+        },
+        {
+          "word": "gets",
+          "start": 1.54,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "an",
+          "start": 1.7,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "Oscar",
+          "start": 1.9,
+          "end": 2.24,
+          "who": "narrator"
+        },
+        {
+          "word": "nomination.",
+          "start": 2.24,
+          "end": 2.8,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.044,
+      "words": [
+        {
+          "word": "Forty-eight",
+          "start": 0.42,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "hours",
+          "start": 0.74,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.14,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "make",
+          "start": 1.38,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 1.52,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 1.64,
+          "end": 1.88,
+          "who": "narrator"
+        },
+        {
+          "word": "icon.",
+          "start": 1.88,
+          "end": 2.3,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 2.99,
+      "words": [
+        {
+          "word": "Giant",
+          "start": 0,
+          "end": 0.46,
+          "who": "bruno"
+        },
+        {
+          "word": "dome?",
+          "start": 0.46,
+          "end": 0.88,
+          "who": "bruno"
+        },
+        {
+          "word": "Hidden",
+          "start": 1.406,
+          "end": 1.846,
+          "who": "pip"
+        },
+        {
+          "word": "cameras!",
+          "start": 1.846,
+          "end": 2.426,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.215,
+      "words": [
+        {
+          "word": "Truman",
+          "start": 0.02,
+          "end": 0.4,
+          "who": "tim"
+        },
+        {
+          "word": "Show!",
+          "start": 0.4,
+          "end": 0.78,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}

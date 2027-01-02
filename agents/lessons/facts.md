@@ -1,7 +1,5 @@
 # Gelernte Regeln: facts (automatisch, pipeline/lessons.ts)
 
-- Always verify the exact count of multiple roles played by a single actor in a film.
-- Ensure all references to character counts match consistently across the hook, captions, and title.
 - Verify if a movie was actually a 'flop' or just a modest success before labeling it as a failure.
 - Ensure theatricalatrical release performance is accurately represented compared to its long-term legacy.
 - Verify the specific physical and mental techniques used by actors to cope with discomfort during filming.
@@ -40,3 +38,5 @@
 - Distinguish between formal bans and informal opposition when depicting conflicts with local authorities.
 - Verify specific physical actions in anecdotes against primary sources before dramatizing them.
 - Avoid career-saving hyperbole in titles; stick to the specific event's impact.
+- Check principal photography start dates against reliable sources before anchoring a story's timeline.
+- Distinguish between when an actor is hired and when their first shooting day occurs.
