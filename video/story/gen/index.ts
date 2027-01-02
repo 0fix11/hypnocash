@@ -1,5 +1,6 @@
 // Wird von pipeline/build-prop.ts neu geschrieben. Nicht von Hand pflegen.
 import type { GenProp } from "./types";
+import balloon_cluster from "./balloon_cluster";
 import camera_row from "./camera_row";
 import comic_book from "./comic_book";
 import contact_lens from "./contact_lens";
@@ -27,4 +28,4 @@ import stop_motion_puppet from "./stop_motion_puppet";
 import sword from "./sword";
 import whip from "./whip";
 
-export const GEN: Record<string, GenProp> = { camera_row, comic_book, contact_lens, contract, cotton_balls, cowboy_doll, crowd_front, empty_seats, fabric_swatch, flagpole, gift_box, glue_brush, head_tray, lunch_box, memo_pad, microphone, paper_bag, pistol, ranking_board, santa_float, soda_bottle, soda_can, space_toy, stop_motion_puppet, sword, whip };
+export const GEN: Record<string, GenProp> = { balloon_cluster, camera_row, comic_book, contact_lens, contract, cotton_balls, cowboy_doll, crowd_front, empty_seats, fabric_swatch, flagpole, gift_box, glue_brush, head_tray, lunch_box, memo_pad, microphone, paper_bag, pistol, ranking_board, santa_float, soda_bottle, soda_can, space_toy, stop_motion_puppet, sword, whip };
