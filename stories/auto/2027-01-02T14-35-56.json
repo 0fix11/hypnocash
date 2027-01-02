@@ -1,0 +1,1387 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Pirates of the Caribbean: The Curse of the Black Pearl",
+  "year": 2002,
+  "hook": "Would you defy Disney's CEO to save a pirate ride?",
+  "scenes": [
+    {
+      "beat": "setup",
+      "narration": "Walt Disney Pictures, 2002. You are director Gore Verbinski.",
+      "caption": "2002",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Gore Verbinski",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "stand_up"
+        }
+      ],
+      "props": [],
+      "shots": [
+        {
+          "cue": "Walt",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "2002",
+          "t": 1.8,
+          "auto": true
+        },
+        {
+          "cue": "You",
+          "kind": "medium",
+          "on": "tim",
+          "act": "stand_up",
+          "angle": "low",
+          "t": 3.26
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Pictures"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Walt Disney Pictures, 2002."
+        },
+        {
+          "who": "narrator",
+          "text": "You are director Gore Verbinski."
+        }
+      ],
+      "delivery": "normal",
+      "where": "DISNEY STUDIOS · 2002",
+      "counter": {
+        "value": "2002",
+        "label": "YEAR",
+        "source": "Wikipedia"
+      },
+      "key": "Gore"
+    },
+    {
+      "beat": "complication",
+      "narration": "Disney's theme-park movie The Country Bears flops. Nobody wants ride movies!",
+      "caption": "BEARS FLOPS",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Studio Assistant",
+          "hat": "none",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "comic_book",
+          "label": "Bears",
+          "action": "flip",
+          "place": "ground",
+          "cue": "flops"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Disney's",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "angle": "eye",
+          "cue": "The",
+          "t": 1.82,
+          "auto": true
+        },
+        {
+          "cue": "Nobody",
+          "kind": "close",
+          "on": "pip",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 3.757
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "glass",
+          "cue": "flops"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Disney's theme-park movie The Country Bears flops."
+        },
+        {
+          "who": "pip",
+          "text": "Nobody wants ride movies!"
+        }
+      ],
+      "delivery": "normal",
+      "key": "flops"
+    },
+    {
+      "beat": "escalation",
+      "narration": "Disney CEO Michael Eisner panics. Kill this movie immediately!",
+      "caption": "PANIC",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Michael Eisner",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "memo_pad",
+          "label": "Memo",
+          "action": "drop",
+          "place": "ground",
+          "cue": "panics"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Disney",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "angle": "eye",
+          "cue": "Eisner",
+          "t": 1.42,
+          "auto": true
+        },
+        {
+          "cue": "Kill",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 3.089
+        },
+        {
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "high",
+          "cue": "immediately",
+          "t": 4.109,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "Kill"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Disney CEO Michael Eisner panics."
+        },
+        {
+          "who": "bruno",
+          "text": "Kill this movie immediately!"
+        }
+      ],
+      "delivery": "loud",
+      "key": "panics"
+    },
+    {
+      "beat": "rule",
+      "narration": "Your budget hits one hundred fifty million.",
+      "caption": "150 MILLION",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Gore Verbinski",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "Budget",
+          "action": "grow",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "hits"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Your",
+          "kind": "wide",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "hits",
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "eye",
+          "t": 0.46
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "hits"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your budget hits one hundred fifty million."
+        }
+      ],
+      "delivery": "normal",
+      "key": "budget"
+    },
+    {
+      "beat": "plant",
+      "narration": "Keep drawing! You secretly order your concept artists to keep working.",
+      "caption": "KEEP DRAWING",
+      "setting": "animation_studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Gore Verbinski",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "Concept Artist",
+          "hat": "none",
+          "outfit": "artist",
+          "glasses": false,
+          "sick": false,
+          "action": "animate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Art",
+          "action": "appear",
+          "place": "ground",
+          "cue": "drawing"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Keep",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "You",
+          "kind": "close",
+          "on": "pip",
+          "act": "animate",
+          "angle": "reverse",
+          "t": 1.355
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "Keep drawing!"
+        },
+        {
+          "who": "narrator",
+          "text": "You secretly order your concept artists to keep working."
+        }
+      ],
+      "delivery": "normal",
+      "key": "secretly"
+    },
+    {
+      "beat": "complication",
+      "narration": "One final meeting decides your fate.",
+      "caption": "FINAL MEETING",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Gore Verbinski",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "label": "Deadline",
+          "action": "spin_fast",
+          "place": "ground",
+          "cue": "final"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "One",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "meeting",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "eye",
+          "t": 0.98
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "One final meeting decides your fate."
+        }
+      ],
+      "delivery": "low",
+      "key": "final"
+    },
+    {
+      "beat": "turn",
+      "narration": "Producer Jerry Bruckheimer rushes into Eisner's office.",
+      "caption": "RUSHES IN",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Jerry Bruckheimer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Michael Eisner",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "sit"
+        }
+      ],
+      "props": [
+        {
+          "kind": "car",
+          "label": "Rush",
+          "action": "appear",
+          "place": "ground",
+          "cue": "rushes"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Producer",
+          "kind": "wide",
+          "angle": "side",
+          "t": 0
+        },
+        {
+          "cue": "rushes",
+          "kind": "medium",
+          "on": "pip",
+          "act": "talk",
+          "angle": "eye",
+          "t": 1.36
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Producer Jerry Bruckheimer rushes into Eisner's office."
+        }
+      ],
+      "delivery": "normal",
+      "key": "rushes"
+    },
+    {
+      "beat": "payoff",
+      "narration": "He reveals the secret concept art and animatics. Look at what we built!",
+      "caption": "SECRET ART",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "Jerry Bruckheimer",
+          "hat": "fedora",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "point"
+        },
+        {
+          "who": "bruno",
+          "role": "Michael Eisner",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Art",
+          "action": "fly",
+          "place": "hand",
+          "holder": "pip",
+          "cue": "concept"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "He",
+          "kind": "medium",
+          "on": "pip",
+          "act": "point",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "pip",
+          "cue": "concept",
+          "t": 1.64,
+          "auto": true
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "and",
+          "t": 2.7,
+          "auto": true
+        },
+        {
+          "cue": "Look",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 4.246
+        },
+        {
+          "kind": "extreme",
+          "on": "bruno",
+          "cue": "built",
+          "t": 5.146,
+          "auto": true
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "He reveals the secret concept art and animatics."
+        },
+        {
+          "who": "bruno",
+          "text": "Look at what we built!"
+        }
+      ],
+      "delivery": "loud",
+      "key": "reveals"
+    },
+    {
+      "beat": "twist",
+      "narration": "Eisner backs down. A billion-dollar franchise is born.",
+      "caption": "BILLION DOLLAR",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "Michael Eisner",
+          "hat": "crown",
+          "outfit": "suit",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        },
+        {
+          "who": "tim",
+          "role": "Gore Verbinski",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "glasses": false,
+          "sick": false,
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "Franchise",
+          "action": "spill",
+          "place": "ground",
+          "cue": "billion"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Eisner",
+          "kind": "wide",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "insert",
+          "on": "prop0",
+          "angle": "high",
+          "cue": "billiondollar",
+          "t": 1.569,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "billion"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Eisner backs down."
+        },
+        {
+          "who": "narrator",
+          "text": "A billion-dollar franchise is born."
+        }
+      ],
+      "delivery": "normal",
+      "key": "billion"
+    }
+  ],
+  "outro": "The cameras roll. Would you defy Disney's CEO to save a pirate ride?",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  ],
+  "youtube": {
+    "title": "How Disney Almost Canceled Pirates of the Caribbean #shorts",
+    "description": "When The Country Bears flopped, Disney CEO Michael Eisner tried to shut down Pirates of the Caribbean before filming even began. Here is how Jerry Bruckheimer and Gore Verbinski saved the movie. Characters are cartoon dramatizations.",
+    "tags": [
+      "Pirates of the Caribbean",
+      "Disney",
+      "Jerry Bruckheimer",
+      "Gore Verbinski",
+      "Michael Eisner",
+      "Movie Trivia",
+      "Behind the Scenes"
+    ]
+  },
+  "short": "PIRATES",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Talking bears?"
+      },
+      {
+        "who": "pip",
+        "text": "Or cursed gold?"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Pirates!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.763,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "defy",
+          "start": 0.66,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Disney's",
+          "start": 1.14,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "CEO",
+          "start": 1.68,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 2,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 2.26,
+          "end": 2.44,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.44,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "pirate",
+          "start": 2.56,
+          "end": 2.84,
+          "who": "narrator"
+        },
+        {
+          "word": "ride?",
+          "start": 2.84,
+          "end": 3.12,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 5.804,
+      "words": [
+        {
+          "word": "Walt",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Disney",
+          "start": 0.28,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "Pictures,",
+          "start": 0.74,
+          "end": 1.24,
+          "who": "narrator"
+        },
+        {
+          "word": "2002.",
+          "start": 1.8,
+          "end": 2.58,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 3.26,
+          "end": 3.48,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 3.48,
+          "end": 3.76,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 3.76,
+          "end": 4.22,
+          "who": "narrator"
+        },
+        {
+          "word": "Gore",
+          "start": 4.22,
+          "end": 4.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Verbinski.",
+          "start": 4.6,
+          "end": 5.2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 6.513,
+      "words": [
+        {
+          "word": "Disney's",
+          "start": 0,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "theme-park",
+          "start": 0.46,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 0.96,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.82,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "Country",
+          "start": 2,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Bears",
+          "start": 2.28,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "flops.",
+          "start": 2.6,
+          "end": 3.14,
+          "who": "narrator"
+        },
+        {
+          "word": "Nobody",
+          "start": 3.757,
+          "end": 4.177,
+          "who": "pip"
+        },
+        {
+          "word": "wants",
+          "start": 4.177,
+          "end": 4.597,
+          "who": "pip"
+        },
+        {
+          "word": "ride",
+          "start": 4.597,
+          "end": 4.937,
+          "who": "pip"
+        },
+        {
+          "word": "movies!",
+          "start": 4.937,
+          "end": 5.417,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 5.518,
+      "words": [
+        {
+          "word": "Disney",
+          "start": 0,
+          "end": 0.32,
+          "who": "narrator"
+        },
+        {
+          "word": "CEO",
+          "start": 0.32,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Michael",
+          "start": 0.94,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "Eisner",
+          "start": 1.42,
+          "end": 2,
+          "who": "narrator"
+        },
+        {
+          "word": "panics.",
+          "start": 2,
+          "end": 2.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Kill",
+          "start": 3.089,
+          "end": 3.389,
+          "who": "bruno"
+        },
+        {
+          "word": "this",
+          "start": 3.389,
+          "end": 3.709,
+          "who": "bruno"
+        },
+        {
+          "word": "movie",
+          "start": 3.709,
+          "end": 4.109,
+          "who": "bruno"
+        },
+        {
+          "word": "immediately!",
+          "start": 4.109,
+          "end": 4.769,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 2.638,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "budget",
+          "start": 0.12,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "hits",
+          "start": 0.46,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 0.76,
+          "end": 0.92,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 0.92,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "fifty",
+          "start": 1.24,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "million.",
+          "start": 1.4,
+          "end": 2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.315,
+      "words": [
+        {
+          "word": "Keep",
+          "start": 0.02,
+          "end": 0.32,
+          "who": "tim"
+        },
+        {
+          "word": "drawing!",
+          "start": 0.32,
+          "end": 0.7,
+          "who": "tim"
+        },
+        {
+          "word": "You",
+          "start": 1.355,
+          "end": 1.475,
+          "who": "narrator"
+        },
+        {
+          "word": "secretly",
+          "start": 1.475,
+          "end": 1.815,
+          "who": "narrator"
+        },
+        {
+          "word": "order",
+          "start": 1.815,
+          "end": 2.155,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 2.155,
+          "end": 2.335,
+          "who": "narrator"
+        },
+        {
+          "word": "concept",
+          "start": 2.335,
+          "end": 2.675,
+          "who": "narrator"
+        },
+        {
+          "word": "artists",
+          "start": 2.675,
+          "end": 3.015,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 3.015,
+          "end": 3.235,
+          "who": "narrator"
+        },
+        {
+          "word": "keep",
+          "start": 3.235,
+          "end": 3.395,
+          "who": "narrator"
+        },
+        {
+          "word": "working.",
+          "start": 3.395,
+          "end": 3.675,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.307,
+      "words": [
+        {
+          "word": "One",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "final",
+          "start": 0.62,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "meeting",
+          "start": 0.98,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "decides",
+          "start": 1.3,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "your",
+          "start": 1.66,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "fate.",
+          "start": 1.98,
+          "end": 2.2,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 3.719,
+      "words": [
+        {
+          "word": "Producer",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Jerry",
+          "start": 0.44,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Bruckheimer",
+          "start": 0.82,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "rushes",
+          "start": 1.36,
+          "end": 2.04,
+          "who": "narrator"
+        },
+        {
+          "word": "into",
+          "start": 2.04,
+          "end": 2.26,
+          "who": "narrator"
+        },
+        {
+          "word": "Eisner's",
+          "start": 2.26,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "office.",
+          "start": 2.78,
+          "end": 3.04,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 6.624,
+      "words": [
+        {
+          "word": "He",
+          "start": 0,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "reveals",
+          "start": 0.78,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.3,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "secret",
+          "start": 1.42,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "concept",
+          "start": 1.64,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "art",
+          "start": 2.54,
+          "end": 2.7,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 2.7,
+          "end": 3.04,
+          "who": "narrator"
+        },
+        {
+          "word": "animatics.",
+          "start": 3.04,
+          "end": 3.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Look",
+          "start": 4.246,
+          "end": 4.726,
+          "who": "bruno"
+        },
+        {
+          "word": "at",
+          "start": 4.726,
+          "end": 4.846,
+          "who": "bruno"
+        },
+        {
+          "word": "what",
+          "start": 4.846,
+          "end": 4.986,
+          "who": "bruno"
+        },
+        {
+          "word": "we",
+          "start": 4.986,
+          "end": 5.146,
+          "who": "bruno"
+        },
+        {
+          "word": "built!",
+          "start": 5.146,
+          "end": 5.466,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.011,
+      "words": [
+        {
+          "word": "Eisner",
+          "start": 0.02,
+          "end": 0.36,
+          "who": "narrator"
+        },
+        {
+          "word": "backs",
+          "start": 0.36,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "down.",
+          "start": 0.56,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 1.449,
+          "end": 1.569,
+          "who": "narrator"
+        },
+        {
+          "word": "billion-dollar",
+          "start": 1.569,
+          "end": 2.309,
+          "who": "narrator"
+        },
+        {
+          "word": "franchise",
+          "start": 2.309,
+          "end": 2.749,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 2.749,
+          "end": 3.149,
+          "who": "narrator"
+        },
+        {
+          "word": "born.",
+          "start": 3.149,
+          "end": 3.469,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.379,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "cameras",
+          "start": 0.52,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "roll.",
+          "start": 0.96,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Would",
+          "start": 1.854,
+          "end": 1.955,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.955,
+          "end": 2.094,
+          "who": "narrator"
+        },
+        {
+          "word": "defy",
+          "start": 2.094,
+          "end": 2.614,
+          "who": "narrator"
+        },
+        {
+          "word": "Disney's",
+          "start": 2.614,
+          "end": 3.214,
+          "who": "narrator"
+        },
+        {
+          "word": "CEO",
+          "start": 3.214,
+          "end": 3.554,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 3.554,
+          "end": 3.835,
+          "who": "narrator"
+        },
+        {
+          "word": "save",
+          "start": 3.835,
+          "end": 4.054,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 4.054,
+          "end": 4.154,
+          "who": "narrator"
+        },
+        {
+          "word": "pirate",
+          "start": 4.154,
+          "end": 4.454,
+          "who": "narrator"
+        },
+        {
+          "word": "ride?",
+          "start": 4.454,
+          "end": 4.734,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.49,
+      "words": [
+        {
+          "word": "Talking",
+          "start": 0,
+          "end": 0.38,
+          "who": "bruno"
+        },
+        {
+          "word": "bears?",
+          "start": 0.38,
+          "end": 0.88,
+          "who": "bruno"
+        },
+        {
+          "word": "Or",
+          "start": 1.557,
+          "end": 2.077,
+          "who": "pip"
+        },
+        {
+          "word": "cursed",
+          "start": 2.077,
+          "end": 2.597,
+          "who": "pip"
+        },
+        {
+          "word": "gold?",
+          "start": 2.597,
+          "end": 3.097,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.223,
+      "words": [
+        {
+          "word": "Pirates!",
+          "start": 0.06,
+          "end": 0.72,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
