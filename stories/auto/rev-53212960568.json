@@ -1,0 +1,1588 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Guardians of the Galaxy",
+  "short": "GUARDIANS",
+  "year": 2014,
+  "music": "adventure",
+  "intro": {
+    "spin": [
+      {
+        "who": "pip",
+        "text": "A raccoon? In space?"
+      },
+      {
+        "who": "bruno",
+        "text": "Talking tree!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Guardians! Yes!"
+    }
+  },
+  "hook": "James Gunn said no to Chris Pratt. Without seeing him.",
+  "outro": "And the director never wanted to see you.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
+    "https://www.slashfilm.com/2023717/james-gunn-tricked-chris-pratt-marvel-guardians-of-the-galaxy-audition/",
+    "https://www.foxnews.com/entertainment/chris-pratt-audition-guardians-of-the-galaxy"
+  ],
+  "youtube": {
+    "title": "James Gunn Said No to Chris Pratt. 10 Seconds Changed It. #shorts",
+    "description": "James Gunn did not want to see Chris Pratt for Star-Lord, and Pratt did not want to audition. Casting director Sarah Finn got him into the room anyway. Ten seconds later, Gunn had found the star of Guardians of the Galaxy. Characters are cartoon dramatizations.",
+    "tags": [
+      "Guardians of the Galaxy",
+      "Chris Pratt",
+      "James Gunn",
+      "Star-Lord",
+      "Marvel",
+      "MCU",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "film_set",
+      "caption": "THE SITCOM GUY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Hollywood, 2013. You are Chris Pratt, the sitcom guy."
+        }
+      ],
+      "narration": "Hollywood, 2013. You are Chris Pratt, the sitcom guy.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Hollywood",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Chris",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 2.54
+        },
+        {
+          "cue": "sitcom",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 3.5
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "SITCOM",
+          "action": "roll",
+          "place": "ground",
+          "cue": "sitcom"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "sitcom"
+        }
+      ],
+      "delivery": "normal",
+      "where": "HOLLYWOOD · 2013",
+      "key": "Pratt",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "300 ACTORS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Marvel needs a space hero. Three hundred actors fail."
+        }
+      ],
+      "narration": "Marvel needs a space hero. Three hundred actors fail.",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Marvel",
+          "kind": "wide",
+          "angle": "high",
+          "on": "bruno",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "hero",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "talk",
+          "t": 1.28
+        },
+        {
+          "cue": "hundred",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 2.485
+        },
+        {
+          "cue": "fail",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "shocked",
+          "t": 3.125
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "NO",
+          "action": "deny",
+          "place": "ground",
+          "cue": "Three"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "fail"
+        }
+      ],
+      "delivery": "normal",
+      "where": "MARVEL STUDIOS",
+      "key": "actors",
+      "counter": {
+        "value": "300",
+        "label": "ACTORS TRIED",
+        "source": "SlashFilm"
+      },
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "NO WAY!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The casting boss suggests you."
+        },
+        {
+          "who": "bruno",
+          "text": "This joker? No way!"
+        }
+      ],
+      "narration": "The casting boss suggests you. This joker? No way!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "point"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "casting",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "pip",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "you",
+          "t": 1.14,
+          "auto": true
+        },
+        {
+          "cue": "joker",
+          "kind": "close",
+          "angle": "low",
+          "on": "bruno",
+          "act": "shocked",
+          "t": 2.58
+        },
+        {
+          "cue": "No",
+          "kind": "extreme",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "point",
+          "t": 3.48
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "No"
+        }
+      ],
+      "delivery": "loud",
+      "key": "joker",
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "film_set",
+      "caption": "NOT AGAIN",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You don't want to go either."
+        },
+        {
+          "who": "tim",
+          "text": "Marvel always turns me down."
+        }
+      ],
+      "narration": "You don't want to go either. Marvel always turns me down.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "sit"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "wide",
+          "angle": "high",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "either",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle",
+          "t": 1.28
+        },
+        {
+          "cue": "turns",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk",
+          "t": 3.389
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "either"
+        }
+      ],
+      "delivery": "low",
+      "where": "SITCOM SET",
+      "key": "want"
+    },
+    {
+      "beat": "turn",
+      "setting": "office",
+      "caption": "THE TRICK",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So she sneaks you in. The director has no idea."
+        }
+      ],
+      "narration": "So she sneaks you in. The director has no idea.",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "sneaks",
+          "kind": "wide",
+          "angle": "side",
+          "on": "pip",
+          "act": "point",
+          "t": 0
+        },
+        {
+          "cue": "in",
+          "kind": "medium",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.46
+        },
+        {
+          "cue": "director",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "idle",
+          "t": 2.578
+        },
+        {
+          "cue": "idea",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "pip",
+          "act": "idle",
+          "t": 3.458
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "sneaks"
+        }
+      ],
+      "delivery": "whisper",
+      "where": "MARVEL STUDIOS",
+      "key": "sneaks"
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "10 SECONDS",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You start reading. One second. Five. Ten."
+        }
+      ],
+      "narration": "You start reading. One second. Five. Ten.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "reading",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "tim",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "cue": "One",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 1.942
+        },
+        {
+          "cue": "Five",
+          "kind": "extreme",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle",
+          "t": 3.062
+        },
+        {
+          "cue": "Ten",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.582
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "10",
+          "action": "count",
+          "place": "ground",
+          "cue": "One"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Five"
+        }
+      ],
+      "delivery": "low",
+      "key": "reading",
+      "counter": {
+        "value": "10",
+        "label": "SECONDS",
+        "source": "Variety"
+      }
+    },
+    {
+      "beat": "payoff",
+      "setting": "office",
+      "caption": "HE'S THE GUY!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The director turns around."
+        },
+        {
+          "who": "bruno",
+          "text": "He's the guy!"
+        }
+      ],
+      "narration": "The director turns around. He's the guy!",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "turns",
+          "kind": "close",
+          "angle": "reverse",
+          "on": "bruno",
+          "act": "shocked",
+          "t": 0
+        },
+        {
+          "cue": "He's",
+          "kind": "medium",
+          "angle": "low",
+          "on": "bruno",
+          "act": "point",
+          "t": 1.46
+        },
+        {
+          "cue": "guy",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim",
+          "act": "shocked",
+          "t": 1.84
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "guy"
+        }
+      ],
+      "delivery": "loud",
+      "key": "guy",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "-60 POUNDS",
+      "lines": [
+        {
+          "who": "pip",
+          "text": "One problem. Lose sixty pounds. In six months!"
+        }
+      ],
+      "narration": "One problem. Lose sixty pounds. In six months!",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "point",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "problem",
+          "kind": "close",
+          "angle": "eye",
+          "on": "pip",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "cue": "sixty",
+          "kind": "medium",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.08
+        },
+        {
+          "cue": "six",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 4.079
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "6 MONTHS",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "sixty"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "sixty"
+        }
+      ],
+      "delivery": "normal",
+      "key": "sixty",
+      "counter": {
+        "value": "60",
+        "label": "POUNDS TO LOSE",
+        "source": "Wikipedia"
+      }
+    },
+    {
+      "beat": "escalation",
+      "setting": "space",
+      "caption": "STAR-LORD",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You train. You diet. You become Star-Lord."
+        }
+      ],
+      "narration": "You train. You diet. You become Star-Lord.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "train",
+          "kind": "medium",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "diet",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 0.86
+        },
+        {
+          "cue": "become",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 1.972
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "riser",
+          "cue": "train"
+        }
+      ],
+      "delivery": "normal",
+      "where": "SIX MONTHS LATER",
+      "key": "become"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$770 MILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The movie makes over seven hundred seventy million dollars."
+        }
+      ],
+      "narration": "The movie makes over seven hundred seventy million dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chris Pratt",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "director James Gunn",
+          "hat": "beret",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "casting boss",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "movie",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "hundred",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 1.444
+        },
+        {
+          "cue": "million",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0",
+          "t": 2.9
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 3.92
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "seventy"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "movie"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2014",
+      "key": "million",
+      "counter": {
+        "value": "$770M",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 4.7,
+      "words": [
+        {
+          "word": "James",
+          "start": 0.42,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Gunn",
+          "start": 0.78,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "said",
+          "start": 1.26,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 1.4,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.72,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 1.92,
+          "end": 2.18,
+          "who": "narrator"
+        },
+        {
+          "word": "Pratt.",
+          "start": 2.18,
+          "end": 2.62,
+          "who": "narrator"
+        },
+        {
+          "word": "Without",
+          "start": 3,
+          "end": 3.42,
+          "who": "narrator"
+        },
+        {
+          "word": "seeing",
+          "start": 3.42,
+          "end": 3.8,
+          "who": "narrator"
+        },
+        {
+          "word": "him.",
+          "start": 3.8,
+          "end": 4.08,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.657,
+      "words": [
+        {
+          "word": "Hollywood,",
+          "start": 0,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "2013.",
+          "start": 0.4,
+          "end": 1.18,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.9,
+          "end": 2.32,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.32,
+          "end": 2.54,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 2.54,
+          "end": 2.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Pratt,",
+          "start": 2.82,
+          "end": 3.16,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 3.42,
+          "end": 3.5,
+          "who": "narrator"
+        },
+        {
+          "word": "sitcom",
+          "start": 3.5,
+          "end": 3.8,
+          "who": "narrator"
+        },
+        {
+          "word": "guy.",
+          "start": 3.8,
+          "end": 4.1,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.224,
+      "words": [
+        {
+          "word": "Marvel",
+          "start": 0,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "needs",
+          "start": 0.42,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.78,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "space",
+          "start": 0.96,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "hero.",
+          "start": 1.28,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "Three",
+          "start": 2.285,
+          "end": 2.485,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 2.485,
+          "end": 2.685,
+          "who": "narrator"
+        },
+        {
+          "word": "actors",
+          "start": 2.685,
+          "end": 3.125,
+          "who": "narrator"
+        },
+        {
+          "word": "fail.",
+          "start": 3.125,
+          "end": 3.485,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.741,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "casting",
+          "start": 0.1,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "boss",
+          "start": 0.44,
+          "end": 0.74,
+          "who": "narrator"
+        },
+        {
+          "word": "suggests",
+          "start": 0.74,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.14,
+          "end": 1.68,
+          "who": "narrator"
+        },
+        {
+          "word": "This",
+          "start": 2.32,
+          "end": 2.58,
+          "who": "bruno"
+        },
+        {
+          "word": "joker?",
+          "start": 2.58,
+          "end": 3.02,
+          "who": "bruno"
+        },
+        {
+          "word": "No",
+          "start": 3.48,
+          "end": 3.74,
+          "who": "bruno"
+        },
+        {
+          "word": "way!",
+          "start": 3.74,
+          "end": 4.1,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 5.314,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "don't",
+          "start": 0.66,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "want",
+          "start": 0.82,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 0.98,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "go",
+          "start": 1.16,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "either.",
+          "start": 1.28,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "Marvel",
+          "start": 2.409,
+          "end": 2.809,
+          "who": "tim"
+        },
+        {
+          "word": "always",
+          "start": 2.809,
+          "end": 3.389,
+          "who": "tim"
+        },
+        {
+          "word": "turns",
+          "start": 3.389,
+          "end": 3.729,
+          "who": "tim"
+        },
+        {
+          "word": "me",
+          "start": 3.729,
+          "end": 3.969,
+          "who": "tim"
+        },
+        {
+          "word": "down.",
+          "start": 3.969,
+          "end": 4.229,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 4.83,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.42,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "she",
+          "start": 0.9,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "sneaks",
+          "start": 1,
+          "end": 1.32,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.32,
+          "end": 1.46,
+          "who": "narrator"
+        },
+        {
+          "word": "in.",
+          "start": 1.46,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 2.458,
+          "end": 2.578,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 2.578,
+          "end": 2.998,
+          "who": "narrator"
+        },
+        {
+          "word": "has",
+          "start": 2.998,
+          "end": 3.258,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 3.258,
+          "end": 3.458,
+          "who": "narrator"
+        },
+        {
+          "word": "idea.",
+          "start": 3.458,
+          "end": 3.898,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 5.114,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "start",
+          "start": 0.54,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "reading.",
+          "start": 0.8,
+          "end": 1.14,
+          "who": "narrator"
+        },
+        {
+          "word": "One",
+          "start": 1.942,
+          "end": 2.142,
+          "who": "narrator"
+        },
+        {
+          "word": "second.",
+          "start": 2.142,
+          "end": 2.502,
+          "who": "narrator"
+        },
+        {
+          "word": "Five.",
+          "start": 3.062,
+          "end": 3.582,
+          "who": "narrator"
+        },
+        {
+          "word": "Ten.",
+          "start": 3.582,
+          "end": 4.362,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 2.777,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 0.08,
+          "end": 0.38,
+          "who": "narrator"
+        },
+        {
+          "word": "turns",
+          "start": 0.38,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "around.",
+          "start": 0.66,
+          "end": 0.96,
+          "who": "narrator"
+        },
+        {
+          "word": "He's",
+          "start": 1.46,
+          "end": 1.74,
+          "who": "bruno"
+        },
+        {
+          "word": "the",
+          "start": 1.74,
+          "end": 1.84,
+          "who": "bruno"
+        },
+        {
+          "word": "guy!",
+          "start": 1.84,
+          "end": 2.12,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 5.482,
+      "words": [
+        {
+          "word": "One",
+          "start": 0,
+          "end": 0.38,
+          "who": "pip"
+        },
+        {
+          "word": "problem.",
+          "start": 0.38,
+          "end": 1.12,
+          "who": "pip"
+        },
+        {
+          "word": "Lose",
+          "start": 1.68,
+          "end": 2.08,
+          "who": "pip"
+        },
+        {
+          "word": "sixty",
+          "start": 2.08,
+          "end": 2.68,
+          "who": "pip"
+        },
+        {
+          "word": "pounds.",
+          "start": 2.68,
+          "end": 3.06,
+          "who": "pip"
+        },
+        {
+          "word": "In",
+          "start": 3.919,
+          "end": 4.079,
+          "who": "pip"
+        },
+        {
+          "word": "six",
+          "start": 4.079,
+          "end": 4.479,
+          "who": "pip"
+        },
+        {
+          "word": "months!",
+          "start": 4.479,
+          "end": 4.799,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 3.559,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "train.",
+          "start": 0.14,
+          "end": 0.46,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 0.76,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "diet.",
+          "start": 0.86,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.792,
+          "end": 1.972,
+          "who": "narrator"
+        },
+        {
+          "word": "become",
+          "start": 1.972,
+          "end": 2.312,
+          "who": "narrator"
+        },
+        {
+          "word": "Star-Lord.",
+          "start": 2.312,
+          "end": 2.932,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 5.232,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.08,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 0.08,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 0.44,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "over",
+          "start": 0.78,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "seven",
+          "start": 1.08,
+          "end": 1.444,
+          "who": "narrator"
+        },
+        {
+          "word": "hundred",
+          "start": 1.444,
+          "end": 1.808,
+          "who": "narrator"
+        },
+        {
+          "word": "seventy",
+          "start": 2.172,
+          "end": 2.536,
+          "who": "narrator"
+        },
+        {
+          "word": "million",
+          "start": 2.9,
+          "end": 3.92,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 3.92,
+          "end": 3.92,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 2.668,
+      "words": [
+        {
+          "word": "And",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.52,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 0.6,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "never",
+          "start": 0.94,
+          "end": 1.16,
+          "who": "narrator"
+        },
+        {
+          "word": "wanted",
+          "start": 1.16,
+          "end": 1.44,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.44,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "see",
+          "start": 1.6,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 1.78,
+          "end": 2.06,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "A",
+          "start": 0.051,
+          "end": 0.408,
+          "who": "pip"
+        },
+        {
+          "word": "raccoon?",
+          "start": 0.408,
+          "end": 1.105,
+          "who": "pip"
+        },
+        {
+          "word": "In",
+          "start": 1.105,
+          "end": 1.496,
+          "who": "pip"
+        },
+        {
+          "word": "space?",
+          "start": 1.496,
+          "end": 1.955,
+          "who": "pip"
+        },
+        {
+          "word": "Talking",
+          "start": 2.532,
+          "end": 3.178,
+          "who": "bruno"
+        },
+        {
+          "word": "tree!",
+          "start": 3.178,
+          "end": 3.484,
+          "who": "bruno"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.6,
+      "words": [
+        {
+          "word": "Guardians!",
+          "start": 0,
+          "end": 0.408,
+          "who": "tim"
+        },
+        {
+          "word": "Yes!",
+          "start": 0.719,
+          "end": 1.127,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
