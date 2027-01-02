@@ -1,0 +1,1307 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "movie": "Harry Potter and the Philosopher's Stone",
+  "year": 2000,
+  "hook": "Would you take a movie meant to fail?",
+  "scenes": [
+    {
+      "narration": "Leavesden Studios, 2000. You are director Chris Columbus.",
+      "beat": "setup",
+      "delivery": "normal",
+      "where": "LEAVESDEN STUDIOS · 2000",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "Columbus",
+      "shots": [
+        {
+          "cue": "Leavesden",
+          "kind": "establish",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Studios",
+          "kind": "wide",
+          "angle": "low",
+          "t": 0.44
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "You",
+          "t": 2.419,
+          "auto": true
+        },
+        {
+          "cue": "Columbus",
+          "kind": "medium",
+          "on": "tim",
+          "act": "talk",
+          "angle": "side",
+          "t": 3.719
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "door",
+          "cue": "Studios"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Leavesden Studios, 2000. You are director Chris Columbus."
+        }
+      ],
+      "caption": "LEAVESDEN 2000",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director Chris Columbus",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "film_camera",
+          "label": "Camera",
+          "action": "roll",
+          "place": "ground",
+          "cue": "Studios"
+        }
+      ]
+    },
+    {
+      "narration": "The studio sets a brutal release date. Fourth of July, 2001!",
+      "beat": "complication",
+      "delivery": "normal",
+      "counter": {
+        "value": "2001",
+        "label": "RELEASE YEAR",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "recoil",
+          "look": "crew",
+          "n": 2
+        }
+      ],
+      "key": "July",
+      "shots": [
+        {
+          "cue": "studio",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "brutal",
+          "t": 1,
+          "auto": true
+        },
+        {
+          "cue": "Fourth",
+          "kind": "close",
+          "on": "pip",
+          "act": "point",
+          "angle": "low",
+          "t": 2.549
+        },
+        {
+          "cue": "2001",
+          "kind": "wide",
+          "angle": "high",
+          "t": 4.189
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "side",
+          "cue": "2001",
+          "t": 5.608999999999999,
+          "auto": true
+        }
+      ],
+      "sounds": [],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The studio sets a brutal release date."
+        },
+        {
+          "who": "pip",
+          "text": "Fourth of July, 2001!"
+        }
+      ],
+      "caption": "JULY 4 2001",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "studio executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "Deadline Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "Fourth"
+        }
+      ]
+    },
+    {
+      "narration": "You only have months to film. Other directors walk away!",
+      "beat": "escalation",
+      "delivery": "low",
+      "extras": [
+        {
+          "kind": "run",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "away",
+      "shots": [
+        {
+          "cue": "months",
+          "kind": "medium",
+          "on": "tim",
+          "act": "shocked",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "to",
+          "t": 1.34,
+          "auto": true
+        },
+        {
+          "cue": "directors",
+          "kind": "close",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "reverse",
+          "t": 2.923
+        },
+        {
+          "cue": "away",
+          "kind": "wide",
+          "angle": "side",
+          "t": 3.703
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "wind",
+          "cue": "months"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You only have months to film."
+        },
+        {
+          "who": "bruno",
+          "text": "Other directors walk away!"
+        }
+      ],
+      "caption": "DIRECTORS WALK",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "producer",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        }
+      ],
+      "props": [
+        {
+          "kind": "stopwatch",
+          "label": "Timer",
+          "action": "count",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "months"
+        }
+      ]
+    },
+    {
+      "narration": "Rush it, and millions of fans turn on you.",
+      "beat": "rule",
+      "delivery": "whisper",
+      "key": "millions",
+      "shots": [
+        {
+          "cue": "Rush",
+          "kind": "close",
+          "on": "tim",
+          "act": "idle",
+          "angle": "low",
+          "t": 0
+        },
+        {
+          "cue": "millions",
+          "kind": "wide",
+          "angle": "high",
+          "t": 1.22
+        },
+        {
+          "cue": "fans",
+          "kind": "medium",
+          "angle": "side",
+          "t": 1.84
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "heartbeat",
+          "cue": "Rush"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Rush it, and millions of fans turn on you."
+        }
+      ],
+      "caption": "FANS TURN",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "props": []
+    },
+    {
+      "narration": "We cannot shoot magic in months.",
+      "beat": "turn",
+      "delivery": "normal",
+      "key": "magic",
+      "shots": [
+        {
+          "cue": "We",
+          "kind": "close",
+          "on": "tim",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "shoot",
+          "kind": "medium",
+          "angle": "side",
+          "t": 0.38
+        },
+        {
+          "cue": "months",
+          "kind": "reaction",
+          "on": "bruno",
+          "act": "shocked",
+          "angle": "reverse",
+          "t": 1.3
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "magic"
+        }
+      ],
+      "lines": [
+        {
+          "who": "tim",
+          "text": "We cannot shoot magic in months."
+        }
+      ],
+      "caption": "TOO FAST",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "kind": "storyboard_book",
+          "label": "Storyboard",
+          "action": "slam",
+          "place": "ground",
+          "cue": "magic"
+        }
+      ]
+    },
+    {
+      "narration": "So you demand more time to build Hogwarts properly.",
+      "beat": "plant",
+      "delivery": "normal",
+      "key": "Hogwarts",
+      "shots": [
+        {
+          "cue": "demand",
+          "kind": "medium",
+          "on": "tim",
+          "act": "point",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "cue": "Hogwarts",
+          "kind": "wide",
+          "angle": "side",
+          "t": 1.78
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Hogwarts"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "So you demand more time to build Hogwarts properly."
+        }
+      ],
+      "caption": "BUILD HOGWARTS",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "toy",
+          "label": "Castle Model",
+          "action": "appear",
+          "place": "ground",
+          "cue": "Hogwarts"
+        }
+      ]
+    },
+    {
+      "narration": "Warner Bros. blinks. The studio pushes the premiere back. To November sixteenth!",
+      "beat": "payoff",
+      "delivery": "loud",
+      "counter": {
+        "value": "NOVEMBER",
+        "label": "NEW PREMIERE"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ],
+      "key": "sixteenth",
+      "shots": [
+        {
+          "cue": "Warner",
+          "kind": "medium",
+          "on": "bruno",
+          "act": "talk",
+          "angle": "eye",
+          "t": 0
+        },
+        {
+          "kind": "reaction",
+          "on": "pip",
+          "cue": "blinks",
+          "t": 0.88,
+          "auto": true
+        },
+        {
+          "cue": "pushes",
+          "kind": "wide",
+          "angle": "low",
+          "t": 2.355
+        },
+        {
+          "kind": "reaction",
+          "on": "pip",
+          "cue": "back",
+          "t": 3.175,
+          "auto": true
+        },
+        {
+          "cue": "sixteenth",
+          "kind": "close",
+          "on": "pip",
+          "act": "celebrate",
+          "angle": "reverse",
+          "t": 5.22
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "sixteenth",
+          "t": 6.2465,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "camera",
+          "cue": "premiere"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Warner Bros. blinks. The studio pushes the premiere back."
+        },
+        {
+          "who": "pip",
+          "text": "To November sixteenth!"
+        }
+      ],
+      "caption": "NOV 16 PREMIERE",
+      "setting": "office",
+      "cast": [
+        {
+          "who": "bruno",
+          "role": "executive",
+          "hat": "tophat",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "pip",
+          "role": "assistant",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "label": "New Calendar",
+          "action": "tear_off",
+          "place": "ground",
+          "cue": "sixteenth"
+        }
+      ]
+    },
+    {
+      "narration": "The delay saves the production and launches a seven-billion-dollar franchise.",
+      "beat": "twist",
+      "delivery": "normal",
+      "counter": {
+        "value": "7 BILLION",
+        "label": "FRANCHISE"
+      },
+      "extras": [
+        {
+          "kind": "amazed",
+          "look": "crew",
+          "n": 4
+        }
+      ],
+      "key": "billion",
+      "shots": [
+        {
+          "cue": "delay",
+          "kind": "wide",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "production",
+          "kind": "medium",
+          "on": "tim",
+          "act": "celebrate",
+          "angle": "eye",
+          "t": 0.98
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "sevenbilliondollar",
+          "t": 2.48,
+          "auto": true
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "billion"
+        }
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "The delay saves the production and launches a seven-billion-dollar franchise."
+        }
+      ],
+      "caption": "7 BILLION HIT",
+      "setting": "studio",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "director",
+          "hat": "beret",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "Hit Trophy",
+          "action": "appear",
+          "place": "ground",
+          "cue": "franchise"
+        }
+      ]
+    }
+  ],
+  "outro": "The clock ticks. Do you sign?",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)"
+  ],
+  "youtube": {
+    "title": "How a Rushed Deadline Nearly Killed Harry Potter #shorts",
+    "description": "Warner Bros. wanted Harry Potter in theaters by July 2001. Discover how director Chris Columbus avoided a rushed production disaster. Characters are cartoon dramatizations.",
+    "tags": [
+      "harry potter",
+      "chris columbus",
+      "warner bros",
+      "behind the scenes",
+      "movie facts",
+      "cinema"
+    ]
+  },
+  "short": "HARRY POTTER",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Wands? Magic trains?"
+      },
+      {
+        "who": "pip",
+        "text": "A wizard!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Harry Potter!"
+    }
+  },
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.278,
+      "words": [
+        {
+          "word": "Would",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.54,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "take",
+          "start": 0.64,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.84,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "movie",
+          "start": 0.98,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "meant",
+          "start": 1.3,
+          "end": 1.76,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.76,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "fail?",
+          "start": 1.96,
+          "end": 2.26,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.918,
+      "words": [
+        {
+          "word": "Leavesden",
+          "start": 0,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "Studios,",
+          "start": 0.44,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "2000.",
+          "start": 0.88,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.419,
+          "end": 2.619,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 2.619,
+          "end": 2.879,
+          "who": "narrator"
+        },
+        {
+          "word": "director",
+          "start": 2.879,
+          "end": 3.339,
+          "who": "narrator"
+        },
+        {
+          "word": "Chris",
+          "start": 3.339,
+          "end": 3.719,
+          "who": "narrator"
+        },
+        {
+          "word": "Columbus.",
+          "start": 3.719,
+          "end": 4.259,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 8.374,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.1,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 0.1,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "sets",
+          "start": 0.52,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 0.84,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "brutal",
+          "start": 1,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "release",
+          "start": 1.3,
+          "end": 1.66,
+          "who": "narrator"
+        },
+        {
+          "word": "date.",
+          "start": 1.66,
+          "end": 2.02,
+          "who": "narrator"
+        },
+        {
+          "word": "Fourth",
+          "start": 2.549,
+          "end": 3.229,
+          "who": "pip"
+        },
+        {
+          "word": "of",
+          "start": 3.229,
+          "end": 3.449,
+          "who": "pip"
+        },
+        {
+          "word": "July,",
+          "start": 3.449,
+          "end": 4.189,
+          "who": "pip"
+        },
+        {
+          "word": "2001!",
+          "start": 4.189,
+          "end": 6.629,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.74,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.42,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "only",
+          "start": 0.54,
+          "end": 0.86,
+          "who": "narrator"
+        },
+        {
+          "word": "have",
+          "start": 0.86,
+          "end": 1.06,
+          "who": "narrator"
+        },
+        {
+          "word": "months",
+          "start": 1.06,
+          "end": 1.34,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.34,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "film.",
+          "start": 1.64,
+          "end": 1.98,
+          "who": "narrator"
+        },
+        {
+          "word": "Other",
+          "start": 2.703,
+          "end": 2.923,
+          "who": "bruno"
+        },
+        {
+          "word": "directors",
+          "start": 2.923,
+          "end": 3.363,
+          "who": "bruno"
+        },
+        {
+          "word": "walk",
+          "start": 3.363,
+          "end": 3.703,
+          "who": "bruno"
+        },
+        {
+          "word": "away!",
+          "start": 3.703,
+          "end": 4.103,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.815,
+      "words": [
+        {
+          "word": "Rush",
+          "start": 0.42,
+          "end": 0.62,
+          "who": "narrator"
+        },
+        {
+          "word": "it,",
+          "start": 0.62,
+          "end": 0.88,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 1.12,
+          "end": 1.22,
+          "who": "narrator"
+        },
+        {
+          "word": "millions",
+          "start": 1.22,
+          "end": 1.6,
+          "who": "narrator"
+        },
+        {
+          "word": "of",
+          "start": 1.6,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "fans",
+          "start": 1.84,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "turn",
+          "start": 2.12,
+          "end": 2.38,
+          "who": "narrator"
+        },
+        {
+          "word": "on",
+          "start": 2.38,
+          "end": 2.56,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 2.56,
+          "end": 2.74,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 2.19,
+      "words": [
+        {
+          "word": "We",
+          "start": 0,
+          "end": 0.12,
+          "who": "tim"
+        },
+        {
+          "word": "cannot",
+          "start": 0.12,
+          "end": 0.38,
+          "who": "tim"
+        },
+        {
+          "word": "shoot",
+          "start": 0.38,
+          "end": 0.74,
+          "who": "tim"
+        },
+        {
+          "word": "magic",
+          "start": 0.74,
+          "end": 1.12,
+          "who": "tim"
+        },
+        {
+          "word": "in",
+          "start": 1.12,
+          "end": 1.3,
+          "who": "tim"
+        },
+        {
+          "word": "months.",
+          "start": 1.3,
+          "end": 1.58,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 3.378,
+      "words": [
+        {
+          "word": "So",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.22,
+          "end": 0.4,
+          "who": "narrator"
+        },
+        {
+          "word": "demand",
+          "start": 0.4,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "more",
+          "start": 0.7,
+          "end": 1,
+          "who": "narrator"
+        },
+        {
+          "word": "time",
+          "start": 1,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "to",
+          "start": 1.36,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "build",
+          "start": 1.56,
+          "end": 1.78,
+          "who": "narrator"
+        },
+        {
+          "word": "Hogwarts",
+          "start": 1.78,
+          "end": 2.16,
+          "who": "narrator"
+        },
+        {
+          "word": "properly.",
+          "start": 2.16,
+          "end": 2.68,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 7.173,
+      "words": [
+        {
+          "word": "Warner",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "Bros.",
+          "start": 0.28,
+          "end": 0.54,
+          "who": "narrator"
+        },
+        {
+          "word": "blinks.",
+          "start": 0.88,
+          "end": 1.3,
+          "who": "narrator"
+        },
+        {
+          "word": "The",
+          "start": 1.935,
+          "end": 2.035,
+          "who": "narrator"
+        },
+        {
+          "word": "studio",
+          "start": 2.035,
+          "end": 2.355,
+          "who": "narrator"
+        },
+        {
+          "word": "pushes",
+          "start": 2.355,
+          "end": 2.735,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 2.735,
+          "end": 2.915,
+          "who": "narrator"
+        },
+        {
+          "word": "premiere",
+          "start": 2.915,
+          "end": 3.175,
+          "who": "narrator"
+        },
+        {
+          "word": "back.",
+          "start": 3.175,
+          "end": 3.515,
+          "who": "narrator"
+        },
+        {
+          "word": "To",
+          "start": 4.24,
+          "end": 4.72,
+          "who": "pip"
+        },
+        {
+          "word": "November",
+          "start": 4.72,
+          "end": 5.22,
+          "who": "pip"
+        },
+        {
+          "word": "sixteenth!",
+          "start": 5.22,
+          "end": 6.34,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 4.743,
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "delay",
+          "start": 0.12,
+          "end": 0.42,
+          "who": "narrator"
+        },
+        {
+          "word": "saves",
+          "start": 0.42,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 0.82,
+          "end": 0.98,
+          "who": "narrator"
+        },
+        {
+          "word": "production",
+          "start": 0.98,
+          "end": 1.4,
+          "who": "narrator"
+        },
+        {
+          "word": "and",
+          "start": 1.4,
+          "end": 1.92,
+          "who": "narrator"
+        },
+        {
+          "word": "launches",
+          "start": 1.92,
+          "end": 2.28,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 2.28,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "seven-billion-dollar",
+          "start": 2.48,
+          "end": 3.2,
+          "who": "narrator"
+        },
+        {
+          "word": "franchise.",
+          "start": 3.2,
+          "end": 3.92,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 2.789,
+      "words": [
+        {
+          "word": "The",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "clock",
+          "start": 0.52,
+          "end": 0.7,
+          "who": "narrator"
+        },
+        {
+          "word": "ticks.",
+          "start": 0.7,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "Do",
+          "start": 1.54,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.7,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "sign?",
+          "start": 1.72,
+          "end": 2.04,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.432,
+      "words": [
+        {
+          "word": "Wands?",
+          "start": 0,
+          "end": 0.6,
+          "who": "bruno"
+        },
+        {
+          "word": "Magic",
+          "start": 0.92,
+          "end": 1.3,
+          "who": "bruno"
+        },
+        {
+          "word": "trains?",
+          "start": 1.3,
+          "end": 1.88,
+          "who": "bruno"
+        },
+        {
+          "word": "A",
+          "start": 2.196,
+          "end": 2.356,
+          "who": "pip"
+        },
+        {
+          "word": "wizard!",
+          "start": 2.356,
+          "end": 2.836,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.575,
+      "words": [
+        {
+          "word": "Harry",
+          "start": 0.06,
+          "end": 0.62,
+          "who": "tim"
+        },
+        {
+          "word": "Potter!",
+          "start": 0.62,
+          "end": 1.1,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
