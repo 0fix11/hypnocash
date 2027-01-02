@@ -1,0 +1,1642 @@
+{
+  "lang": "en",
+  "mode": "you",
+  "roulette": true,
+  "movie": "Black Panther",
+  "short": "BLACK PANTHER",
+  "year": 2018,
+  "music": "epic",
+  "intro": {
+    "spin": [
+      {
+        "who": "bruno",
+        "text": "Vibranium? Claws?"
+      },
+      {
+        "who": "pip",
+        "text": "Wakanda forever!"
+      }
+    ],
+    "reveal": {
+      "who": "tim",
+      "text": "Black Panther! Yes!"
+    }
+  },
+  "hook": "Denzel Washington secretly paid for Black Panther's school.",
+  "outro": "No Denzel. No Black Panther.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Chadwick_Boseman",
+    "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+    "https://abc7chicago.com/post/denzel-washington-paid-for-chadwick-bosemans-acting-classes/3175023/",
+    "https://www.buzzfeed.com/morgansloss1/chadwick-boseman-denzel-washington-acting-classes"
+  ],
+  "youtube": {
+    "title": "Denzel Washington Secretly Paid for Black Panther's Acting School #shorts",
+    "description": "In 1998, Chadwick Boseman got into a summer acting program in Oxford, but he could not pay for it. His teacher Phylicia Rashad made a call, and a secret donor stepped in: Denzel Washington. Twenty years later, Boseman was Black Panther and finally told him. Characters are cartoon dramatizations.",
+    "tags": [
+      "Black Panther",
+      "Chadwick Boseman",
+      "Denzel Washington",
+      "Marvel",
+      "MCU",
+      "Phylicia Rashad",
+      "Movie Trivia",
+      "Behind The Scenes"
+    ]
+  },
+  "scenes": [
+    {
+      "beat": "setup",
+      "setting": "office",
+      "caption": "NO MONEY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "1998. You are Chadwick Boseman, a student with no money."
+        }
+      ],
+      "narration": "1998. You are Chadwick Boseman, a student with no money.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "You",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "Chadwick",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 1.94
+        },
+        {
+          "cue": "money",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "pip",
+          "act": "idle",
+          "t": 3.78
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "You"
+        }
+      ],
+      "delivery": "normal",
+      "where": "HOWARD UNIVERSITY · 1998",
+      "key": "Chadwick",
+      "extras": [
+        {
+          "kind": "sit",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "plant",
+      "setting": "office",
+      "caption": "OXFORD WANTS YOU",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Oxford picks you for its acting summer."
+        },
+        {
+          "who": "pip",
+          "text": "Nine of you got in!"
+        }
+      ],
+      "narration": "Oxford picks you for its acting summer. Nine of you got in!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Oxford",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "picks",
+          "kind": "close",
+          "angle": "eye",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 0.34
+        },
+        {
+          "cue": "Nine",
+          "kind": "medium",
+          "angle": "reverse",
+          "on": "pip",
+          "act": "celebrate",
+          "t": 2.516
+        }
+      ],
+      "props": [
+        {
+          "kind": "stamp",
+          "label": "ACCEPTED",
+          "action": "stamp",
+          "place": "ground",
+          "cue": "Oxford"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "swoosh",
+          "cue": "Oxford"
+        }
+      ],
+      "delivery": "normal",
+      "key": "Oxford",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "complication",
+      "setting": "office",
+      "caption": "CAN'T PAY",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "But you can't pay for it."
+        },
+        {
+          "who": "tim",
+          "text": "Then I can't go."
+        }
+      ],
+      "narration": "But you can't pay for it. Then I can't go.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "pay",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 0
+        },
+        {
+          "cue": "Then",
+          "kind": "close",
+          "angle": "side",
+          "on": "tim",
+          "act": "talk",
+          "t": 2.426
+        },
+        {
+          "cue": "go",
+          "kind": "reaction",
+          "angle": "low",
+          "on": "pip",
+          "act": "shocked",
+          "t": 3.286
+        }
+      ],
+      "props": [
+        {
+          "kind": "bill",
+          "label": "TUITION",
+          "action": "grow",
+          "place": "ground",
+          "cue": "pay"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "pay"
+        }
+      ],
+      "delivery": "low",
+      "key": "pay"
+    },
+    {
+      "beat": "turn",
+      "setting": "office",
+      "caption": "THE CALL",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Your teacher grabs the phone."
+        },
+        {
+          "who": "pip",
+          "text": "I need a favor."
+        }
+      ],
+      "narration": "Your teacher grabs the phone. I need a favor.",
+      "cast": [
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk",
+          "glasses": true
+        },
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "teacher",
+          "kind": "medium",
+          "angle": "low",
+          "on": "pip",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "cue": "phone",
+          "kind": "close",
+          "angle": "side",
+          "on": "pip",
+          "act": "talk",
+          "t": 1.26
+        },
+        {
+          "cue": "favor",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "shocked",
+          "t": 2.772
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "phone",
+          "cue": "phone"
+        }
+      ],
+      "delivery": "low",
+      "key": "phone"
+    },
+    {
+      "beat": "escalation",
+      "setting": "office",
+      "caption": "WHO PAID?",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Suddenly, everything is paid. But by who?"
+        }
+      ],
+      "narration": "Suddenly, everything is paid. But by who?",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "pip",
+          "role": "teacher Phylicia Rashad",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "idle",
+          "glasses": true
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Suddenly",
+          "kind": "wide",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked",
+          "t": 0
+        },
+        {
+          "cue": "paid",
+          "kind": "insert",
+          "angle": "low",
+          "on": "prop0",
+          "t": 1.82
+        },
+        {
+          "cue": "who",
+          "kind": "extreme",
+          "angle": "eye",
+          "on": "tim",
+          "act": "shocked",
+          "t": 4.057
+        }
+      ],
+      "props": [
+        {
+          "kind": "money_bag",
+          "label": "PAID",
+          "action": "spill",
+          "place": "ground",
+          "cue": "paid"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "thud",
+          "cue": "paid"
+        },
+        {
+          "sfx": "heartbeat",
+          "cue": "who"
+        }
+      ],
+      "delivery": "whisper",
+      "key": "paid"
+    },
+    {
+      "beat": "escalation",
+      "setting": "home_office",
+      "caption": "A LETTER",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You study in Oxford. You come home. A letter waits."
+        }
+      ],
+      "narration": "You study in Oxford. You come home. A letter waits.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "study",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "idle",
+          "t": 0
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Oxford",
+          "t": 0.72,
+          "auto": true
+        },
+        {
+          "cue": "home",
+          "kind": "medium",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 2.648
+        },
+        {
+          "cue": "letter",
+          "kind": "insert",
+          "angle": "high",
+          "on": "prop0",
+          "t": 4.271
+        }
+      ],
+      "props": [
+        {
+          "kind": "script",
+          "label": "LETTER",
+          "action": "appear",
+          "place": "hand",
+          "holder": "tim",
+          "cue": "letter"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "knock",
+          "cue": "home"
+        },
+        {
+          "sfx": "riser",
+          "cue": "letter"
+        }
+      ],
+      "delivery": "normal",
+      "where": "AT HOME",
+      "key": "letter"
+    },
+    {
+      "beat": "turn",
+      "setting": "home_office",
+      "caption": "DENZEL!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "It says: Denzel Washington paid for you."
+        },
+        {
+          "who": "tim",
+          "text": "Denzel?!"
+        }
+      ],
+      "narration": "It says: Denzel Washington paid for you. Denzel?!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "cardigan",
+          "action": "shocked"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "idle"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "says",
+          "kind": "extreme",
+          "angle": "low",
+          "on": "tim",
+          "act": "shocked",
+          "t": 0
+        },
+        {
+          "cue": "Denzel",
+          "kind": "close",
+          "angle": "side",
+          "on": "bruno",
+          "act": "idle",
+          "t": 0.94
+        },
+        {
+          "cue": "paid",
+          "kind": "medium",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 2.08
+        },
+        {
+          "cue": "Denzel",
+          "kind": "extreme",
+          "angle": "high",
+          "on": "tim",
+          "act": "shocked",
+          "t": 3.583
+        },
+        {
+          "kind": "medium",
+          "on": "tim",
+          "angle": "low",
+          "cue": "Denzel",
+          "t": 6.395923076923077,
+          "auto": true
+        },
+        {
+          "kind": "close",
+          "on": "tim",
+          "angle": "side",
+          "cue": "Denzel",
+          "t": 9.208846153846153,
+          "auto": true
+        },
+        {
+          "kind": "ots",
+          "on": "bruno",
+          "cue": "Denzel",
+          "t": 12.02176923076923,
+          "auto": true
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "Denzel",
+          "t": 14.834692307692308,
+          "auto": true
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "Denzel",
+          "t": 17.64761538461539,
+          "auto": true
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "Denzel",
+          "t": 20.460538461538466,
+          "auto": true
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "side",
+          "cue": "Denzel",
+          "t": 23.273461538461543,
+          "auto": true
+        },
+        {
+          "kind": "ots",
+          "on": "tim",
+          "cue": "Denzel",
+          "t": 26.08638461538462,
+          "auto": true
+        },
+        {
+          "kind": "wide",
+          "angle": "side",
+          "cue": "Denzel",
+          "t": 28.899307692307698,
+          "auto": true
+        },
+        {
+          "kind": "reaction",
+          "on": "bruno",
+          "cue": "Denzel",
+          "t": 31.712230769230775,
+          "auto": true
+        },
+        {
+          "kind": "medium",
+          "on": "bruno",
+          "angle": "low",
+          "cue": "Denzel",
+          "t": 34.52515384615385,
+          "auto": true
+        },
+        {
+          "kind": "close",
+          "on": "bruno",
+          "angle": "side",
+          "cue": "Denzel",
+          "t": 37.338076923076926,
+          "auto": true
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "bells",
+          "cue": "Denzel"
+        }
+      ],
+      "delivery": "loud",
+      "where": "AT HOME",
+      "key": "Denzel"
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "20 YEARS LATER",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Twenty years later, you are Black Panther."
+        }
+      ],
+      "narration": "Twenty years later, you are Black Panther.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "pip",
+          "role": "fan",
+          "hat": "none",
+          "outfit": "default",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Twenty",
+          "kind": "establish",
+          "angle": "high",
+          "t": 0
+        },
+        {
+          "cue": "you",
+          "kind": "close",
+          "angle": "low",
+          "on": "tim",
+          "act": "idle",
+          "t": 1.24
+        },
+        {
+          "cue": "Panther",
+          "kind": "wide",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 1.84
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "Twenty"
+        },
+        {
+          "sfx": "camera",
+          "cue": "you"
+        }
+      ],
+      "delivery": "normal",
+      "where": "PREMIERE · 2018",
+      "key": "Panther",
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "YOU OWE ME!",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "You finally tell Denzel."
+        },
+        {
+          "who": "bruno",
+          "text": "You owe me money!"
+        }
+      ],
+      "narration": "You finally tell Denzel. You owe me money!",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "talk"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "point"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "finally",
+          "kind": "ots",
+          "angle": "reverse",
+          "on": "tim",
+          "act": "talk",
+          "t": 0
+        },
+        {
+          "kind": "extreme",
+          "on": "tim",
+          "cue": "Denzel",
+          "t": 1.12,
+          "auto": true
+        },
+        {
+          "cue": "owe",
+          "kind": "close",
+          "angle": "low",
+          "on": "bruno",
+          "act": "point",
+          "t": 2.581
+        },
+        {
+          "cue": "money",
+          "kind": "reaction",
+          "angle": "side",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 3.081
+        }
+      ],
+      "props": [],
+      "sounds": [
+        {
+          "sfx": "crickets",
+          "cue": "Denzel"
+        }
+      ],
+      "delivery": "loud",
+      "where": "PREMIERE · 2018",
+      "key": "owe",
+      "extras": [
+        {
+          "kind": "watch",
+          "look": "crew",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "setting": "cinema",
+      "caption": "$1.3 BILLION",
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Black Panther makes one point three billion dollars."
+        }
+      ],
+      "narration": "Black Panther makes one point three billion dollars.",
+      "cast": [
+        {
+          "who": "tim",
+          "role": "Chadwick Boseman",
+          "hat": "none",
+          "outfit": "suit",
+          "action": "celebrate"
+        },
+        {
+          "who": "bruno",
+          "role": "Denzel Washington",
+          "hat": "fedora",
+          "outfit": "suit",
+          "action": "celebrate"
+        }
+      ],
+      "shots": [
+        {
+          "cue": "Panther",
+          "kind": "wide",
+          "angle": "low",
+          "on": "tim",
+          "act": "celebrate",
+          "t": 0
+        },
+        {
+          "cue": "three",
+          "kind": "insert",
+          "angle": "side",
+          "on": "prop0",
+          "t": 1.1
+        },
+        {
+          "cue": "dollars",
+          "kind": "reaction",
+          "angle": "eye",
+          "on": "bruno",
+          "act": "celebrate",
+          "t": 1.96
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "label": "HIT",
+          "action": "appear",
+          "place": "ground",
+          "cue": "three"
+        }
+      ],
+      "sounds": [
+        {
+          "sfx": "crowd",
+          "cue": "billion"
+        }
+      ],
+      "delivery": "loud",
+      "where": "CINEMAS · 2018",
+      "key": "billion",
+      "counter": {
+        "value": "$1.3B",
+        "label": "BOX OFFICE",
+        "source": "Wikipedia"
+      },
+      "extras": [
+        {
+          "kind": "cheer",
+          "look": "crew",
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "voice": [
+    {
+      "file": "voice/seg-0.wav",
+      "duration": 3.972,
+      "words": [
+        {
+          "word": "Denzel",
+          "start": 0.42,
+          "end": 0.76,
+          "who": "narrator"
+        },
+        {
+          "word": "Washington",
+          "start": 0.76,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "secretly",
+          "start": 1.28,
+          "end": 1.72,
+          "who": "narrator"
+        },
+        {
+          "word": "paid",
+          "start": 1.72,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 2.12,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Black",
+          "start": 2.36,
+          "end": 2.6,
+          "who": "narrator"
+        },
+        {
+          "word": "Panther's",
+          "start": 2.6,
+          "end": 2.96,
+          "who": "narrator"
+        },
+        {
+          "word": "school.",
+          "start": 2.96,
+          "end": 3.3,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-1.wav",
+      "duration": 4.613,
+      "words": [
+        {
+          "word": "1998.",
+          "start": 0,
+          "end": 0.66,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.42,
+          "end": 1.7,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 1.7,
+          "end": 1.94,
+          "who": "narrator"
+        },
+        {
+          "word": "Chadwick",
+          "start": 1.94,
+          "end": 2.36,
+          "who": "narrator"
+        },
+        {
+          "word": "Boseman,",
+          "start": 2.36,
+          "end": 2.78,
+          "who": "narrator"
+        },
+        {
+          "word": "a",
+          "start": 3.04,
+          "end": 3.1,
+          "who": "narrator"
+        },
+        {
+          "word": "student",
+          "start": 3.1,
+          "end": 3.4,
+          "who": "narrator"
+        },
+        {
+          "word": "with",
+          "start": 3.4,
+          "end": 3.62,
+          "who": "narrator"
+        },
+        {
+          "word": "no",
+          "start": 3.62,
+          "end": 3.78,
+          "who": "narrator"
+        },
+        {
+          "word": "money.",
+          "start": 3.78,
+          "end": 4.08,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-2.wav",
+      "duration": 4.127,
+      "words": [
+        {
+          "word": "Oxford",
+          "start": 0,
+          "end": 0.34,
+          "who": "narrator"
+        },
+        {
+          "word": "picks",
+          "start": 0.34,
+          "end": 0.64,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.64,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 0.9,
+          "end": 1.08,
+          "who": "narrator"
+        },
+        {
+          "word": "its",
+          "start": 1.08,
+          "end": 1.28,
+          "who": "narrator"
+        },
+        {
+          "word": "acting",
+          "start": 1.28,
+          "end": 1.56,
+          "who": "narrator"
+        },
+        {
+          "word": "summer.",
+          "start": 1.56,
+          "end": 1.9,
+          "who": "narrator"
+        },
+        {
+          "word": "Nine",
+          "start": 2.516,
+          "end": 2.716,
+          "who": "pip"
+        },
+        {
+          "word": "of",
+          "start": 2.716,
+          "end": 2.896,
+          "who": "pip"
+        },
+        {
+          "word": "you",
+          "start": 2.896,
+          "end": 3.016,
+          "who": "pip"
+        },
+        {
+          "word": "got",
+          "start": 3.016,
+          "end": 3.256,
+          "who": "pip"
+        },
+        {
+          "word": "in!",
+          "start": 3.256,
+          "end": 3.616,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-3.wav",
+      "duration": 4.529,
+      "words": [
+        {
+          "word": "But",
+          "start": 0.42,
+          "end": 0.6,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 0.6,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "can't",
+          "start": 0.8,
+          "end": 1.2,
+          "who": "narrator"
+        },
+        {
+          "word": "pay",
+          "start": 1.2,
+          "end": 1.36,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 1.36,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "it.",
+          "start": 1.64,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "Then",
+          "start": 2.426,
+          "end": 2.686,
+          "who": "tim"
+        },
+        {
+          "word": "I",
+          "start": 2.686,
+          "end": 2.986,
+          "who": "tim"
+        },
+        {
+          "word": "can't",
+          "start": 2.986,
+          "end": 3.286,
+          "who": "tim"
+        },
+        {
+          "word": "go.",
+          "start": 3.286,
+          "end": 3.486,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-4.wav",
+      "duration": 3.797,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.42,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "teacher",
+          "start": 0.52,
+          "end": 0.8,
+          "who": "narrator"
+        },
+        {
+          "word": "grabs",
+          "start": 0.8,
+          "end": 1.04,
+          "who": "narrator"
+        },
+        {
+          "word": "the",
+          "start": 1.04,
+          "end": 1.26,
+          "who": "narrator"
+        },
+        {
+          "word": "phone.",
+          "start": 1.26,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "I",
+          "start": 2.312,
+          "end": 2.472,
+          "who": "pip"
+        },
+        {
+          "word": "need",
+          "start": 2.472,
+          "end": 2.632,
+          "who": "pip"
+        },
+        {
+          "word": "a",
+          "start": 2.632,
+          "end": 2.772,
+          "who": "pip"
+        },
+        {
+          "word": "favor.",
+          "start": 2.772,
+          "end": 3.212,
+          "who": "pip"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-5.wav",
+      "duration": 5.192,
+      "words": [
+        {
+          "word": "Suddenly,",
+          "start": 0.42,
+          "end": 0.82,
+          "who": "narrator"
+        },
+        {
+          "word": "everything",
+          "start": 1.26,
+          "end": 1.58,
+          "who": "narrator"
+        },
+        {
+          "word": "is",
+          "start": 1.58,
+          "end": 1.82,
+          "who": "narrator"
+        },
+        {
+          "word": "paid.",
+          "start": 1.82,
+          "end": 2.12,
+          "who": "narrator"
+        },
+        {
+          "word": "But",
+          "start": 2.977,
+          "end": 3.837,
+          "who": "narrator"
+        },
+        {
+          "word": "by",
+          "start": 3.837,
+          "end": 4.057,
+          "who": "narrator"
+        },
+        {
+          "word": "who?",
+          "start": 4.057,
+          "end": 4.337,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-6.wav",
+      "duration": 6.147,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.14,
+          "who": "narrator"
+        },
+        {
+          "word": "study",
+          "start": 0.14,
+          "end": 0.44,
+          "who": "narrator"
+        },
+        {
+          "word": "in",
+          "start": 0.44,
+          "end": 0.72,
+          "who": "narrator"
+        },
+        {
+          "word": "Oxford.",
+          "start": 0.72,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 1.748,
+          "end": 2.448,
+          "who": "narrator"
+        },
+        {
+          "word": "come",
+          "start": 2.448,
+          "end": 2.648,
+          "who": "narrator"
+        },
+        {
+          "word": "home.",
+          "start": 2.648,
+          "end": 3.028,
+          "who": "narrator"
+        },
+        {
+          "word": "A",
+          "start": 3.591,
+          "end": 4.271,
+          "who": "narrator"
+        },
+        {
+          "word": "letter",
+          "start": 4.271,
+          "end": 4.531,
+          "who": "narrator"
+        },
+        {
+          "word": "waits.",
+          "start": 4.531,
+          "end": 4.871,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-7.wav",
+      "duration": 40.051,
+      "words": [
+        {
+          "word": "It",
+          "start": 0,
+          "end": 0.12,
+          "who": "narrator"
+        },
+        {
+          "word": "says:",
+          "start": 0.12,
+          "end": 0.56,
+          "who": "narrator"
+        },
+        {
+          "word": "Denzel",
+          "start": 0.94,
+          "end": 1.5,
+          "who": "narrator"
+        },
+        {
+          "word": "Washington",
+          "start": 1.5,
+          "end": 2.08,
+          "who": "narrator"
+        },
+        {
+          "word": "paid",
+          "start": 2.08,
+          "end": 2.48,
+          "who": "narrator"
+        },
+        {
+          "word": "for",
+          "start": 2.48,
+          "end": 2.74,
+          "who": "narrator"
+        },
+        {
+          "word": "you.",
+          "start": 2.74,
+          "end": 3,
+          "who": "narrator"
+        },
+        {
+          "word": "Denzel?!",
+          "start": 3.583,
+          "end": 39.771,
+          "who": "tim"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-8.wav",
+      "duration": 2.861,
+      "words": [
+        {
+          "word": "Twenty",
+          "start": 0,
+          "end": 0.28,
+          "who": "narrator"
+        },
+        {
+          "word": "years",
+          "start": 0.28,
+          "end": 0.52,
+          "who": "narrator"
+        },
+        {
+          "word": "later,",
+          "start": 0.52,
+          "end": 0.9,
+          "who": "narrator"
+        },
+        {
+          "word": "you",
+          "start": 1.24,
+          "end": 1.42,
+          "who": "narrator"
+        },
+        {
+          "word": "are",
+          "start": 1.42,
+          "end": 1.64,
+          "who": "narrator"
+        },
+        {
+          "word": "Black",
+          "start": 1.64,
+          "end": 1.84,
+          "who": "narrator"
+        },
+        {
+          "word": "Panther.",
+          "start": 1.84,
+          "end": 2.24,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-9.wav",
+      "duration": 4.197,
+      "words": [
+        {
+          "word": "You",
+          "start": 0,
+          "end": 0.22,
+          "who": "narrator"
+        },
+        {
+          "word": "finally",
+          "start": 0.22,
+          "end": 0.84,
+          "who": "narrator"
+        },
+        {
+          "word": "tell",
+          "start": 0.84,
+          "end": 1.12,
+          "who": "narrator"
+        },
+        {
+          "word": "Denzel.",
+          "start": 1.12,
+          "end": 1.74,
+          "who": "narrator"
+        },
+        {
+          "word": "You",
+          "start": 2.361,
+          "end": 2.581,
+          "who": "bruno"
+        },
+        {
+          "word": "owe",
+          "start": 2.581,
+          "end": 2.861,
+          "who": "bruno"
+        },
+        {
+          "word": "me",
+          "start": 2.861,
+          "end": 3.081,
+          "who": "bruno"
+        },
+        {
+          "word": "money!",
+          "start": 3.081,
+          "end": 3.541,
+          "who": "bruno"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-10.wav",
+      "duration": 3.129,
+      "words": [
+        {
+          "word": "Black",
+          "start": 0,
+          "end": 0.16,
+          "who": "narrator"
+        },
+        {
+          "word": "Panther",
+          "start": 0.16,
+          "end": 0.58,
+          "who": "narrator"
+        },
+        {
+          "word": "makes",
+          "start": 0.58,
+          "end": 0.78,
+          "who": "narrator"
+        },
+        {
+          "word": "one",
+          "start": 0.78,
+          "end": 0.94,
+          "who": "narrator"
+        },
+        {
+          "word": "point",
+          "start": 0.94,
+          "end": 1.1,
+          "who": "narrator"
+        },
+        {
+          "word": "three",
+          "start": 1.1,
+          "end": 1.52,
+          "who": "narrator"
+        },
+        {
+          "word": "billion",
+          "start": 1.52,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "dollars.",
+          "start": 1.96,
+          "end": 2.58,
+          "who": "narrator"
+        }
+      ]
+    },
+    {
+      "file": "voice/seg-11.wav",
+      "duration": 3.538,
+      "words": [
+        {
+          "word": "No",
+          "start": 0.42,
+          "end": 0.68,
+          "who": "narrator"
+        },
+        {
+          "word": "Denzel.",
+          "start": 0.68,
+          "end": 1.38,
+          "who": "narrator"
+        },
+        {
+          "word": "No",
+          "start": 1.76,
+          "end": 1.96,
+          "who": "narrator"
+        },
+        {
+          "word": "Black",
+          "start": 1.96,
+          "end": 2.34,
+          "who": "narrator"
+        },
+        {
+          "word": "Panther.",
+          "start": 2.34,
+          "end": 2.8,
+          "who": "narrator"
+        }
+      ]
+    }
+  ],
+  "introVoice": {
+    "spin": {
+      "file": "voice/intro/seg-0.wav",
+      "duration": 3.8,
+      "words": [
+        {
+          "word": "Vibranium?",
+          "start": 0,
+          "end": 0.871,
+          "who": "bruno"
+        },
+        {
+          "word": "Claws?",
+          "start": 0.871,
+          "end": 1.603,
+          "who": "bruno"
+        },
+        {
+          "word": "Wakanda",
+          "start": 2.086,
+          "end": 2.66,
+          "who": "pip"
+        },
+        {
+          "word": "forever!",
+          "start": 2.66,
+          "end": 3.175,
+          "who": "pip"
+        }
+      ]
+    },
+    "reveal": {
+      "file": "voice/intro/seg-1.wav",
+      "duration": 1.883,
+      "words": [
+        {
+          "word": "Black",
+          "start": 0.048,
+          "end": 0.544,
+          "who": "tim"
+        },
+        {
+          "word": "Panther!",
+          "start": 0.544,
+          "end": 0.96,
+          "who": "tim"
+        },
+        {
+          "word": "Yes!",
+          "start": 1.232,
+          "end": 1.456,
+          "who": "tim"
+        }
+      ]
+    }
+  }
+}
