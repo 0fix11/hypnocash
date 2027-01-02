@@ -13,12 +13,10 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Bekannt schlägt Nische** (Analyst 20.12.): Haushalts-Klassiker wie Home Alone hielten 61 % der Zuschauer, Nischen wie Jodorowsky's Dune bekamen nur 57 Aufrufe. Nur Filme, die fast jeder kennt.
 - **Aktualität schlägt Reihenfolge:** Feiertage und Filmstarts zuerst. Im Kino (Dez./Jan.): Jumanji 3 (11.12.), Avengers: Doomsday und Dune: Part Three (18.12.). Startdaten vor der Auswahl kurz prüfen, Kalender schwanken.
 
-## Plan 01.01.–10.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
+## Plan 02.01.–16.01. (2 Videos pro Tag, Sendezeiten 16:00 und 21:00 Wiener Zeit; wird von pipeline/weekplan.ts gepflegt)
 
 | Datum | Zeit | Film | Warum jetzt |
 |---|---|---|---|
-| 01.01. | 16:00 | Spider-Man: No Way Home | Neujahr |
-| 01.01. | 21:00 | The Avengers | Neujahr-Highlight |
 | 02.01. | 16:00 | Captain America: The First Avenger | Klassiker |
 | 02.01. | 21:00 | Guardians of the Galaxy | Starke Story 21:00 |
 | 03.01. | 16:00 | Black Panther | Klassiker |
@@ -36,6 +34,15 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 | 09.01. | 21:00 | The Dark Knight | Klassiker |
 | 10.01. | 16:00 | The Incredibles | Klassiker |
 | 10.01. | 21:00 | Star Wars: A New Hope | Klassiker |
+| 11.01. | 16:00 | The Matrix | Klassiker |
+| 11.01. | 21:00 | Avengers: Doomsday | Kino-Start |
+| 12.01. | 16:00 | Pirates of the Caribbean: The Curse of the Black Pearl | Klassiker |
+| 12.01. | 21:00 | The Lord of the Rings: The Fellowship of the Ring | Klassiker |
+| 13.01. | 16:00 | Up | Klassiker |
+| 14.01. | 16:00 | The Lion King | Klassiker |
+| 14.01. | 21:00 | Avatar | Klassiker |
+| 16.01. | 16:00 | Finding Nemo | Klassiker |
+| 16.01. | 21:00 | Inception | Klassiker |
 
 ## Ideenkarten
 
@@ -382,6 +389,12 @@ Die Fakten unten sind Startpunkte, der Faktenprüfer hat das letzte Wort. Was er
 - **Kern:** George Lucas wurde von fast jedem Studio abgelehnt. Die Leute hielten die Idee von einem Weltraum-Western für zu kompliziert und nicht marktfähig.
 - **Requisite:** Ein Modell-Raumschiff, das zerbricht
 - **Thema:** `Star Wars: Lucas was rejected by multiple studios before changing cinema history`
+
+### 58. Up (2009): Ballone im Wind
+- **Hook-Idee:** "The secret to the perfect balloons!"
+- **Kern:** Die Animatoren mussten tausende echte Fotos von Ballonen studieren, um die physikalisch korrekte Bewegung für die CGI-Szenen zu simulieren.
+- **Requisite:** Ein einzelner Ballon, der platzt
+- **Thema:** `Up: Pixar used massive amounts of real-world data to animate the house's lift-off`
 
 ## Reserve (schon mit Skript getestet)
 - **Back to the Future:** Eric Stoltz spielte wochenlang Marty, dann Neustart mit Michael J. Fox.
